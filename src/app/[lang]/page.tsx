@@ -3,10 +3,8 @@ import Hero from '@/components/home/Hero';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates } from '@/lib/seo';
 
-import HomeRoadmapSteps from '@/components/home/HomeRoadmapSteps';
-import HomeWhyDifferent from '@/components/home/HomeWhyDifferent';
-import HomeCollaborationPathways from '@/components/home/HomeCollaborationPathways';
-import HomeGuaranteeSection from '@/components/home/HomeGuaranteeSection';
+import KineticStageMatrix from '@/components/home/KineticStageMatrix';
+import KineticShutters from '@/components/home/KineticShutters';
 import { getDictionary } from '@/i18n';
 
 export async function generateStaticParams() {
@@ -87,10 +85,10 @@ export default async function HomePage({
         }
         className="bg-black text-white selection:bg-white selection:text-black font-sans"
       >
-        <HomeRoadmapSteps isAr={isAr} lang={lang} dict={dict} />
-        <HomeWhyDifferent isAr={isAr} lang={lang} dict={dict} />
-        <HomeCollaborationPathways isAr={isAr} lang={lang} dict={dict} />
-        <HomeGuaranteeSection isAr={isAr} lang={lang} />
+        <div className="kinetic-page-container">
+          <KineticStageMatrix isAr={isAr} lang={lang} dict={dict} />
+          <KineticShutters isAr={isAr} lang={lang} dict={dict} />
+        </div>
       </div>
     </>
   );
