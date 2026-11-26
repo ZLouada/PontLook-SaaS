@@ -64,7 +64,7 @@ export const en = {
       subtitle: "Submit your department's challenge, timeline, and team size. No technical jargon required."
     },
     step2: {
-      badge: "STEP 02 · 48 HOURS",
+      badge: "STEP 02 · CURATED SHORTLIST",
       title: "We Curate 2–3 Vetted Specialists",
       subtitle: "We pre-screen providers for regional experience, real case studies, and exact curriculum fit."
     },
@@ -328,6 +328,121 @@ export const en = {
     hardSkills: "Hard Skills",
     qhse: "QHSE (Quality, Health, Safety & Environment)",
     collaborativeInnovative: "Collaborative & Innovative Skills",
+  },
+  heroBento: {
+    eyebrow: "GCC Corporate Training · KSA & UAE",
+    subtitle: "We connect 50–500 staff GCC companies with accredited training providers, and link providers directly to verified corporate cohorts on a pay-per-closed-deal basis.",
+    buyerCard: {
+      tag: "For Companies & HR Teams",
+      title: "Find Vetted, Accredited Training Providers",
+      description: "Share your team's training scope once. We match your cohort with pre-vetted, regulator-approved providers across Saudi Arabia and the UAE at zero cost.",
+      pills: ["100% Free for Companies", "TVTC / ACTVET / KHDA Vetted", "10+ Learner Cohorts"],
+      cta: "Find Accredited Training"
+    },
+    providerCard: {
+      tag: "For Accredited Providers",
+      title: "Connect Directly With Ready Corporate Buyers",
+      description: "Skip cold RFPs. PontLook links you directly with verified HR Directors and decision-makers looking for your accredited programs, with zero retainer and pay-per-closed-deal terms.",
+      pills: ["Direct Buyer Linking", "Pay Per Closed Deal", "$0 Upfront Retainer"],
+      cta: "Partner as a Provider"
+    },
+    regulatorsLabel: "Regulator Alignment",
+    regulators: ["TVTC & HRDF (KSA)", "ACTVET & OSHAD (Abu Dhabi)", "KHDA (Dubai)", "ISO / NEBOSH / PMI"],
+    metrics: [
+      { value: "$0 Upfront", label: "Pay per closed deal for providers; free for companies" },
+      { value: "10+ Seats", label: "Verified corporate cohorts only" },
+      { value: "Direct Link", label: "Warm introductions to decision-makers" }
+    ]
+  },
+  processBento: {
+    eyebrow: "How It Works",
+    title: "Three Steps From Skill Gap to Partnership",
+    stages: [
+      {
+        tag: "Step 01",
+        label: "01 / Tell Us",
+        eyebrow: "Step 01 · Scoping & Cohort Brief",
+        headline: "Define Your Training Scope Once",
+        copy: "Share your department's skill gaps, cohort size, delivery preference, and regional compliance requirements in a short two-minute brief.",
+        subCards: [
+          { tag: "01 · Scoping", title: "Skill Gap Matrix", desc: "Structured diagnostic parameters built for HR and L&D teams." },
+          { tag: "02 · Cohort", title: "Verified 10+ Seat Scope", desc: "Confirmed timeline, delivery format, and corporate group sizing." },
+          { tag: "03 · Review", title: "Dedicated Scoping Check", desc: "Every brief is reviewed before any provider introduction is made." }
+        ]
+      },
+      {
+        tag: "Step 02",
+        label: "02 / Review Matches",
+        eyebrow: "Step 02 · Curated Shortlist",
+        headline: "Compare Pre-Vetted Accredited Providers",
+        copy: "Review a focused shortlist of regulator-approved training specialists matched to your industry, GCC compliance standards, and curriculum scope.",
+        subCards: [
+          { tag: "01 · Accreditation", title: "Regulator-Approved Fit", desc: "Aligned with TVTC, HRDF, ACTVET, OSHAD, KHDA, and global bodies." },
+          { tag: "02 · Proposals", title: "Side-by-Side Comparison", desc: "Compare curriculum outlines, facilitator credentials, and delivery plans." },
+          { tag: "03 · Track Record", title: "Audited Delivery History", desc: "Verified enterprise case history across Saudi Arabia and the UAE." }
+        ]
+      },
+      {
+        tag: "Step 03",
+        label: "03 / Direct Connection",
+        eyebrow: "Step 03 · Direct Introduction & Delivery",
+        headline: "Direct Partnership & Easy Linking",
+        copy: "We link accredited providers directly with verified corporate buyers. Contracting and delivery happen straight between both parties, and providers only pay per closed deal.",
+        subCards: [
+          { tag: "01 · Linking", title: "Direct Executive Bridge", desc: "Direct email and WhatsApp introduction to verified HR & L&D decision-makers." },
+          { tag: "02 · Alignment", title: "Pay Per Closed Deal", desc: "No monthly retainers, no upfront fees, and no hidden markups." },
+          { tag: "03 · Quality", title: "Accreditation-First Matching", desc: "Every match is screened for cohort size, scope, and GCC regulator fit." }
+        ]
+      }
+    ]
+  },
+  featureBento: {
+    eyebrow: "Why PontLook",
+    title: "Built for Corporate Training Alignment",
+    pillars: [
+      {
+        index: "01 / Diagnose",
+        title: "Pinpoint Exact Skill Gaps",
+        eyebrow: "Diagnostic Clarity",
+        body: "Clarify whether your teams need leadership capability, technical upskilling, or safety compliance before committing budget, so every cohort targets real business outcomes.",
+        metric: "Structured Briefing · Zero Guesswork"
+      },
+      {
+        index: "02 / Vetted",
+        title: "Handpicked Accredited Specialists",
+        eyebrow: "Proven Delivery",
+        body: "Skip unverified directories and generic sales pitches. Connect only with pre-vetted corporate training institutions holding recognized GCC and international accreditations.",
+        metric: "TVTC · ACTVET · KHDA · ISO / NEBOSH"
+      },
+      {
+        index: "03 / Direct",
+        title: "Direct Access to Budget Owners",
+        eyebrow: "Easy Direct Linking",
+        body: "PontLook links you directly with CHROs, HR Directors, and L&D heads who have active, funded cohort requirements. No cold outreach, no tender portals, and pay-per-closed-deal alignment.",
+        metric: "Verified Decision-Makers · Pay Per Closed Deal"
+      },
+      {
+        index: "04 / Linking",
+        title: "Effortless Buyer-Provider Linking",
+        eyebrow: "Zero Retainers",
+        body: "From initial scope validation to direct executive introduction, both sides move straight into technical alignment and contracting with no middleman friction.",
+        metric: "Direct Introduction · $0 Upfront Risk"
+      },
+      {
+        index: "05 / Toolkits",
+        title: "Free Regional L&D Toolkits",
+        eyebrow: "GCC Benchmarks",
+        body: "Access practical workforce playbooks, Saudization and Emiratization L&D frameworks, and corporate training ROI templates for free in our resource library.",
+        metric: "Free GCC Playbooks & ROI Templates"
+      }
+    ]
+  },
+  bottomConversion: {
+    eyebrow: "START IN TWO MINUTES",
+    title: "Ready to Link With the Right Partner?",
+    subtitle: "Whether you are a company building a high-performing team or an accredited training provider looking for an easy link to verified corporate buyers—start in two minutes.",
+    primaryCta: "Submit a Brief or Apply",
+    secondaryCta: "Download 2026 Workforce Playbook (PDF)"
   }
 };
 

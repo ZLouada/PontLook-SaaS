@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Hero from '@/components/home/Hero';
+import HeroBentoDeck from '@/components/home/HeroBentoDeck';
+import ProcessBentoGrid from '@/components/home/ProcessBentoGrid';
+import FeatureBentoAccordion from '@/components/home/FeatureBentoAccordion';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates } from '@/lib/seo';
-
-import KineticStageMatrix from '@/components/home/KineticStageMatrix';
-import KineticShutters from '@/components/home/KineticShutters';
 import { getDictionary } from '@/i18n';
 
 export async function generateStaticParams() {
@@ -20,21 +20,21 @@ export async function generateMetadata({
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
 
+  const title = isAr
+    ? 'PontLook | منصة التوفيق بين مزودي التدريب والشركات'
+    : 'PontLook | Corporate Training Matchmaking Platform';
+
+  const description = isAr
+    ? 'اربط شركتك بأفضل مزودي التدريب المعتمدين في السعودية والإمارات. ربط مباشر وسهل مع المشترين المؤسسيين بنموذج الدفع مقابل الصفقات المغلقة فقط.'
+    : 'PontLook links GCC companies with accredited training providers across Saudi Arabia and the UAE, and connects providers directly to verified corporate buyers on a pay-per-closed-deal model.';
+
   return {
-    title: isAr
-      ? 'PontLook | منصة التوفيق بين مزودي التدريب والشركات'
-      : 'PontLook | Corporate Training Matchmaking Platform',
-    description: isAr
-      ? 'اربط شركتك بأفضل مزودي التدريب المعتمدين في السعودية والإمارات. فرص تدريب حقيقية ومؤهلة بنموذج الدفع مقابل النتائج وبدون رسوم اشتراك شهرية.'
-      : 'PontLook connects enterprise HR leaders with verified corporate training providers across Saudi Arabia & UAE. Pay per qualified lead, no retainers.',
+    title,
+    description,
     alternates: constructAlternates(lang, ''),
     openGraph: {
-      title: isAr
-        ? 'PontLook | منصة التوفيق بين مزودي التدريب والشركات'
-        : 'PontLook | Corporate Training Matchmaking Platform',
-      description: isAr
-        ? 'اربط شركتك بأفضل مزودي التدريب المعتمدين في السعودية والإمارات. فرص تدريب حقيقية ومؤهلة بنموذج الدفع مقابل النتائج وبدون رسوم اشتراك شهرية.'
-        : 'PontLook connects enterprise HR leaders with verified corporate training providers across Saudi Arabia & UAE. Pay per qualified lead, no retainers.',
+      title,
+      description,
       url: `https://pontlook.com/${lang}`,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
@@ -52,12 +52,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: isAr
-        ? 'PontLook | منصة التوفيق بين مزودي التدريب والشركات'
-        : 'PontLook | Corporate Training Matchmaking Platform',
-      description: isAr
-        ? 'اربط شركتك بأفضل مزودي التدريب المعتمدين في السعودية والإمارات. فرص تدريب حقيقية ومؤهلة بنموذج الدفع مقابل النتائج وبدون رسوم اشتراك شهرية.'
-        : 'PontLook connects enterprise HR leaders with verified corporate training providers across Saudi Arabia & UAE. Pay per qualified lead, no retainers.',
+      title,
+      description,
       images: ['https://pontlook.com/images/brand/og-main.png'],
     },
   };
@@ -77,18 +73,12 @@ export default async function HomePage({
     <>
       <Hero />
       <div
-        style={
-          {
-            '--k': '#ffffff',
-            '--w': '#000000',
-          } as React.CSSProperties
-        }
-        className="bg-black text-white selection:bg-white selection:text-black font-sans"
+        data-nav-dark="true"
+        className="bg-black text-white selection:bg-[#FF5500] selection:text-white font-sans"
       >
-        <div className="kinetic-page-container">
-          <KineticStageMatrix isAr={isAr} lang={lang} dict={dict} />
-          <KineticShutters isAr={isAr} lang={lang} dict={dict} />
-        </div>
+        <HeroBentoDeck isAr={isAr} lang={lang} dict={dict} />
+        <ProcessBentoGrid isAr={isAr} dict={dict} />
+        <FeatureBentoAccordion isAr={isAr} dict={dict} />
       </div>
     </>
   );
