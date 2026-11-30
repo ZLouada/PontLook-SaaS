@@ -12,13 +12,11 @@ interface HomeSectionsProps {
 
 type AudienceKey = 'co' | 'pr';
 
-const REGULATORS = ['TVTC', 'HRDF', 'ACTVET', 'OSHAD', 'KHDA', 'ISO', 'NEBOSH', 'PMI'];
-
 const NETWORK_POSITIONS = Array.from({ length: 6 }, (_, i) => {
   const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
   return {
-    x: Math.round((260 + Math.cos(angle) * 190) * 100) / 100,
-    y: Math.round((215 + Math.sin(angle) * 150) * 100) / 100,
+    x: Math.round((260 + Math.cos(angle) * 185) * 100) / 100,
+    y: Math.round((195 + Math.sin(angle) * 135) * 100) / 100,
   };
 });
 
@@ -124,13 +122,6 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
             href: `/${lang}/for-providers`,
           },
         },
-        final: {
-          prefix: 'هل أنت مستعد لمناقشة ',
-          accent: 'أهدافكم التدريبية؟',
-          sub: 'تحدث مباشرة مع فريقنا الاستشاري حول مطابقة المزودين المعتمدين أو الشراكات المؤسسية في المنطقة.',
-          cta: 'احجز استشارة',
-          href: `/${lang}/contact`,
-        },
       }
     : {
         tabLabel: 'I am',
@@ -230,13 +221,6 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
             href: `/${lang}/for-providers`,
           },
         },
-        final: {
-          prefix: 'Ready to discuss ',
-          accent: 'your training objectives?',
-          sub: 'Speak directly with our enterprise advisory team about verified provider matching or partnerships across the region.',
-          cta: 'Book a consultation',
-          href: `/${lang}/contact`,
-        },
       };
 
   const activeNet = content.network[audience];
@@ -250,15 +234,6 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
 
   return (
     <div data-nav-dark="true" className={styles.root}>
-      {/* Regulator Marquee */}
-      <div className={styles.mq} aria-label={isAr ? 'الجهات التنظيمية' : 'Regulators'}>
-        <div className={styles.mqTrack}>
-          {[0, 1].map((dup) =>
-            REGULATORS.map((reg) => <span key={`${dup}-${reg}`}>{reg}</span>)
-          )}
-        </div>
-      </div>
-
       {/* Interactive Audience Switcher & Matchmaking Network */}
       <section className={styles.networkSection} aria-label={isAr ? 'شبكة المطابقة' : 'Matchmaking Network'}>
         <div className={`${styles.wrap} ${styles.hg}`}>
@@ -308,13 +283,13 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
             className={styles.net}
             aria-label={isAr ? 'رسم توضيحي لشبكة المطابقة' : 'Matching network illustration'}
           >
-            <svg viewBox="0 0 520 480" role="img" aria-hidden="true">
+            <svg viewBox="0 0 520 390" role="img" aria-hidden="true">
               {NETWORK_POSITIONS.map((pos, i) => (
                 <line
                   key={`line-${i}`}
                   className={styles.ln}
                   x1="260"
-                  y1="215"
+                  y1="195"
                   x2={pos.x}
                   y2={pos.y}
                 />
@@ -334,11 +309,11 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
                   </g>
                 );
               })}
-              <circle cx="260" cy="215" r="64" fill="none" stroke="rgba(255,255,255,.2)" />
-              <circle className={styles.core} cx="260" cy="215" r="48" />
+              <circle cx="260" cy="195" r="64" fill="none" stroke="rgba(255,255,255,.2)" />
+              <circle className={styles.core} cx="260" cy="195" r="48" />
               <text
                 x="260"
-                y="220"
+                y="200"
                 textAnchor="middle"
                 fill="#ffffff"
                 fontFamily="Poppins, Cairo, sans-serif"
@@ -471,20 +446,6 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
               </Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className={styles.final}>
-        <div className={styles.wrap}>
-          <h2>
-            {content.final.prefix}
-            <span className={styles.ac}>{content.final.accent}</span>
-          </h2>
-          <p>{content.final.sub}</p>
-          <Link href={content.final.href} prefetch={false} className={`${styles.btn} ${styles.btnPrimary}`}>
-            {content.final.cta}
-          </Link>
         </div>
       </section>
     </div>

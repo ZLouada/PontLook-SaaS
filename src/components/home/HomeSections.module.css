@@ -1,6 +1,6 @@
 .root {
-  --bg: #050505;
-  --bg2: #0b0b0d;
+  --bg: #000000;
+  --bg2: #08090b;
   --ink: #ffffff;
   --body: #a3a3ad;
   --pri: #2451bf;
@@ -59,39 +59,6 @@
 
 .btnGhost:hover {
   border-color: rgba(255, 255, 255, 0.28);
-}
-
-/* Marquee */
-.mq {
-  border-block: 1px solid var(--line);
-  background: var(--bg2);
-  overflow: hidden;
-  padding: 22px 0;
-  direction: ltr;
-}
-
-.mqTrack {
-  display: flex;
-  gap: 64px;
-  width: max-content;
-  animation: mqScroll 30s linear infinite;
-  font-family: var(--font-heading), Poppins, Inter, sans-serif;
-  font-weight: 600;
-  font-size: 20px;
-  color: var(--body);
-}
-
-.mqTrack span::after {
-  content: "✦";
-  margin-left: 64px;
-  color: var(--b2);
-  font-size: 14px;
-}
-
-@keyframes mqScroll {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* Interactive Matchmaking Network Showcase */
@@ -188,17 +155,21 @@
 
 .net {
   position: relative;
-  aspect-ratio: 1 / 0.92;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
   border-radius: 36px;
   border: 1px solid var(--line);
-  background: #09090b;
+  background: #08090b;
   box-shadow: 0 40px 120px -40px #000;
   overflow: hidden;
 }
 
 .net svg {
   width: 100%;
-  height: 100%;
+  height: auto;
   display: block;
 }
 
@@ -247,16 +218,12 @@
 }
 
 .badge {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 14px 18px;
   border-radius: 20px;
-  background: rgba(9, 9, 11, 0.88);
+  background: rgba(0, 0, 0, 0.72);
   border: 1px solid var(--line);
   backdrop-filter: blur(14px);
 }
@@ -592,36 +559,11 @@
 }
 
 .pathHighlight {
-  background: #111114;
-  border-color: rgba(255, 255, 255, 0.28);
-}
-
-/* Final CTA */
-.final {
-  text-align: center;
-  padding: 140px 0;
-  border-top: 1px solid var(--line);
-}
-
-.final h2 {
-  font-family: var(--font-heading), Poppins, Inter, sans-serif;
-  color: var(--ink);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  font-size: clamp(34px, 5.4vw, 66px);
-  max-width: 14em;
-  margin: 0 auto 22px;
-}
-
-.final p {
-  max-width: 34em;
-  margin: 0 auto 34px;
-  font-size: 18px;
-  color: var(--body);
+  background: #0d0e12;
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mqTrack,
   .ln,
   .nd {
     animation: none !important;
