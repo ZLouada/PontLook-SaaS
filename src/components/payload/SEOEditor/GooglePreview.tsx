@@ -19,7 +19,7 @@ export const GooglePreview: React.FC<GooglePreviewProps> = ({ data, locale }) =>
     safeData.metaDescription ||
     safeData.excerpt ||
     (isArabic
-      ? 'استكشف أهم الاستراتيجيات والرؤى الإدارية في تدريب وتطوير الكوادر المؤسسية عبر منصة PontLook.'
+      ? 'استكشف أهم الاستراتيجيات والرؤى الإدارية في تدريب وتطوير الكوادر المؤسسية عبر PontLook.'
       : 'Explore comprehensive corporate learning insights and talent benchmark strategies on PontLook.')
   ).trim()
   const slug = (safeData.slug || 'sample-article-slug').trim()

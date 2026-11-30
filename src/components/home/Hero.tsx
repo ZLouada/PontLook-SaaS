@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import { isArabicLocale } from '@/i18n/config';
 import { LAND_DATA } from './landData';
 
 const DR = Math.PI / 180;
@@ -100,7 +101,7 @@ interface Arc {
 export default function Hero() {
   const params = useParams();
   const lang = (params?.lang as string) || 'en';
-  const isAr = lang === 'ar';
+  const isAr = isArabicLocale(lang);
 
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -771,14 +772,14 @@ export default function Hero() {
             className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] max-w-[1100px] mx-auto text-white"
             aria-label={
               isAr
-                ? 'ابحث عن نخبة مدربي الشركات. دون إهدار وقت، أو عشوائية، أو تخمين.'
-                : 'Find Vetted Corporate Trainers. Without the Search, Spam, or Guesswork.'
+                ? 'الجسر بين احتياجات التدريب المؤسسي والخبرات الموثوقة'
+                : 'The Bridge Between Corporate Training Needs and Verified Expertise'
             }
           >
             {isAr ? (
               <>
                 <span className="inline-block">
-                  {['ابحث', 'عن', 'نخبة', 'مدربي', 'الشركات.'].map(
+                  {['الجسر', 'بين', 'احتياجات', 'التدريب', 'المؤسسي'].map(
                     (word, wIdx) => (
                       <span
                         key={wIdx}
@@ -792,7 +793,7 @@ export default function Hero() {
                 </span>
                 <br />
                 <span className="inline-block">
-                  {['دون', 'إهدار', 'وقت،', 'أو', 'عشوائية،', 'أو', 'تخمين.'].map(
+                  {['والخبرات', 'الموثوقة'].map(
                     (word, wIdx) => (
                       <span
                         key={wIdx}
@@ -808,7 +809,7 @@ export default function Hero() {
             ) : (
               <>
                 <span className="inline-block">
-                  {'Find Vetted Corporate Trainers.'.split(' ').map((word, wIdx) => (
+                  {'The Bridge Between Corporate Training Needs'.split(' ').map((word, wIdx) => (
                     <span
                       key={wIdx}
                       className="inline-block mr-[0.28em] whitespace-nowrap"
@@ -827,7 +828,7 @@ export default function Hero() {
                 </span>
                 <br />
                 <span className="inline-block">
-                  {'Without the Search, Spam, or Guesswork.'.split(' ').map(
+                  {'and Verified Expertise'.split(' ').map(
                     (word, wIdx) => (
                       <span
                         key={wIdx}
@@ -857,8 +858,8 @@ export default function Hero() {
           >
             <p className="max-w-[600px] mx-auto mb-7 text-neutral-300 text-base sm:text-lg font-sans font-normal leading-relaxed">
               {isAr
-                ? 'نربط الشركات في الخليج بنخبة خبراء التدريب المعتمدين والمناسبين لاحتياجات كفاءاتكم، مجاناً 100% للمنشآت.'
-                : 'We match GCC companies facing workforce challenges directly with verified training specialists, 100% free for organizations.'}
+                ? 'PontLook وكالة متخصصة في ربط التدريب المؤسسي، تربط الشركات في السعودية والإمارات ودول الخليج بمزودي تدريب موثوقين. خدمة المطابقة مجانية للشركات، ويدفع المزودون فقط بعد إغلاق الصفقة.'
+                : 'PontLook is a corporate training matchmaking agency connecting companies in Saudi Arabia, the UAE, and the GCC with verified training providers. Matching is free for companies; providers pay only after a deal is closed.'}
             </p>
             <div className="flex gap-3 justify-center items-center flex-wrap">
               <Link

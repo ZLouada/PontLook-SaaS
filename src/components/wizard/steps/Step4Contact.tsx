@@ -182,10 +182,10 @@ export default function Step4Contact({ data, onNext, onBack, isSubmitting }: Ste
           </div>
           <div>
             <h4 className="font-heading text-sm font-semibold tracking-tight text-white">
-              Enterprise Confidentiality Guarantee
+              Confidentiality Commitment
             </h4>
             <p className="mt-1 font-sans text-xs leading-relaxed text-neutral-400">
-              Your request is private and shared with a <strong>maximum of 3 matched providers</strong> who fit your exact domain and procurement specifications. No vendor spam, no unsolicited cold calls.
+              Your request is private. We share only the details needed with providers relevant to your requirement. No vendor spam, no unsolicited cold calls.
             </p>
           </div>
         </div>
@@ -193,7 +193,7 @@ export default function Step4Contact({ data, onNext, onBack, isSubmitting }: Ste
 
       <StepNavigation
         onBack={onBack}
-        nextLabel="Get 3 Curated Provider Proposals"
+        nextLabel="Request a Curated Provider Shortlist"
         isFinalStep={true}
         isSubmitting={isSubmitting}
       />

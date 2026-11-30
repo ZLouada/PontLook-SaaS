@@ -16,10 +16,10 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
 
   const title = isAr
-    ? 'سياسة الخصوصية | منصة PontLook للتدريب'
+    ? 'سياسة الخصوصية | PontLook للتدريب'
     : 'Privacy Policy | PontLook B2B Matchmaking';
   const description = isAr
-    ? 'سياسة الخصوصية الرسمية لمنصة PontLook: كيف نحمي بيانات العملاء، إدارة ملفات تعريف الارتباط، والامتثال للأنظمة القانونية.'
+    ? 'سياسة الخصوصية الرسمية لـPontLook: كيف نحمي بيانات العملاء، إدارة ملفات تعريف الارتباط، والامتثال للأنظمة القانونية.'
     : 'PontLook Privacy Policy: Read how we protect data, handle enterprise business inquiries, manage cookies, and adhere to privacy regulations.';
 
   return {

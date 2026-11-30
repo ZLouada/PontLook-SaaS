@@ -19,7 +19,7 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
 
   const title = isAr
-    ? 'اتصل بنا | منصة PontLook لدعم وشراكات التدريب'
+    ? 'اتصل بنا | PontLook لدعم وشراكات التدريب'
     : 'Contact PontLook | Enterprise Partnerships & Support';
   const description = isAr
     ? 'تواصل مع فريق PontLook لاستفسارات التدريب المؤسسي، طلبات انضمام مزودي التدريب، أو شراكات الأعمال في السعودية والإمارات والخليج.'

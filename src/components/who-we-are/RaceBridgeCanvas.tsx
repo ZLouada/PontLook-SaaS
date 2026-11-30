@@ -59,33 +59,33 @@ export default function RaceBridgeCanvas({
     // Obstacle markers along traditional wandering route
     const OB_EN: [number, string][] = [
       [0.16, 'Overwhelmed HR'],
-      [0.36, 'Cold spam outreach'],
+      [0.36, 'Cold outreach'],
       [0.58, 'Dead-end leads'],
-      [0.80, '4–8 weeks lost'],
+      [0.80, 'Weeks lost'],
     ];
 
     const OB_AR: [number, string][] = [
       [0.16, 'إرهاق الموارد البشرية'],
-      [0.36, 'رسائل عشوائية باردة'],
-      [0.58, 'فرص وهمية غير مجدية'],
-      [0.80, '٤-٨ أسابيع مهدورة'],
+      [0.36, 'تواصل بارد'],
+      [0.58, 'فرص غير مجدية'],
+      [0.80, 'أسابيع مهدورة'],
     ];
 
     const OB = isAr ? OB_AR : OB_EN;
 
     // Milestones along PontLook direct bridge
     const MILESTONES_EN: [number, string][] = [
-      [0.08, 'Skill gap & budget'],
-      [0.36, 'Diagnose, vet & match'],
-      [0.64, 'CHRO calendar access'],
-      [0.92, '2–3 providers'],
+      [0.08, 'Training need'],
+      [0.36, 'Diagnose, search & evaluate'],
+      [0.64, 'Decision-maker introduction'],
+      [0.92, 'Direct connection'],
     ];
 
     const MILESTONES_AR: [number, string][] = [
-      [0.08, 'الفجوة المهارية والميزانية'],
-      [0.36, 'التشخيص والفحص والمطابقة'],
-      [0.64, 'جدولة لقاء صانع القرار'],
-      [0.92, '٢-٣ مزودين معتمدين'],
+      [0.08, 'احتياج التدريب'],
+      [0.36, 'التشخيص والبحث والتقييم'],
+      [0.64, 'تقديم لصانع القرار'],
+      [0.92, 'ربط مباشر'],
     ];
 
     const MILESTONES = isAr ? MILESTONES_AR : MILESTONES_EN;
@@ -261,8 +261,8 @@ export default function RaceBridgeCanvas({
 
       // Progress counter on right
       const dayStr = isAr
-        ? `اليوم ${Math.floor(day)}${day >= 45 ? ' · حتى ٤٥ يوماً' : ' / ٤٥'}`
-        : `Day ${Math.floor(day)}${day >= 45 ? ' · up to 45 days' : ' / 45'}`;
+        ? `بحث غير منظم${day >= 45 ? ' · أسابيع' : ''}`
+        : `Unstructured search${day >= 45 ? ' · weeks' : ''}`;
       ctx.textAlign = 'right';
       ctx.fillText(dayStr, W - towerW - 10 * sc, trackHeaderY);
 
@@ -330,11 +330,11 @@ export default function RaceBridgeCanvas({
       const pontlookDaysStr =
         up >= 1
           ? isAr
-            ? '٣-٥ أيام · مطابقة مباشرة ومعتمدة'
-            : '3–5 days · connected, verified, matched'
+            ? 'مطابقة مباشرة ومعتمدة'
+            : 'Connected, verified, matched'
           : isAr
-          ? `اليوم ${Math.floor(day)} / ٥`
-          : `Day ${Math.floor(day)} / 3–5`;
+          ? 'مطابقة منظمة'
+          : 'Structured matching';
       ctx.textAlign = 'right';
       ctx.fillText(pontlookDaysStr, W - towerW - 10 * sc, ly);
 
@@ -559,8 +559,8 @@ export default function RaceBridgeCanvas({
         className="absolute inset-0 w-full h-full cursor-pointer block touch-pan-y"
         aria-label={
           isAr
-            ? 'سباق تفاعلي: المسار التقليدي يستغرق حتى ٤٥ يوماً من العوائق، بينما مسار PontLook يشيد جسراً مباشراً خلال ٣ إلى ٥ أيام'
-            : 'Animated race. The traditional route wanders through obstacles for up to 45 days. The PontLook route builds a straight bridge in 3 to 5 days.'
+            ? 'رسم توضيحي تفاعلي: المسار التقليدي يتنقل بين العوائق، بينما مسار PontLook يبني جسراً مباشراً من التشخيص إلى المطابقة والتقديم.'
+            : 'Animated illustration. The traditional route wanders through obstacles, while the PontLook route builds a direct bridge from diagnosis to matching and introduction.'
         }
       />
     </div>

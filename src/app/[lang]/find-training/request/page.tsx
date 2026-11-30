@@ -21,8 +21,8 @@ export async function generateMetadata({
     ? 'طلب عروض تدريبية مخصصة للشركات | PontLook'
     : 'Request Corporate Training Proposals | PontLook';
   const description = isAr
-    ? 'اطرح متطلبات تدريب فريقك واستلم عروض أسعار تفصيلية من أفضل معاهد ومزودي التدريب المعتمدين بالخليج خلال 48 ساعة. خدمة مجانية 100% للشركات.'
-    : 'Submit your corporate training RFP and receive 2 to 3 matched proposals from vetted training providers in 48 hours. 100% free for enterprise buyers.';
+    ? 'اطرح متطلبات تدريب فريقك، وستشخّص PontLook احتياجك وتقيّم مزودي تدريب مؤسسي موثوقين وترتّب تقديمات مركزة مجاناً للشركات. يستغرق النموذج نحو دقيقتين.'
+    : 'Submit your corporate training requirement. PontLook diagnoses the need, evaluates vetted corporate training providers, and arranges curated introductions free for companies. The form takes about two minutes.';
 
   return {
     title: {
@@ -114,8 +114,8 @@ export default async function FindTrainingRequestPage({
 
           <p className="mt-2 font-sans text-sm sm:text-base text-neutral-400 leading-relaxed">
             {isAr
-              ? 'أكمل النموذج في 60 ثانية لاستلام عروض أسعار تفصيلية ومناهج مقترحة من أفضل مزودي التدريب المعتمدين بالخليج.'
-              : 'Complete this 60 second questionnaire to receive itemized proposals and syllabi from vetted training academies across the GCC.'}
+              ? 'أكمل النموذج في نحو دقيقتين. نشخّص احتياجك، ونقيّم مزودي تدريب مؤسسي موثوقين، ونرتّب تقديمات مركزة.'
+              : 'Complete this short questionnaire in about two minutes. We diagnose your requirement, evaluate vetted providers, and arrange curated introductions.'}
           </p>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-neutral-400">
@@ -129,7 +129,7 @@ export default async function FindTrainingRequestPage({
               <IconFrame variant="brand" size="xs">
                 <Clock size={14} strokeWidth={1.75} />
               </IconFrame>
-              <span>{isAr ? 'عروض خلال 48 ساعة' : 'Proposals in 48 Hours'}</span>
+              <span>{isAr ? 'نحو دقيقتين' : 'About two minutes'}</span>
             </span>
             <span className="inline-flex items-center gap-2">
               <IconFrame variant="brand" size="xs">
@@ -151,7 +151,7 @@ export default async function FindTrainingRequestPage({
         <div className="mt-8 grid grid-cols-3 gap-3 text-center">
           <div className="p-3 bg-[#0F1013] border border-[#26282D] rounded-xl shadow-xs">
             <div className="text-xs text-neutral-400 font-semibold">
-              {isAr ? '120+ مزود معتمد' : '120+ Vetted Providers'}
+              {isAr ? 'مزودون تمت مراجعتهم' : 'Providers Reviewed'}
             </div>
           </div>
           <div className="p-3 bg-[#0F1013] border border-[#26282D] rounded-xl shadow-xs">

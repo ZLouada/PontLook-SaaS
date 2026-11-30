@@ -41,8 +41,8 @@ export function EndOfPostCtaBanner({ isAr = false, lang, locationContext }: EndO
         {/* Subtitle */}
         <p className="font-sans text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-xl mx-auto mb-8 font-light">
           {isAr
-            ? `انضم إلى أكثر من 200 جهة وشركة تثق في PontLook لتشخيص الاحتياج التدريبي والربط مع أفضل المدربين وبيوت الخبرة${cleanLocation ? ` في ${cleanLocation}` : ''} في 48 ساعة.`
-            : `Join 200+ organizations that trust PontLook for corporate training${cleanLocation ? ` in ${cleanLocation}` : ''}. Get matched with vetted expert trainers in 48 hours.`}
+            ? `انضم إلى الجهات والشركات التي تثق في PontLook لتشخيص الاحتياج التدريبي والربط مع مزودين موثوقين${cleanLocation ? ` في ${cleanLocation}` : ''}. المطابقة مجانية للشركات.`
+            : `Join organizations that trust PontLook for corporate training matchmaking${cleanLocation ? ` in ${cleanLocation}` : ''}. Free for companies.`}
         </p>
 
         {/* Action Button */}

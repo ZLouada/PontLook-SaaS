@@ -155,7 +155,7 @@ export default async function Footer({ lang = 'en' }: FooterProps) {
           </p>
           <div className="flex items-center justify-center gap-2 text-neutral-400">
             <ShieldCheck size={14} className="text-[#FF5C00]" />
-            <span>{dict.footer?.badge || 'B2B Corporate Matchmaking Platform'}</span>
+            <span>{dict.footer?.badge || 'Corporate Training Matchmaking'}</span>
           </div>
         </div>
       </div>

@@ -31,8 +31,8 @@ export const SocialPreview: React.FC<SocialPreviewProps> = ({
     safeData.metaDescription ||
     safeData.excerpt ||
     (isArabic
-      ? 'ملخص مقال تدريب وتطوير الكوادر القيادية على منصة PontLook.'
-      : 'Executive corporate training benchmark summary on the PontLook platform.')
+      ? 'ملخص مقال تدريب وتطوير الكوادر القيادية على PontLook.'
+      : 'Executive corporate training benchmark summary from PontLook.')
   ).trim()
 
   // Resolve preview image URL

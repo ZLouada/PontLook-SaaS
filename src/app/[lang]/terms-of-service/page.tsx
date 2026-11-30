@@ -16,10 +16,10 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
 
   const title = isAr
-    ? 'شروط الخدمة | منصة PontLook للتدريب المؤسسي'
+    ? 'شروط الخدمة | PontLook للتدريب المؤسسي'
     : 'Terms of Service | PontLook B2B Matchmaking';
   const description = isAr
-    ? 'شروط الخدمة الرسمية لمنصة PontLook: اتفاقية الاستخدام، أهلية المطابقة، معايير قبول طلبات التدريب، والضوابط القانونية المعتمدة.'
+    ? 'شروط الخدمة الرسمية لـPontLook: اتفاقية الاستخدام، أهلية المطابقة، معايير قبول طلبات التدريب، والضوابط القانونية المعتمدة.'
     : 'PontLook Terms of Service covering service agreements, matchmaking eligibility, verified lead acceptance, payments, and legal governing laws.';
 
   return {
@@ -105,7 +105,7 @@ export default async function TermsOfServicePage({ params }: { params: Promise<{
                   2. Eligibility (Age 13+)
                 </h2>
                 <p className="mb-4">
-                  You must be at least 13 years of age (or the legal minimum age in your jurisdiction) to access or use the PontLook platform. If you are using our services on behalf of a company, organization, or legal entity, you represent and warrant that:
+                  You must be at least 13 years of age (or the legal minimum age in your jurisdiction) to access or use the PontLook service. If you are using our services on behalf of a company, organization, or legal entity, you represent and warrant that:
                 </p>
                 <ul className="list-disc pl-6 space-y-2 text-neutral-400">
                   <li>You have full legal authority to bind that entity to these Terms.</li>
@@ -133,17 +133,17 @@ export default async function TermsOfServicePage({ params }: { params: Promise<{
                   4. Payment Authorization & Financial Terms
                 </h2>
                 <p className="mb-4">
-                  PontLook operates on a zero retainer, pay per lead model for training provider partnerships as well as verified store sales. By placing an order or authorizing a lead delivery package:
+                  PontLook operates a success-based commercial model for training provider partnerships: there are no upfront fees, no monthly retainers, and no charges for introductions. Providers pay only after a deal with an introduced company is closed. By placing an order or authorizing a provider agreement:
                 </p>
                 <ul className="list-disc pl-6 space-y-3 text-neutral-400">
                   <li>
                     <strong className="text-white">Payment Methods:</strong> You authorize PontLook and its designated payment processors (including Fourthwall, credit card networks, and PayPal) to charge your selected payment method for all agreed fees and applicable taxes.
                   </li>
                   <li>
-                    <strong className="text-white">Fee Schedule:</strong> Fees for lead packages or services are specified at the time of order confirmation or in your executed provider agreement.
+                    <strong className="text-white">Fee Schedule:</strong> Success-based fees are specified at the time of order confirmation or in your executed provider agreement.
                   </li>
                   <li>
-                    <strong className="text-white">No Retainers:</strong> Services are billed strictly based on delivered and qualified leads or approved transactions; no ongoing monthly setup fees apply unless explicitly agreed in writing.
+                    <strong className="text-white">No Retainers:</strong> Services are billed strictly on a success basis after a deal is closed; no ongoing monthly setup fees apply unless explicitly agreed in writing.
                   </li>
                   <li>
                     <strong className="text-white">Late Payments:</strong> Unpaid invoices may incur late interest at the rate of 1.5% per month or the maximum rate permitted by applicable law.
@@ -204,7 +204,7 @@ export default async function TermsOfServicePage({ params }: { params: Promise<{
                   These Terms shall be governed by, construed, and enforced in accordance with the laws of the <strong>State of Delaware</strong> and the <strong>State of California (San Francisco)</strong>, United States, without giving effect to conflict of law principles.
                 </p>
                 <p className="text-neutral-400">
-                  Any legal suit, action, or proceeding arising out of or related to these Terms or the PontLook platform shall be instituted exclusively in the state or federal courts located in San Francisco, California or New Castle County, Delaware, and each party irrevocably submits to the jurisdiction of such courts.
+                  Any legal suit, action, or proceeding arising out of or related to these Terms or the PontLook service shall be instituted exclusively in the state or federal courts located in San Francisco, California or New Castle County, Delaware, and each party irrevocably submits to the jurisdiction of such courts.
                 </p>
               </div>
             </div>

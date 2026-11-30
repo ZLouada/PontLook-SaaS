@@ -99,18 +99,18 @@ MATCHED INTAKE SPECIFICATIONS:
 • Budget Tier: ${budgetName}
 
 EXECUTIVE SUMMARY & 2026 BENCHMARK HIGHLIGHTS:
-1. GCC Corporate Training ROI:
-   • Tailored cohort programs yield 3.4x higher knowledge retention over off the shelf catalog training.
-   • 78% of Saudi & UAE enterprise buyers prioritize bilingual (Arabic & English) senior facilitators.
+1. GCC Corporate Training Context:
+   • Tailored cohort programs are often preferred over off-the-shelf catalog training for role-specific outcomes.
+   • Bilingual (Arabic & English) senior facilitators are frequently requested by Saudi and UAE organisations.
 
 2. Price & Duration Benchmarks:
-   • Executive Leadership Intensives (1 to 5 CXOs): Average market rate $18,000 to $35,000.
-   • AI & Tech Transformations: Average market rate $25,000 to $65,000 across GCC regional hubs.
+   • Executive Leadership Intensives (1 to 5 CXOs): Indicative market range $18,000 to $35,000.
+   • AI & Tech Transformations: Indicative market range $25,000 to $65,000 across GCC regional hubs.
    • GRC & Board Governance: Highly localized accreditation requirements (SAMA/CMA/ADGM).
 
 3. Next Milestone:
-   • Your PontLook Matching Concierge is currently reviewing provider capacity and SLAs.
-   • 2 to 3 itemized proposals will arrive at ${data.workEmail || 'your work email'} within 48 hours.
+   • Our team is currently reviewing the training requirement.
+   • We will follow up by email or WhatsApp with a curated provider shortlist.
 
 Thank you for choosing PontLook.com : The GCC Corporate Training Matchmaking Network.
 `;
@@ -139,7 +139,7 @@ Thank you for choosing PontLook.com : The GCC Corporate Training Matchmaking Net
         </div>
         <div className="inline-flex items-center gap-2 rounded-full border border-[#26282D] bg-[#16171B] px-4 py-1.5 shadow-sm">
           <span className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.06em] text-neutral-300">
-            Matching in Progress · 120+ Vetted Providers
+            Matching in Progress · Vetted Providers
           </span>
         </div>
 
@@ -157,7 +157,7 @@ Thank you for choosing PontLook.com : The GCC Corporate Training Matchmaking Net
             </div>
             <div className="mt-3">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-300">
-                Milestone 1 · Within 24 Hours
+                Milestone 1 · Scope Review
               </span>
               <h3 className="font-heading mt-0.5 text-sm font-semibold text-white">
                 Partner Availability Check
@@ -174,10 +174,10 @@ Thank you for choosing PontLook.com : The GCC Corporate Training Matchmaking Net
             </div>
             <div className="mt-3">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                Milestone 2 · Within 48 Hours
+                Milestone 2 · Curated Shortlist
               </span>
               <h3 className="font-heading mt-0.5 text-sm font-semibold text-white">
-                2 to 3 Itemized Proposals
+                Curated Provider Shortlist
               </h3>
               <p className="mt-1 text-xs text-neutral-400">
                 Receive customized syllabi, pricing breakdown, and lead instructor bios.

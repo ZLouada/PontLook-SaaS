@@ -6,21 +6,21 @@ import { SITE_URL } from './metadata';
 export function buildOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'EducationalOrganization',
+    '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: 'PontLook',
-    legalName: 'PontLook Enterprise Matchmaking Ltd.',
+    legalName: 'Firstnestcare, LLC',
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
       url: `${SITE_URL}/images/brand/pontlook-logo-orange.png`,
-      caption: 'PontLook Corporate Training Matchmaking Platform',
+      caption: 'PontLook Corporate Training Matchmaking Agency',
       width: 400,
       height: 100,
     },
     image: `${SITE_URL}/images/brand/og-main.png`,
     description:
-      'Premier corporate training matchmaking platform connecting enterprise HR leaders with vetted, accredited corporate training academies across the GCC and internationally.',
+      'Corporate training matchmaking agency connecting companies in Saudi Arabia, the UAE, and the GCC with verified training providers. Free for companies; providers pay only after a deal is closed.',
     sameAs: [
       'https://www.linkedin.com/company/pontlook',
       'https://twitter.com/pontlook',
@@ -88,10 +88,10 @@ export function buildProviderNetworkSchema({
   const isAr = lang.startsWith('ar');
   return {
     '@context': 'https://schema.org',
-    '@type': 'EducationalOrganization',
+    '@type': 'Organization',
     '@id': `${canonicalUrl}#organization`,
     name: isAr ? 'شبكة مزودي التدريب المعتمدين | PontLook' : 'PontLook for Providers Network',
-    legalName: 'PontLook Enterprise Matchmaking Ltd.',
+    legalName: 'Firstnestcare, LLC',
     url: canonicalUrl,
     logo: {
       '@type': 'ImageObject',
@@ -102,8 +102,8 @@ export function buildProviderNetworkSchema({
     },
     image: `${SITE_URL}/images/brand/og-providers.png`,
     description: isAr
-      ? 'شبكة أكاديميات ومزودي التدريب المعتمدين للشركات في منطقة الشرق الأوسط والعالم.'
-      : 'Accredited enterprise corporate training provider network connecting academies with verified corporate buyers.',
+      ? 'شبكة مزودي تدريب مؤسسي موثوقين في السعودية والإمارات ودول الخليج. يدفع المزودون فقط بعد إغلاق الصفقة.'
+      : 'A network of verified corporate training providers in Saudi Arabia, the UAE, and the GCC. Providers pay only after a deal is closed.',
     sameAs: [
       'https://www.linkedin.com/company/pontlook',
       'https://twitter.com/pontlook',

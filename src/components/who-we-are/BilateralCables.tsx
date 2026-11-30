@@ -41,63 +41,63 @@ export default function BilateralCables({ isAr = false }: BilateralCablesProps) 
 
   const specsEn: SpecItem[] = [
     {
-      code: 'SPEC // 01',
-      badge: 'Zero buyer cost',
-      title: '100% free for buyers',
-      desc: 'Zero platform fees, retainers or markups. Free requirements diagnosis and curated shortlist.',
-      protocol: 'PROTOCOL · VERIFIED',
+      code: 'STANDARD // 01',
+      badge: 'Commercial registration',
+      title: 'A legally registered training business',
+      desc: 'The provider must be able to contract and invoice corporates as a registered training business.',
+      protocol: 'REVIEWED · SCREENING',
     },
     {
-      code: 'SPEC // 02',
-      badge: 'Verified decision makers',
-      title: 'Direct executive access',
-      desc: 'Direct connection to CHROs and L&D heads with pre-allocated corporate budgets.',
-      protocol: 'PROTOCOL · VERIFIED',
+      code: 'STANDARD // 02',
+      badge: 'Relevant accreditation',
+      title: 'Applicable local accreditation',
+      desc: 'We look for relevant regulatory accreditation, such as TVTC or HRDF in KSA and KHDA or ACTVET in the UAE where applicable.',
+      protocol: 'REVIEWED · SCREENING',
     },
     {
-      code: 'SPEC // 03',
-      badge: 'Zero retainer risk',
-      title: 'Success-based model',
-      desc: 'Providers only invest on verified introductions. 100% 5-day replacement SLA guarantee.',
-      protocol: 'PROTOCOL · VERIFIED',
+      code: 'STANDARD // 03',
+      badge: 'Trainer credentials',
+      title: 'Recognised trainer credentials',
+      desc: 'Facilitators are reviewed for subject expertise, recognised certifications, and relevant delivery history.',
+      protocol: 'REVIEWED · SCREENING',
     },
     {
-      code: 'SPEC // 04',
-      badge: 'Merit over volume',
-      title: 'Curated precision (2 to 3 max)',
-      desc: 'Introductions capped at 2 to 3 per mandate. Providers compete on merit, not price wars.',
-      protocol: 'PROTOCOL · VERIFIED',
+      code: 'STANDARD // 04',
+      badge: 'Corporate capacity',
+      title: 'Corporate delivery capacity',
+      desc: 'We assess whether the provider can deliver to corporate cohorts at the required scale, format, and location.',
+      protocol: 'REVIEWED · SCREENING',
     },
   ];
 
   const specsAr: SpecItem[] = [
     {
-      code: 'مواصفة // 01',
-      badge: 'مجاني للجهات المشترية',
-      title: 'مجاني 100% للمؤسسات',
-      desc: 'بدون أي رسوم اشتراك شهري أو عمولات خفية. تشخيص مجاني لاحتياجات التدريب وقائمة ترشيحات دقيقة.',
-      protocol: 'بروتوكول · موثق',
+      code: 'معيار // 01',
+      badge: 'السجل التجاري',
+      title: 'شركة تدريب مسجلة قانونياً',
+      desc: 'يجب أن يكون المزود قادراً على التعاقد وإصدار الفواتير للشركات كشركة تدريب مسجلة.',
+      protocol: 'مراجعة · فحص',
     },
     {
-      code: 'مواصفة // 02',
-      badge: 'صناع قرار موثوقين',
-      title: 'وصول مباشر للمسؤولين',
-      desc: 'اتصال مباشر برؤساء الموارد البشرية ومسؤولي التعلم والتطوير مع ميزانيات تدريبية معتمدة مسبقاً.',
-      protocol: 'بروتوكول · موثق',
+      code: 'معيار // 02',
+      badge: 'الاعتماد ذو الصلة',
+      title: 'الاعتماد المحلي المنطبق',
+      desc: 'نبحث عن الاعتماد التنظيمي المنطبق، مثل TVTC أو HRDF في السعودية وKHDA أو ACTVET في الإمارات حيث ينطبق.',
+      protocol: 'مراجعة · فحص',
     },
     {
-      code: 'مواصفة // 03',
-      badge: 'بدون مخاطرة اشتراكات',
-      title: 'نموذج قائم على النتائج',
-      desc: 'يستثمر المزودون فقط عند التقديم الموثق. ضمان استبدال بنسبة 100% خلال 5 أيام عمل.',
-      protocol: 'بروتوكول · موثق',
+      code: 'معيار // 03',
+      badge: 'مؤهلات المدربين',
+      title: 'مؤهلات مدربين معترف بها',
+      desc: 'تتم مراجعة الميسّرين من حيث الخبرة الموضوعية والاعتمادات المعترف بها وسجل التنفيذ ذي الصلة.',
+      protocol: 'مراجعة · فحص',
     },
     {
-      code: 'مواصفة // 04',
-      badge: 'الاستحقاق فوق الكمية',
-      title: 'دقة الاختيار (2 إلى 3 فقط)',
-      desc: 'الترشيحات محدودة بـ 2 إلى 3 مزودين لكل فرصة. يتنافس المزودون بالجودة والخبرة وليس بحرب أسعار.',
-      protocol: 'بروتوكول · موثق',
+      code: 'معيار // 04',
+      badge: 'القدرة المؤسسية',
+      title: 'القدرة على التنفيذ المؤسسي',
+      desc: 'نقيّم قدرة المزود على تقديم التدريب لمجموعات مؤسسية بالحجم والأسلوب والموقع المطلوب.',
+      protocol: 'مراجعة · فحص',
     },
   ];
 
@@ -112,32 +112,32 @@ export default function BilateralCables({ isAr = false }: BilateralCablesProps) 
       {/* Upper Context Header */}
       <div className="mb-16 sm:mb-20">
         <div className="font-mono text-xs uppercase tracking-[0.14em] text-neutral-400 mb-4 sm:mb-5">
-          {isAr ? 'منصة التوفيق بين شركات التدريب والمؤسسات' : 'THE CORPORATE TRAINING MATCHMAKING PLATFORM'}
+          {isAr ? 'كيف نتحقق ومعاييرنا' : 'HOW WE VERIFY & OUR STANDARDS'}
         </div>
         <h2 className="font-heading font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05] text-white max-w-4xl mb-4 sm:mb-6">
           {isAr
-            ? 'نربط شركات التدريب بالمؤسسات التي تمتلك تحدياً حقيقياً بحاجة لحل.'
-            : 'We connect training companies with buyers who already have a real problem to solve.'}
+            ? 'ماذا يعني «مزود موثوق» في PontLook؟'
+            : 'What “verified provider” means at PontLook'}
         </h2>
         <p className="text-base sm:text-lg text-neutral-400 max-w-2xl font-normal leading-relaxed">
           {isAr
-            ? 'صناع قرار مؤسسيون يواجهون تحديات كفاءات حقيقية، ومزودون معتمدون قادرون على حلها. بدون أي وسطاء أو عشوائية.'
-            : 'Enterprise decision makers with a real workforce challenge, and accredited providers who can fix it. Nothing in between.'}
+            ? 'نراجع المزودين وفق معايير تشغيل واضحة قبل إدراجهم في قائمة مختارة. التحقق عملية فحص وليس تزكية أو ضماناً للنتائج.'
+            : 'We review providers against clear operating standards before including them in a shortlist. Verification is a screening process, not an endorsement or a guarantee of outcomes.'}
         </p>
       </div>
 
-      {/* Bilateral Header */}
+      {/* Header for the four standards */}
       <div className="pt-8 sm:pt-14 mb-8 sm:mb-12">
         <div className="font-mono text-xs uppercase tracking-[0.14em] text-neutral-400 mb-3 sm:mb-4">
-          {isAr ? 'هندسة القيمة المتوازنة' : 'BILATERAL VALUE ARCHITECTURE'}
+          {isAr ? 'معايير التحقق' : 'VERIFICATION STANDARDS'}
         </div>
-        <h2 className="font-heading font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.05] text-white max-w-3xl mb-3 sm:mb-4">
-          {isAr ? 'توافق ثنائي متوازن. انعدام الاحتكاك المنصي.' : 'Bilateral alignment. Zero platform friction.'}
-        </h2>
+        <h3 className="font-heading font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.05] text-white max-w-3xl mb-3 sm:mb-4">
+          {isAr ? 'أربعة معايير قبل أي تقديم.' : 'Four standards before any introduction.'}
+        </h3>
         <p className="text-base sm:text-lg text-neutral-400 max-w-xl font-normal leading-relaxed">
           {isAr
-            ? 'مجاني بالكامل للشركات المشترية، وقائم على النتائج لمزودي التدريب المعتمدين.'
-            : 'Free for corporate buyers, success-based for accredited training providers.'}
+            ? 'مراجعة السجل التجاري والاعتماد المحلي ومؤهلات المدربين والقدرة على التنفيذ المؤسسي.'
+            : 'Commercial registration, local accreditation, trainer credentials, and corporate delivery capacity.'}
         </p>
       </div>
 
@@ -243,6 +243,12 @@ export default function BilateralCables({ isAr = false }: BilateralCablesProps) 
           );
         })}
       </div>
+
+      <p className="mt-6 text-xs sm:text-sm text-neutral-400 leading-relaxed">
+        {isAr
+          ? 'PontLook لا تقدم الدورات التدريبية بنفسها. نحن نشخّص الاحتياجات، ونبحث عن مزودين مناسبين، ونقيّم الملاءمة، ونيسّر التقديمات.'
+          : 'PontLook does not deliver training courses itself. We diagnose requirements, search for suitable providers, evaluate fit, and facilitate introductions.'}
+      </p>
     </div>
   );
 }

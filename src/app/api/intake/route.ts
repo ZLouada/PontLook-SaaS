@@ -243,21 +243,21 @@ export async function POST(req: NextRequest) {
       <span class="badge">&#10003; Verification Confirmed</span>
       <h2 style="font-size: 18px; font-weight: 700; margin: 0 0 8px; color: #0F172A;">Hello ${data.fullName},</h2>
       <p style="font-size: 14px; margin: 0 0 20px; color: #475569;">
-        We have received your corporate training specifications for <strong>${data.organizationName}</strong>. Our qualification team is currently verifying faculty capacity across our network of 120+ vetted providers.
+        We have received your corporate training specifications for <strong>${data.organizationName}</strong>. Our matching team will review the requirement and search for suitable providers.
       </p>
 
       <div class="roadmap">
         <div class="roadmap-item">
-          <div class="roadmap-title">&#9200; Within 24 Hours</div>
-          <div class="roadmap-desc">Matching concierge validates instructor accreditations and schedule slots.</div>
+          <div class="roadmap-title">&#9200; Scope Review</div>
+          <div class="roadmap-desc">Our team reviews the training objective, audience, format, location, and timeline.</div>
         </div>
         <div class="roadmap-item">
-          <div class="roadmap-title">&#128233; Within 48 Hours</div>
-          <div class="roadmap-desc">Receive 2 to 3 itemized proposals with custom syllabi and transparent pricing.</div>
+          <div class="roadmap-title">&#128233; Curated Shortlist</div>
+          <div class="roadmap-desc">We search for providers with relevant accreditation and corporate delivery experience.</div>
         </div>
         <div class="roadmap-item">
           <div class="roadmap-title">&#128274; No Obligation</div>
-          <div class="roadmap-desc">Interview lead facilitators before making any procurement commitment.</div>
+          <div class="roadmap-desc">You contract and pay the chosen provider directly for training delivery.</div>
         </div>
       </div>
 

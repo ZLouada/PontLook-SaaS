@@ -245,11 +245,11 @@ export default function LocalizedIntakeForm({
           <p className="font-sans text-sm sm:text-base text-neutral-300 max-w-lg mx-auto leading-relaxed">
             {role === 'buyer'
               ? isAr
-                ? 'خلال 48 ساعة، سيتواصل معك فريق التحقق لتقديم 2 إلى 3 عروض مخصصة مطابقة لهيئات الاعتماد المطلوبة بدون أي رسوم.'
-                : 'Within 48 hours, our procurement concierge will deliver 2 to 3 tailored proposals meeting your exact regulatory and cohort requirements at $0 cost.'
+                ? 'سيراجع فريقنا احتياجك ويبحث عن مزودين لديهم اعتماد مناسب وخبرة في التنفيذ، ثم يرتّب تقديمات مركزة ويتابع معك عبر البريد الإلكتروني أو واتساب.'
+                : 'Our team will review your requirement, search for providers with relevant accreditation and delivery experience, and arrange curated introductions. We follow up by email or WhatsApp.'
               : isAr
-              ? 'يقوم فريق التدقيق بالتحقق من الترخيص وربط ملف مركزك بطلبات التدريب المؤكدة في منطقتك.'
-              : 'Our verification desk will review your licenses and activate your verified lead routing pipeline.'}
+              ? 'يراجع فريقنا ملفك ويتابع معك عبر البريد الإلكتروني أو واتساب لمناقشة الخطوات التالية.'
+              : 'Our team will review your profile and follow up by email or WhatsApp to discuss next steps.'}
           </p>
         </div>
 
@@ -314,6 +314,19 @@ export default function LocalizedIntakeForm({
             {isAr ? '🎓 انضمام مزود تدريب معتمد' : '🎓 Accredited Provider Application'}
           </button>
         </div>
+      </div>
+
+      {/* Post-CTA reassurance (mirrors the selected role) */}
+      <div className="mb-8 rounded-2xl border border-white/10 bg-black/40 p-4 sm:p-5 text-center">
+        <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+          {role === 'buyer'
+            ? isAr
+              ? 'شارك هدف التدريب والجمهور والأسلوب والموقع والجدول الزمني. يستغرق النموذج نحو دقيقتين، ونتابع معك عبر البريد الإلكتروني أو واتساب. خدمة المطابقة مجانية للشركات.'
+              : 'Share your training objective, audience, format, location, and timeline. It takes about two minutes, and we follow up by email or WhatsApp. The matching service is free for companies.'
+            : isAr
+              ? 'شارك تخصصات شركتك واعتمادها وأسواقها وقدرتها على التنفيذ. يستغرق النموذج نحو دقيقتين، ونتابع معك عبر البريد الإلكتروني أو واتساب. بدون رسوم مسبقة أو شهرية — ادفع فقط بعد إغلاق الصفقة.'
+              : 'Share your firm’s specialties, accreditation, markets, and delivery capacity. It takes about two minutes, and we follow up by email or WhatsApp. No upfront or monthly fees — pay only after a deal is closed.'}
+        </p>
       </div>
 
       {errorMessage && (
@@ -694,11 +707,11 @@ export default function LocalizedIntakeForm({
             <span>
               {role === 'buyer'
                 ? isAr
-                  ? 'خدمة مجانية 100% للشركات · اتفاقية سرية بيانات (NDA)'
-                  : '100% Free for Corporate Buyers · Strict NDA Protected'
+                  ? 'خدمة مجانية للشركات · تعامل سري مع البيانات'
+                  : 'Free for Companies · Confidential Handling'
                 : isAr
-                ? 'بدون رسوم اشتراك شهري · ضمان استبدال الفرص غير المؤهلة'
-                : 'Zero Retainers · 100% Free Replacement for Disputed Leads'}
+                ? 'بدون رسوم مسبقة أو شهرية · الدفع فقط بعد إغلاق الصفقة'
+                : 'No Upfront or Monthly Fees · Pay Only After a Deal Is Closed'}
             </span>
           </div>
 

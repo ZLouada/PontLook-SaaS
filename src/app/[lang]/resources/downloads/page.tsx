@@ -19,7 +19,7 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
 
   const title = isAr
-    ? 'النماذج والتقارير القابلة للتحميل | منصة PontLook'
+    ? 'النماذج والتقارير القابلة للتحميل | PontLook'
     : 'L&D Toolkits & Downloadable Templates | PontLook';
   const description = isAr
     ? 'حمل مجاناً نماذج تقييم الاحتياج التدريبي (TNA)، مصفوفات تقييم عروض المدربين، وقوالب حساب الميزانيات المعتمدة في الخليج.'

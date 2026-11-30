@@ -116,7 +116,7 @@ export default function WhyDifferentStatic({ lang, dict }: WhyDifferentStaticPro
           </div>
           <div className="flex items-center gap-2 text-[10px] text-emerald-800 font-medium font-sans pt-0.5">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-            <span>{c?.vetted?.badgeRating || (isAr ? 'تقييم 4.9/5 · 12+ عقداً مؤسسياً ناجحاً' : '4.9/5 Rating · 12+ Enterprise Cohorts')}</span>
+            <span>{c?.vetted?.badgeRating || (isAr ? 'مؤهلات واعتمادات تمت مراجعتها' : 'Credentials & Accreditation Reviewed')}</span>
           </div>
         </div>
       ),
@@ -139,7 +139,7 @@ export default function WhyDifferentStatic({ lang, dict }: WhyDifferentStaticPro
       href: `/${lang}/who-we-are`,
       takeaways: [
         isAr ? 'استخدام مجاني بالكامل لمدراء الموارد البشرية' : 'Completely free for enterprise HR leaders',
-        isAr ? 'علاقة تعاقدية مباشرة مع المزودين دون وسطاء' : 'Direct bilateral contracts with providers',
+        isAr ? 'علاقة تعاقدية مباشرة مع المزودين دون وسطاء' : 'Direct contracts with providers',
         isAr ? 'أسعار تدريب أصلية ومباشرة بدون هوامش مضافة' : 'Zero markup on corporate training fees',
       ],
       badgeBg: 'bg-neutral-100 text-neutral-950 border border-neutral-200',
@@ -147,7 +147,7 @@ export default function WhyDifferentStatic({ lang, dict }: WhyDifferentStaticPro
       mockup: (
         <div className="bg-neutral-50 rounded-xl border border-neutral-200/90 w-full p-3 flex flex-col gap-1.5 font-sans">
           <div className="flex items-center justify-between pb-1 border-b border-neutral-200 text-xs font-semibold text-neutral-900">
-            <span>{c?.free?.mockupHeader || (isAr ? 'تكلفة المنصة على المنشأة' : 'PontLook Enterprise Pricing')}</span>
+            <span>{c?.free?.mockupHeader || (isAr ? 'تكلفة الخدمة على المنشأة' : 'PontLook Enterprise Pricing')}</span>
             <span className="text-emerald-700 font-bold">$0</span>
           </div>
           <div className="flex justify-between items-center text-[10px] sm:text-[11px] text-neutral-600">
@@ -179,8 +179,8 @@ export default function WhyDifferentStatic({ lang, dict }: WhyDifferentStaticPro
       href: `/${lang}/for-providers`,
       takeaways: [
         isAr ? 'فرص تدريبية مؤكدة وجاهزة للبدء' : 'Verified immediate enterprise opportunities',
-        isAr ? 'ضمان استبدال الفرصة غير المتوافقة' : '5 day lead replacement guarantee',
-        isAr ? 'دفع حصري لكل فرصة مؤهلة' : 'Strict pay per qualified lead model',
+        isAr ? 'تقديمات ذات صلة بدلاً من الرسائل الجماعية' : 'Relevant introductions, not mass blasts',
+        isAr ? 'الدفع فقط بعد إغلاق الصفقة' : 'Pay only after a deal is closed',
       ],
       badgeBg: 'bg-orange-500/10 text-[#FF5C00] border border-[#FF5C00]/25',
       themeVariant: 'brand' as IconFrameVariant,
@@ -233,7 +233,7 @@ export default function WhyDifferentStatic({ lang, dict }: WhyDifferentStaticPro
       mockup: (
         <div className="bg-neutral-50 rounded-xl border border-neutral-200/90 w-full p-3 flex flex-col gap-1.5">
           <div className="flex items-center justify-between pb-1 border-b border-neutral-200 text-xs font-semibold text-neutral-900 font-sans">
-            <span>{c?.hub?.mockupHeader || (isAr ? 'أحدث أدلة ومقالات المنصة' : 'Latest L&D Resources')}</span>
+            <span>{c?.hub?.mockupHeader || (isAr ? 'أحدث أدلة ومقالات PontLook' : 'Latest L&D Resources')}</span>
             <Signal tone="neutral" size={12} />
           </div>
           <div className="space-y-1.5 pt-0.5 font-sans">

@@ -16,8 +16,8 @@ export async function generateMetadata({
     ? 'طلب عروض تدريبية مخصصة للشركات | PontLook'
     : 'Request Corporate Training Proposals | PontLook';
   const description = isAr
-    ? 'اطرح متطلبات تدريب فريقك واستلم عروض أسعار تفصيلية من أفضل معاهد ومزودي التدريب المعتمدين بالخليج خلال 48 ساعة. خدمة مجانية 100% للشركات.'
-    : 'Submit your corporate training RFP and receive 2 to 3 matched proposals from vetted training providers in 48 hours. 100% free for enterprise buyers.';
+    ? 'اطرح متطلبات تدريب فريقك، وستشخّص PontLook احتياجك وتقيّم مزودي تدريب مؤسسي موثوقين وترتّب تقديمات مركزة مجاناً للشركات. يستغرق النموذج نحو دقيقتين.'
+    : 'Submit your corporate training requirement. PontLook diagnoses the need, evaluates vetted corporate training providers, and arranges curated introductions free for companies. The form takes about two minutes.';
 
   return {
     title: {

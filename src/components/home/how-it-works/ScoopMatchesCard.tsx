@@ -25,7 +25,7 @@ export default function ScoopMatchesCard({ isAr = false }: ScoopMatchesCardProps
         </div>
         <div className="flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider">
           <Sparkles size={10} className="text-emerald-600 shrink-0" />
-          <span>{isAr ? '3 عروض مطابقة' : '3 Ranked Matches'}</span>
+          <span>{isAr ? 'قائمة مركزة' : 'Curated Shortlist'}</span>
         </div>
       </div>
 
@@ -91,7 +91,7 @@ export default function ScoopMatchesCard({ isAr = false }: ScoopMatchesCardProps
               {isAr ? 'العرض الأفضل ملاءمة' : 'Top Match'}
             </span>
             <div className="flex items-center gap-1 font-mono text-[9.5px] sm:text-[10.5px] xl:text-[11.5px] font-bold text-emerald-300 tabular-nums">
-              <span>98%</span>
+              <span>{isAr ? 'قوي' : 'Strong'}</span>
               <span className="text-[7px] sm:text-[7.5px] text-emerald-400/70 font-normal">FIT</span>
             </div>
           </div>
@@ -121,7 +121,7 @@ export default function ScoopMatchesCard({ isAr = false }: ScoopMatchesCardProps
 
           {/* Mini Progress Ratio */}
           <div className="mt-1 w-full bg-black/30 rounded-full h-1 overflow-hidden">
-            <div className="bg-gradient-to-r from-emerald-500 to-teal-400 h-full w-[98%] rounded-full" />
+            <div className="bg-gradient-to-r from-emerald-500 to-teal-400 h-full w-full rounded-full" />
           </div>
         </m.div>
 
@@ -154,7 +154,7 @@ export default function ScoopMatchesCard({ isAr = false }: ScoopMatchesCardProps
           {/* Floating Scoop Tag */}
           <div className="absolute -top-1.5 -end-1 bg-white text-neutral-900 border border-emerald-300 px-1.5 sm:px-2 py-0.5 rounded-full shadow-md text-[7.5px] sm:text-[8.5px] font-bold flex items-center gap-1">
             <Target size={8} className="text-emerald-600" />
-            <span>{isAr ? 'دقة التطابق 98%' : '98% Alignment'}</span>
+            <span>{isAr ? 'ملاءمة قوية' : 'Strong alignment'}</span>
           </div>
         </m.div>
       </div>

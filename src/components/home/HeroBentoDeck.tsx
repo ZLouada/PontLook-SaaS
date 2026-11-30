@@ -16,7 +16,7 @@ export default function HeroBentoDeck({ isAr, lang, dict }: HeroBentoDeckProps) 
 
   return (
     <section
-      aria-label={isAr ? 'مسارات المنصة التنفيذية' : 'Executive Matchmaking Pathways'}
+      aria-label={isAr ? 'مسارات المطابقة التنفيذية' : 'Executive Matchmaking Pathways'}
       className="relative bg-black pt-10 sm:pt-14 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-10 overflow-hidden"
     >
       <div className="relative z-10 max-w-6xl mx-auto">
@@ -36,7 +36,7 @@ export default function HeroBentoDeck({ isAr, lang, dict }: HeroBentoDeckProps) 
 
         {/* 2. Dual-Sided Executive Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Card A — For Corporate Buyers (Royal Cobalt #2451BF) */}
+          {/* Card A — For Companies (Royal Cobalt #2451BF) */}
           <article className="flex flex-col justify-between bg-[#08090B] hover:bg-[#111216] border border-[#1F2024] hover:border-[#2451BF]/70 rounded-2xl p-6 sm:p-8 transition-colors duration-200">
             <div>
               <div className="mb-5">

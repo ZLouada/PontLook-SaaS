@@ -18,7 +18,7 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
 
   const title = isAr
-    ? 'بودكاست التدريب المؤسسي | منصة PontLook'
+    ? 'بودكاست التدريب المؤسسي | PontLook'
     : 'Corporate Learning & Leadership Podcasts | PontLook';
   const description = isAr
     ? 'حوارات صوتية حصرية مع قادة الموارد البشرية ومسؤولي التطوير والتدريب في كبرى شركات السعودية والإمارات والخليج.'

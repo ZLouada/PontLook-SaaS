@@ -21,52 +21,52 @@ const CH_EN: StoryChapter[] = [
     id: 'demand',
     num: '01',
     title: 'Verified Demand',
-    h: 'Stop chasing companies',
-    s: 'Verified opportunities, not cold lists',
-    t: 'VERIFIED OPPORTUNITY',
+    h: 'Start with a defined need',
+    s: 'Companies with active training requirements',
+    t: 'CORPORATE TRAINING REQUIREMENT',
     r: [
-      ['Retail group · Riyadh', '400 employees'],
-      ['Hospitality group · Dubai', 'Leadership, retention'],
-      ['Logistics firm · Doha', 'Training starts within 30 days'],
+      ['Retail group · Riyadh', 'Leadership programme'],
+      ['Hospitality group · Dubai', 'Customer service cohort'],
+      ['Logistics firm · Doha', 'Compliance training'],
     ],
   },
   {
     id: 'pain',
     num: '02',
-    title: 'Proven Pain',
-    h: 'Start with proven pain',
-    s: 'We confirm the business problem first',
-    t: 'PAIN SIGNALS CONFIRMED',
+    title: 'Understood Need',
+    h: 'Understand the requirement first',
+    s: 'We clarify the objective, audience, and scope',
+    t: 'REQUIREMENT REVIEWED',
     r: [
-      ['High staff turnover', 'Confirmed'],
-      ['Middle managers need support', 'Confirmed'],
-      ['AI adoption has stalled', 'Confirmed'],
+      ['Training objective', 'Clarified'],
+      ['Audience and cohort', 'Confirmed'],
+      ['Format and location', 'Reviewed'],
     ],
   },
   {
     id: 'decision-maker',
     num: '03',
-    title: 'Decision Maker',
-    h: 'Talk to the decision-maker',
-    s: 'The person who signs, not a gatekeeper',
-    t: 'DECISION-MAKER VALIDATED',
+    title: 'Decision-Maker',
+    h: 'Talk to the relevant people',
+    s: 'The people who own or influence the decision',
+    t: 'DECISION-MAKER INVOLVEMENT',
     r: [
-      ['HR Director', 'Business email verified'],
-      ['Budget range', 'Shared'],
-      ['Timeline', 'This quarter'],
+      ['HR or L&D contact', 'Identified'],
+      ['Scope and timeline', 'Shared'],
+      ['Next step', 'Direct introduction'],
     ],
   },
   {
     id: 'qualified-leads',
     num: '04',
-    title: 'Qualified Leads',
-    h: 'Pay only for qualified leads',
-    s: 'Every lead is graded before it reaches you',
-    t: 'LEAD GRADES',
+    title: 'Commercial Terms',
+    h: 'Pay only after a deal is closed',
+    s: 'No upfront fees, no retainers, no charges for introductions',
+    t: 'SUCCESS-BASED TERMS',
     r: [
-      ['Hot', 'Ready to buy now'],
-      ['Warm', 'Real need, budget forming'],
-      ['Qualified', 'Confirmed pain, earlier stage'],
+      ['Upfront fee', 'None'],
+      ['Monthly retainer', 'None'],
+      ['Provider fee', 'After a closed deal'],
     ],
   },
 ];
@@ -76,52 +76,52 @@ const CH_AR: StoryChapter[] = [
     id: 'demand',
     num: '٠١',
     title: 'الطلب الموثق',
-    h: 'توقف عن ملاحقة الشركات',
-    s: 'فرص حقيقية مؤكدة، لا قوائم اتصالات باردة',
-    t: 'فرصة تدريبية موثقة',
+    h: 'ابدأ باحتياج محدد',
+    s: 'شركات لديها احتياجات تدريب فعلية',
+    t: 'احتياج تدريب مؤسسي',
     r: [
-      ['مجموعة تجزئة كبرى · الرياض', '400 موظف'],
-      ['مجموعة ضيافة وفنادق · دبي', 'القيادة التنفيذية واستبقاء المواهب'],
-      ['شركة لوجستية · الدوحة', 'التدريب يبدأ خلال 30 يوماً'],
+      ['مجموعة تجزئة كبرى · الرياض', 'برنامج تطوير القيادات'],
+      ['مجموعة ضيافة وفنادق · دبي', 'مجموعة خدمة العملاء'],
+      ['شركة لوجستية · الدوحة', 'تدريب الامتثال'],
     ],
   },
   {
     id: 'pain',
     num: '٠٢',
-    title: 'الاحتياج الحقيقي',
-    h: 'ابدأ بتحدٍ واحتياج حقيقي',
-    s: 'نتحقق من وجود المشكلة المؤسسية أولاً',
-    t: 'مؤشرات التحدي المهارية مؤكدة',
+    title: 'الاحتياج المفهوم',
+    h: 'نفهم الاحتياج أولاً',
+    s: 'نوضح الهدف والجمهور والنطاق',
+    t: 'تمت مراجعة الاحتياج',
     r: [
-      ['دوران وظيفي مرتفع في الإدارات', 'مؤكد'],
-      ['حاجة الإدارة الوسطى للتمكين القيادي', 'مؤكد'],
-      ['تعثر تبني أدوات الذكاء الاصطناعي', 'مؤكد'],
+      ['هدف التدريب', 'موضح'],
+      ['الجمهور والمجموعة', 'مؤكد'],
+      ['الأسلوب والموقع', 'تمت مراجعته'],
     ],
   },
   {
     id: 'decision-maker',
     num: '٠٣',
     title: 'صانع القرار',
-    h: 'تحدث مباشرة مع صاحب القرار',
-    s: 'الشخص المخول بالتعاقد، لا الوسطاء أو المتدربين',
-    t: 'صانع القرار موثق ومعتمد',
+    h: 'تحدث مع الأشخاص المعنيين',
+    s: 'الأشخاص الذين يملكون القرار أو يؤثرون فيه',
+    t: 'مشاركة صانع القرار',
     r: [
-      ['مدير الموارد البشرية التنفيذي', 'بريد إلكتروني مؤسسي موثق'],
-      ['نطاق الميزانية المرصودة', 'محدد ومعتمد'],
-      ['الجدول الزمني للتنفيذ', 'خلال هذا الربع'],
+      ['جهة الموارد البشرية أو التطوير', 'محددة'],
+      ['النطاق والجدول', 'مشتركان'],
+      ['الخطوة التالية', 'تقديم مباشر'],
     ],
   },
   {
     id: 'qualified-leads',
     num: '٠٤',
-    title: 'الفرص المؤهلة',
-    h: 'ادفع فقط مقابل الفرص المؤهلة',
-    s: 'كل فرصة تُصنف وتُفحص قبل أن تصل إلى جدولك',
-    t: 'تصنيفات الفرص',
+    title: 'الشروط التجارية',
+    h: 'ادفع فقط بعد إغلاق الصفقة',
+    s: 'بدون رسوم مسبقة أو اشتراكات أو رسوم مقابل البيانات',
+    t: 'شروط مبنية على النجاح',
     r: [
-      ['مؤكدة (Hot)', 'جاهز للتعاقد والشراء الفوري'],
-      ['نشطة (Warm)', 'احتياج حقيقي وميزانية قيد الاعتماد'],
-      ['مؤهلة (Qualified)', 'تحدٍ معتمد في مرحلة التخطيط المسبق'],
+      ['رسوم مسبقة', 'لا توجد'],
+      ['اشتراك شهري', 'لا يوجد'],
+      ['رسوم المزود', 'بعد إغلاق الصفقة'],
     ],
   },
 ];
@@ -221,7 +221,7 @@ export default function GccProviderStory({ isAr = false }: GccProviderStoryProps
 
               {/* Subtitle */}
               <p className="mt-4 sm:mt-5 font-sans text-sm sm:text-base md:text-lg text-neutral-400 leading-relaxed font-normal">
-                {isAr ? 'منظومة التشغيل والربط لـ' : 'Operating System for'}{' '}
+                {isAr ? 'مطابقة التدريب المؤسسي في' : 'Corporate training matchmaking across'}{' '}
                 <b className="text-neutral-100 font-medium block sm:inline mt-1 sm:mt-0">
                   {currentChapter.s}
                 </b>
@@ -266,7 +266,7 @@ export default function GccProviderStory({ isAr = false }: GccProviderStoryProps
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_#10B981]" />
                   {isAr ? 'بيانات مؤكدة ومعتمدة' : 'VERIFIED INTAKE SIGNAL'}
                 </span>
-                <span>{isAr ? 'الاستجابة: أقل من 48 ساعة' : 'SLA: < 48H DISPATCH'}</span>
+                <span>{isAr ? 'الخطوة التالية: تقديم مباشر' : 'NEXT: DIRECT INTRODUCTION'}</span>
               </div>
             </div>
 

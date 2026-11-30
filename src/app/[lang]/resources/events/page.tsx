@@ -18,7 +18,7 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
 
   const title = isAr
-    ? 'الفعاليات والموائد المستديرة | منصة PontLook'
+    ? 'الفعاليات والموائد المستديرة | PontLook'
     : 'Executive Roundtables & Training Events | PontLook';
   const description = isAr
     ? 'فعاليات حصرية، ندوات رقمية، وموائد مستديرة تجمع مسؤولي التدريب في كبرى شركات السعودية والإمارات بنخبة المزودين المعتمدين.'

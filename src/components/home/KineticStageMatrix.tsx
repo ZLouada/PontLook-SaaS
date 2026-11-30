@@ -54,7 +54,7 @@ const STAGES_EN: StageItem[] = [
     deliverables: [
       {
         prefix: 'DELIVERABLE 01 /',
-        text: 'Executive bridge: Direct calendar access with decision makers and lead facilitators',
+        text: 'Relevant introduction: direct access to decision makers and lead facilitators',
       },
       {
         prefix: 'DELIVERABLE 02 /',
@@ -62,7 +62,7 @@ const STAGES_EN: StageItem[] = [
       },
       {
         prefix: 'DELIVERABLE 03 /',
-        text: 'Quality SLA guarantee: 100% 5-day lead and provider replacement assurance',
+        text: 'Direct relationship: the company contracts and pays the chosen provider directly',
       },
     ],
     meta: 'STAGE // 03',
@@ -84,9 +84,9 @@ const STAGES_AR: StageItem[] = [
     label: '01 / أخبرنا باحتياجك',
   },
   {
-    eyebrow: 'المرحلة 02 · 48 ساعة · قائمة الخبراء المختارة',
-    headline: 'راجع عروض الخبراء المعتمدين',
-    copy: 'قارن بين ثلاثة مزودين للتدريب تم اختيارهم بعناية ومطابقتهم مع قطاعك، متطلبات الامتثال الإقليمية، ونموذج التدريب المناسب.',
+    eyebrow: 'المرحلة 02 · التقييم · قائمة الخبراء المختارة',
+    headline: 'راجع قائمة مزودين مركزة',
+    copy: 'قارن بين مزودي تدريب تم اختيارهم بعناية ومطابقتهم مع قطاعك، متطلبات الامتثال الإقليمية، ونموذج التدريب المناسب.',
     deliverables: [
       { prefix: '01 /', text: 'سجل أعمال مؤسسي موثق ومدقق' },
       { prefix: '02 /', text: 'عروض ومناهج تدريبية مفصلة للمقارنة' },
@@ -106,11 +106,11 @@ const STAGES_AR: StageItem[] = [
       },
       {
         prefix: 'المخرج 02 /',
-        text: 'مجاني تماماً: صفر رسوم منصة أو اشتراكات شهرية أو هوامش خفية',
+        text: 'مجاني تماماً: صفر رسوم إضافية أو اشتراكات شهرية أو هوامش خفية',
       },
       {
         prefix: 'المخرج 03 /',
-        text: 'ضمان الجودة: التزام باستبدال الفرصة أو المزود بنسبة 100% خلال 5 أيام عمل',
+        text: 'علاقة مباشرة: تتعاقد الشركة مع المزود المختار وتدفع له مباشرة',
       },
     ],
     meta: 'المرحلة // 03',

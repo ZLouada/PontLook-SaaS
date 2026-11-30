@@ -43,7 +43,7 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
 
   const title = isAr
-    ? 'مركز موارد التدريب والتطوير | منصة PontLook'
+    ? 'مركز موارد التدريب والتطوير | PontLook'
     : 'L&D Resource Hub | PontLook';
   const description = isAr
     ? 'استكشف أحدث الرؤى العملية، واتجاهات القطاع، ومستقبل تدريب وتطوير الكفاءات المؤسسية.'

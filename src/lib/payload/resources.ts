@@ -1115,7 +1115,7 @@ export const getResourcesHero = cache(async (locale: Locale = 'en'): Promise<Ada
           art.excerpt ||
           art.meta?.description ||
           (isAr
-            ? 'استكشف التحليل الكامل وأحدث الرؤى العملية المنشورة على منصة PontLook.'
+            ? 'استكشف التحليل الكامل وأحدث الرؤى العملية المنشورة على PontLook.'
             : 'Explore comprehensive insights and practical frameworks published on PontLook.')
         const docTypeEn = ((art as any).docType || categoryLabelEn).toUpperCase()
         const docTypeAr = (art as any).docType || categoryLabelAr

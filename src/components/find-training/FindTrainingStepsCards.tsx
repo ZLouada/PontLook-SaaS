@@ -348,21 +348,21 @@ export default function FindTrainingStepsCards({ lang }: FindTrainingStepsCardsP
       subEn: 'Screened GCC Training Desks',
       subAr: 'تدقيق مستقل للنخبة',
       quoteEn:
-        'Screening 120+ accredited GCC training entities. Every facilitator audited for verified enterprise track records and 4.9+ feedback ratings.',
+        'Screening accredited GCC training entities. Every facilitator is reviewed for enterprise delivery track record and relevant credentials.',
       quoteAr:
-        'فحص وتدقيق أكثر من 120 منشأة تدريبية معتمدة لاختيار أفضل المدربين التنفيذيين أصحاب السجلات والإنجازات الموثوقة.',
+        'فحص وتدقيق منشآت تدريبية معتمدة في الخليج لاختيار المدربين التنفيذيين أصحاب السجلات والخبرات الموثوقة.',
       metrics: [
         {
-          valueEn: '120+ Entities',
-          valueAr: '120+ منشأة',
+          valueEn: 'Curated Network',
+          valueAr: 'شبكة مركزة',
           labelEn: 'ACCREDITED NETWORK',
           labelAr: 'شبكة معتمدة بالخليج',
         },
         {
-          valueEn: '4.9 / 5.0',
-          valueAr: '4.9 / 5.0',
-          labelEn: 'HISTORICAL SATISFACTION',
-          labelAr: 'معدل رضا المتدربين',
+          valueEn: 'Reviewed',
+          valueAr: 'مراجعة',
+          labelEn: 'CREDENTIALS REVIEWED',
+          labelAr: 'مؤهلات تمت مراجعتها',
         },
       ],
       backTitleEn: 'PROVIDER VETTING SCORECARD',
@@ -391,7 +391,7 @@ export default function FindTrainingStepsCards({ lang }: FindTrainingStepsCardsP
           <div className="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.08] border border-white/30">
             <span className="text-neutral-300 text-[11px] font-mono">{isAr ? 'تقييم المشاركين:' : 'Participant Rating:'}</span>
             <span className="text-white font-bold text-xs flex items-center gap-1">
-              <CheckCircle2 size={12} className="text-white" /> 4.9 / 5.0
+              <CheckCircle2 size={12} className="text-white" /> {isAr ? 'مراجعة' : 'Reviewed'}
             </span>
           </div>
         </div>
@@ -404,28 +404,28 @@ export default function FindTrainingStepsCards({ lang }: FindTrainingStepsCardsP
       icon: Scale,
       categoryEn: 'PROPOSAL AUDIT',
       categoryAr: 'مقارنة العروض المعتمدة',
-      statusEn: '48H DELIVERY',
-      statusAr: 'تسليم 48 ساعة',
+      statusEn: 'CURATED SHORTLIST',
+      statusAr: 'قائمة مركزة',
       titleEn: 'COMPARE ITEMIZE PROPOSALS',
       titleAr: 'مقارنة العروض المفصلة',
       subEn: 'Side-by-Side Scope Transparency',
       subAr: 'شفافية تامة للأسعار والمناهج',
       quoteEn:
-        'Receive 2 to 3 tailored, itemized proposals in 48 hours. Transparent faculty rates, detailed course syllabi, and zero hidden platform markups.',
+        'Receive direct, itemized proposals from suitable providers. Transparent faculty rates, detailed course syllabi, and zero hidden platform markups.',
       quoteAr:
-        'استلم 2 إلى 3 عروض مفصلة وشفافة خلال 48 ساعة، بأسعار واضحة ومناهج معتمدة وبدون أي تكاليف خفية أو وسطاء.',
+        'استلم عروضاً مفصلة وشفافة من مزودين مناسبين، بأسعار واضحة ومناهج معتمدة وبدون أي تكاليف خفية أو وسطاء.',
       metrics: [
         {
-          valueEn: '2–3 Offers',
-          valueAr: '2–3 عروض',
+          valueEn: 'Curated Offers',
+          valueAr: 'عروض مركزة',
           labelEn: 'CURATED PROPOSALS',
           labelAr: 'عروض مدققة ومطابقة',
         },
         {
-          valueEn: '48 Hours',
-          valueAr: '48 ساعة',
-          labelEn: 'SLA DELIVERY WINDOW',
-          labelAr: 'مهلة التسليم المضمونة',
+          valueEn: 'Direct',
+          valueAr: 'مباشر',
+          labelEn: 'PROVIDER PROPOSALS',
+          labelAr: 'عروض مباشرة من المزود',
         },
       ],
       backTitleEn: 'COMPARATIVE PROPOSAL MATRIX',
@@ -435,7 +435,7 @@ export default function FindTrainingStepsCards({ lang }: FindTrainingStepsCardsP
       takeaways: [
         { en: 'Direct interview with matched facilitators prior to award', ar: 'مقابلة الميسرين مباشرة قبل توقيع التعاقد' },
         { en: 'Clear line-item pricing with zero markups', ar: 'شفافية كاملة لتفاصيل تكلفة التدريب والمواد' },
-        { en: 'Guaranteed proposal delivery within 48-hour SLA', ar: 'استلام كافة العروض المطابقة خلال 48 ساعة' },
+        { en: 'Direct proposals from suitable providers', ar: 'عروض مباشرة من مزودين مناسبين' },
       ],
       renderBackContent: (isAr) => (
         <div className="space-y-2 text-xs">
@@ -453,7 +453,7 @@ export default function FindTrainingStepsCards({ lang }: FindTrainingStepsCardsP
           </div>
           <div className="p-2.5 rounded-lg bg-white/[0.02] border border-white/10 flex items-center gap-2 text-[11px] text-neutral-300">
             <ShieldCheck size={14} className="text-white shrink-0" />
-            <span>{isAr ? 'تسليم العروض ومطابقتها خلال 48 ساعة كحد أقصى' : 'Guaranteed 48h delivery SLA with line-item detail'}</span>
+            <span>{isAr ? 'عروض مباشرة مع تفاصيل واضحة للبنود' : 'Direct proposals with line-item detail'}</span>
           </div>
         </div>
       ),

@@ -29,98 +29,113 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
         tabs: { co: 'أحتاج إلى تدريب', pr: 'أنا مزود تدريب' },
         network: {
           co: {
-            h1Prefix: 'ابحث عن مدربي شركات موثوقين، ',
-            h1Accent: 'دون بحث عشوائي أو رسائل مزعجة أو تخمين.',
-            sub: 'شارك نطاق احتياج فريقك التدريبي مرة واحدة. نطابق مجموعتك مع جهات تدريب معتمدة ومفحوصة مسبقاً في السعودية والإمارات، مجاناً للشركات.',
-            cta1: 'ابحث عن تدريب معتمد',
+            h1Prefix: 'ابحث عن مزودي تدريب مؤسسي ',
+            h1Accent: 'مناسبين لاحتياج منشأتك.',
+            sub: 'تشارك احتياجك التدريبي مرة واحدة. نشخّص الاحتياج، ونقيّم المزودين المناسبين، ونرتّب تقديمات مركزة دون أي تكلفة على منشأتك.',
+            cta1: 'ابحث عن شريك تدريب',
             href1: `/${lang}/find-training`,
-            cta2: 'انضم كمزود تدريب',
+            cta2: 'انضم إلى شبكة المزودين',
             href2: `/${lang}/for-providers`,
-            chips: ['مجاني 100% للشركات', 'معتمد لدى TVTC / ACTVET / KHDA', 'مجموعات +10 متدربين'],
-            core: 'فريقك',
-            bt: 'تمت مطابقة 3 مزودين',
-            bs: 'جميعهم معتمدون وجاهزون للتقديم المباشر.',
+            chips: ['مجانية للشركات', 'مراجعة الاعتماد', 'تقديمات مركزة'],
+            core: 'احتياجك',
+            bt: 'قائمة مزودين مركزة',
+            bs: 'مزودون تمت مراجعة اعتمادهم وخبرتهم.',
             nodes: ['TVTC', 'HRDF', 'ACTVET', 'OSHAD', 'KHDA', 'ISO'],
           },
           pr: {
-            h1Prefix: 'التقِ بمشتري تدريب مؤسسي لديهم ',
-            h1Accent: 'ميزانية ومجموعة جاهزة.',
-            sub: 'تجاوز المناقصات الباردة. تربطك PontLook مباشرة بمديري الموارد البشرية وصناع القرار الباحثين عن برامجك المعتمدة، بنموذج الدفع مقابل الصفقات المغلقة.',
-            cta1: 'شارك كمزود تدريب',
+            h1Prefix: 'التقِ بشركات لديها ',
+            h1Accent: 'احتياجات تدريب حقيقية.',
+            sub: 'تجاوز التنقيب البارد وبوابات المناقصات. تقدّم PontLook لك فرصاً مؤسسية ذات صلة، وتدفع فقط بعد إغلاق الصفقة.',
+            cta1: 'تقدّم إلى شبكة المزودين',
             href1: `/${lang}/for-providers`,
             cta2: 'ابحث عن تدريب',
             href2: `/${lang}/find-training`,
-            chips: ['ربط مباشر بالمشترين', 'الدفع مقابل الصفقات المغلقة', '0$ رسوم مقدمة'],
+            chips: ['تقديمات ذات صلة', 'بدون رسوم مقابل البيانات', 'بدون اشتراكات شهرية'],
             core: 'برنامجك',
-            bt: 'تم العثور على مشترٍ موثق',
-            bs: 'مدير موارد بشرية، مجموعة 25 متدرباً. التقديم جاهز.',
-            nodes: ['CHRO', 'مدير الموارد', 'رئيس L&D', 'CEO', 'العمليات', 'التدريب'],
+            bt: 'فرصة مؤسسية تمت مراجعتها',
+            bs: 'الموضوع والجمهور والموقع ومشاركة صانع القرار.',
+            nodes: ['الموارد البشرية', 'التطوير', 'القيادة', 'العمليات', 'التدريب', 'الامتثال'],
           },
         },
         stats: [
-          { value: '0$', desc: 'رسوم مقدمة. مجاني للشركات، ويدفع المزودون مقابل الصفقات المغلقة فقط.' },
-          { value: '+10', desc: 'مقاعد لكل مجموعة. مشترو شركات موثقون فقط.' },
-          { value: 'مباشر', desc: 'تقديم مباشر وسلس لصناع القرار في الموارد البشرية والتدريب.' },
+          { value: 'مجانية', desc: 'خدمة المطابقة للشركات، دون رسوم إضافية أو هوامش.' },
+          { value: 'مباشرة', desc: 'تتعاقد الشركات مع المزود المختار وتدفع له مباشرة.' },
+          { value: 'مبنية على النجاح', desc: 'يدفع مزودو التدريب فقط بعد إغلاق الصفقة.' },
         ],
         stepsHead: {
-          prefix: 'ثلاث خطوات من ',
-          accent: 'فجوة المهارات',
-          suffix: ' إلى الشراكة',
-          sub: 'تعرّف على كيفية إتمام المطابقة خطوة بخطوة.',
+          prefix: 'أربع خطوات من ',
+          accent: 'احتياج التدريب',
+          suffix: ' إلى المزود المناسب',
+          sub: 'عملية منظمة تقلل التخمين على الشركات والتنقيب المهدر على المزودين.',
         },
         steps: [
           {
             num: '1',
-            title: 'أخبرنا باحتياجك',
-            desc: 'شارك نطاق تدريب فريقك مرة واحدة. دقائق معدودة، بدون تكلفة وبدون التزام.',
-            items: ['الموضوع وأسلوب التنفيذ', 'حجم المجموعة', 'تاريخ البدء والميزانية'],
+            title: 'فهم الاحتياج',
+            desc: 'نوضح هدف التدريب والجمهور والأسلوب والموقع والجدول الزمني وصناع القرار المعنيين.',
+            items: ['هدف التدريب والجمهور', 'أسلوب التنفيذ والموقع', 'الجدول الزمني وصناع القرار'],
           },
           {
             num: '2',
-            title: 'راجع الترشيحات',
-            desc: 'نفحص المزودين من حيث الاعتماد وحجم المجموعة والنطاق والتوافق التنظيمي في الخليج، ثم نعرض لك الأفضل.',
-            items: ['TVTC وهدف', 'ACTVET وOSHAD', 'KHDA'],
+            title: 'البحث والاختيار المبدئي',
+            desc: 'نبحث في شبكة المزودين ونختار شركات لديها اعتماد مناسب وخبرة في التنفيذ المؤسسي.',
+            items: ['الاعتماد ذو الصلة', 'الخبرة القطاعية', 'القدرة على التنفيذ'],
           },
           {
             num: '3',
-            title: 'تواصل مباشر',
-            desc: 'يُربط المزودون المعتمدون مباشرة بمشتري الشركات الموثقين. يتم التعاقد والتنفيذ بين الطرفين مباشرة.',
-            items: ['تقديم عبر الإيميل والواتساب', 'بدون اشتراكات شهرية', 'الدفع مقابل الصفقات المغلقة'],
+            title: 'تقييم الملاءمة',
+            desc: 'نقيّم مؤهلات المدربين والقدرة على التنفيذ والتوافق مع أهدافك قبل التقديم.',
+            items: ['مؤهلات المدربين', 'ملاءمة النطاق', 'التوافق مع الجدول'],
+          },
+          {
+            num: '4',
+            title: 'الربط والتعاقد المباشر',
+            desc: 'نرتّب تقديمات مباشرة. تتعاقد مع المزود المختار وتدفع له مباشرة مقابل تنفيذ التدريب.',
+            items: ['تقديم عبر البريد أو واتساب', 'عروض مباشرة', 'تعاقد مباشر'],
           },
         ],
-        bentoHead: {
-          prefix: 'مصممة لمواءمة ',
-          accent: 'تدريب الشركات',
-          suffix: '',
-          sub: 'لشركات الخليج (50–500 موظف) ومزودي التدريب المعتمدين الذين يخدمونها.',
+        verificationHead: {
+          eyebrow: 'كيف نتحقق ومعاييرنا',
+          title: 'ماذا يعني «مزود موثوق» في PontLook؟',
+          sub: 'نراجع المزودين وفق معايير تشغيل واضحة قبل إدراجهم في قائمة مختارة. التحقق عملية فحص وليس تزكية أو ضماناً للنتائج.',
         },
-        bento: {
+        verification: {
           lead: {
-            icon: '🤝',
-            title: 'وصول مباشر لأصحاب الميزانيات',
-            desc: 'تربطك PontLook مباشرة برؤساء الموارد البشرية ومديري التدريب ممن لديهم احتياجات لمجموعات ممولة ونشطة. بدون تواصل بارد، وبدون بوابات مناقصات.',
-            tags: ['صناع قرار موثقون', 'الدفع مقابل الصفقات المغلقة'],
+            icon: '✅',
+            title: 'معايير التحقق',
+            desc: 'مراجعة السجل التجاري والاعتماد المحلي ذي الصلة ومؤهلات المدربين والقدرة على التنفيذ المؤسسي.',
+            tags: ['السجل التجاري', 'الاعتماد', 'مؤهلات المدربين'],
           },
           items: [
-            { icon: '🎯', title: 'تحديد دقيق لفجوات المهارات', desc: 'نشخّص الاحتياج الفعلي قبل إجراء أي تقديم.' },
-            { icon: '🏅', title: 'خبراء معتمدون', desc: 'منتقون ومفحوصون لحجم المجموعة والنطاق والتوافق التنظيمي.' },
-            { icon: '🔗', title: 'ربط سلس ومباشر', desc: 'تقديمات مباشرة دون هوامش وساطة بينك وبين شريكك.' },
-            { icon: '📚', title: 'حقائب L&D مجانية', desc: 'أدلة وموارد إقليمية جاهزة لدعم استراتيجية التدريب.' },
+            { icon: '🏛️', title: 'الاعتماد المحلي', desc: 'TVTC أو HRDF في السعودية وKHDA أو ACTVET في الإمارات حيث ينطبق.' },
+            { icon: '🎓', title: 'مؤهلات المدربين', desc: 'مراجعة الخبرة الموضوعية والاعتمادات المعترف بها وسجل التنفيذ.' },
+            { icon: '🏢', title: 'القدرة المؤسسية', desc: 'تقييم الحجم والأسلوب والموقع المطلوب لتنفيذ التدريب.' },
+            { icon: '📋', title: 'ما لا نفعله', desc: 'PontLook لا تقدم الدورات ولا توظف المدربين ولا تضيف هامشاً على التسعير.' },
           ],
         },
         paths: {
           company: {
-            title: 'للشركات وإدارات الموارد البشرية',
-            desc: 'شارك نطاق احتياجك مرة واحدة واستعرض مزودين معتمدين ومفحوصين مسبقاً مجاناً بالكامل.',
-            cta: 'ابحث عن تدريب معتمد',
+            title: 'للشركات الباحثة عن التدريب',
+            desc: 'شارك احتياجك مرة واحدة واحصل على تقديمات مركزة لمزودين مناسبين دون أي تكلفة على منشأتك.',
+            cta: 'ابحث عن شريك تدريب',
             href: `/${lang}/find-training`,
           },
           provider: {
-            title: 'لمزودي التدريب المعتمدين',
-            desc: 'تجاوز المناقصات الباردة. التقِ بمديري موارد بشرية موثقين يبحثون عن برامجك، بدون رسوم اشتراك.',
-            cta: 'شارك كمزود تدريب',
+            title: 'لمزودي التدريب',
+            desc: 'التقِ بشركات لديها احتياجات تدريب حقيقية. بدون رسوم مسبقة أو شهرية، وتدفع فقط بعد إغلاق الصفقة.',
+            cta: 'انضم إلى شبكة المزودين',
             href: `/${lang}/for-providers`,
           },
+        },
+        links: {
+          title: 'استكشف PontLook',
+          items: [
+            { label: 'ابحث عن مزودي تدريب مؤسسي في الخليج', href: `/${lang}/find-training` },
+            { label: 'انضم إلى شبكة مزودي التدريب المؤسسي', href: `/${lang}/for-providers` },
+            { label: 'تعرف من نحن وكيف نعمل', href: `/${lang}/who-we-are` },
+            { label: 'اقرأ الأسئلة الشائعة', href: `/${lang}/faq` },
+            { label: 'تصفح موارد التدريب المؤسسي', href: `/${lang}/resources` },
+          ],
         },
       }
     : {
@@ -128,98 +143,113 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
         tabs: { co: 'I need training', pr: 'I’m a provider' },
         network: {
           co: {
-            h1Prefix: 'Find vetted corporate trainers, ',
-            h1Accent: 'without the search, spam, or guesswork.',
-            sub: 'Share your team’s training scope once. We match your cohort with pre-vetted, regulator-approved providers across Saudi Arabia and the UAE, free for companies.',
-            cta1: 'Find accredited training',
+            h1Prefix: 'Find corporate training providers ',
+            h1Accent: 'suited to your organisation.',
+            sub: 'Share your training requirement once. We diagnose the need, evaluate suitable providers, and arrange curated introductions at no cost to your organisation.',
+            cta1: 'Find a Training Partner',
             href1: `/${lang}/find-training`,
-            cta2: 'Join as a provider',
+            cta2: 'Join the Provider Network',
             href2: `/${lang}/for-providers`,
-            chips: ['100% free for companies', 'TVTC / ACTVET / KHDA vetted', '10+ learner cohorts'],
-            core: 'Your team',
-            bt: '3 providers matched',
-            bs: 'All regulator-approved, ready to introduce.',
+            chips: ['Free for companies', 'Accreditation reviewed', 'Curated introductions'],
+            core: 'Your need',
+            bt: 'Curated provider shortlist',
+            bs: 'Providers reviewed for accreditation and delivery experience.',
             nodes: ['TVTC', 'HRDF', 'ACTVET', 'OSHAD', 'KHDA', 'ISO'],
           },
           pr: {
-            h1Prefix: 'Meet corporate buyers who already have ',
-            h1Accent: 'a funded cohort.',
-            sub: 'Skip cold RFPs. PontLook links you directly with verified HR Directors and decision-makers looking for your accredited programs, with pay-per-closed-deal terms.',
-            cta1: 'Partner as a provider',
+            h1Prefix: 'Meet companies with ',
+            h1Accent: 'real training needs.',
+            sub: 'Skip cold prospecting and low-yield tender portals. PontLook brings you relevant corporate opportunities, and you pay only after a deal is closed.',
+            cta1: 'Apply to the Provider Network',
             href1: `/${lang}/for-providers`,
             cta2: 'Find training',
             href2: `/${lang}/find-training`,
-            chips: ['Direct buyer linking', 'Pay per closed deal', '$0 upfront retainer'],
-            core: 'Your program',
-            bt: 'Verified buyer found',
-            bs: 'HR Director, 25-seat cohort. Intro ready.',
-            nodes: ['CHRO', 'HR Director', 'L&D Head', 'CEO', 'Ops Lead', 'Training Mgr'],
+            chips: ['Relevant introductions', 'No charges for introductions', 'No monthly retainers'],
+            core: 'Your programme',
+            bt: 'Reviewed corporate opportunity',
+            bs: 'Topic, audience, location, and decision-maker involvement.',
+            nodes: ['HR', 'L&D', 'Leadership', 'Ops', 'Training', 'Compliance'],
           },
         },
         stats: [
-          { value: '$0', desc: 'Upfront. Free for companies, providers pay only per closed deal.' },
-          { value: '10+', desc: 'Seats per cohort. Verified corporate buyers only.' },
-          { value: 'Direct', desc: 'Warm introductions to HR and L&D decision-makers.' },
+          { value: 'Free', desc: 'Matching service for companies, with no platform fees or markups.' },
+          { value: 'Direct', desc: 'Companies contract and pay the chosen provider directly.' },
+          { value: 'Success-based', desc: 'Training providers pay only after a deal is closed.' },
         ],
         stepsHead: {
-          prefix: 'Three steps from ',
-          accent: 'skill gap',
-          suffix: ' to partnership',
-          sub: 'Scroll through how a match comes together.',
+          prefix: 'Four steps from ',
+          accent: 'training need',
+          suffix: ' to the right provider',
+          sub: 'A structured process designed to reduce guesswork for companies and wasted prospecting for providers.',
         },
         steps: [
           {
             num: '1',
-            title: 'Tell us',
-            desc: 'Share your team’s training scope once. A few minutes, no cost, no obligation.',
-            items: ['Topic and delivery format', 'Cohort size', 'Start date and budget'],
+            title: 'Understand the Need',
+            desc: 'We clarify the training objective, audience, format, location, timeline, and decision-makers involved.',
+            items: ['Objective and audience', 'Format and location', 'Timeline and decision-makers'],
           },
           {
             num: '2',
-            title: 'Review matches',
-            desc: 'We screen providers for accreditation, cohort size, scope, and GCC regulator fit, then show you the best ones.',
-            items: ['TVTC and HRDF', 'ACTVET and OSHAD', 'KHDA'],
+            title: 'Search & Shortlist',
+            desc: 'We search our provider network and shortlist firms with relevant accreditation and delivery experience.',
+            items: ['Relevant accreditation', 'Sector experience', 'Delivery capacity'],
           },
           {
             num: '3',
-            title: 'Direct connection',
-            desc: 'Accredited providers are linked directly with verified corporate buyers. Contracting and delivery happen between both parties.',
-            items: ['Email and WhatsApp intro', 'No retainers', 'Pay per closed deal'],
+            title: 'Evaluate Fit',
+            desc: 'We assess trainer credentials, capacity, and alignment with your requirement before introducing anyone.',
+            items: ['Trainer credentials', 'Scope alignment', 'Timeline fit'],
+          },
+          {
+            num: '4',
+            title: 'Connect & Contract Directly',
+            desc: 'We arrange warm introductions. You contract and pay the chosen provider directly for training delivery.',
+            items: ['Email or WhatsApp introduction', 'Direct proposals', 'Direct contract'],
           },
         ],
-        bentoHead: {
-          prefix: 'Built for ',
-          accent: 'corporate training',
-          suffix: ' alignment',
-          sub: 'For GCC companies with 50–500 staff and the accredited providers who serve them.',
+        verificationHead: {
+          eyebrow: 'How we verify & our standards',
+          title: 'What “verified provider” means at PontLook',
+          sub: 'We review providers against clear operating standards before including them in a shortlist. Verification is a screening process, not an endorsement or a guarantee of outcomes.',
         },
-        bento: {
+        verification: {
           lead: {
-            icon: '🤝',
-            title: 'Direct access to budget owners',
-            desc: 'PontLook links you directly with CHROs, HR Directors, and L&D heads who have active, funded cohort requirements. No cold outreach, no tender portals.',
-            tags: ['Verified decision-makers', 'Pay per closed deal'],
+            icon: '✅',
+            title: 'Verification standards',
+            desc: 'We review commercial registration, relevant local accreditation, trainer credentials, and corporate delivery capacity.',
+            tags: ['Commercial registration', 'Accreditation', 'Trainer credentials'],
           },
           items: [
-            { icon: '🎯', title: 'Pinpoint skill gaps', desc: 'We diagnose the real need before anyone is introduced.' },
-            { icon: '🏅', title: 'Accredited specialists', desc: 'Handpicked and screened for cohort size, scope, and regulator fit.' },
-            { icon: '🔗', title: 'Effortless linking', desc: 'Direct introductions. No markups between you and your partner.' },
-            { icon: '📚', title: 'Free L&D toolkits', desc: 'Regional guides and downloads for your learning strategy.' },
+            { icon: '🏛️', title: 'Local accreditation', desc: 'TVTC or HRDF in KSA and KHDA or ACTVET in the UAE where applicable.' },
+            { icon: '🎓', title: 'Trainer credentials', desc: 'Subject expertise, recognised certifications, and relevant delivery history.' },
+            { icon: '🏢', title: 'Corporate capacity', desc: 'Ability to deliver at the required scale, format, and location.' },
+            { icon: '📋', title: 'What we do not do', desc: 'PontLook does not deliver courses, employ trainers, or add a markup to provider pricing.' },
           ],
         },
         paths: {
           company: {
-            title: 'For companies and HR teams',
-            desc: 'Share your scope once and review pre-vetted, regulator-approved providers at zero cost.',
-            cta: 'Find accredited training',
+            title: 'For companies seeking training',
+            desc: 'Share your requirement once and receive curated introductions to suitable providers at zero cost to your organisation.',
+            cta: 'Find a Training Partner',
             href: `/${lang}/find-training`,
           },
           provider: {
-            title: 'For accredited providers',
-            desc: 'Skip cold RFPs. Meet verified HR Directors looking for your programs, with $0 upfront retainer.',
-            cta: 'Partner as a provider',
+            title: 'For training providers',
+            desc: 'Meet companies with real training needs. No upfront or monthly fees — pay only after a deal is closed.',
+            cta: 'Join the Provider Network',
             href: `/${lang}/for-providers`,
           },
+        },
+        links: {
+          title: 'Explore PontLook',
+          items: [
+            { label: 'Find corporate training providers in the GCC', href: `/${lang}/find-training` },
+            { label: 'Join the corporate training provider network', href: `/${lang}/for-providers` },
+            { label: 'Learn who we are and how we operate', href: `/${lang}/who-we-are` },
+            { label: 'Read frequently asked questions', href: `/${lang}/faq` },
+            { label: 'Browse corporate training resources', href: `/${lang}/resources` },
+          ],
         },
       };
 
@@ -335,7 +365,7 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
       </section>
 
       {/* Stats */}
-      <section className={styles.section} aria-label={isAr ? 'أرقام المنصة' : 'Key Metrics'}>
+      <section className={styles.section} aria-label={isAr ? 'أرقام PontLook' : 'Key Metrics'}>
         <div className={styles.wrap}>
           <div className={styles.stats}>
             {content.stats.map((stat) => (
@@ -348,7 +378,7 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
         </div>
       </section>
 
-      {/* Sticky Stacked Steps */}
+      {/* Four-step process */}
       <section className={styles.sectionCompactTop} aria-label={isAr ? 'كيف نعمل' : 'How It Works'}>
         <div className={styles.wrap}>
           <div className={styles.head}>
@@ -378,31 +408,29 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
         </div>
       </section>
 
-      {/* Bento Grid */}
-      <section className={styles.section} aria-label={isAr ? 'مميزات المنصة' : 'Platform Capabilities'}>
+      {/* Verification standards */}
+      <section className={styles.section} aria-label={isAr ? 'معايير التحقق' : 'Verification Standards'}>
         <div className={styles.wrap}>
           <div className={styles.head}>
             <h2>
-              {content.bentoHead.prefix}
-              <span className={styles.ac}>{content.bentoHead.accent}</span>
-              {content.bentoHead.suffix}
+              <span className={styles.ac}>{content.verificationHead.title}</span>
             </h2>
-            <p>{content.bentoHead.sub}</p>
+            <p>{content.verificationHead.sub}</p>
           </div>
           <div className={styles.bento}>
             <div className={`${styles.tile} ${styles.tileLead}`} onPointerMove={handleTilePointerMove}>
               <div className={styles.ic} aria-hidden="true">
-                {content.bento.lead.icon}
+                {content.verification.lead.icon}
               </div>
-              <h3>{content.bento.lead.title}</h3>
-              <p>{content.bento.lead.desc}</p>
+              <h3>{content.verification.lead.title}</h3>
+              <p>{content.verification.lead.desc}</p>
               <div className={styles.tags}>
-                {content.bento.lead.tags.map((tag) => (
+                {content.verification.lead.tags.map((tag) => (
                   <span key={tag}>{tag}</span>
                 ))}
               </div>
             </div>
-            {content.bento.items.map((item) => (
+            {content.verification.items.map((item) => (
               <div
                 key={item.title}
                 className={`${styles.tile} ${styles.tileSub}`}
@@ -419,7 +447,7 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
         </div>
       </section>
 
-      {/* Dual Paths */}
+      {/* Dual paths */}
       <section className={styles.sectionCompactTop} aria-label={isAr ? 'المسارات' : 'Pathways'}>
         <div className={styles.wrap}>
           <div className={styles.paths}>
@@ -446,6 +474,29 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Contextual internal links */}
+      <section className={styles.sectionCompactTop} aria-label={isAr ? 'روابط داخلية' : 'Explore PontLook'}>
+        <div className={styles.wrap}>
+          <div className={styles.head}>
+            <h2>{content.links.title}</h2>
+          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {content.links.items.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  prefetch={false}
+                  className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 text-sm font-medium text-neutral-300 transition-colors hover:border-white/30 hover:text-white"
+                >
+                  <span>{item.label}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

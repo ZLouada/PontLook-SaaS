@@ -2,247 +2,281 @@ export const en = {
   nav: {
     home: "Home",
     solutions: "Solutions",
-    solutions_desc: "Targeted paths for training providers and GCC organizations",
-    solutions_overview: "Solutions Overview",
-    solutions_overview_desc: "Our complete bilateral matchmaking architecture",
+    solutions_desc: "Two clear paths for companies seeking training and training providers",
+    solutions_overview: "How matching works",
+    solutions_overview_desc: "Diagnose, search, evaluate, and connect",
     provider_opt: "I'm a training provider",
-    provider_opt_desc: "Connect with verified GCC corporate L&D decision makers",
+    provider_opt_desc: "Meet companies with active corporate training needs",
     enterprise_opt: "I'm looking for training",
-    enterprise_opt_desc: "Source verified, high-impact corporate training partners",
-    enterprise_track: "Enterprise Track",
-    provider_track: "Provider Track",
+    enterprise_opt_desc: "Find training providers suited to your organisation",
+    enterprise_track: "For companies seeking training",
+    provider_track: "For training providers",
     about: "About",
-    about_desc: "Our mission, regional footprint, and verification model",
+    about_desc: "Our role, regional focus, and verification standards",
     who_we_are: "Who we are",
-    who_we_are_desc: "Learn how PontLook bridges workforce gaps in the GCC",
+    who_we_are_desc: "Structured corporate training matchmaking across the GCC",
     for_providers: "For providers",
     find_training: "I'm looking for training",
     contact: "Contact",
-    contact_desc: "Speak with our enterprise partnerships advisory team",
+    contact_desc: "Speak with the PontLook matchmaking team",
     lets_talk: "Let's talk",
     faq: "FAQ",
     search: "Search...",
-    get_matched: "Get Matched",
+    get_matched: "Request matches",
     resources: "Resources",
     resources_desc: "Guides, podcasts, templates, and corporate training events",
     blog: "Blog",
-    blog_desc: "In-depth workforce and corporate training guides",
+    blog_desc: "Practical guides on corporate training and workforce development",
     podcasts: "Podcasts",
-    podcasts_desc: "Interviews with leading regional L&D and talent executives",
+    podcasts_desc: "Conversations with regional L&D and talent leaders",
     downloads: "Downloads",
     downloads_desc: "Free templates, benchmark reports, and toolkits",
     events: "Events",
-    events_desc: "Upcoming webinars, executive roundtables, and workshops",
+    events_desc: "Upcoming webinars, roundtables, and workshops",
     switch_lang: "العربية"
   },
   hero: {
-    eyebrow: "B2B TRAINING MATCHMAKING · GCC",
-    headline: "Find Vetted Corporate Trainers. Without the Search, Spam, or Guesswork.",
-    subtitle: "We match GCC companies facing workforce challenges directly with verified training specialists, 100% free for organizations.",
-    btn_provider: "Join as a Training Provider",
+    eyebrow: "CORPORATE TRAINING MATCHMAKING · GCC",
+    headline: "The Bridge Between Corporate Training Needs and Verified Expertise",
+    subtitle:
+      "PontLook is a corporate training matchmaking agency connecting companies in Saudi Arabia, the UAE, and the GCC with verified training providers. Matching is free for companies; providers pay no upfront fees and only pay after a deal is closed.",
+    btn_provider: "Join the Provider Network",
     btn_buyer: "Find a Training Partner",
     badges: {
-      verified_deciders: { value: "100%", label: "Verified Decision Makers" },
-      zero_retainer: { value: "Zero", label: "Monthly Retainer Risk" },
-      match_rate: { value: "92%", label: "Leads Reach Meetings" },
-      markets_covered: { value: "6", label: "Regional Markets Covered" }
+      verified_deciders: { value: "KSA & UAE", label: "Primary markets" },
+      zero_retainer: { value: "Zero", label: "Upfront or monthly fees" },
+      match_rate: { value: "Curated", label: "Provider shortlists" },
+      markets_covered: { value: "GCC", label: "Regional coverage" }
     }
   },
   trust_bar: {
-    needs: { title: "Verified Budgets & Needs", desc: "Every project has confirmed executive funding—no speculative requests." },
-    access: { title: "Direct to Decision-Makers", desc: "Speak directly to CHROs and L&D heads—no gatekeepers or spam." },
-    insights: { title: "Free L&D Toolkits & Guides", desc: "Practical audit checklists, templates, and regional salary/training data." },
-    gcc: { title: "Saudi Arabia & UAE Aligned", desc: "Tailored to Saudization (Nitaqat), Emiratization, and Vision 2030 standards." }
+    needs: {
+      title: "Requirements diagnosed first",
+      desc: "We clarify the training objective, audience, format, location, and timeline before any provider is suggested."
+    },
+    access: {
+      title: "Introductions to relevant people",
+      desc: "Companies and providers are connected with the people who own or influence the training decision."
+    },
+    insights: {
+      title: "Free L&D guides and toolkits",
+      desc: "Practical checklists, templates, and regional workforce resources in our knowledge hub."
+    },
+    gcc: {
+      title: "Saudi Arabia & UAE focused",
+      desc: "Primary coverage in KSA and the UAE, with wider GCC requests reviewed based on verified provider availability."
+    }
   },
   how_it_works: {
-    eyebrow: "HOW IT WORKS",
-    title: "From Skill Gap to Training in 3 Straightforward Steps",
-    subtitle: "Zero bidding wars. No endless cold calls. Just verified, tailor-made partnerships.",
+    eyebrow: "HOW MATCHING WORKS",
+    title: "From training need to the right provider in four clear steps",
+    subtitle:
+      "A structured matching service: we diagnose the need, search for suitable providers, evaluate fit, and facilitate introductions.",
     step1: {
-      badge: "STEP 01 · 2 MINUTES",
-      title: "Tell Us Your Skill Gap",
-      subtitle: "Submit your department's challenge, timeline, and team size. No technical jargon required."
+      badge: "STEP 01 · UNDERSTAND",
+      title: "Understand the Need",
+      subtitle:
+        "Tell us the training objective, audience, format, location, timeline, and who is involved in the decision."
     },
     step2: {
-      badge: "STEP 02 · CURATED SHORTLIST",
-      title: "We Curate 2–3 Vetted Specialists",
-      subtitle: "We pre-screen providers for regional experience, real case studies, and exact curriculum fit."
+      badge: "STEP 02 · SEARCH",
+      title: "Search & Shortlist",
+      subtitle:
+        "We search our network and shortlist training providers with relevant accreditation and corporate delivery experience."
     },
     step3: {
-      badge: "STEP 03 · SEAMLESS",
-      title: "Direct Partnership & Delivery",
-      subtitle: "Contract directly with your chosen specialist. Free for companies; providers succeed when you succeed."
+      badge: "STEP 03 · EVALUATE",
+      title: "Evaluate Fit",
+      subtitle:
+        "We assess sector experience, trainer credentials, delivery capacity, and alignment with your requirement."
+    },
+    step4: {
+      badge: "STEP 04 · CONNECT",
+      title: "Connect & Contract Directly",
+      subtitle:
+        "We arrange warm introductions. You contract and pay the chosen provider directly for training delivery."
     }
   },
   why_different: {
-    eyebrow: "PROBLEM SOLVED",
-    title: "Pinpoint your gaps. Connect with vetted experts. Zero procurement friction.",
-    subtitle: "We analyze real GCC workplace challenges to deliver free, actionable problem-solving guides on our blog, and directly connect corporate leaders with the verified training providers ready to implement the solution.",
+    eyebrow: "A CLEARER WAY TO MATCH",
+    title: "A structured matching service, not another vendor directory.",
+    subtitle:
+      "PontLook diagnoses training requirements, searches for suitable providers, evaluates fit, and facilitates introductions. We do not deliver training courses ourselves.",
     cards: {
       diagnose: {
-        title: "Pinpoint Your Exact Skill Gaps",
-        text: "Unsure whether you need management training, technical upskilling, or cultural alignment? We help you diagnose the root cause before spending budget.",
-        cta: "Read our diagnosis guides",
-        mockupHeader: "Skill Gap Assessment",
-        mockupSubheader: "Enterprise Department Level",
-        tag1: "# Leadership & Tech Gaps",
-        tag2: "Priority Roadmap"
+        title: "Understand the real requirement",
+        text: "We clarify whether the need is leadership development, technical upskilling, compliance, or another priority before any provider is introduced.",
+        cta: "See how matching works",
+        mockupHeader: "Requirement Diagnosis",
+        mockupSubheader: "Corporate training brief",
+        tag1: "# Objectives & audience",
+        tag2: "Delivery preferences"
       },
       match: {
-        title: "Handpicked Training Specialists",
-        text: "Skip Google searches and cold sales pitches. We match you with pre-vetted corporate training firms with proven track records in your industry.",
+        title: "Shortlists built around fit",
+        text: "We search for training providers with relevant accreditation, sector experience, and the capacity to deliver to your cohort.",
         cta: "Find a training partner",
-        mockupHeader: "Partner Fit Checklist",
-        check1: "Specialized in your industry",
-        check2: "Verified delivery track record",
-        check3: "Aligned with your timeline & budget"
+        mockupHeader: "Provider Fit Checklist",
+        check1: "Relevant accreditation",
+        check2: "Corporate delivery track record",
+        check3: "Aligned with scope and timeline"
       },
       access: {
-        title: "Direct Access to Budget Owners",
-        angle: "Skip the Gatekeepers. Talk Directly to the Budget Owners.",
-        text: "Training providers connect directly with CHROs and L&D leaders who have active, funded requirements—not gatekeepers or interns.",
-        cta: "Join as a provider",
-        clientTag: "Enterprise Client · GRC",
-        role: "Chief Human Resources Officer (CHRO)",
-        statusBadge: "Budget Authority: Confirmed"
+        title: "Relevant introductions",
+        angle: "Talk to the people who influence the training decision.",
+        text: "Training providers meet companies with active training needs through a structured introduction, not a mass blast.",
+        cta: "Join the provider network",
+        clientTag: "Company seeking training",
+        role: "HR or L&D decision-maker",
+        statusBadge: "Need reviewed"
       },
       ready: {
-        title: "Pre-Scoped, Funded Engagements",
-        text: "Every corporate request is verified for budget, timeline, and decision-maker buy-in before reaching a training partner.",
-        cta: "View active demand",
-        mockupHeader: "Partnership Readiness | Verified",
-        needLabel: "Client Need",
-        needVal: "Executive Leadership Program",
-        budgetLabel: "Budget & Scope",
-        budgetVal: "Confirmed ($50k to $100k)",
-        fitLabel: "Mutual Fit",
-        fitVal: "Aligned on timeline & methodology"
+        title: "Clear next steps",
+        text: "Both sides know what happens next: scope review, curated introductions, direct proposals, and a direct commercial relationship.",
+        cta: "See the provider process",
+        mockupHeader: "Matching Readiness",
+        needLabel: "Training need",
+        needVal: "Leadership development programme",
+        budgetLabel: "Scope",
+        budgetVal: "Audience, format, and timeline confirmed",
+        fitLabel: "Next step",
+        fitVal: "Curated provider introductions"
       },
       hub: {
-        title: "Free Regional L&D Toolkits",
-        text: "Practical guides, Saudization/Emiratization workforce benchmarks, and corporate training ROI templates—completely free on our blog.",
+        title: "Free regional L&D resources",
+        text: "Practical guides, workforce benchmarks, and corporate training planning templates, free in our knowledge hub.",
         cta: "Browse free resources",
         mockupHeader: "Latest L&D Resources",
         item1Title: "GCC Workforce Skill Gaps Report",
         item1Badge: "New Guide",
-        item2Title: "Diagnostic Guide to Corporate Training ROI",
+        item2Title: "A Practical Guide to Corporate Training ROI",
         item2Badge: "Free Resource"
       }
     }
   },
   experience_cards: {
-    title: "Start with Our Insights. Partner for Real Impact.",
-    subtitle: "We don't just bridge corporate needs with expert providers on the ground. Explore our blog for free, in-depth L&D guides, regional skill benchmarks, and diagnostic frameworks, and whenever you're ready, let us match you directly with the verified training experts who execute the solution.",
+    title: "Start with useful insight. Then meet the right partner.",
+    subtitle:
+      "Explore free guides and practical frameworks in our knowledge hub. When you are ready, PontLook can diagnose your training requirement and introduce suitable providers.",
     btn_blog: "Explore the Blog & Resources",
-    btn_match: "Get Matched for Training",
+    btn_match: "Request Training Matches",
     cards: {
       provider: {
         badgePersona: "For Training Providers",
         badgeOption: "Option 1",
-        title: "Connect Directly with Ready Corporate Clients",
-        subtitle: "Partner with qualified GCC enterprises that have active training budgets and executive buy-in.",
-        previewHeader: "PARTNER PIPELINE · ACTIVE ENGAGEMENTS",
-        metricLabel: "Lead Quality Score",
-        metricValue: "98%",
-        metricWidth: "w-[98%]",
+        title: "Meet companies with real training needs",
+        subtitle:
+          "Join a structured network and receive relevant corporate opportunities without cold prospecting.",
+        previewHeader: "PROVIDER NETWORK · QUALIFIED OPPORTUNITIES",
+        metricLabel: "Opportunity quality",
+        metricValue: "Reviewed",
+        metricWidth: "w-full",
         checklist: [
-          "Verified Budget: Pre approved corporate funding (SAR / AED)",
-          "Direct Executive Access: Meet CHROs & CLOs directly",
-          "No cold prospecting: qualified demand comes to you"
+          "Qualified opportunities: topic, audience, format, location, and decision-maker involvement",
+          "Relevant introductions: not mass blasts",
+          "Direct commercial relationship: contract and invoice the company directly"
         ],
         cta: "Join the Provider Network",
         href: "/for-providers"
       },
       enterprise: {
-        badgePersona: "For Enterprises",
+        badgePersona: "For Companies",
         badgeOption: "Option 2",
-        title: "Find & Match with Vetted Training Specialists",
-        subtitle: "Tell us your workforce challenge and get directly matched with verified providers equipped to solve it.",
-        previewHeader: "ENTERPRISE MATCHING · CUSTOM PROGRAM",
-        metricLabel: "Provider Fit Score",
-        metricValue: "96%",
-        metricWidth: "w-[96%]",
+        title: "Find training providers suited to your needs",
+        subtitle:
+          "Tell us your training requirement and we will diagnose it, search for suitable providers, and arrange curated introductions.",
+        previewHeader: "COMPANY MATCHING · TRAINING REQUIREMENT",
+        metricLabel: "Matching service",
+        metricValue: "Free",
+        metricWidth: "w-full",
         checklist: [
-          "Vetted Track Record: Proven regional corporate experience",
-          "Tailored Curriculum: Aligned with your specific skill gaps",
-          "Low procurement risk: transparent, competitive proposals"
+          "Requirement diagnosis: objectives, audience, format, and timeline",
+          "Vetted provider evaluation: accreditation and delivery capacity",
+          "Curated introductions and direct proposals"
         ],
-        cta: "Get Matched for Training",
+        cta: "Find a Training Partner",
         href: "/find-training"
       },
       hub: {
         badgePersona: "Knowledge & Research",
         badgeOption: "Option 3",
-        title: "Explore Actionable L&D Insights & Guides",
-        subtitle: "Dive into free, research backed frameworks, workforce reports, and practical guides on regional talent trends.",
+        title: "Explore practical L&D insights and guides",
+        subtitle:
+          "Free frameworks, workforce reports, and practical guides on regional talent and training trends.",
         previewHeader: "KNOWLEDGE HUB · LATEST RESOURCES",
-        metricLabel: "Practical Value",
-        metricValue: "Free Access",
+        metricLabel: "Access",
+        metricValue: "Free",
         metricWidth: "w-full",
         checklist: [
-          "Workforce Benchmarks: GCC skill shortage & talent reports",
-          "Diagnostic Frameworks: Step by step L&D audit templates",
-          "Best Practices: Practical case studies on corporate ROI"
+          "Workforce benchmarks: GCC skill shortage and talent reports",
+          "Planning frameworks: step-by-step L&D templates",
+          "Best practices: practical case studies on corporate training"
         ],
         cta: "Explore the Blog & Resources",
         href: "/resources"
       },
       consultation: {
-        badgePersona: "Personal Consultation",
+        badgePersona: "Personal Guidance",
         badgeOption: "Option 4",
-        title: "Need Guidance? Speak Directly with Our Team",
-        subtitle: "Have unique workforce requirements or want to learn how PontLook works for your organization? We're here to help.",
-        previewHeader: "DIRECT ADVISORY · CONSULTATION",
-        metricLabel: "Response Time",
-        metricValue: "Within 24 Hours",
+        title: "Need guidance? Speak with our team",
+        subtitle:
+          "Have a unique requirement or want to understand how PontLook works for your organisation? We are here to help.",
+        previewHeader: "DIRECT GUIDANCE · CONVERSATION",
+        metricLabel: "Response",
+        metricValue: "Email or WhatsApp",
         metricWidth: "w-full",
         checklist: [
-          "1 on 1 Consultation: Discuss your exact workforce objectives",
-          "Platform Walkthrough: See how our diagnostic matching works",
-          "Custom Advisory: Tailored recommendations with no obligation"
+          "1-on-1 conversation: discuss your training objectives",
+          "Process walkthrough: see how matching works",
+          "No obligation: clear recommendations on next steps"
         ],
-        cta: "Contact Our Advisory Team",
+        cta: "Contact Our Team",
         href: "/contact"
       }
     }
   },
   stats: {
-    caption: "Verified B2B market intelligence & metrics",
-    companies: { value: 500, suffix: "+", label: "Enterprises monitored" },
-    meetings: { value: 92, suffix: "%", label: "leads reach a meeting" },
-    turnaround: { value: 14, suffix: " Days", label: "avg. match to intro" },
-    markets: { value: 6, suffix: " Markets", label: "Regional markets covered" }
+    caption: "How the matching service is structured",
+    companies: { value: "KSA", suffix: "", label: "Primary market" },
+    meetings: { value: "UAE", suffix: "", label: "Primary market" },
+    turnaround: { value: "GCC", suffix: "", label: "Wider coverage reviewed" },
+    markets: { value: "4", suffix: " Steps", label: "Diagnose, search, evaluate, connect" }
   },
   provider_teaser: {
     badge: "For training providers",
-    headline: "A predictable pipeline of enterprise opportunities",
-    subtitle: "Every lead is scored on decision maker verification, company size, budget, timeline, and depth of need, so you always know exactly what you’re walking into.",
+    headline: "A clearer route to companies with active training needs",
+    subtitle:
+      "PontLook reviews each corporate training requirement before making an introduction. You see the topic, audience, format, location, and decision-maker involvement before you engage.",
     btn: "Explore the partnership",
     tiers: {
-      hot: { name: "Hot", desc: "Verified decision maker, confirmed budget, starts within 30 days." },
-      warm: { name: "Warm", desc: "Confirmed pain and authority; budget or timeline still forming. We stay engaged to pass the lead when ready." },
-      qualified: { name: "Qualified", desc: "Genuine need verified; earlier in the buying journey." }
+      hot: { name: "Ready", desc: "Requirement reviewed and decision-maker engaged." },
+      warm: { name: "Developing", desc: "Confirmed need; scope or timeline still being clarified." },
+      qualified: { name: "Early", desc: "Genuine training need identified earlier in the process." }
     },
-    score: "Score"
+    score: "Stage"
   },
   final_cta: {
-    badge: "Outsourced Growth Engine",
+    badge: "Corporate training matchmaking",
     card_title: "Ready to discuss your training objectives?",
-    card_subtitle: "Connect directly with our enterprise advisory team to explore verified provider matching or discuss partnership opportunities across the region.",
-    btn_call: "Book a consultation",
-    title: "Stop chasing. Start closing with companies that already need you.",
-    subtitle: "Join the region’s intelligence driven training marketplace, as a provider or as a buyer.",
-    btn_provider: "Become a partner provider",
-    btn_buyer: "Find corporate training"
+    card_subtitle:
+      "Speak with the PontLook team to explore provider matching for your organisation or discuss joining the provider network.",
+    btn_call: "Book a conversation",
+    title: "A structured way to connect training needs with suitable providers.",
+    subtitle:
+      "Whether you are a company seeking training or a provider looking for relevant opportunities, start with a short conversation.",
+    btn_provider: "Join the Provider Network",
+    btn_buyer: "Find Corporate Training"
   },
   forProviders: {
     badge: "For training providers",
-    headline: "Predictable revenue from buyers who are already looking",
-    subtitle: "Referrals are unpredictable. Cold outreach is expensive. We deliver verified, decision maker confirmed opportunities from enterprises with real budgets, and you only pay when a lead is qualified.",
-    applyBtn: "Apply as Verified Provider",
+    headline: "Spend Less Time Prospecting. Meet Companies With Real Training Needs.",
+    subtitle:
+      "PontLook helps training firms reach companies seeking training without cold prospecting or low-yield tender portals. No upfront fees, no monthly retainers, and no charges for introductions — you pay only after a deal is closed.",
+    applyBtn: "Apply to the Provider Network",
     form: {
-      title: "Partnership application",
-      subtitle: "Tell us about your firm. If there’s a fit, you’ll hear from us within 2 business days.",
+      title: "Provider network application",
+      subtitle:
+        "Tell us about your firm. If there is a fit, our team will review your profile and follow up by email or WhatsApp.",
       companyName: "Company name",
       companyNamePlaceholder: "Acme Training Group",
       website: "Website",
@@ -275,18 +309,20 @@ export const en = {
       marketsPlaceholder: "e.g., Saudi Arabia, UAE, Qatar",
       message: "Tell us about your ideal client and track record",
       messagePlaceholder: "Typical engagement size, notable clients, differentiators…",
-      submit: "Apply for partnership",
+      submit: "Apply to the network",
       submitting: "Submitting…",
       successTitle: "Application received",
-      successMessage: "Thank you, our partnerships team will review your profile and reach out within 2 business days to schedule your qualification call. Next steps: qualification call → partnership agreement → onboarding → first opportunities."
+      successMessage:
+        "Thank you. Our team will review your profile and follow up by email or WhatsApp to discuss next steps. There is no upfront fee, no monthly retainer, and no charge for introductions; providers pay only after a deal is closed."
     }
   },
   contact: {
     chip: "Contact",
-    title: "Let’s talk",
-    subtitle: "Whether you deliver training or need it, we’ll point you in the right direction, usually within one business day.",
+    title: "Let's talk",
+    subtitle:
+      "Whether you deliver training or need it, tell us what you are trying to achieve and we will point you in the right direction.",
     emailLabel: "contact@pontlook.com",
-    location: "Riyadh · Dubai · Regional Advisory",
+    location: "Riyadh · Dubai · Regional coverage",
     hours: "Sunday to Thursday · 9:00 to 18:00 (GST)",
     form: {
       name: "Name",
@@ -298,8 +334,8 @@ export const en = {
       topic: "Topic",
       topicPlaceholder: "Select…",
       topics: {
-        provider: "I’m a training provider",
-        company: "I’m looking for training",
+        provider: "I'm a training provider",
+        company: "I'm looking for training",
         partnership: "Strategic partnership",
         media: "Media / speaking",
         other: "Something else"
@@ -309,18 +345,19 @@ export const en = {
       submit: "Send message",
       submitting: "Sending…",
       successTitle: "Message received",
-      successMessage: "Thanks for reaching out, we respond to every message within 1 business day."
+      successMessage: "Thanks for reaching out. Our team will review your message and follow up by email or WhatsApp."
     }
   },
   footer: {
-    about: "We identify organizations experiencing verified workforce challenges and connect them with the right corporate training providers. Qualified opportunities only, no retainers, no cold outreach.",
+    about:
+      "PontLook is a corporate training matchmaking agency. We diagnose training requirements, search for suitable providers, evaluate fit, and facilitate introductions. Matching is free for companies; providers pay only after a deal is closed.",
     location: "31 Continental Dr, Newark, Delaware 19713, US",
-    platform: "Platform",
+    platform: "Company",
     get_in_touch: "Get in touch",
     privacy_policy: "Privacy Policy",
     terms_of_service: "Terms of Service",
     returns_faq: "Returns & FAQ",
-    badge: "B2B Corporate Matchmaking Platform",
+    badge: "Corporate Training Matchmaking",
     rights: "© 2025-2026 PontLook, operating under Firstnestcare, LLC. All rights reserved."
   },
   trainingCategories: {
@@ -331,67 +368,82 @@ export const en = {
   },
   heroBento: {
     eyebrow: "GCC Corporate Training · KSA & UAE",
-    subtitle: "We connect 50–500 staff GCC companies with accredited training providers, and link providers directly to verified corporate cohorts on a pay-per-closed-deal basis.",
+    subtitle:
+      "PontLook connects companies with verified training providers across Saudi Arabia, the UAE, and the wider GCC. Free for companies seeking training; providers pay only after a deal is closed.",
     buyerCard: {
       tag: "For Companies & HR Teams",
-      title: "Find Vetted, Accredited Training Providers",
-      description: "Share your team's training scope once. We match your cohort with pre-vetted, regulator-approved providers across Saudi Arabia and the UAE at zero cost.",
-      pills: ["100% Free for Companies", "TVTC / ACTVET / KHDA Vetted", "10+ Learner Cohorts"],
-      cta: "Find Accredited Training"
+      title: "Find Training Providers Suited to Your Needs",
+      description:
+        "Share your training requirement once. We diagnose the need, evaluate suitable providers, and arrange curated introductions at zero cost to your organisation.",
+      pills: ["Free for companies", "Accreditation reviewed", "Corporate cohorts"],
+      cta: "Find a Training Partner"
     },
     providerCard: {
-      tag: "For Accredited Providers",
-      title: "Connect Directly With Ready Corporate Buyers",
-      description: "Skip cold RFPs. PontLook links you directly with verified HR Directors and decision-makers looking for your accredited programs, with zero retainer and pay-per-closed-deal terms.",
-      pills: ["Direct Buyer Linking", "Pay Per Closed Deal", "$0 Upfront Retainer"],
-      cta: "Partner as a Provider"
+      tag: "For Training Providers",
+      title: "Meet Companies With Real Training Needs",
+      description:
+        "Skip cold prospecting and low-yield tender portals. PontLook introduces you to relevant corporate opportunities, with no upfront fees and payment only after a deal is closed.",
+      pills: ["Relevant introductions", "No charges for introductions", "No monthly retainers"],
+      cta: "Join the Provider Network"
     },
-    regulatorsLabel: "Regulator Alignment",
+    regulatorsLabel: "Accreditation context",
     regulators: ["TVTC & HRDF (KSA)", "ACTVET & OSHAD (Abu Dhabi)", "KHDA (Dubai)", "ISO / NEBOSH / PMI"],
     metrics: [
-      { value: "$0 Upfront", label: "Pay per closed deal for providers; free for companies" },
-      { value: "10+ Seats", label: "Verified corporate cohorts only" },
-      { value: "Direct Link", label: "Warm introductions to decision-makers" }
+      { value: "Free", label: "Matching service for companies" },
+      { value: "Direct", label: "Companies contract providers directly" },
+      { value: "Success-based", label: "Providers pay only after a deal is closed" }
     ]
   },
   processBento: {
     eyebrow: "How It Works",
-    title: "Three Steps From Skill Gap to Partnership",
+    title: "Four Steps From Training Need to Provider Introduction",
     stages: [
       {
         tag: "Step 01",
-        label: "01 / Tell Us",
-        eyebrow: "Step 01 · Scoping & Cohort Brief",
-        headline: "Define Your Training Scope Once",
-        copy: "Share your department's skill gaps, cohort size, delivery preference, and regional compliance requirements in a short two-minute brief.",
+        label: "01 / Understand",
+        eyebrow: "Step 01 · Understand the Need",
+        headline: "Define the Training Requirement",
+        copy: "Share the training objective, audience, delivery format, location, timeline, and who is involved in the decision.",
         subCards: [
-          { tag: "01 · Scoping", title: "Skill Gap Matrix", desc: "Structured diagnostic parameters built for HR and L&D teams." },
-          { tag: "02 · Cohort", title: "Verified 10+ Seat Scope", desc: "Confirmed timeline, delivery format, and corporate group sizing." },
-          { tag: "03 · Review", title: "Dedicated Scoping Check", desc: "Every brief is reviewed before any provider introduction is made." }
+          { tag: "01 · Objectives", title: "Training Objective", desc: "A structured brief built for HR and L&D teams." },
+          { tag: "02 · Audience", title: "Audience & Cohort", desc: "Confirmed learner group, format, and location." },
+          { tag: "03 · Review", title: "Scope Review", desc: "Every requirement is reviewed before any introduction." }
         ]
       },
       {
         tag: "Step 02",
-        label: "02 / Review Matches",
-        eyebrow: "Step 02 · Curated Shortlist",
-        headline: "Compare Pre-Vetted Accredited Providers",
-        copy: "Review a focused shortlist of regulator-approved training specialists matched to your industry, GCC compliance standards, and curriculum scope.",
+        label: "02 / Search",
+        eyebrow: "Step 02 · Search & Shortlist",
+        headline: "Search for Suitable Providers",
+        copy: "We search our network for training providers with relevant accreditation, sector experience, and the capacity to deliver your scope.",
         subCards: [
-          { tag: "01 · Accreditation", title: "Regulator-Approved Fit", desc: "Aligned with TVTC, HRDF, ACTVET, OSHAD, KHDA, and global bodies." },
-          { tag: "02 · Proposals", title: "Side-by-Side Comparison", desc: "Compare curriculum outlines, facilitator credentials, and delivery plans." },
-          { tag: "03 · Track Record", title: "Audited Delivery History", desc: "Verified enterprise case history across Saudi Arabia and the UAE." }
+          { tag: "01 · Accreditation", title: "Accreditation Review", desc: "Relevant local and international credentials considered." },
+          { tag: "02 · Experience", title: "Sector Experience", desc: "Providers reviewed for corporate delivery track record." },
+          { tag: "03 · Capacity", title: "Delivery Capacity", desc: "Cohort size, format, and location assessed." }
         ]
       },
       {
         tag: "Step 03",
-        label: "03 / Direct Connection",
-        eyebrow: "Step 03 · Direct Introduction & Delivery",
-        headline: "Direct Partnership & Easy Linking",
-        copy: "We link accredited providers directly with verified corporate buyers. Contracting and delivery happen straight between both parties, and providers only pay per closed deal.",
+        label: "03 / Evaluate",
+        eyebrow: "Step 03 · Evaluate Fit",
+        headline: "Evaluate Alignment",
+        copy: "We compare provider experience, trainer credentials, and delivery approach against your requirement.",
         subCards: [
-          { tag: "01 · Linking", title: "Direct Executive Bridge", desc: "Direct email and WhatsApp introduction to verified HR & L&D decision-makers." },
-          { tag: "02 · Alignment", title: "Pay Per Closed Deal", desc: "No monthly retainers, no upfront fees, and no hidden markups." },
-          { tag: "03 · Quality", title: "Accreditation-First Matching", desc: "Every match is screened for cohort size, scope, and GCC regulator fit." }
+          { tag: "01 · Credentials", title: "Trainer Credentials", desc: "Facilitator expertise and certifications reviewed." },
+          { tag: "02 · Proposals", title: "Direct Proposals", desc: "Providers share scope and pricing directly with you." },
+          { tag: "03 · Fit", title: "Requirement Fit", desc: "Alignment with objectives, audience, and timeline." }
+        ]
+      },
+      {
+        tag: "Step 04",
+        label: "04 / Connect",
+        eyebrow: "Step 04 · Connect & Contract Directly",
+        headline: "Warm Introductions",
+        copy: "We facilitate introductions. The company contracts and pays the chosen provider directly for training delivery.",
+        subCards: [
+          { tag: "01 · Introduction", title: "Relevant Introduction", desc: "Email or WhatsApp introduction to the right contact." },
+          { tag: "02 · Commercial", title: "Direct Relationship", desc: "No hidden markups or platform fees for companies." },
+          { tag: "03 · Terms", title: "Success-Based", desc: "Providers pay only after a deal is closed." }
         ]
       }
     ]
@@ -402,47 +454,376 @@ export const en = {
     pillars: [
       {
         index: "01 / Diagnose",
-        title: "Pinpoint Exact Skill Gaps",
+        title: "Understand the Requirement",
         eyebrow: "Diagnostic Clarity",
-        body: "Clarify whether your teams need leadership capability, technical upskilling, or safety compliance before committing budget, so every cohort targets real business outcomes.",
-        metric: "Structured Briefing · Zero Guesswork"
+        body: "Clarify whether your teams need leadership capability, technical upskilling, or compliance before committing budget.",
+        metric: "Structured briefing · no guesswork"
       },
       {
-        index: "02 / Vetted",
-        title: "Handpicked Accredited Specialists",
-        eyebrow: "Proven Delivery",
-        body: "Skip unverified directories and generic sales pitches. Connect only with pre-vetted corporate training institutions holding recognized GCC and international accreditations.",
-        metric: "TVTC · ACTVET · KHDA · ISO / NEBOSH"
+        index: "02 / Search",
+        title: "Search a Relevant Provider Network",
+        eyebrow: "Relevant Experience",
+        body: "Skip unverified directories. We search for providers with relevant accreditation and corporate delivery experience.",
+        metric: "Accreditation reviewed · experience assessed"
       },
       {
-        index: "03 / Direct",
-        title: "Direct Access to Budget Owners",
-        eyebrow: "Easy Direct Linking",
-        body: "PontLook links you directly with CHROs, HR Directors, and L&D heads who have active, funded cohort requirements. No cold outreach, no tender portals, and pay-per-closed-deal alignment.",
-        metric: "Verified Decision-Makers · Pay Per Closed Deal"
+        index: "03 / Evaluate",
+        title: "Evaluate Fit",
+        eyebrow: "Fit Over Volume",
+        body: "We compare trainer credentials, delivery capacity, and alignment with your objectives before making an introduction.",
+        metric: "Credentials · capacity · alignment"
       },
       {
-        index: "04 / Linking",
-        title: "Effortless Buyer-Provider Linking",
-        eyebrow: "Zero Retainers",
-        body: "From initial scope validation to direct executive introduction, both sides move straight into technical alignment and contracting with no middleman friction.",
-        metric: "Direct Introduction · $0 Upfront Risk"
+        index: "04 / Connect",
+        title: "Facilitate a Direct Relationship",
+        eyebrow: "No Middleman Friction",
+        body: "Companies and providers contract directly. PontLook does not deliver training courses or take a markup on delivery.",
+        metric: "Direct introduction · direct contract"
       },
       {
-        index: "05 / Toolkits",
-        title: "Free Regional L&D Toolkits",
+        index: "05 / Resources",
+        title: "Free Regional L&D Resources",
         eyebrow: "GCC Benchmarks",
-        body: "Access practical workforce playbooks, Saudization and Emiratization L&D frameworks, and corporate training ROI templates for free in our resource library.",
-        metric: "Free GCC Playbooks & ROI Templates"
+        body: "Access practical workforce guides, planning frameworks, and corporate training templates in our resource library.",
+        metric: "Free GCC guides & templates"
       }
     ]
   },
   bottomConversion: {
-    eyebrow: "START IN TWO MINUTES",
-    title: "Ready to Link With the Right Partner?",
-    subtitle: "Whether you are a company building a high-performing team or an accredited training provider looking for an easy link to verified corporate buyers—start in two minutes.",
+    eyebrow: "START WITH A SHORT BRIEF",
+    title: "Ready to Connect With the Right Partner?",
+    subtitle:
+      "Whether you are a company building a high-performing team or a training provider looking for relevant corporate opportunities, start with a short conversation.",
     primaryCta: "Submit a Brief or Apply",
-    secondaryCta: "Download 2026 Workforce Playbook (PDF)"
+    secondaryCta: "Explore the Resource Library"
+  },
+  pages: {
+    home: {
+      h1: "The Bridge Between Corporate Training Needs and Verified Expertise",
+      subtitle:
+        "PontLook is a corporate training matchmaking agency connecting companies in Saudi Arabia, the UAE, and the GCC with verified training providers. Matching is free for companies, while providers pay no upfront fees and only pay after a deal is closed.",
+      buyerCta: "Find a Training Partner",
+      providerCta: "Join the Provider Network",
+      routes: {
+        buyer: {
+          eyebrow: "For companies seeking training",
+          title: "Find a Training Partner",
+          desc: "We diagnose your training requirement, evaluate suitable providers, and arrange curated introductions at zero cost to your organisation.",
+          cta: "Start a training request"
+        },
+        provider: {
+          eyebrow: "For training providers",
+          title: "Join the Provider Network",
+          desc: "Receive qualified corporate opportunities, build direct buyer relationships, and pay no monthly retainers — only after a deal is closed.",
+          cta: "Apply to the network"
+        }
+      },
+      process: {
+        eyebrow: "How the matching service works",
+        title: "Four steps from training need to the right provider",
+        subtitle:
+          "A structured process designed to reduce guesswork for companies and wasted prospecting for providers.",
+        steps: [
+          {
+            num: "1",
+            title: "Understand the Need",
+            desc: "We clarify the training objective, audience, format, location, timeline, and decision-makers involved."
+          },
+          {
+            num: "2",
+            title: "Search & Shortlist",
+            desc: "We search our provider network and shortlist firms with relevant accreditation and delivery experience."
+          },
+          {
+            num: "3",
+            title: "Evaluate Fit",
+            desc: "We assess sector experience, trainer credentials, capacity, and alignment with your requirement."
+          },
+          {
+            num: "4",
+            title: "Connect & Contract Directly",
+            desc: "We arrange warm introductions. You contract and pay the chosen provider directly for training delivery."
+          }
+        ]
+      },
+      verification: {
+        eyebrow: "How we verify & our standards",
+        title: "What “verified provider” means at PontLook",
+        intro:
+          "We review providers against clear operating standards before including them in a shortlist. Verification is a screening process, not an endorsement or a guarantee of outcomes.",
+        items: [
+          {
+            title: "Commercial registration",
+            desc: "The provider must be a legally registered training business able to contract and invoice corporates."
+          },
+          {
+            title: "Relevant local accreditation",
+            desc: "We look for applicable regulatory accreditation, such as TVTC or HRDF in Saudi Arabia and KHDA or ACTVET in the UAE where relevant."
+          },
+          {
+            title: "Trainer credentials",
+            desc: "Facilitators are reviewed for subject expertise, recognised certifications, and relevant delivery history."
+          },
+          {
+            title: "Corporate delivery capacity",
+            desc: "We assess whether the provider can deliver to corporate cohorts at the required scale, format, and location."
+          }
+        ],
+        disclaimer:
+          "PontLook does not deliver training courses itself. We diagnose requirements, search for suitable providers, evaluate fit, and facilitate introductions."
+      },
+      links: {
+        title: "Explore PontLook",
+        items: [
+          { label: "Find corporate training providers in the GCC", href: "find-training" },
+          { label: "Join the corporate training provider network", href: "for-providers" },
+          { label: "Learn who we are and how we operate", href: "who-we-are" },
+          { label: "Read frequently asked questions", href: "faq" },
+          { label: "Browse corporate training resources", href: "resources" }
+        ]
+      }
+    },
+    findTraining: {
+      eyebrow: "For companies seeking training",
+      h1: "Find Corporate Training Providers Suited to Your Organisation's Needs",
+      intro:
+        "Tell PontLook what your workforce needs. We diagnose your requirement, evaluate suitable training providers, and arrange curated introductions at no cost to your organisation.",
+      why: {
+        title: "Why HR and L&D teams use PontLook",
+        body:
+          "Generic vendor directories put the search burden back on your team. PontLook starts with the requirement, narrows the market to relevant providers, and evaluates fit before making an introduction.",
+        points: [
+          "A structured requirement diagnosis instead of an open vendor search",
+          "Providers reviewed for relevant accreditation and corporate delivery experience",
+          "A focused shortlist rather than an unverified directory",
+          "No cost to your organisation for the matching service"
+        ]
+      },
+      receive: {
+        title: "What you receive",
+        items: [
+          {
+            title: "Requirement Diagnosis",
+            desc: "We clarify objectives, audience, format, location, timeline, and decision-makers before searching."
+          },
+          {
+            title: "Vetted Provider Evaluation",
+            desc: "We review accreditation, trainer credentials, sector experience, and delivery capacity."
+          },
+          {
+            title: "Curated Introductions & Direct Proposals",
+            desc: "We introduce you to suitable providers, who share their scope and pricing directly with you."
+          },
+          {
+            title: "Free Matching Service",
+            desc: "The matching service is free for companies. You contract and pay the chosen provider directly for training delivery."
+          }
+        ]
+      },
+      after: {
+        title: "What happens after you click Request Training Matches",
+        steps: [
+          {
+            title: "A short intake form",
+            desc: "Share your training objective, audience, format, location, timeline, and contact details. It takes about two minutes."
+          },
+          {
+            title: "Scope review by our team",
+            desc: "PontLook reviews the requirement and searches for providers with relevant accreditation and delivery experience."
+          },
+          {
+            title: "Curated provider introductions",
+            desc: "We arrange introductions to suitable providers. You then contract and pay the chosen provider directly."
+          }
+        ]
+      },
+      freeNote:
+        "The matching service is free for companies. PontLook does not deliver training courses and does not add a markup to provider pricing.",
+      cta: "Request Training Matches",
+      faqLink: "Read common questions from companies",
+      resourcesLink: "Explore corporate training resources"
+    },
+    forProviders: {
+      eyebrow: "For training providers",
+      h1: "Spend Less Time Prospecting. Meet Companies With Real Training Needs.",
+      intro:
+        "PontLook helps training firms reach companies seeking training without cold prospecting or low-yield tender portals. No upfront fees, no monthly retainers, and no charges for introductions — you pay only after a deal is closed.",
+      why: {
+        title: "Reach companies seeking training without cold prospecting",
+        body:
+          "Tender portals are crowded and cold outreach is expensive. PontLook reviews corporate training requirements and introduces providers whose expertise matches the need.",
+        points: [
+          "Companies with a defined training requirement, not a raw contact list",
+          "Context on topic, audience, format, location, and decision-maker involvement",
+          "Relevant introductions rather than mass blasts",
+          "A direct commercial relationship with the company"
+        ]
+      },
+      receive: {
+        title: "What you receive",
+        items: [
+          {
+            title: "Qualified Corporate Opportunities",
+            desc: "Each opportunity includes the training topic, audience, format, location, and decision-maker involvement."
+          },
+          {
+            title: "Relevant Introductions (Not Mass Blasts)",
+            desc: "We introduce providers whose expertise and accreditation match the requirement."
+          },
+          {
+            title: "Direct Commercial Relationship",
+            desc: "You contract and invoice the company directly. PontLook does not sit in the middle of delivery."
+          }
+        ]
+      },
+      terms: {
+        title: "Success-based commercial terms",
+        items: [
+          {
+            title: "No Upfront or Monthly Fees",
+            desc: "There is no joining fee and no monthly retainer to remain in the network."
+          },
+          {
+            title: "No Charges for Introductions",
+            desc: "We do not charge for introductions, contact details, or discovery calls."
+          },
+          {
+            title: "Pay Only After a Deal Is Closed",
+            desc: "PontLook's provider-side fee is triggered only when a deal with an introduced company is closed."
+          }
+        ]
+      },
+      cta: "Apply to the Provider Network",
+      faqLink: "Read common questions from providers",
+      resourcesLink: "Explore corporate training resources"
+    },
+    whoWeAre: {
+      eyebrow: "Who we are",
+      h1: "Structured Matchmaking for Corporate Training Across the GCC",
+      intro:
+        "PontLook is a corporate training matchmaking agency operated by Firstnestcare, LLC. We diagnose training requirements, search for suitable providers, evaluate fit, and facilitate introductions.",
+      isNot: {
+        title: "What PontLook is — and what we are not",
+        rows: [
+          {
+            label: "A matchmaking agency",
+            is: "We diagnose requirements, search for suitable providers, evaluate fit, and facilitate introductions.",
+            isNot: "We are not a self-serve software platform or a training delivery company."
+          },
+          {
+            label: "A curated network",
+            is: "Providers are reviewed against commercial registration, relevant accreditation, trainer credentials, and corporate delivery capacity.",
+            isNot: "We are not an open directory or a vendor that sells raw contact lists."
+          },
+          {
+            label: "A direct commercial relationship",
+            is: "Companies contract and pay the chosen provider directly for training delivery.",
+            isNot: "We do not deliver courses, employ trainers, or add a markup to provider pricing."
+          }
+        ]
+      },
+      footprint: {
+        title: "Regional footprint & operating standards",
+        body:
+          "PontLook focuses primarily on Saudi Arabia and the United Arab Emirates, while reviewing and supporting requests across the wider GCC — Qatar, Kuwait, Bahrain, and Oman — based on verified provider availability.",
+        points: [
+          "Primary focus: Saudi Arabia (KSA) and the United Arab Emirates (UAE)",
+          "Wider GCC requests reviewed based on verified provider availability",
+          "Evidence over hype: no unverified performance statistics or guaranteed outcomes",
+          "Clear commercial terms: free for companies; providers pay only after a deal is closed"
+        ]
+      },
+      operatedBy: "PontLook is operated by Firstnestcare, LLC.",
+      cta: "See how matching works"
+    },
+    faq: {
+      eyebrow: "Help & information",
+      title: "Frequently Asked Questions",
+      intro:
+        "Clear answers about how PontLook works, why matching is free for companies, how providers pay only after closing a deal, and how we review GCC training partners.",
+      categories: [
+        {
+          title: "General & How PontLook Works",
+          items: [
+            {
+              q: "What is PontLook?",
+              a: "PontLook is a corporate training matchmaking agency. We diagnose training requirements, search for suitable providers, evaluate fit, and facilitate introductions between companies and training providers across Saudi Arabia, the UAE, and the wider GCC."
+            },
+            {
+              q: "Does PontLook deliver training courses itself?",
+              a: "No. PontLook does not deliver training courses and does not employ trainers. We focus on understanding the requirement, searching for suitable providers, evaluating fit, and facilitating introductions. The company contracts directly with the chosen provider for delivery."
+            },
+            {
+              q: "Which countries does PontLook cover?",
+              a: "PontLook focuses primarily on Saudi Arabia (KSA) and the United Arab Emirates (UAE). We also review and support requests across the wider GCC — Qatar, Kuwait, Bahrain, and Oman — based on verified provider availability."
+            }
+          ]
+        },
+        {
+          title: "For Companies Looking for Training",
+          items: [
+            {
+              q: "Is PontLook really free for companies?",
+              a: "Yes. The matching service is free for companies seeking training. There are no platform fees, retainers, or markups. You contract and pay the chosen training provider directly for training delivery."
+            },
+            {
+              q: "How does PontLook evaluate providers?",
+              a: "We review providers against commercial registration, relevant local regulatory accreditation such as TVTC or HRDF in KSA and KHDA or ACTVET in the UAE where applicable, trainer credentials, and corporate delivery capacity. Verification is a screening process, not a guarantee of outcomes."
+            },
+            {
+              q: "What happens after submitting a training request?",
+              a: "Our team reviews your requirement, searches for providers with relevant accreditation and delivery experience, and arranges curated introductions. You then receive proposals directly from providers and choose who to contract with."
+            }
+          ]
+        },
+        {
+          title: "For Training Providers",
+          items: [
+            {
+              q: "How much does it cost for a training provider to join PontLook?",
+              a: "There is no upfront fee, no monthly retainer, and no charge for introductions. Under PontLook's commercial model, training providers pay a success-based fee only after a deal is closed with an introduced company."
+            },
+            {
+              q: "What qualifies as a “closed deal”?",
+              a: "A closed deal means a company introduced through PontLook has agreed commercial terms with the provider for training delivery. Discovery calls, proposals, and introductions on their own do not trigger a fee."
+            },
+            {
+              q: "Are opportunities sent to only one provider?",
+              a: "Not necessarily. We curate a shortlist based on the requirement, and the number of providers introduced depends on the scope and the availability of suitable firms. We do not claim exclusivity unless it is agreed in writing."
+            }
+          ]
+        }
+      ],
+      stillTitle: "Still have questions?",
+      stillBody:
+        "Reach out to our team to discuss your specific requirement or how PontLook works for your organisation.",
+      contactCta: "Contact Us"
+    },
+    intake: {
+      title: "Request corporate training matches",
+      intro:
+        "Tell us what your workforce needs. The form takes about two minutes, and our team reviews each submission before following up by email or WhatsApp.",
+      buyerReassurance: {
+        title: "For companies seeking training",
+        body:
+          "Share your training objective, audience, format, location, timeline, and contact details. Our team reviews the requirement and follows up by email or WhatsApp. The matching service is free for companies.",
+        points: [
+          "About two minutes to complete",
+          "No obligation to purchase training",
+          "You contract and pay the chosen provider directly"
+        ]
+      },
+      providerReassurance: {
+        title: "For training providers",
+        body:
+          "Share your firm's specialties, accreditation, markets, and delivery capacity. Our team reviews your profile and follows up by email or WhatsApp. There is no upfront fee, no monthly retainer, and no charge for introductions.",
+        points: [
+          "About two minutes to complete",
+          "Relevant introductions, not mass blasts",
+          "Pay only after a deal is closed"
+        ]
+      }
+    }
   }
 };
 

@@ -259,8 +259,8 @@ export default function WhyDifferent() {
       isExternal: false,
       takeaways: [
         isAr ? 'فرص تدريبية مؤكدة وجاهزة للبدء' : 'Verified immediate enterprise opportunities',
-        isAr ? 'ضمان استبدال الفرصة غير المتوافقة' : '5 day lead replacement guarantee',
-        isAr ? 'دفع حصري لكل فرصة مؤهلة' : 'Strict pay per qualified lead model',
+        isAr ? 'تقديمات ذات صلة بدلاً من الرسائل الجماعية' : 'Relevant introductions, not mass blasts',
+        isAr ? 'الدفع فقط بعد إغلاق الصفقة' : 'Pay only after a deal is closed',
       ],
       theme: {
         accentText: 'text-neutral-950',
@@ -329,7 +329,7 @@ export default function WhyDifferent() {
       mockup: (
         <div className="bg-neutral-50 rounded-xl border border-neutral-200/90 w-full p-3 flex flex-col gap-1.5">
           <div className="flex items-center justify-between pb-1 border-b border-neutral-200 text-xs font-semibold text-neutral-900 font-sans">
-            <span>{c?.hub?.mockupHeader || (isAr ? 'أحدث أدلة ومقالات المنصة' : 'Latest L&D Resources')}</span>
+            <span>{c?.hub?.mockupHeader || (isAr ? 'أحدث أدلة ومقالات PontLook' : 'Latest L&D Resources')}</span>
             <Signal tone="neutral" size={12} />
           </div>
           <div className="space-y-1.5 pt-0.5 font-sans">

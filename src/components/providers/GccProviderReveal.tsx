@@ -9,108 +9,108 @@ interface GccProviderRevealProps {
 const PIPELINE_STEPS_EN = [
   {
     step: 'PHASE 01',
-    title: 'Workforce & Signal Detection',
-    desc: 'Live intelligence tracks corporate expansions, Saudization / Emiratization quotas, and organizational skills gaps before RFP publication.',
+    title: 'Requirement Review',
+    desc: 'We clarify the training objective, audience, format, location, and timeline before any provider is suggested.',
   },
   {
     step: 'PHASE 02',
-    title: 'BANT & Economic Buyer Validation',
-    desc: 'Direct verification with HR Directors and L&D heads. We confirm approved training budgets, timelines, and delivery format.',
+    title: 'Fit Evaluation',
+    desc: 'We compare accreditation, trainer credentials, sector experience, and delivery capacity against the requirement.',
   },
   {
     step: 'PHASE 03',
-    title: 'Exclusive Provider Dispatch',
-    desc: 'Mandate is dispatched exclusively to the verified provider matching the exact domain. Zero competing lists, zero cold outreach.',
+    title: 'Relevant Introduction',
+    desc: 'We introduce providers whose expertise matches the need. The company contracts and pays the provider directly.',
   },
 ];
 
 const PIPELINE_STEPS_AR = [
   {
     step: 'المرحلة ٠١',
-    title: 'رصد المؤشرات والتحديات المهارية',
-    desc: 'رصد استخباراتي استباقي لتوسعات الشركات واشتراطات التوطين والامتثال وفجوات الكفاءات قبل طرح المناقصات العامة.',
+    title: 'مراجعة الاحتياج',
+    desc: 'نوضح هدف التدريب والجمهور وأسلوب التنفيذ والموقع والجدول الزمني قبل اقتراح أي مزود.',
   },
   {
     step: 'المرحلة ٠٢',
-    title: 'توثيق صانع القرار والميزانية',
-    desc: 'تحقق مباشر مع مدراء الموارد البشرية والتدريب، واعتماد نطاق الميزانية المرصودة وموعد بدء التنفيذ التدريبي.',
+    title: 'تقييم الملاءمة',
+    desc: 'نقارن الاعتماد ومؤهلات المدربين والخبرة القطاعية والقدرة على التنفيذ مع الاحتياج.',
   },
   {
     step: 'المرحلة ٠٣',
-    title: 'الربط الحصري المباشر',
-    desc: 'إرسال الفرصة حصرياً للمزود المتخصص المطابق لمتطلبات التعاقد، بدون منافسة عشوائية أو مكالمات بيع باردة.',
+    title: 'تقديم ذو صلة',
+    desc: 'نقدّم مزودين تتوافق خبراتهم مع الاحتياج. تتعاقد الشركة مع المزود وتدفع له مباشرة.',
   },
 ];
 
 const LEAD_DETAILS_EN = [
   {
-    grade: 'HOT',
+    grade: 'READY',
     badgeColor: 'text-emerald-700 border-emerald-300 bg-emerald-50',
-    title: 'Immediate Engagement',
-    desc: 'Budget fully signed off, training kick-off mandated within 30 days, HR Director directly engaged.',
+    title: 'Requirement reviewed',
+    desc: 'The training need has been reviewed and the relevant decision-maker is engaged.',
   },
   {
-    grade: 'WARM',
+    grade: 'DEVELOPING',
     badgeColor: 'text-amber-800 border-amber-300 bg-amber-50',
-    title: 'Budget Approved in Cycle',
-    desc: 'Confirmed organizational pain, scope defined, procurement cycle underway for the upcoming quarter.',
+    title: 'Confirmed need',
+    desc: 'A genuine training need is confirmed; scope or timeline is still being clarified.',
   },
   {
-    grade: 'QUALIFIED',
+    grade: 'EARLY',
     badgeColor: 'text-blue-700 border-blue-300 bg-blue-50',
-    title: 'Pre-Scoped Need',
-    desc: 'Verified executive intent and leadership gap, currently establishing project specifications.',
+    title: 'Early-stage need',
+    desc: 'A genuine training need has been identified earlier in the process.',
   },
 ];
 
 const LEAD_DETAILS_AR = [
   {
-    grade: 'مؤكدة (HOT)',
+    grade: 'جاهزة',
     badgeColor: 'text-emerald-700 border-emerald-300 bg-emerald-50',
-    title: 'تعاقد وشراء فوري',
-    desc: 'الميزانية معتمدة بالكامل، انطلاق البرنامج التدريبي خلال 30 يوماً، وتواصل مباشر مع صاحب القرار.',
+    title: 'تمت مراجعة الاحتياج',
+    desc: 'تمت مراجعة احتياج التدريب وتفاعل صانع القرار المعني.',
   },
   {
-    grade: 'نشطة (WARM)',
+    grade: 'قيد التطوير',
     badgeColor: 'text-amber-800 border-amber-300 bg-amber-50',
-    title: 'ميزانية قيد الاعتماد',
-    desc: 'احتياج مؤسسي موثق، وتحديد أهداف البرنامج، وتنسيق الإجراءات للربع المالي القادم.',
+    title: 'احتياج مؤكد',
+    desc: 'احتياج تدريبي حقيقي مؤكد؛ النطاق أو الجدول الزمني قيد التوضيح.',
   },
   {
-    grade: 'مؤهلة (QUALIFIED)',
+    grade: 'مبكرة',
     badgeColor: 'text-blue-700 border-blue-300 bg-blue-50',
-    title: 'احتياج محدد مسبقاً',
-    desc: 'تحدٍ مهاري معتمد لدى الإدارة التنفيذية، وفي مرحلة تحديد المواصفات والمحاور التدريبية.',
+    title: 'احتياج في مرحلة مبكرة',
+    desc: 'تم تحديد احتياج تدريبي حقيقي في مرحلة أبكر من العملية.',
   },
 ];
 
 const FEATURES_EN = [
   {
-    title: 'No retainers',
-    desc: 'You pay for results, not for access to a list. Zero monthly recurring fees.',
+    title: 'No upfront or monthly fees',
+    desc: 'There is no joining fee and no monthly retainer to remain in the network.',
   },
   {
-    title: 'Pay per qualified lead',
-    desc: 'Every opportunity is audited, graded, and validated before reaching your delivery schedule.',
+    title: 'Pay only after a deal is closed',
+    desc: 'PontLook’s provider-side fee is triggered only when a deal with an introduced company is closed.',
   },
   {
     title: 'Built for the GCC',
-    desc: 'Saudization, Emiratization, and regional compliance mandates shape every direct match.',
+    desc: 'Focused on Saudi Arabia and the UAE, with wider GCC requests reviewed based on verified provider availability.',
   },
 ];
 
 const FEATURES_AR = [
   {
-    title: 'بدون اشتراكات شهرية',
-    desc: 'تدفع فقط مقابل النتائج والفرص المؤكدة، لا لقاء اشتراكات دورية أو رسوم مسبقة.',
+    title: 'بدون رسوم مسبقة أو شهرية',
+    desc: 'لا توجد رسوم انضمام ولا اشتراك شهري للبقاء في الشبكة.',
   },
   {
-    title: 'دفع لكل عميل مؤهل',
-    desc: 'كل فرصة تُفرز وتُصنف وتُدقق قبل أن تصل إليك لتضمن الجدوى والعائد الاستثماري.',
+    title: 'الدفع فقط بعد إغلاق الصفقة',
+    desc: 'تستحق رسوم PontLook على المزود فقط عند إغلاق صفقة مع شركة تم التقديم إليها.',
   },
   {
     title: 'مصممة لواقع الخليج',
-    desc: 'متطلبات التوطين، ونطاقات، واشتراطات الامتثال الإقليمية توجه كل ربط مباشر.',
+    desc: 'التركيز على السعودية والإمارات، مع مراجعة طلبات الخليج الأوسع وفق توافر مزودين موثوقين.',
   },
 ];
 
@@ -120,8 +120,8 @@ export default function GccProviderReveal({ isAr = false }: GccProviderRevealPro
   const [tabIdx, setTabIdx] = useState(0);
 
   const headlineText = isAr
-    ? 'تمكين خط تدريب الشركات في الخليج'
-    : "Powering the GCC's corporate training pipeline";
+    ? 'طريق أوضح إلى فرص التدريب المؤسسي'
+    : 'A clearer route to corporate training opportunities';
 
   const pipeline = isAr ? PIPELINE_STEPS_AR : PIPELINE_STEPS_EN;
   const leadDetails = isAr ? LEAD_DETAILS_AR : LEAD_DETAILS_EN;
@@ -230,8 +230,8 @@ export default function GccProviderReveal({ isAr = false }: GccProviderRevealPro
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-slate-200">
             <p className="text-slate-600 text-sm sm:text-base max-w-xl font-sans leading-relaxed">
               {isAr
-                ? 'نرصد المنشآت التي تواجه تحديات تدريبية حقيقية، نتحقق من عمق الاحتياج، ونؤكد صلاحية صانع القرار، ثم نسلمك الفرصة جاهزة للتعاقد.'
-                : 'Market intelligence identifies verified enterprise demand. We confirm approved budgets and executive decision-makers before dispatching the lead to your firm.'}
+                ? 'نراجع كل احتياج تدريبي مؤسسي، ونقيّم المزودين المناسبين، ونرتّب تقديمات ذات صلة. تعرف الموضوع والجمهور والأسلوب والموقع ومشاركة صانع القرار قبل أن تبدأ.'
+                : 'We review each corporate training requirement, evaluate suitable providers, and arrange relevant introductions. You see the topic, audience, format, location, and decision-maker involvement before you engage.'}
             </p>
 
             {/* Toggle Pill Buttons */}

@@ -41,14 +41,14 @@ export async function generateMetadata({
   const titleText = dict.hero?.headline
     ? `${dict.hero.headline} | PontLook`
     : isAr
-    ? 'PontLook: منصة التوفيق بين شركات التدريب والشركات'
-    : 'PontLook: Corporate Training Matchmaking Platform';
+    ? 'PontLook: وكالة مطابقة التدريب المؤسسي في الخليج'
+    : 'PontLook: Corporate Training Matchmaking Agency';
 
   const descText = dict.hero?.subtitle
     ? dict.hero.subtitle
     : isAr
-    ? 'منصة ربط مديري الموارد البشرية والشركات بأفضل مزودي التدريب المعتمدين في السعودية والإمارات. فرص معتمدة 100% بدون رسوم شهرية.'
-    : 'Connect corporate buyers with verified training providers across Saudi Arabia and UAE. Qualified leads only with zero monthly retainers or cold outreach.';
+    ? 'وكالة متخصصة في ربط التدريب المؤسسي تربط الشركات في السعودية والإمارات ودول الخليج بمزودي تدريب موثوقين. مجانية للشركات، ويدفع المزودون فقط بعد إغلاق الصفقة.'
+    : 'Connect companies seeking training with verified training providers across Saudi Arabia and the UAE. Free for companies; providers pay only after a deal is closed.';
 
   const ogLocale = isAr
     ? country === 'ae'
@@ -85,11 +85,11 @@ export async function generateMetadata({
     },
     openGraph: {
       title: isAr
-        ? 'PontLook: منصة التوفيق بين شركات التدريب والشركات'
-        : 'PontLook: Corporate Training Matchmaking Platform',
+        ? 'PontLook: وكالة مطابقة التدريب المؤسسي في الخليج'
+        : 'PontLook: Corporate Training Matchmaking Agency',
       description: isAr
-        ? 'منصة ربط مديري الموارد البشرية والشركات بأفضل مزودي التدريب المعتمدين في السعودية والإمارات. فرص معتمدة 100% بدون رسوم شهرية.'
-        : 'Connect corporate buyers with verified training providers across Saudi Arabia and UAE. Qualified leads only with zero monthly retainers or cold outreach.',
+        ? 'وكالة متخصصة في ربط التدريب المؤسسي تربط الشركات في السعودية والإمارات ودول الخليج بمزودي تدريب موثوقين. مجانية للشركات، ويدفع المزودون فقط بعد إغلاق الصفقة.'
+        : 'Connect companies seeking training with verified training providers across Saudi Arabia and the UAE. Free for companies; providers pay only after a deal is closed.',
       url: `https://pontlook.com/${rawLang}`,
       siteName: 'PontLook',
       images: [
@@ -100,7 +100,7 @@ export async function generateMetadata({
           height: 630,
           type: 'image/png',
           alt: isAr
-            ? 'PontLook: منصة التوفيق بين شركات التدريب والشركات'
+            ? 'PontLook: وكالة مطابقة التدريب المؤسسي في الخليج'
             : 'PontLook Corporate Training Matchmaking Logo',
         },
         {
@@ -110,7 +110,7 @@ export async function generateMetadata({
           height: 630,
           type: 'image/png',
           alt: isAr
-            ? 'PontLook: منصة التوفيق بين شركات التدريب والشركات'
+            ? 'PontLook: وكالة مطابقة التدريب المؤسسي في الخليج'
             : 'PontLook Corporate Training Matchmaking Logo',
         },
       ],
@@ -121,11 +121,11 @@ export async function generateMetadata({
     twitter: {
       card: 'summary_large_image',
       title: isAr
-        ? 'PontLook: منصة التوفيق بين شركات التدريب والشركات'
-        : 'PontLook: Corporate Training Matchmaking Platform',
+        ? 'PontLook: وكالة مطابقة التدريب المؤسسي في الخليج'
+        : 'PontLook: Corporate Training Matchmaking Agency',
       description: isAr
-        ? 'منصة ربط مديري الموارد البشرية والشركات بأفضل مزودي التدريب المعتمدين في السعودية والإمارات. فرص معتمدة 100% بدون رسوم شهرية.'
-        : 'Connect corporate buyers with verified training providers across Saudi Arabia and UAE. Qualified leads only with zero monthly retainers or cold outreach.',
+        ? 'وكالة متخصصة في ربط التدريب المؤسسي تربط الشركات في السعودية والإمارات ودول الخليج بمزودي تدريب موثوقين. مجانية للشركات، ويدفع المزودون فقط بعد إغلاق الصفقة.'
+        : 'Connect companies seeking training with verified training providers across Saudi Arabia and the UAE. Free for companies; providers pay only after a deal is closed.',
       images: ['https://pontlook.com/images/brand/og-main.png'],
     },
   };
@@ -176,9 +176,10 @@ export default async function RootLayout({
         "url": "https://pontlook.com",
         "name": "PontLook",
         "alternateName": ["Pont Look", "pontlook", "PontLook SaaS"],
-        "description": "B2B Corporate Training Matchmaking Platform & Pay-Per-Lead Engine",
+        "description": "Corporate Training Matchmaking Agency · Saudi Arabia & the UAE",
         "image": "https://pontlook.com/images/brand/og-main.png",
-        "inLanguage": ["en", "ar", "en-SA", "ar-SA", "en-AE", "ar-AE"]
+        "inLanguage": ["en", "ar", "en-SA", "ar-SA", "en-AE", "ar-AE"],
+        "publisher": { "@id": "https://pontlook.com/#organization" }
       },
       {
         "@type": "Organization",
@@ -193,7 +194,7 @@ export default async function RootLayout({
           "width": 400,
           "height": 100
         },
-        "description": "B2B Corporate Training Matchmaking Platform connecting enterprise buyers with verified training providers across Saudi Arabia and the UAE.",
+        "description": "Corporate Training Matchmaking Agency connecting companies with verified training providers across Saudi Arabia and the UAE.",
         "email": "contact@pontlook.com",
         "contactPoint": {
           "@type": "ContactPoint",

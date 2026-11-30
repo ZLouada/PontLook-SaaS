@@ -124,11 +124,11 @@ export default function HowItWorks() {
       stepNumber: '02',
       navTitle: isAr ? 'مراجعة الخبراء' : 'Review Matches',
       mobileNavTitle: isAr ? 'المراجعة' : 'Review',
-      tag: isAr ? 'الخطوة 02 · 48 ساعة' : 'STEP 02 · 48 HOURS',
+      tag: isAr ? 'الخطوة 02 · التقييم' : 'STEP 02 · EVALUATE',
       tagColor: 'text-neutral-950',
       headline: isAr
-        ? 'راجع من 2 إلى 3 عروض لخبراء تم اختيارهم بعناية'
-        : 'Review 2 to 3 handpicked, proven proposals',
+        ? 'راجع قائمة مزودين مركزة ومختارة بعناية'
+        : 'Review a curated shortlist of suitable providers',
       desc: isAr
         ? 'نفحص مزودي التدريب مسبقاً وفق خبرتهم الإقليمية، وسوابق أعمالهم، وملاءمة الحقيبة التدريبية.'
         : 'We pre-screen providers for regional experience, real case studies, and exact curriculum fit.',

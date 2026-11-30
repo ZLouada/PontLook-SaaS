@@ -17,11 +17,11 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
 
   const title = isAr
-    ? 'لمزودي التدريب | فرص وعملاء تدريب معتمدين للشركات | PontLook'
-    : 'For Providers | GCC Corporate Training Matchmaking | PontLook';
+    ? 'فرص التدريب المؤسسي في الخليج | PontLook لمزودي التدريب'
+    : 'Corporate Training Opportunities in the GCC | PontLook for Providers';
   const description = isAr
-    ? 'احصل على فرص تعاقد وتدريب معتمدة مع كبرى الشركات في السعودية والإمارات. بدون اشتراكات شهرية أو رسوم احتجاز، ادفع فقط مقابل كل عميل مهتم ومؤهل.'
-    : 'Stop chasing companies. Match with verified corporate decision makers seeking training in the GCC. Zero retainers, 100% pay per qualified lead.';
+    ? 'انضم إلى شبكة مزودي PontLook وتواصل مع شركات تبحث عن تدريب مؤسسي في السعودية والإمارات ودول الخليج. بدون اشتراكات شهرية — ادفع فقط بعد إغلاق الصفقة.'
+    : 'Join the PontLook provider network and connect with companies seeking corporate training in KSA, the UAE, and the GCC. Zero monthly retainers—pay only after a deal is closed.';
 
   return {
     title: {

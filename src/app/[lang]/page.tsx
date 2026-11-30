@@ -18,15 +18,17 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
 
   const title = isAr
-    ? 'PontLook | منصة التوفيق بين مزودي التدريب والشركات'
-    : 'PontLook | Corporate Training Matchmaking Platform';
+    ? 'مزودو التدريب المؤسسي والمطابقة في الخليج | PontLook'
+    : 'Corporate Training Providers & Matchmaking in the GCC | PontLook';
 
   const description = isAr
-    ? 'اربط شركتك بأفضل مزودي التدريب المعتمدين في السعودية والإمارات. ربط مباشر وسهل مع المشترين المؤسسيين بنموذج الدفع مقابل الصفقات المغلقة فقط.'
-    : 'PontLook links GCC companies with accredited training providers across Saudi Arabia and the UAE, and connects providers directly to verified corporate buyers on a pay-per-closed-deal model.';
+    ? 'تواصل مع مزودي تدريب مؤسسي موثوقين في دول الخليج. تساعد PontLook الشركات على إيجاد شركاء تدريب مناسبين مجاناً وتساعد المزودين على الوصول إلى شركات تبحث فعلاً عن التدريب.'
+    : 'Connect with verified corporate training providers across the GCC. PontLook helps companies find suitable training partners free of charge and helps providers reach companies actively seeking training.';
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
     description,
     alternates: constructAlternates(lang, ''),
     openGraph: {
@@ -43,7 +45,7 @@ export async function generateMetadata({
           width: 1200,
           height: 630,
           type: 'image/png',
-          alt: 'PontLook Corporate Training Matchmaking Platform',
+          alt: 'PontLook Corporate Training Matchmaking',
         },
       ],
     },

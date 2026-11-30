@@ -85,7 +85,7 @@ export default function ProviderConnectionFlow({ lang }: ProviderConnectionFlowP
 
       const R = 30;
       const Q = [-135, -45, 45, 135].map((x) => (x * Math.PI) / 180);
-      const L = 'BANT';
+      const L = 'NEED';
 
       wrap.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
         <path class="tg" d="${d}"/>
@@ -333,9 +333,9 @@ export default function ProviderConnectionFlow({ lang }: ProviderConnectionFlowP
     {
       n: '02',
       meta: isAr ? 'محرك الربط' : 'Connection Engine',
-      title: isAr ? 'منصة بونت لوك' : 'PontLook Platform',
-      desc: isAr ? 'تدقيق ومطابقة معتمدة BANT' : 'Verified BANT Audit & Match',
-      foot: isAr ? 'صفر اشتراكات · ضمان 100%' : 'Zero Retainer · 100% SLA',
+      title: isAr ? 'مطابقة PontLook' : 'PontLook Matching',
+      desc: isAr ? 'مراجعة الاحتياج وتقييم الملاءمة' : 'Requirement Review & Fit Match',
+      foot: isAr ? 'بدون رسوم مسبقة · مبنية على النجاح' : 'No Upfront Fees · Success-Based',
     },
     {
       n: '03',
@@ -346,9 +346,9 @@ export default function ProviderConnectionFlow({ lang }: ProviderConnectionFlowP
     },
     {
       n: '04',
-      meta: isAr ? 'المنشأة المتعاقدة' : 'Corporate Buyer',
-      title: isAr ? 'عملاء مؤسسيون' : 'Enterprise Client',
-      desc: isAr ? 'ميزانية معتمدة 120 إلى 250+ ألف ر.س' : 'SAR 120k to 250k+ Budget',
+      meta: isAr ? 'الشركة الباحثة عن التدريب' : 'Company Seeking Training',
+      title: isAr ? 'شركة' : 'Company',
+      desc: isAr ? 'احتياج تدريبي نشط' : 'Active Training Requirement',
       foot: isAr ? 'الرياض · دبي · الدوحة' : 'Riyadh · Dubai · Doha',
     },
   ];
@@ -414,8 +414,8 @@ export default function ProviderConnectionFlow({ lang }: ProviderConnectionFlowP
           <div>
             <p>
               {isAr
-                ? 'أكمل نموذج التأهيل المبدئي خلال 4 دقائق وسيتواصل معك فريق الشراكات لتفعيل ملفك خلال 48 ساعة.'
-                : 'Complete our 4-minute qualification form. Our team will activate your profile within 48 hours.'}
+                ? 'أكمل نموذج التأهيل المبدئي في نحو دقيقتين وسيتواصل معك فريق الشراكات لمناقشة الخطوات التالية.'
+                : 'Complete our short application form. Our team will review your profile and follow up to discuss next steps.'}
             </p>
             <div className="acts">
               <Link href={`/${lang}/for-providers/apply`} className="pri">
@@ -425,7 +425,7 @@ export default function ProviderConnectionFlow({ lang }: ProviderConnectionFlowP
                 </span>
               </Link>
               <a href="#story" className="sec">
-                {isAr ? 'مزايا ونموذج الشراكة' : 'Partnership Model & SLAs'}
+                {isAr ? 'مزايا ونموذج الشراكة' : 'Partnership Model & Terms'}
               </a>
             </div>
           </div>

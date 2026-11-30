@@ -23,28 +23,28 @@ export async function generateMetadata({
   const title =
     country === 'sa'
       ? isAr
-        ? 'طلب التوفيق والتدريب المؤسسي المعتمد في السعودية (TVTC و هدف) | PontLook'
-        : 'Saudi Arabia Corporate Training Matchmaking & TVTC/HRDF Intake | PontLook'
+        ? 'طلب مطابقة التدريب المؤسسي في السعودية | PontLook'
+        : 'Corporate Training Matchmaking Request in Saudi Arabia | PontLook'
       : country === 'ae'
       ? isAr
-        ? 'طلب التوفيق والتدريب المؤسسي المعتمد في الإمارات (KHDA و ACTVET) | PontLook'
-        : 'UAE Corporate Training Matchmaking & KHDA/ACTVET Intake | PontLook'
+        ? 'طلب مطابقة التدريب المؤسسي في الإمارات | PontLook'
+        : 'Corporate Training Matchmaking Request in the UAE | PontLook'
       : isAr
-      ? 'بوابة طلبات التدريب وتأهيل المزودين في الخليج | PontLook'
-      : 'GCC Corporate Training Matchmaking & Provider Application | PontLook';
+      ? 'طلب مطابقة التدريب المؤسسي | PontLook'
+      : 'Request Corporate Training Matches | PontLook';
 
   const description =
     country === 'sa'
       ? isAr
-        ? 'قدم متطلبات تدريب فريقك الهندسي في السعودية واحصل على 2-3 عروض أسعار من مزودين معتمدين من TVTC ومؤهلين لدعم هدف خلال 48 ساعة. خدمة مجانية 100% للشركات.'
-        : 'Submit your Saudi engineering training cohort specifications and receive 2–3 tailored proposals from TVTC-accredited and HRDF-eligible providers in 48 hours. 100% free for buyers.'
+        ? 'أخبر PontLook بما يحتاجه فريقك في السعودية. نشخّص احتياجك ونقيّم مزودي تدريب مؤسسي موثوقين ونرتّب تقديمات مركزة مجاناً للشركات. يستغرق النموذج نحو دقيقتين.'
+        : 'Tell PontLook what your workforce needs in Saudi Arabia. We diagnose your requirement, evaluate vetted corporate training providers, and arrange curated introductions free for companies. The form takes about two minutes.'
       : country === 'ae'
       ? isAr
-        ? 'قدم متطلبات تدريب الكوادر في الإمارات واحصل على 2-3 عروض أسعار من مزودين مرخصين من KHDA و ACTVET ومتوافقين مع نافس خلال 48 ساعة مجاناً.'
-        : 'Submit your UAE corporate training requirements and receive 2–3 proposals from KHDA or ACTVET-licensed providers aligned with Nafis targets in 48 hours. 100% free for buyers.'
+        ? 'أخبر PontLook بما يحتاجه فريقك في الإمارات. نشخّص احتياجك ونقيّم مزودي تدريب مؤسسي موثوقين ونرتّب تقديمات مركزة مجاناً للشركات. يستغرق النموذج نحو دقيقتين.'
+        : 'Tell PontLook what your workforce needs in the UAE. We diagnose your requirement, evaluate vetted corporate training providers, and arrange curated introductions free for companies. The form takes about two minutes.'
       : isAr
-      ? 'اطرح متطلبات تدريب فريقك واستلم عروض أسعار تفصيلية من أفضل معاهد ومزودي التدريب المعتمدين بالخليج خلال 48 ساعة مجاناً.'
-      : 'Connect with verified corporate training providers across Saudi Arabia and the UAE. Free matchmaking for buyers, zero retainers for accredited providers.';
+      ? 'أخبر PontLook بما يحتاجه فريقك. نشخّص احتياجك ونقيّم مزودي تدريب مؤسسي موثوقين ونرتّب تقديمات مركزة مجاناً للشركات. يستغرق النموذج نحو دقيقتين.'
+      : 'Tell PontLook what your workforce needs. We diagnose your requirement, evaluate vetted corporate training providers, and arrange curated introductions free for companies. The form takes about two minutes.';
 
   const ogLocale = isAr
     ? country === 'ae'
@@ -140,19 +140,13 @@ export default async function IntakePage({
           </div>
 
           <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.1]">
-            {isAr
-              ? tokens?.countryName
-                ? `طلب التدريب المؤسسي المعتمد في ${tokens.countryName}`
-                : 'طلب التدريب المؤسسي المعتمد للشركات'
-              : tokens?.countryName
-              ? `Verified Corporate Training Intake for ${tokens.countryName}`
-              : 'Verified Corporate Training Intake & Matching'}
+            {isAr ? 'اطلب مطابقة التدريب المؤسسي' : 'Request Corporate Training Matches'}
           </h1>
 
           <p className="font-sans text-base sm:text-lg font-normal leading-relaxed text-slate-400 max-w-2xl mx-auto">
             {isAr
-              ? 'اطرح متطلبات مجموعتك التدريبية (10+ متدربين) واحصل على 2 إلى 3 عروض مفصلة من مزودين معتمدين ومرخصين خلال 48 ساعة بدون أي رسوم للمنشأة.'
-              : 'Submit your enterprise cohort requirements (10+ learners) once. PontLook introduces you to 2–3 pre-vetted, accredited providers within 48 hours at zero cost.'}
+              ? 'أخبرنا بما يحتاجه فريقك. يستغرق النموذج نحو دقيقتين، ويراجع فريقنا كل طلب قبل المتابعة عبر البريد الإلكتروني أو واتساب. خدمة المطابقة مجانية للشركات.'
+              : 'Tell us what your workforce needs. The form takes about two minutes, and our team reviews each submission before following up by email or WhatsApp. The matching service is free for companies.'}
           </p>
         </div>
 
@@ -168,24 +162,24 @@ export default async function IntakePage({
           <div className="flex items-start gap-3 p-4 rounded-xl border border-white/5 bg-neutral-900/30">
             <ShieldCheck className="w-5 h-5 text-[#FF5C00] shrink-0" />
             <div>
-              <span className="text-white font-bold block">{isAr ? 'اعتمادات معلنة 100%' : '100% Accredited Only'}</span>
-              <span>{isAr ? 'فحص التراخيص لدى الجهات التنظيمية' : 'Screened against TVTC, KHDA & ACTVET'}</span>
+              <span className="text-white font-bold block">{isAr ? 'مزودون تمت مراجعتهم' : 'Providers Reviewed'}</span>
+              <span>{isAr ? 'السجل التجاري والاعتماد ومؤهلات المدربين' : 'Registration, accreditation & trainer credentials'}</span>
             </div>
           </div>
 
           <div className="flex items-start gap-3 p-4 rounded-xl border border-white/5 bg-neutral-900/30">
             <Clock className="w-5 h-5 text-[#FF5C00] shrink-0" />
             <div>
-              <span className="text-white font-bold block">{isAr ? 'تسليم العروض خلال 48 ساعة' : '48-Hour SLA Guarantee'}</span>
-              <span>{isAr ? 'عروض أسعار مباشرة وقابلة للمقارنة' : '2–3 direct proposals delivered fast'}</span>
+              <span className="text-white font-bold block">{isAr ? 'نحو دقيقتين' : 'About Two Minutes'}</span>
+              <span>{isAr ? 'متابعة عبر البريد الإلكتروني أو واتساب' : 'Follow-up by email or WhatsApp'}</span>
             </div>
           </div>
 
           <div className="flex items-start gap-3 p-4 rounded-xl border border-white/5 bg-neutral-900/30">
             <CheckCircle2 className="w-5 h-5 text-[#FF5C00] shrink-0" />
             <div>
-              <span className="text-white font-bold block">{isAr ? 'مجاني 100% للمنشآت' : '100% Free for Buyers'}</span>
-              <span>{isAr ? 'بدون اشتراكات وبدون أي التزام تعاقدي' : 'Zero retainers or platform fees for HR'}</span>
+              <span className="text-white font-bold block">{isAr ? 'مجاني للشركات' : 'Free for Companies'}</span>
+              <span>{isAr ? 'تتعاقد مع المزود وتدفع له مباشرة' : 'Contract and pay the provider directly'}</span>
             </div>
           </div>
         </div>

@@ -916,12 +916,12 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
         </div>
         <div className="p-3 bg-[#0F1013] border border-[#26282D] rounded-xl shadow-xs">
           <div className="text-xs font-mono text-neutral-400 font-medium">
-            {isAr ? 'شركات موثقة فقط' : 'Vetted Enterprise Buyers'}
+            {isAr ? 'شركات موثقة فقط' : 'Verified Companies'}
           </div>
         </div>
         <div className="p-3 bg-[#0F1013] border border-[#26282D] rounded-xl shadow-xs">
           <div className="text-xs font-mono text-neutral-400 font-medium">
-            {isAr ? 'رد خلال يومي عمل' : '2 Day Response SLA'}
+            {isAr ? 'رد عبر البريد أو واتساب' : 'Email or WhatsApp Follow-up'}
           </div>
         </div>
       </div>

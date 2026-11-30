@@ -48,9 +48,9 @@ export default function HomeCollaborationPathways({
         exp?.cards?.provider?.previewHeader ||
         'PARTNER PIPELINE · ACTIVE ENGAGEMENTS',
       rows: [
-        ['Verified Corporate Budgets', 'Pre-approved SAR / AED'],
+        ['Qualified Corporate Demand', 'Active training requirements'],
         ['Direct Executive Access', 'Meet CHROs & CLOs directly'],
-        ['Zero Retainer Risk', 'Pay only for qualified leads'],
+        ['No Upfront Fees', 'Pay only after a deal is closed'],
       ],
       protocol: 'PROTOCOL · PROVIDER NETWORK',
       ctaText: exp?.cards?.provider?.cta || 'Join as a Training Provider',
@@ -116,7 +116,7 @@ export default function HomeCollaborationPathways({
       rows: [
         ['1-on-1 Consultation', 'Discuss exact workforce objectives'],
         ['Custom Provider Roadmap', 'Tailored scouting & qualification'],
-        ['Response SLA', 'Within 24 Hours · Confidential'],
+        ['Direct Response', 'Email or WhatsApp · Confidential'],
       ],
       protocol: 'PROTOCOL · EXECUTIVE CONSULT',
       ctaText: exp?.cards?.consultation?.cta || 'Book a Discovery Call',
@@ -139,9 +139,9 @@ export default function HomeCollaborationPathways({
         exp?.cards?.provider?.previewHeader ||
         'خط أنابيب الشركاء · مشاريع نشطة',
       rows: [
-        ['ميزانيات معتمدة ومخصصة', 'تمويل مؤكد بالريال والدرهم'],
+        ['طلب مؤسسي مؤهل', 'احتياجات تدريبية نشطة'],
         ['وصول تنفيذي مباشر', 'مديرو الموارد البشرية والتدريب'],
-        ['انعدام مخاطرة الاشتراكات', 'دفع حصري مقابل الفرص المؤهلة'],
+        ['بدون رسوم مسبقة', 'الدفع فقط بعد إغلاق الصفقة'],
       ],
       protocol: 'بروتوكول · شبكة المزودين',
       ctaText: exp?.cards?.provider?.cta || 'قدم للانضمام إلى الشبكة',
@@ -156,13 +156,13 @@ export default function HomeCollaborationPathways({
         'اعثر على خبير التدريب الأنسب لفريقك',
       desc:
         exp?.cards?.enterprise?.subtitle ||
-        'أخبرنا بما يحتاج فريقك إلى إتقانه. نختار لك 2 إلى 3 عروض لخبراء معتمدين خلال 48 ساعة.',
+        'أخبرنا بما يحتاج فريقك إلى إتقانه. نختار لك قائمة مركزة من مزودي التدريب المناسبين.',
       previewHeader:
         exp?.cards?.enterprise?.previewHeader ||
         'مطابقة المنشآت · برنامج منتقى',
       rows: [
-        ['مجاني 100% للشركات', 'صفر رسوم منصة أو عمولات خفية'],
-        ['دقة الاختيار والتوفيق', 'من 2 إلى 3 عروض منتقاة بعناية'],
+        ['مجاني 100% للشركات', 'صفر رسوم إضافية أو عمولات خفية'],
+        ['دقة الاختيار والتوفيق', 'قائمة مزودين مركزة ومختارة بعناية'],
         ['انعدام التعقيدات الإدارية', 'بدون مكالمات عشوائية أو إزعاج'],
       ],
       protocol: 'بروتوكول · مطابقة المنشآت',
@@ -207,7 +207,7 @@ export default function HomeCollaborationPathways({
       rows: [
         ['استشارة فردية مخصصة', 'مراجعة مستهدفات منشأتكم التدريبية'],
         ['خارطة طريق مخصصة', 'تحديد واختيار المزودين الأنسب لاحتياجكم'],
-        ['سرعة الاستجابة', 'خلال 24 ساعة · سرية تامة 100%'],
+        ['تواصل مباشر', 'بريد إلكتروني أو واتساب · سرية تامة'],
       ],
       protocol: 'بروتوكول · استشارة تنفيذية',
       ctaText: exp?.cards?.consultation?.cta || 'احجز مكالمة استكشافية',

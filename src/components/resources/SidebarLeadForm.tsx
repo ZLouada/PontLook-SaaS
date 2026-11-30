@@ -74,8 +74,8 @@ export function SidebarLeadForm({
         </h4>
         <p className="text-xs text-neutral-300 leading-relaxed font-light">
           {isAr
-            ? 'سيتواصل معك مستشار التدريب المتخصص من PontLook خلال 48 ساعة بعروض تدريبية مفصلة ومطابقة لاحتياج منشأتكم.'
-            : 'Our enterprise matching team will connect with you within 48 hours with pre-scoped trainer proposals.'}
+            ? 'سيراجع فريق المطابقة في PontLook احتياجك ويتابع معك عبر البريد الإلكتروني أو واتساب لتقديم تقديمات مركزة لمزودين مناسبين.'
+            : 'Our enterprise matching team will review your requirement and follow up by email or WhatsApp with a curated provider shortlist.'}
         </p>
       </div>
     );
@@ -93,7 +93,7 @@ export function SidebarLeadForm({
 
       {/* Title */}
       <h3 className="font-heading text-xl font-bold tracking-tight text-neutral-950 mb-1.5">
-        {isAr ? 'احصل على عروض تدريبية خلال 48 ساعة' : 'Get Matched with Top GCC Trainers'}
+        {isAr ? 'احصل على قائمة مزودين مركزة' : 'Get a Curated Provider Shortlist'}
       </h3>
       <p className="font-sans text-xs text-neutral-600 leading-relaxed mb-5">
         {isAr

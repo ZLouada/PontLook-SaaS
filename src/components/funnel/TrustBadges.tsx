@@ -19,7 +19,7 @@ export function TrustBadges() {
       <div className="flex flex-wrap items-center justify-center gap-2 rounded-xl border border-[#26282D] bg-[#16171B] px-4 py-2.5 text-center text-xs text-neutral-300 shadow-sm">
         <div className="flex items-center gap-1.5 font-semibold text-emerald-400">
           <ShieldCheck size={15} />
-          <span>Enterprise Confidentiality Guarantee</span>
+          <span>Confidentiality Commitment</span>
         </div>
         <span className="hidden text-neutral-600 sm:inline">•</span>
         <div className="flex items-center gap-1.5 text-[11px] text-neutral-400">

@@ -20,8 +20,8 @@ export async function generateMetadata({
     ? 'سياسة الاسترجاع والأسئلة الشائعة | PontLook'
     : 'Returns & FAQ Policy | PontLook Enterprise Guarantee';
   const description = isAr
-    ? 'سياسة الاسترجاع والضمانات الرسمية في PontLook، بما في ذلك ضمان استبدال العملاء المحتملين وشروط الفواتير وسياسات حل المشكلات.'
-    : 'Official PontLook Returns & FAQ Policy covering order resolutions, 30 day quality reviews, lead replacement guarantees, and billing terms.';
+    ? 'سياسة الاسترجاع الرسمية في PontLook، بما في ذلك مراجعة الجودة خلال 30 يوماً وشروط الفواتير وسياسات حل المشكلات.'
+    : 'Official PontLook Returns & FAQ Policy covering order resolutions, 30 day quality reviews, and billing terms.';
 
   return {
     title: {
@@ -293,7 +293,7 @@ export default async function ReturnsFAQPage({ params }: { params: Promise<{ lan
                     <strong className="text-white">Credit / Debit Cards:</strong> Refunds will appear on your bank statement within 3 to 7 business days, depending on your card issuer.
                   </li>
                   <li>
-                    <strong className="text-white">PayPal:</strong> Refunds credited to PayPal accounts are typically available within 24 to 48 hours.
+                    <strong className="text-white">PayPal:</strong> Refunds credited to PayPal accounts are typically available within a few business days.
                   </li>
                   <li>
                     <strong className="text-white">Currency:</strong> Refunds are issued in the currency of original purchase (USD / local equivalent).

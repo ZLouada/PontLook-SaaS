@@ -25,86 +25,86 @@ export default function RoadmapTabs({ isAr = false }: RoadmapTabsProps) {
 
   const stagesEn: StageData[] = [
     {
-      tag: '01 / DIAGNOSTIC',
-      tabTitle: 'Enterprise need',
-      headerSmall: 'STAGE 01 · DIAGNOSE EXACT SKILL GAPS & BUDGET',
-      heading: 'Enterprise skill gap & diagnostic',
-      body: 'HR identifies a critical operational or leadership deficiency. Deep intake: cohort sizing, delivery mode, Riyadh/Dubai onsite requirements, approved budget.',
+      tag: '01 / UNDERSTAND',
+      tabTitle: 'Understand the Need',
+      headerSmall: 'STEP 01 · UNDERSTAND THE TRAINING REQUIREMENT',
+      heading: 'Understand the need',
+      body: 'We clarify the training objective, audience, format, location, timeline, and who is involved in the decision before searching for providers.',
       deliverables: [
         {
-          label: 'DELIVERABLE 1',
-          desc: 'Deficiency tagged: operational and leadership gap analysis',
+          label: 'DETAIL 1',
+          desc: 'Training objective: the capability or compliance outcome the company needs',
         },
         {
-          label: 'DELIVERABLE 2',
-          desc: 'Cohort sizing: onsite Riyadh, Dubai, or live-virtual delivery',
+          label: 'DETAIL 2',
+          desc: 'Audience & format: cohort size, delivery mode, and location',
         },
         {
-          label: 'DELIVERABLE 3',
-          desc: 'Budget confirmed: pre-allocated budget and learning objectives',
+          label: 'DETAIL 3',
+          desc: 'Timeline & decision-makers: who owns or influences the decision',
         },
       ],
     },
     {
-      tag: '02 / MATCHMAKING',
-      tabTitle: 'Specialist match',
-      headerSmall: 'STAGE 02 · 2 TO 3 PRE-VETTED PROVIDER PROPOSALS',
-      heading: 'Specialist match',
-      body: 'Two to three pre-vetted providers put forward proposals against your diagnosed need. No open bidding, no price wars—only proven domain specialists.',
+      tag: '02 / SEARCH',
+      tabTitle: 'Search & Shortlist',
+      headerSmall: 'STEP 02 · SEARCH THE PROVIDER NETWORK',
+      heading: 'Search & shortlist',
+      body: 'We search our network and shortlist training providers with relevant accreditation and corporate delivery experience for the requirement.',
       deliverables: [
         {
-          label: 'DELIVERABLE 1',
-          desc: 'Accreditation verified: credentials & enterprise track record',
+          label: 'DETAIL 1',
+          desc: 'Relevant accreditation: local and international credentials considered',
         },
         {
-          label: 'DELIVERABLE 2',
-          desc: 'Tailored proposals: scope aligned with diagnosed outcomes',
+          label: 'DETAIL 2',
+          desc: 'Sector experience: corporate delivery track record reviewed',
         },
         {
-          label: 'DELIVERABLE 3',
-          desc: 'Executive bridge: direct calendar access with decision makers',
+          label: 'DETAIL 3',
+          desc: 'Delivery capacity: scale, format, and location assessed',
         },
       ],
     },
     {
-      tag: '03 / ROLLOUT',
-      tabTitle: 'Tailored rollout',
-      headerSmall: 'STAGE 03 · CURRICULUM ALIGNMENT & KICKOFF',
-      heading: 'Tailored rollout',
-      body: 'Curriculum alignment and kickoff with the provider you choose. Clear milestones, localized scheduling, and operational synchronization.',
+      tag: '03 / EVALUATE',
+      tabTitle: 'Evaluate Fit',
+      headerSmall: 'STEP 03 · EVALUATE ALIGNMENT WITH THE REQUIREMENT',
+      heading: 'Evaluate fit',
+      body: 'We compare trainer credentials, delivery approach, and capacity against your requirement before making any introduction.',
       deliverables: [
         {
-          label: 'DELIVERABLE 1',
-          desc: 'Curriculum customization: content targeted to operational KPIs',
+          label: 'DETAIL 1',
+          desc: 'Trainer credentials: facilitator expertise and certifications reviewed',
         },
         {
-          label: 'DELIVERABLE 2',
-          desc: 'Logistics coordination: venue, materials, and live tooling setup',
+          label: 'DETAIL 2',
+          desc: 'Scope alignment: objectives, audience, and timeline match',
         },
         {
-          label: 'DELIVERABLE 3',
-          desc: 'Kickoff alignment: milestone checkpoints and facilitator briefing',
+          label: 'DETAIL 3',
+          desc: 'Direct proposals: providers share scope and pricing with you directly',
         },
       ],
     },
     {
-      tag: '04 / IMPACT',
-      tabTitle: 'Measurable ROI',
-      headerSmall: 'STAGE 04 · CAPABILITY UPLIFT & EXECUTIVE ROI',
-      heading: 'Measurable ROI',
-      body: 'Capability uplift and executive ROI. Transparent evaluation metrics that demonstrate tangible workforce transformation.',
+      tag: '04 / CONNECT',
+      tabTitle: 'Connect & Contract',
+      headerSmall: 'STEP 04 · CONNECT & CONTRACT DIRECTLY',
+      heading: 'Connect & contract directly',
+      body: 'We arrange warm introductions. The company contracts and pays the chosen provider directly for training delivery.',
       deliverables: [
         {
-          label: 'DELIVERABLE 1',
-          desc: 'Post-training evaluation: learning retention & application audit',
+          label: 'DETAIL 1',
+          desc: 'Warm introduction: email or WhatsApp introduction to the right contact',
         },
         {
-          label: 'DELIVERABLE 2',
-          desc: 'Executive ROI report: leadership capability metrics delivered',
+          label: 'DETAIL 2',
+          desc: 'Direct relationship: no hidden markups or platform fees for companies',
         },
         {
-          label: 'DELIVERABLE 3',
-          desc: 'Sustained impact: reinforcement sessions & follow-through',
+          label: 'DETAIL 3',
+          desc: 'Success-based terms: providers pay only after a deal is closed',
         },
       ],
     },
@@ -112,86 +112,86 @@ export default function RoadmapTabs({ isAr = false }: RoadmapTabsProps) {
 
   const stagesAr: StageData[] = [
     {
-      tag: '01 / التشخيص',
-      tabTitle: 'احتياج المنشأة',
-      headerSmall: 'المرحلة 01 · تشخيص الفجوات المهارية والميزانية بدقة',
-      heading: 'تحليل الفجوة التدريبية المؤسسية والتشخيص',
-      body: 'تحدد إدارة الموارد البشرية فجوة تشغيلية أو قيادية حرجة. فحص دقيق: حجم الفوج، أسلوب التدريب، المتطلبات الميدانية في الرياض أو دبي، والميزانية المعتمدة.',
+      tag: '01 / الفهم',
+      tabTitle: 'فهم الاحتياج',
+      headerSmall: 'الخطوة 01 · فهم احتياج التدريب',
+      heading: 'فهم الاحتياج',
+      body: 'نوضح هدف التدريب والجمهور المستهدف وأسلوب التنفيذ والموقع والجدول الزمني والأشخاص المشاركين في القرار قبل البحث عن المزودين.',
       deliverables: [
         {
-          label: 'المخرج الأول',
-          desc: 'تحديد الفجوة: تحليل شامل للاحتياجات التشغيلية والقيادية',
+          label: 'التفصيل الأول',
+          desc: 'هدف التدريب: النتيجة المهارية أو الامتثال التي تحتاجها الشركة',
         },
         {
-          label: 'المخرج الثاني',
-          desc: 'حجم الفوج: تدريب حضوري في الرياض، دبي، أو افتراضي مباشر',
+          label: 'التفصيل الثاني',
+          desc: 'الجمهور والأسلوب: حجم المجموعة وأسلوب التنفيذ والموقع',
         },
         {
-          label: 'المخرج الثالث',
-          desc: 'تأكيد الميزانية: رصد الميزانية المخصصة ومستهدفات التعلم',
+          label: 'التفصيل الثالث',
+          desc: 'الجدول الزمني وصناع القرار: من يملك القرار أو يؤثر فيه',
         },
       ],
     },
     {
-      tag: '02 / المطابقة',
-      tabTitle: 'مطابقة متخصصة',
-      headerSmall: 'المرحلة 02 · عروض من 2 إلى 3 مزودين معتمدين فقط',
-      heading: 'مطابقة متخصصة وعالية الدقة',
-      body: 'يقدم ٢ إلى ٣ مزودين معتمدين فقط مقترحات تفصيلية تلبي الاحتياج المشخص بدقة. بدون مناقصات مفتوحة أو رسائل عشوائية.',
+      tag: '02 / البحث',
+      tabTitle: 'البحث والاختيار',
+      headerSmall: 'الخطوة 02 · البحث في شبكة المزودين',
+      heading: 'البحث والاختيار المبدئي',
+      body: 'نبحث في شبكتنا ونختار مزودي تدريب لديهم اعتماد مناسب وخبرة في التنفيذ المؤسسي تتناسب مع الاحتياج.',
       deliverables: [
         {
-          label: 'المخرج الأول',
-          desc: 'فحص الاعتماد: سجل إنجازات المزود وخبرته المؤسسية',
+          label: 'التفصيل الأول',
+          desc: 'الاعتماد ذو الصلة: الاعتمادات المحلية والدولية ذات الصلة',
         },
         {
-          label: 'المخرج الثاني',
-          desc: 'مقترحات مخصصة: نطاق عمل متوافق مع المخرجات المستهدفة',
+          label: 'التفصيل الثاني',
+          desc: 'الخبرة القطاعية: مراجعة سجل التنفيذ المؤسسي',
         },
         {
-          label: 'المخرج الثالث',
-          desc: 'ربط تنفيذي: جدولة لقاءات مباشرة مع صناع القرار',
+          label: 'التفصيل الثالث',
+          desc: 'القدرة على التنفيذ: تقييم الحجم والأسلوب والموقع',
         },
       ],
     },
     {
-      tag: '03 / التنفيذ',
-      tabTitle: 'تنفيذ مفصل',
-      headerSmall: 'المرحلة 03 · مواءمة المنهج التدريبي والانطلاق',
-      heading: 'تنفيذ تدريبي مخصص ومتكامل',
-      body: 'مواءمة المحتوى التدريبي وجدول الإطلاق مع المزود المعتمد الذي تم اختياره، بمواعيد دقيقة وتنسيق ميداني كامل.',
+      tag: '03 / التقييم',
+      tabTitle: 'تقييم الملاءمة',
+      headerSmall: 'الخطوة 03 · تقييم التوافق مع الاحتياج',
+      heading: 'تقييم الملاءمة',
+      body: 'نقارن مؤهلات المدربين وأسلوب التنفيذ والقدرة مع احتياجك قبل أي تقديم.',
       deliverables: [
         {
-          label: 'المخرج الأول',
-          desc: 'تخصيص المنهج: محتوى يستهدف مؤشرات الأداء التشغيلية',
+          label: 'التفصيل الأول',
+          desc: 'مؤهلات المدربين: مراجعة خبرة الميسّرين واعتماداتهم',
         },
         {
-          label: 'المخرج الثاني',
-          desc: 'التنسيق اللوجستي: تجهيز القاعات والمواد والمنصات التدريبية',
+          label: 'التفصيل الثاني',
+          desc: 'توافق النطاق: تطابق الأهداف والجمهور والجدول',
         },
         {
-          label: 'المخرج الثالث',
-          desc: 'انطلاق التدريب: مراجعة المراحل وتوجيه المدربين المعتمدين',
+          label: 'التفصيل الثالث',
+          desc: 'عروض مباشرة: يشارك المزودون النطاق والتسعير معك مباشرة',
         },
       ],
     },
     {
-      tag: '04 / الأثر',
-      tabTitle: 'عائد استثماري',
-      headerSmall: 'المرحلة 04 · تطوير الكفاءات وعائد الاستثمار التنفيذي',
-      heading: 'أثر مستدام وعائد استثماري ملموس',
-      body: 'قياس مباشر وموثق لتطور مهارات الكوادر وعائد الاستثمار المحقق للإدارة العليا وفق أعلى المعايير.',
+      tag: '04 / الربط',
+      tabTitle: 'الربط والتعاقد',
+      headerSmall: 'الخطوة 04 · الربط والتعاقد المباشر',
+      heading: 'الربط والتعاقد المباشر',
+      body: 'نرتّب تقديمات مباشرة. تتعاقد الشركة مع المزود المختار وتدفع له مباشرة مقابل تنفيذ التدريب.',
       deliverables: [
         {
-          label: 'المخرج الأول',
-          desc: 'تقييم ما بعد التدريب: قياس مؤشرات التعلم والتطبيق العملي',
+          label: 'التفصيل الأول',
+          desc: 'تقديم مباشر: تقديم عبر البريد الإلكتروني أو واتساب للجهة المناسبة',
         },
         {
-          label: 'المخرج الثاني',
-          desc: 'تقرير الإدارة العليا: إحصائيات عائد الاستثمار وتطور الكفاءات',
+          label: 'التفصيل الثاني',
+          desc: 'علاقة مباشرة: بدون هوامش خفية أو رسوم إضافية على الشركات',
         },
         {
-          label: 'المخرج الثالث',
-          desc: 'استدامة المهارات: جلسات تعزيز ومتابعة لضمان دوام الأثر',
+          label: 'التفصيل الثالث',
+          desc: 'شروط مبنية على النجاح: يدفع المزودون فقط بعد إغلاق الصفقة',
         },
       ],
     },
@@ -205,15 +205,15 @@ export default function RoadmapTabs({ isAr = false }: RoadmapTabsProps) {
       {/* Section Header */}
       <div className="mb-12 sm:mb-16">
         <div className="font-mono text-xs uppercase tracking-[0.14em] text-neutral-400 mb-3 sm:mb-4">
-          {isAr ? 'خارطة طريق تشغيلية من 4 مراحل' : '4-STAGE OPERATIONAL ROADMAP'}
+          {isAr ? 'كيف تعمل خدمة المطابقة' : 'HOW THE MATCHING SERVICE WORKS'}
         </div>
         <h2 className="font-heading font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05] text-white max-w-4xl mb-4 sm:mb-5">
-          {isAr ? 'رحلة التدريب المؤسسي المتكاملة' : 'The end to end training journey'}
+          {isAr ? 'أربع خطوات من احتياج التدريب إلى المزود المناسب' : 'Four steps from training need to the right provider'}
         </h2>
         <p className="text-base sm:text-lg text-neutral-400 max-w-2xl font-normal leading-relaxed">
           {isAr
-            ? 'جسر شفاف وسلس ينقلك من تشخيص الفجوة المهارية إلى تحقيق أثر أعمال ملموس ومستدام.'
-            : 'A seamless, transparent bridge from diagnosed skill deficit to measurable business impact.'}
+            ? 'عملية منظمة تقلل التخمين على الشركات والتنقيب المهدر على مزودي التدريب.'
+            : 'A structured process designed to reduce guesswork for companies and wasted prospecting for providers.'}
         </p>
       </div>
 

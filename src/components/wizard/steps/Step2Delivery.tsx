@@ -357,7 +357,7 @@ export default function Step2Delivery({ data, onNext, onBack, isSubmitting }: St
         onBack={onBack}
         nextLabel="Continue to Cohort & Budget"
         isSubmitting={isSubmitting}
-        trustMessage="No spam, ever · 3 curated matches maximum"
+        trustMessage="No spam · Curated provider shortlist"
       />
     </form>
   );
