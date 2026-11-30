@@ -1,11 +1,8 @@
 import type { Metadata } from 'next';
 import Hero from '@/components/home/Hero';
-import HeroBentoDeck from '@/components/home/HeroBentoDeck';
-import ProcessBentoGrid from '@/components/home/ProcessBentoGrid';
-import FeatureBentoAccordion from '@/components/home/FeatureBentoAccordion';
+import HomeSections from '@/components/home/HomeSections';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates } from '@/lib/seo';
-import { getDictionary } from '@/i18n';
 
 export async function generateStaticParams() {
   return i18n.locales.map((lang) => ({ lang }));
@@ -67,19 +64,11 @@ export default async function HomePage({
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
-  const dict = await getDictionary(lang);
 
   return (
     <>
       <Hero />
-      <div
-        data-nav-dark="true"
-        className="bg-black text-white selection:bg-[#FF5500] selection:text-white font-sans"
-      >
-        <HeroBentoDeck isAr={isAr} lang={lang} dict={dict} />
-        <ProcessBentoGrid isAr={isAr} dict={dict} />
-        <FeatureBentoAccordion isAr={isAr} dict={dict} />
-      </div>
+      <HomeSections isAr={isAr} lang={lang} />
     </>
   );
 }
