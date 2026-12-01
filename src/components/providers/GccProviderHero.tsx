@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useRef, useEffect } from 'react';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 
 interface GccProviderHeroProps {
   isAr?: boolean;
@@ -29,6 +31,8 @@ const PR_AR = [
 ];
 
 export default function GccProviderHero({ isAr = false }: GccProviderHeroProps) {
+  const params = useParams();
+  const lang = (params?.lang as string) || 'en';
   const heroRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const bigWordRef = useRef<HTMLDivElement>(null);
@@ -558,13 +562,13 @@ export default function GccProviderHero({ isAr = false }: GccProviderHeroProps) 
           </p>
 
           <div className="mt-8 flex justify-center gap-3 pointer-events-auto">
-            <a
-              href="#connection-bridge"
+            <Link
+              href={`/${lang}/for-providers/apply`}
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#FF5C00] hover:bg-[#FF6A1A] text-white text-xs sm:text-sm font-sans font-semibold tracking-tight rounded-xl shadow-lg shadow-orange-500/25 transition-all duration-200"
             >
               <span>{isAr ? 'انضم كشريك تدريب' : 'Apply as provider'}</span>
               <span>→</span>
-            </a>
+            </Link>
           </div>
         </div>
 

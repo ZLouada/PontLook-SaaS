@@ -71,7 +71,7 @@ export default function ProviderConnectionFlow({ lang }: ProviderConnectionFlowP
       XS = cols.map((c) => c.offsetLeft + 7);
 
       const a = XS[0];
-      const b = XS[2];
+      const b = XS[3];
       let d = `M${a} ${Y}`;
       for (let i = 0; i <= 440; i++) {
         const t = i / 440;
@@ -90,7 +90,7 @@ export default function ProviderConnectionFlow({ lang }: ProviderConnectionFlowP
       wrap.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
         <path class="tg" d="${d}"/>
         <path class="ln" d="M0 ${Y}L${W} ${Y}"/>
-        <path class="ln th" d="M${XS[2]} ${Y}L${W} ${Y}"/>
+        <path class="ln th" d="M${XS[2]} ${Y}L${XS[3]} ${Y}"/>
         <g class="mk">
           ${XS.map(
             (x, i) =>
@@ -140,6 +140,7 @@ export default function ProviderConnectionFlow({ lang }: ProviderConnectionFlowP
       const tl = E.tg.getTotalLength();
       const ll = E.ln[0].getTotalLength();
       E.tg.style.strokeDasharray = `${tl}`;
+      E.tg.style.strokeDashoffset = `${tl}`;
       E.ln[0].style.strokeDasharray = `${ll}`;
       E.ln[1].style.opacity = '0';
 
