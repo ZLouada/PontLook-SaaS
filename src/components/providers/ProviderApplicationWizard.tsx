@@ -11,7 +11,7 @@ import {
 } from '@/components/icons';
 import Signal, { Seal } from '@/components/shared/Signal';
 import CountryFlag from '@/components/shared/CountryFlag';
-import { identifyPontLookLead, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
+import { identifyPontLookLead, inferMarket, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
 
 interface ProviderApplicationWizardProps {
   lang: string;
@@ -326,7 +326,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
 
       const data = await res.json().catch(() => null);
 
-      if (res.ok && data?.success !== false) {
+      if (res.ok && data?.success === true) {
         setIsSubmitted(true);
         identifyPontLookLead({
           email: formData.businessEmail,
@@ -343,11 +343,12 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
         markLeadCaptured();
         trackLeadSuccess({
           form_name: 'provider_application',
-          lead_type: 'provider',
+          form_id: 'provider-application-form',
+          lead_type: 'provider_application',
+          lead_source: 'website_provider_form',
           locale: lang,
-          method: 'provider_application',
-          funnel_side: 'provider',
-          market: formData.markets.join(', ') || undefined,
+          market: inferMarket(formData.markets.join(', ') || lang),
+          funnel_side: 'side_b_provider',
           dedupe_key: `provider:${ref}`,
         });
         window.scrollTo({ top: 100, behavior: 'smooth' });
@@ -488,7 +489,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
       </div>
 
       {/* Main Card Container */}
-      <div className="bg-[#0F1013] border border-[#26282D] rounded-2xl p-4 xs:p-6 sm:p-10 relative overflow-hidden shadow-xl">
+      <div id="provider-application-form" className="bg-[#0F1013] border border-[#26282D] rounded-2xl p-4 xs:p-6 sm:p-10 relative overflow-hidden shadow-xl">
         <div className="pointer-events-none absolute top-0 end-0 w-80 h-32 bg-white/[0.02] blur-3xl" />
 
         {/* Step 1: Organization & Identity */}

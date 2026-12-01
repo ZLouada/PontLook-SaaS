@@ -250,7 +250,6 @@ export default function ResourcesHeroDark({
     trackSiteSearch({
       search_term: submittedSearch,
       locale: lang,
-      search_string: submittedSearch,
     });
     startTransition(() => {
       router.push(`/${lang}/resources/blog?q=${encodeURIComponent(submittedSearch)}`);

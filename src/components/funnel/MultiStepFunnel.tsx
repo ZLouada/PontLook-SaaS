@@ -23,7 +23,7 @@ import {
 } from '@/components/wizard/steps';
 import { formatSelectedDomains } from '@/components/wizard/trainingDomains';
 import { useFunnelAnalytics } from '@/hooks/useFunnelAnalytics';
-import { identifyPontLookLead, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
+import { identifyPontLookLead, inferMarket, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
 import { getFunnelDictionary, type FunnelLocale } from '@/lib/i18n';
 import TrustBadges from './TrustBadges';
 
@@ -326,7 +326,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
 
       const resData = await res.json().catch(() => null);
 
-      if (res.ok && resData?.success !== false) {
+      if (res.ok && resData?.success === true) {
         try {
           sessionStorage.removeItem(STORAGE_KEY);
         } catch {
@@ -335,12 +335,13 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
         analytics.trackFormSubmitted(finalData);
         markLeadCaptured();
         trackLeadSuccess({
-          form_name: 'company_training_request',
-          lead_type: 'company',
+          form_name: 'company_intake',
+          form_id: 'company-intake-form',
+          lead_type: 'training_request',
+          lead_source: 'website_company_intake',
           locale: initialLang,
-          method: 'quote_form',
-          funnel_side: 'company',
-          market: finalData.country,
+          market: inferMarket(finalData.country || initialLang),
+          funnel_side: 'side_a_buyer',
           service_name: domainNames && domainNames !== 'N/A' ? domainNames : undefined,
           dedupe_key: `company:${initialLang}:${Date.now()}`,
         });
@@ -376,16 +377,17 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
           body: JSON.stringify(web3formsPayload),
         });
         const retryData = await retryRes.json().catch(() => null);
-        if (retryRes.ok && retryData?.success !== false) {
+        if (retryRes.ok && retryData?.success === true) {
           sessionStorage.removeItem(STORAGE_KEY);
           markLeadCaptured();
           trackLeadSuccess({
-            form_name: 'company_training_request_retry',
-            lead_type: 'company',
+            form_name: 'company_intake',
+            form_id: 'company-intake-form',
+            lead_type: 'training_request',
+            lead_source: 'website_company_intake',
             locale: initialLang,
-            method: 'quote_form',
-            funnel_side: 'company',
-            market: finalData.country,
+            market: inferMarket(finalData.country || initialLang),
+            funnel_side: 'side_a_buyer',
             dedupe_key: `company_retry:${initialLang}:${Date.now()}`,
           });
           setIsSubmitted(true);
@@ -431,7 +433,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
 
   if (isSubmitted) {
     return (
-      <div id="multistep-funnel-container" className={`w-full ${className}`} dir={dict.dir}>
+      <div id="company-intake-form" className={`w-full ${className}`} dir={dict.dir}>
         <Step5Confirmation data={formData} />
       </div>
     );
@@ -439,7 +441,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
 
   return (
     <div
-      id="multistep-funnel-container"
+      id="company-intake-form"
       className={`w-full space-y-4 sm:space-y-6 ${className}`}
       dir={dict.dir}
     >

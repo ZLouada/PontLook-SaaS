@@ -15,7 +15,7 @@ import {
   Sparkles,
 } from '@/components/icons';
 import CountryFlag from '@/components/shared/CountryFlag';
-import { identifyPontLookLead, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
+import { identifyPontLookLead, inferMarket, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
 
 interface MarketTokens {
   countryName?: string;
@@ -219,12 +219,14 @@ export default function LocalizedIntakeForm({
 
       markLeadCaptured();
       trackLeadSuccess({
-        form_name: role === 'provider' ? 'provider_intake_form' : 'company_intake_form',
-        lead_type: role === 'provider' ? 'provider' : 'company',
+        form_name: role === 'provider' ? 'provider_application' : 'company_intake',
+        form_id: role === 'provider' ? 'provider-intake-form' : 'company-intake-form',
+        lead_type: role === 'provider' ? 'provider_application' : 'training_request',
+        lead_source: role === 'provider' ? 'website_provider_form' : 'website_company_intake',
         locale: lang,
-        method: 'intake_form',
-        funnel_side: role === 'provider' ? 'provider' : 'company',
-        market: countryCode ?? country,
+        market: inferMarket(countryCode ?? country ?? lang),
+        funnel_side: role === 'provider' ? 'side_b_provider' : 'side_a_buyer',
+        service_name: selectedDomains.length > 0 ? selectedDomains.join(', ') : undefined,
         dedupe_key: `intake:${data.leadId || Date.now()}`,
       });
 
@@ -379,7 +381,7 @@ export default function LocalizedIntakeForm({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-8">
+      <form id={role === 'provider' ? 'provider-intake-form' : 'company-intake-form'} onSubmit={handleSubmit} className="space-y-8">
         {/* Section 1: Contact & Company Profile */}
         <div className="space-y-4">
           <div className="flex items-center gap-2 border-b border-white/10 pb-2">

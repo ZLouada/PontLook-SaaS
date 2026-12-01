@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, Loader2, Sparkles } from '@/components/icons';
 import { PONTLOOK_CATEGORIES } from '@/constants/categories';
-import { markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
+import { inferMarket, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
 
 interface SidebarLeadFormProps {
   isAr?: boolean;
@@ -51,9 +51,9 @@ export function SidebarLeadForm({
         }),
       });
 
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error || 'Failed to submit form');
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.error || 'Failed to submit form');
       }
 
       setIsSuccess(true);
@@ -63,14 +63,17 @@ export function SidebarLeadForm({
         training_domain: domain,
       });
       markLeadCaptured();
+      const locale = document.documentElement.lang || (isAr ? 'ar' : 'en');
       trackLeadSuccess({
-        form_name: 'resource_sidebar_contact',
-        lead_type: 'company',
-        locale: isAr ? 'ar' : 'en',
-        method: 'intake_form',
-        funnel_side: 'company',
+        form_name: 'company_intake',
+        form_id: 'resource-sidebar-intake-form',
+        lead_type: 'training_request',
+        lead_source: 'website_company_intake',
+        locale,
+        market: inferMarket('sa'),
+        funnel_side: 'side_a_buyer',
         service_name: domain,
-        dedupe_key: `sidebar:${sourceArticleTitle || domain}:${Date.now()}`,
+        dedupe_key: `sidebar:${result.leadId || Date.now()}`,
       });
     } catch (err: any) {
       setErrorMsg(err.message || (isAr ? 'حدث خطأ، يرجى المحاولة لاحقاً.' : 'Something went wrong. Please try again.'));
@@ -118,7 +121,7 @@ export function SidebarLeadForm({
       </p>
 
       {/* Form */}
-      <form onSubmit={handleSubmit} className="space-y-3.5">
+      <form id="resource-sidebar-intake-form" onSubmit={handleSubmit} className="space-y-3.5">
         <div>
           <label className="block text-[11px] font-semibold text-neutral-700 uppercase tracking-wider font-mono mb-1">
             {isAr ? 'الاسم الكامل *' : 'Full Name *'}

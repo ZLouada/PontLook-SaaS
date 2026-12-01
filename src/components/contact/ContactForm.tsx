@@ -7,7 +7,7 @@ import { z } from 'zod';
 import { Check, Send, Loader2 } from '@/components/icons';
 import { useDictionary } from '@/components/providers/DictionaryProvider';
 import Signal, { Seal } from '@/components/shared/Signal';
-import { markLeadCaptured, trackLeadSuccess } from '@/lib/analytics';
+import { inferMarket, markLeadCaptured, trackLeadSuccess } from '@/lib/analytics';
 
 const schema = z.object({
   name: z.string().trim().min(2, 'Your name is required').max(100, 'Name is too long'),
@@ -78,14 +78,17 @@ export default function ContactForm() {
 
       const result = await response.json().catch(() => null);
 
-      if (response.ok && result?.success !== false) {
+      if (response.ok && result?.success === true) {
         markLeadCaptured();
+        const locale = document.documentElement.lang || 'en';
         trackLeadSuccess({
-          form_name: 'general_contact',
-          lead_type: data.topic === 'provider' ? 'provider' : 'contact',
-          locale: typeof document !== 'undefined' ? document.documentElement.lang || 'en' : 'en',
-          method: 'contact_form',
-          funnel_side: 'general',
+          form_name: 'contact_us',
+          form_id: 'contact-us-form',
+          lead_type: 'contact',
+          lead_source: 'website_contact_form',
+          locale,
+          market: inferMarket(locale),
+          funnel_side: 'general_contact',
           dedupe_key: `contact:${result?.submission_id || result?.transaction_id || Date.now()}`,
         });
         setSubmitted(true);
@@ -117,7 +120,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="card !p-4 xs:!p-5 sm:!p-10" noValidate>
+    <form id="contact-us-form" onSubmit={handleSubmit(onSubmit)} className="card !p-4 xs:!p-5 sm:!p-10" noValidate>
       {/* Invisible spam honeypot */}
       <input type="text" {...register('_gotcha')} style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
 

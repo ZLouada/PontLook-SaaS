@@ -3,7 +3,7 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import type { AdaptedDownload, AdaptedMediaAttachment } from '@/lib/payload/resources';
 import { formatFileBadge } from '@/utils/formatBytes';
-import { trackFileDownload, trackPontLookEvent } from '@/lib/analytics';
+import { trackFileDownload } from '@/lib/analytics';
 import { ResourceImage } from './ResourceImage';
 
 export interface EndOfPostDownloadCardProps {
@@ -78,27 +78,21 @@ export function EndOfPostDownloadCard({
 
       setDownloadState('downloading');
 
-      trackPontLookEvent({
-        action: 'resource_downloaded',
-        locale: lang,
-        slug: download?.slug || filename,
-        category: download?.category || 'resource',
-        resource_format: download?.format || attachment?.mimeType || undefined,
-      });
+      const downloadUrl = `/api/download?url=${encodeURIComponent(fileUrl)}&filename=${encodeURIComponent(filename)}`;
       trackFileDownload({
         file_name: filename,
-        file_type: download?.format || attachment?.mimeType?.split('/').pop() || 'unknown',
+        file_extension: download?.format || attachment?.mimeType?.split('/').pop() || 'unknown',
+        link_url: downloadUrl,
+        download_category: download?.category || 'resource',
         locale: lang,
-        content_id: download?.slug || attachment?.filename || undefined,
-        resource_category: download?.category,
-        resource_slug: download?.slug,
-        funnel_side: 'general',
+        resource_category: download?.category || 'resource',
+        resource_slug: download?.slug || filename,
+        funnel_side: 'general_contact',
       });
 
       try {
-        const downloadApiUrl = `/api/download?url=${encodeURIComponent(fileUrl)}&filename=${encodeURIComponent(filename)}`;
         const tempLink = document.createElement('a');
-        tempLink.href = downloadApiUrl;
+        tempLink.href = downloadUrl;
         tempLink.download = filename;
         tempLink.target = '_blank';
         tempLink.rel = 'noopener noreferrer';
