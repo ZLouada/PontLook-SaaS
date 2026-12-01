@@ -5,99 +5,21 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { isArabicLocale } from '@/i18n/config';
 import { trackPontLookEvent } from '@/lib/analytics';
-import { LAND_DATA } from './landData';
+import { EARTH_LAND_DATA } from './earthLandData';
 
-const DR = Math.PI / 180;
-const TAU = Math.PI * 2;
-const CW = 480;
-const RW = 240;
+const DEG = Math.PI / 180;
+const LAND_WIDTH = 720;
+const LAND_HEIGHT = 360;
 
-const cl = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const lp = (a: number, b: number, t: number) => a + (b - a) * t;
-const ez = (t: number) =>
-  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-const sm = (v: number, a: number, b: number) => ez(cl((v - a) / (b - a)));
-const rnd = (a: number, b: number) => a + Math.random() * (b - a);
-
-interface LandPoints {
-  N: number;
-  FX: Float32Array;
-  FY: Float32Array;
-  FZ: Float32Array;
-}
-
-let cachedDesktopLand: LandPoints | null = null;
-let cachedMobileLand: LandPoints | null = null;
-
-function getLandPoints(smallScreen: boolean): LandPoints {
-  if (smallScreen && cachedMobileLand) return cachedMobileLand;
-  if (!smallScreen && cachedDesktopLand) return cachedDesktopLand;
-
-  const XC: number[] = [];
-  const YS: number[] = [];
-  const SP: number[] = [];
-
-  const b = atob(LAND_DATA);
-  let pos = 0;
-  for (let r = 0; r < RW; r++) {
-    let c = 0;
-    let land = false;
-    const lat = (90 - (r + 0.5) * 0.75) * DR;
-    const cl_ = Math.cos(lat);
-    const sl = Math.sin(lat);
-    while (c < CW && pos < b.length) {
-      const n = b.charCodeAt(pos++);
-      if (land && lat > -60 * DR) {
-        for (let k = c; k < c + n; k++) {
-          if (smallScreen && (k + r) % 3 !== 0) continue;
-          const lo = (-180 + (k + 0.5) * 0.75) * DR;
-          XC.push(cl_ * Math.cos(lo));
-          YS.push(cl_ * Math.sin(lo));
-          SP.push(sl);
-        }
-      }
-      c += n;
-      land = !land;
-    }
-  }
-
-  const result: LandPoints = {
-    N: XC.length,
-    FX: Float32Array.from(XC),
-    FY: Float32Array.from(YS),
-    FZ: Float32Array.from(SP),
-  };
-
-  if (smallScreen) {
-    cachedMobileLand = result;
-  } else {
-    cachedDesktopLand = result;
-  }
-  return result;
-}
-
-interface CityNode {
-  n: string;
-  X: number;
-  Y: number;
-  Z: number;
-  ph: number;
-  sx: number;
-  sy: number;
-  z: number;
-}
-
-interface Arc {
-  A: CityNode;
-  B: CityNode;
-  om: number;
-  t: number;
-  k: number;
-  l: string;
-  sp: number;
-  lift: number;
-  to: CityNode;
-}
+/** [label, latitude, longitude, showLabel] */
+const CITIES: ReadonlyArray<readonly [string, number, number, number]> = [
+  ['Riyadh', 24.7, 46.7, 1],
+  ['Jeddah', 21.5, 39.2, 1],
+  ['Dubai', 25.2, 55.3, 1],
+  ['Doha', 25.3, 51.5, 0],
+  ['Kuwait City', 29.4, 48, 0],
+  ['Muscat', 23.6, 58.4, 0],
+];
 
 const HERO_COPY = {
   en: {
@@ -154,741 +76,388 @@ export default function Hero() {
 
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const bigWordRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    const cv = canvasRef.current;
-    if (!cv) return;
-    const ctx = cv.getContext('2d');
+    const hero = heroRef.current;
+    const canvas = canvasRef.current;
+    if (!hero || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = window.innerWidth < 768;
-    const smallScreen = window.innerWidth < 700;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const { N, FX, FY, FZ } = getLandPoints(smallScreen);
-    const BK = [0, 1, 2, 3, 4].map(() => new Float32Array(N * 2));
-    const BC = [0, 0, 0, 0, 0];
+    let width = 0;
+    let height = 0;
+    let radius = 0;
+    let centerX = 0;
+    let centerY = 0;
 
-    const mkC = (n: string, la: number, lo: number): CityNode => ({
-      n,
-      X: Math.cos(la * DR) * Math.cos(lo * DR),
-      Y: Math.cos(la * DR) * Math.sin(lo * DR),
-      Z: Math.sin(la * DR),
-      ph: rnd(0, 6),
-      sx: 0,
-      sy: 0,
-      z: -1,
-    });
+    let xPoints = new Float32Array(0);
+    let yPoints = new Float32Array(0);
+    let zPoints = new Float32Array(0);
+    let pointCount = 0;
 
-    const cityData = isAr
-      ? [
-          ['الرياض', 24.7, 46.7],
-          ['جدة', 21.5, 39.2],
-          ['دبي', 25.2, 55.3],
-          ['أبوظبي', 24.45, 54.4],
-          ['الدوحة', 25.3, 51.5],
-          ['مدينة الكويت', 29.4, 48],
-          ['المنامة', 26.2, 50.6],
-          ['مسقط', 23.6, 58.6],
-          ['نيوآرك · المقر', 39.7, -75.7],
-        ]
-      : [
-          ['RIYADH', 24.7, 46.7],
-          ['JEDDAH', 21.5, 39.2],
-          ['DUBAI', 25.2, 55.3],
-          ['ABU DHABI', 24.45, 54.4],
-          ['DOHA', 25.3, 51.5],
-          ['KUWAIT CITY', 29.4, 48],
-          ['MANAMA', 26.2, 50.6],
-          ['MUSCAT', 23.6, 58.6],
-          ['NEWARK, DE · HQ', 39.7, -75.7],
-        ];
+    let frameId = 0;
+    let cancelled = false;
 
-    const CT: CityNode[] = cityData.map(([name, lat, lon]) =>
-      mkC(name as string, lat as number, lon as number)
-    );
-
-    const LB = isAr
-      ? [
-          'فجوة القيادة التنفيذية',
-          'تسريع مبيعات الشركات',
-          'التأهيل الرقمي والذكاء الاصطناعي',
-          'برامج التوطين والسعودة',
-          'التدريب على الامتثال والحوكمة',
-          'تطوير الإدارة الوسطى',
-          'رفع كفاءة خدمة العملاء',
-        ]
-      : [
-          'Executive leadership gap',
-          'B2B sales velocity lag',
-          'Digital & AI upskilling',
-          'Saudization programme',
-          'Compliance training',
-          'Middle-manager development',
-          'Customer service uplift',
-        ];
-
-    let W = 0;
-    let H = 0;
-    let D = 1;
-    let R = 0;
-    let cx = 0;
-    let cy = 0;
-    let p = 0;
-    let targetP = 0;
-    let isScrolling = false;
-    let scrollTimeout: any = null;
-    let vis = true;
-    let drag = 0;
-    let dn = false;
-    let lx = 0;
-    let mv = 0;
-    let cnt = 0;
-    let lastA = 0;
-    let arcs: Arc[] = [];
-    let intro1 = false;
-    const t0 = performance.now();
-
-    const ST = Array.from({ length: isMobile ? 65 : 150 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: rnd(0.4, 1.3),
-      f: rnd(0, 6),
-    }));
-
-    let cachedTotal = 0;
-    const updateScrollBounds = () => {
-      if (heroRef.current) {
-        cachedTotal = Math.max(0, heroRef.current.offsetHeight - window.innerHeight);
-      }
+    const projectCity = (lat: number, lon: number, l0: number): [number, number, number] => {
+      const k = Math.cos(lat);
+      const x = k * Math.sin(lon - l0);
+      const y = Math.sin(lat);
+      const z = k * Math.cos(lon - l0);
+      return [x, y * 0.92 + z * 0.39, -0.39 * y + z * 0.92];
     };
 
-    const rs = () => {
-      if (!cv) return;
-      updateScrollBounds();
-      const mobile = window.innerWidth < 768;
-      D = mobile ? Math.min(window.devicePixelRatio || 1, 1.33) : Math.min(window.devicePixelRatio || 1, 2);
-      W = cv.clientWidth;
-      H = cv.clientHeight;
-      cv.width = W * D;
-      cv.height = H * D;
-      ctx.setTransform(D, 0, 0, D, 0, 0);
-      const pt = W < 760;
-      R = pt ? W * 1.05 : Math.min(W * 0.44, H * 0.8);
-      cx = W / 2;
-      cy = H * (pt ? 0.82 : 1.0);
-    };
+    const buildPoints = (mask: Uint8Array) => {
+      const xs: number[] = [];
+      const ys: number[] = [];
+      const zs: number[] = [];
+      const step = 0.7;
 
-    rs();
-    window.addEventListener('resize', rs, { passive: true });
+      for (let lat = -86; lat <= 86; lat += step) {
+        const n = Math.round((360 * Math.cos(lat * DEG)) / step);
+        for (let j = 0; j < n; j++) {
+          const lon = -180 + ((j + 0.5) * 360) / n;
+          const col = Math.min(LAND_WIDTH - 1, Math.floor((lon + 180) * 2));
+          const row = Math.min(LAND_HEIGHT - 1, Math.floor((90 - lat) * 2));
+          const k = row * LAND_WIDTH + col;
 
-    let isRunning = false;
-    let animId = 0;
-    let startTimer: any = null;
-    const startLoop = () => {
-      if (startTimer !== null) {
-        if (typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
-          (window as any).cancelIdleCallback(startTimer);
-        } else {
-          clearTimeout(startTimer);
-        }
-        startTimer = null;
-      }
-      if (!isRunning && vis && !document.hidden) {
-        isRunning = true;
-        animId = requestAnimationFrame(frame);
-      }
-    };
-    const stopLoop = () => {
-      isRunning = false;
-      cancelAnimationFrame(animId);
-    };
-
-    let observer: IntersectionObserver | null = null;
-    if (heroRef.current) {
-      observer = new IntersectionObserver((entries) => {
-        const nextVis = entries[0]?.isIntersecting ?? true;
-        if (nextVis !== vis) {
-          vis = nextVis;
-          if (vis) {
-            startLoop();
-          } else {
-            stopLoop();
+          if ((mask[k >> 3] >> (7 - (k & 7))) & 1) {
+            const a = lat * DEG;
+            const o = lon * DEG;
+            xs.push(Math.cos(a) * Math.sin(o));
+            ys.push(Math.sin(a));
+            zs.push(Math.cos(a) * Math.cos(o));
           }
         }
+      }
+
+      xPoints = Float32Array.from(xs);
+      yPoints = Float32Array.from(ys);
+      zPoints = Float32Array.from(zs);
+      pointCount = xs.length;
+    };
+
+    const size = () => {
+      width = hero.clientWidth;
+      radius = Math.min(width * 0.78, 820);
+      height = Math.round(radius * 0.62 + 30);
+      centerX = width / 2;
+      centerY = height + radius * 0.38;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const draw = (t: number) => {
+      if (cancelled || !width || !height) return;
+
+      const l0 = (50 + 11 * Math.sin(t / 6000)) * DEG;
+      const cosL = Math.cos(l0);
+      const sinL = Math.sin(l0);
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Atmospheric sphere
+      const glow = ctx.createRadialGradient(
+        centerX,
+        centerY - radius * 0.9,
+        radius * 0.05,
+        centerX,
+        centerY,
+        radius
+      );
+      glow.addColorStop(0, 'rgba(255,255,255,.16)');
+      glow.addColorStop(0.45, 'rgba(255,255,255,.03)');
+      glow.addColorStop(1, '#000');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Land points
+      ctx.fillStyle = '#fff';
+      for (let i = 0; i < pointCount; i++) {
+        const x = xPoints[i] * cosL - zPoints[i] * sinL;
+        const z = zPoints[i] * cosL + xPoints[i] * sinL;
+        const y = yPoints[i] * 0.92 + z * 0.39;
+        const depth = -0.39 * yPoints[i] + z * 0.92;
+
+        if (depth > 0 && y > 0.3) {
+          ctx.globalAlpha = 0.1 + 0.8 * Math.pow(depth, 0.7) * (0.35 + 0.65 * y);
+          ctx.fillRect(centerX + x * radius, centerY - y * radius, 1.7, 1.7);
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      // Horizon rim
+      const rim = ctx.createLinearGradient(
+        0,
+        centerY - radius,
+        0,
+        centerY - radius * 0.45
+      );
+      rim.addColorStop(0, 'rgba(255,255,255,.95)');
+      rim.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = rim;
+      ctx.shadowColor = 'rgba(255,255,255,.55)';
+      ctx.shadowBlur = 46;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      const cityPoints = CITIES.map((city) => {
+        const p = projectCity(city[1] * DEG, city[2] * DEG, l0);
+        return {
+          x: centerX + p[0] * radius,
+          y: centerY - p[1] * radius,
+          depth: p[2],
+          label: city[0],
+          showLabel: city[3],
+        };
       });
-      observer.observe(heroRef.current);
-    }
+
+      // Connection arcs between GCC hubs
+      ctx.strokeStyle = 'rgba(255,255,255,.35)';
+      ctx.lineWidth = 1;
+      [
+        [0, 1],
+        [0, 2],
+        [0, 3],
+      ].forEach(([a, b]) => {
+        const from = cityPoints[a];
+        const to = cityPoints[b];
+        if (from.depth > 0 && to.depth > 0) {
+          ctx.beginPath();
+          ctx.moveTo(from.x, from.y);
+          ctx.lineTo(to.x, to.y);
+          ctx.stroke();
+        }
+      });
+
+      // City markers and pulse rings
+      cityPoints.forEach((city, index) => {
+        if (city.depth <= 0) return;
+
+        const pulse = (t / 1400 + index * 0.3) % 1;
+
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(city.x, city.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = `rgba(255,255,255,${0.5 * (1 - pulse)})`;
+        ctx.beginPath();
+        ctx.arc(city.x, city.y, 3 + pulse * 16, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if (city.showLabel) {
+          ctx.fillStyle = 'rgba(255,255,255,.85)';
+          ctx.font = '500 12px Inter, system-ui, sans-serif';
+          ctx.fillText(city.label, city.x + 11, city.y - 9);
+        }
+      });
+    };
+
+    const loop = (t: number) => {
+      if (cancelled) return;
+      draw(t);
+      if (!reducedMotion) {
+        frameId = requestAnimationFrame(loop);
+      }
+    };
+
+    const onResize = () => {
+      size();
+      if (reducedMotion) draw(0);
+    };
 
     const onVisibilityChange = () => {
       if (document.hidden) {
-        stopLoop();
-      } else if (vis) {
-        startLoop();
+        cancelAnimationFrame(frameId);
+      } else if (!reducedMotion) {
+        cancelAnimationFrame(frameId);
+        frameId = requestAnimationFrame(loop);
       }
     };
+
+    size();
+    window.addEventListener('resize', onResize);
     document.addEventListener('visibilitychange', onVisibilityChange);
 
-    const P3 = (
-      X: number,
-      Y: number,
-      Z: number,
-      c0: number,
-      s0: number,
-      cp: number,
-      sp: number,
-      rr: number
-    ): [number, number, number] => {
-      const a = X * c0 + Y * s0;
-      const b = Y * c0 - X * s0;
-      return [cx + rr * b, cy - rr * (cp * Z - sp * a), sp * Z + cp * a];
-    };
-
-    const mkArc = (A: CityNode, B: CityNode, l: string, slow?: boolean): Arc => {
-      const om = Math.acos(cl(A.X * B.X + A.Y * B.Y + A.Z * B.Z, -1, 1));
-      return {
-        A,
-        B,
-        om,
-        t: 0,
-        k: 0,
-        l,
-        sp: slow ? 0.0042 : rnd(0.011, 0.018),
-        lift: 0.08 + om * 0.1,
-        to: B,
-      };
-    };
-
-    const spawn = (a?: number | null, b?: number | null, slow?: boolean) => {
-      let fromIdx = a ?? Math.floor(rnd(0, 8));
-      let toIdx = b;
-      if (toIdx == null) {
-        do {
-          toIdx = Math.floor(rnd(0, 8));
-        } while (toIdx === fromIdx);
+    const start = () => {
+      if (cancelled) return;
+      if (reducedMotion) {
+        draw(0);
+      } else {
+        frameId = requestAnimationFrame(loop);
       }
-      arcs.push(mkArc(CT[fromIdx], CT[toIdx], LB[cnt % LB.length], slow));
-      cnt++;
     };
 
-    const onPointerDown = (e: PointerEvent) => {
-      dn = true;
-      lx = e.clientX;
-      mv = 0;
-      try {
-        cv.setPointerCapture(e.pointerId);
-      } catch {}
-      startLoop();
-    };
+    const landBytes = Uint8Array.from(atob(EARTH_LAND_DATA), (ch) =>
+      ch.charCodeAt(0)
+    );
 
-    const onPointerMove = (e: PointerEvent) => {
-      if (!dn) return;
-      const dx = e.clientX - lx;
-      lx = e.clientX;
-      mv += Math.abs(dx);
-      drag -= dx * 0.22;
-      startLoop();
-    };
-
-    const onPointerUp = (e: PointerEvent) => {
-      dn = false;
-      startLoop();
-      if (mv < 5) {
-        const r = cv.getBoundingClientRect();
-        const px = e.clientX - r.left;
-        const py = e.clientY - r.top;
-        let bi = -1;
-        let bd = 140;
-        CT.slice(0, 8).forEach((c, i) => {
-          if (c.z > 0.05) {
-            const d = Math.hypot(c.sx - px, c.sy - py);
-            if (d < bd) {
-              bd = d;
-              bi = i;
-            }
-          }
+    if (typeof DecompressionStream !== 'undefined') {
+      new Response(
+        new Blob([landBytes]).stream().pipeThrough(new DecompressionStream('deflate'))
+      )
+        .arrayBuffer()
+        .then((buffer) => {
+          if (cancelled) return;
+          buildPoints(new Uint8Array(buffer));
+          start();
+        })
+        .catch(() => {
+          start();
         });
-        if (bi < 0) spawn();
-        else {
-          let a: number;
-          do {
-            a = Math.floor(rnd(0, 8));
-          } while (a === bi);
-          spawn(a, bi);
-        }
-      }
-    };
-
-    cv.addEventListener('pointerdown', onPointerDown);
-    cv.addEventListener('pointermove', onPointerMove);
-    cv.addEventListener('pointerup', onPointerUp);
-
-    const BA = [0.12, 0.28, 0.5, 0.75, 1];
-    const BS = [0.9, 1.1, 1.4, 1.7, 2];
-    let lastRenderTime = 0;
-    const arcPtsX = new Float32Array(41);
-    const arcPtsY = new Float32Array(41);
-    const arcPtsZ = new Float32Array(41);
-
-    const frame = (now: number) => {
-      if (!vis || document.hidden) {
-        isRunning = false;
-        return;
-      }
-
-      // Smoothly interpolate current p towards targetP for jitter-free 60fps Earth rotation & scale
-      p = lp(p, targetP, 0.16);
-
-      // Mobile FPS budget: 30fps when not actively interacting or scrolling
-      const isInteracting = dn || Math.abs(drag) > 0.05 || isScrolling || Math.abs(targetP - p) > 0.002;
-      if (isMobile && !isInteracting) {
-        const elapsed = now - lastRenderTime;
-        if (elapsed < 36) {
-          animId = requestAnimationFrame(frame);
-          return;
-        }
-      }
-      lastRenderTime = now;
-
-      const t = (now - t0) / 1000;
-      // Fast-forward initial flyover to GCC if user immediately scrolls
-      const k = RM ? 1 : ez(cl(Math.max(t / 2.8, targetP * 2.5)));
-      if (!dn) drag *= 0.985;
-
-      const l0 =
-        (lp(-75.7, 49, k) + (k >= 1 && !RM ? Math.sin(t * 0.12) * 5 : 0) + drag + p * 36) * DR;
-      const ph = (lp(40, -26, k) + p * 20) * DR;
-      const c0 = Math.cos(l0);
-      const s0 = Math.sin(l0);
-      const cp = Math.cos(ph);
-      const sp = Math.sin(ph);
-      const rr = R * (1 + p * 0.32);
-
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, W, H);
-
-      // Starfield background
-      ctx.fillStyle = '#fff';
-      for (const s of ST) {
-        ctx.globalAlpha = 0.25 + 0.5 * Math.abs(Math.sin(t * 0.8 + s.f));
-        ctx.fillRect(s.x * W, s.y * H * 0.7, s.r, s.r);
-      }
-
-      // Outer radial glow
-      const gOuter = ctx.createRadialGradient(
-        cx,
-        cy,
-        rr * 0.97,
-        cx,
-        cy,
-        rr * 1.12
-      );
-      gOuter.addColorStop(0, 'rgba(255,255,255,.28)');
-      gOuter.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = gOuter;
-      ctx.beginPath();
-      ctx.arc(cx, cy, rr * 1.12, 0, TAU);
-      ctx.fill();
-
-      // Earth dark core
-      ctx.fillStyle = '#020202';
-      ctx.beginPath();
-      ctx.arc(cx, cy, rr, 0, TAU);
-      ctx.fill();
-
-      // Project land points into 5 depth tiers
-      BC.fill(0);
-      for (let i = 0; i < N; i++) {
-        const a = FX[i] * c0 + FY[i] * s0;
-        const z = sp * FZ[i] + cp * a;
-        if (z <= 0) continue;
-        const b = FY[i] * c0 - FX[i] * s0;
-        const lv =
-          z < 0.12 ? 0 : z < 0.3 ? 1 : z < 0.55 ? 2 : z < 0.8 ? 3 : 4;
-        const q = BK[lv];
-        const n = BC[lv];
-        q[n] = cx + rr * b;
-        q[n + 1] = cy - rr * (cp * FZ[i] - sp * a);
-        BC[lv] = n + 2;
-      }
-
-      ctx.fillStyle = '#fff';
-      for (let l = 0; l < 5; l++) {
-        ctx.globalAlpha = BA[l];
-        const s = BS[l] * Math.max(0.8, rr / 650);
-        const q = BK[l];
-        ctx.beginPath();
-        for (let i = 0; i < BC[l]; i += 2) {
-          ctx.rect(q[i] - s / 2, q[i + 1] - s / 2, s, s);
-        }
-        ctx.fill();
-      }
-
-      // Atmospheric rim gradient & circle
-      const gRim = ctx.createRadialGradient(cx, cy, rr * 0.86, cx, cy, rr);
-      gRim.addColorStop(0, 'rgba(255,255,255,0)');
-      gRim.addColorStop(1, 'rgba(255,255,255,.22)');
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = gRim;
-      ctx.beginPath();
-      ctx.arc(cx, cy, rr, 0, TAU);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.55)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(cx, cy, rr, 0, TAU);
-      ctx.stroke();
-
-      // City nodes and beacons
-      ctx.font = isAr
-        ? '500 10px Cairo, system-ui, sans-serif'
-        : '500 10px Inter, system-ui, sans-serif';
-      ctx.textAlign = 'left';
-
-      for (const c of CT) {
-        const q = P3(c.X, c.Y, c.Z, c0, s0, cp, sp, rr);
-        c.sx = q[0];
-        c.sy = q[1];
-        c.z = q[2];
-        if (q[2] < 0.04) continue;
-        const a = cl(q[2] * 1.6);
-        const pu = RM ? 0 : (t * 0.7 + c.ph) % 1;
-        ctx.globalAlpha = a;
-        ctx.strokeStyle = '#fff';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(q[0] - 5, q[1] - 5, 10, 10);
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(q[0] - 1.5, q[1] - 1.5, 3, 3);
-        ctx.globalAlpha = a * (1 - pu) * 0.6;
-        ctx.beginPath();
-        ctx.arc(q[0], q[1], 6 + pu * 22, 0, TAU);
-        ctx.stroke();
-        ctx.globalAlpha = a * 0.85;
-        ctx.fillText(c.n, q[0] + 13, q[1] + 3);
-      }
-
-      // Spawn initial arc & continuous background matches
-      if (!RM) {
-        if (!intro1 && t > 0.9) {
-          intro1 = true;
-          spawn(8, 0, true);
-        }
-        if (k >= 1 && now - lastA > lp(1100, 420, p)) {
-          lastA = now;
-          spawn();
-        }
-      }
-
-      // Draw match arcs (zero heap allocation via preallocated Float32Array buffers)
-      arcs = arcs.filter((o) => o.k < 110);
-      ctx.lineWidth = 1.4;
-
-      for (const o of arcs) {
-        o.t = Math.min(1, o.t + o.sp);
-        if (o.t >= 1) o.k++;
-        for (let i = 0; i <= 40; i++) {
-          const u = (i / 40) * o.t;
-          const s = Math.sin(o.om) || 1;
-          const s1 = Math.sin((1 - u) * o.om) / s;
-          const s2 = Math.sin(u * o.om) / s;
-          const f = 1 + o.lift * Math.sin(Math.PI * u);
-          const pt = P3(
-            (o.A.X * s1 + o.B.X * s2) * f,
-            (o.A.Y * s1 + o.B.Y * s2) * f,
-            (o.A.Z * s1 + o.B.Z * s2) * f,
-            c0,
-            s0,
-            cp,
-            sp,
-            rr
-          );
-          arcPtsX[i] = pt[0];
-          arcPtsY[i] = pt[1];
-          arcPtsZ[i] = pt[2];
-        }
-
-        ctx.strokeStyle = '#fff';
-        for (let i = 1; i <= 40; i++) {
-          if (arcPtsZ[i] < 0.02 || arcPtsZ[i - 1] < 0.02) continue;
-          ctx.globalAlpha =
-            (0.08 + 0.92 * Math.pow(i / 40, 2)) *
-            (1 - Math.max(0, o.k - 60) / 50);
-          ctx.beginPath();
-          ctx.moveTo(arcPtsX[i - 1], arcPtsY[i - 1]);
-          ctx.lineTo(arcPtsX[i], arcPtsY[i]);
-          ctx.stroke();
-        }
-
-        const headZ = arcPtsZ[40];
-        if (headZ > 0.02 && o.t < 1) {
-          ctx.globalAlpha = 1;
-          ctx.fillStyle = '#fff';
-          ctx.beginPath();
-          ctx.arc(arcPtsX[40], arcPtsY[40], 2.6, 0, TAU);
-          ctx.fill();
-        }
-
-        // Landing challenge badge over target city
-        if (o.t >= 1 && o.to.z > 0.05) {
-          const d = o.to;
-          const al = 1 - o.k / 110;
-          ctx.globalAlpha = al;
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.arc(d.sx, d.sy, 4 + o.k * 0.55, 0, TAU);
-          ctx.stroke();
-          ctx.font = isAr
-            ? '500 11px Cairo, system-ui, sans-serif'
-            : '500 11px Inter, system-ui, sans-serif';
-          const w = ctx.measureText(o.l).width + 16;
-          const bx = cl(d.sx - w / 2, 6, W - w - 6);
-          const by = d.sy - 46 - o.k * 0.12;
-          ctx.fillStyle = '#000';
-          ctx.fillRect(bx, by, w, 22);
-          ctx.strokeRect(bx + 0.5, by + 0.5, w, 22);
-          ctx.fillStyle = '#fff';
-          ctx.fillText(o.l, bx + 8, by + 15);
-          ctx.font = isAr
-            ? '500 10px Cairo, system-ui, sans-serif'
-            : '500 10px Inter, system-ui, sans-serif';
-        }
-      }
-
-      // Scroll vignette layer for high text readability
-      ctx.globalAlpha = sm(p, 0.22, 0.65) * 0.5;
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, W, H);
-      ctx.globalAlpha = 1;
-
-      // Mobile Canvas Bypassing: on mobile (<768px) or reduced motion, halt the continuous 60fps loop
-      // once the globe projection renders. Touch, drag, or scroll awakens startLoop() on demand, slashing mobile TBT.
-      if ((RM || isMobile) && !dn && Math.abs(drag) < 0.001 && arcs.length === 0) {
-        isRunning = false;
-        return;
-      }
-      animId = requestAnimationFrame(frame);
-    };
-
-    // Defer continuous canvas rendering loop until after critical DOM hydration settles.
-    // User touch, drag, or scroll awakens startLoop() immediately.
-    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      startTimer = (window as any).requestIdleCallback(
-        () => {
-          requestAnimationFrame(() => startLoop());
-        },
-        { timeout: 2000 }
-      );
     } else {
-      startTimer = setTimeout(() => {
-        requestAnimationFrame(() => startLoop());
-      }, 1200);
-    }
-
-    // Cache DOM references for scroll animations
-    const letterNodes = bigWordRef.current
-      ? (Array.from(bigWordRef.current.querySelectorAll('i')) as HTMLElement[])
-      : [];
-
-    let scrollTicking = false;
-    const prevLetterProgress: number[] = new Array(letterNodes.length).fill(0);
-
-    const onScroll = () => {
-      if (scrollTicking) return;
-      scrollTicking = true;
-      requestAnimationFrame(() => {
-        scrollTicking = false;
-        if (!heroRef.current) return;
-        if (cachedTotal <= 0) updateScrollBounds();
-        if (cachedTotal <= 0) return;
-        targetP = cl(window.scrollY / cachedTotal);
-        isScrolling = true;
-        if (scrollTimeout) clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-          isScrolling = false;
-        }, 250);
-        startLoop();
-
-        // 1. Scrub big word "PontLook" letters (compositor-friendly transform/opacity without dynamic filter rasterization)
-        if (letterNodes.length > 0) {
-          letterNodes.forEach((l, i) => {
-            const k = cl(targetP * 5 - i * 0.12);
-            if (
-              Math.abs(k - prevLetterProgress[i]) > 0.008 ||
-              (k === 0 && prevLetterProgress[i] !== 0) ||
-              (k === 1 && prevLetterProgress[i] !== 1)
-            ) {
-              prevLetterProgress[i] = k;
-              l.style.opacity = `${1 - k}`;
-              l.style.transform = `translateY(${-k * 26}px) scale(${1 - k * 0.06})`;
-              if (l.style.filter) l.style.filter = '';
-            }
-          });
-        }
-
-      });
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    if (window.scrollY > 0) {
-      onScroll();
+      start();
     }
 
     return () => {
-      if (typeof window !== 'undefined' && 'cancelIdleCallback' in window && startTimer !== null) {
-        (window as any).cancelIdleCallback(startTimer);
-      } else if (startTimer !== null) {
-        clearTimeout(startTimer);
-      }
-      if (scrollTimeout) clearTimeout(scrollTimeout);
-      stopLoop();
+      cancelled = true;
+      cancelAnimationFrame(frameId);
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibilityChange);
-      window.removeEventListener('resize', rs);
-      window.removeEventListener('scroll', onScroll);
-      cv.removeEventListener('pointerdown', onPointerDown);
-      cv.removeEventListener('pointermove', onPointerMove);
-      cv.removeEventListener('pointerup', onPointerUp);
-      if (observer) observer.disconnect();
     };
-  }, [isAr]);
+  }, []);
 
   return (
     <section
       ref={heroRef}
       id="hero"
       data-nav-dark="true"
-      className="relative h-[220vh] md:h-[260vh] select-none bg-black touch-pan-y"
+      className="relative flex select-none flex-col items-center overflow-hidden bg-black text-center"
+      style={{ minHeight: 'max(900px, 108svh)' }}
     >
-      {/* Sticky Pinned 100svh Viewport */}
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-black touch-pan-y">
-        {/* Interactive 3D Earth Globe Canvas */}
-        <canvas
-          ref={canvasRef}
-          id="g"
-          className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing block touch-pan-y"
-          aria-label="Interactive Earth. Drag to rotate. Match arcs connect GCC companies with verified corporate training providers."
-        />
+      {/* Earth globe */}
+      <canvas
+        ref={canvasRef}
+        id="g"
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 z-[1] w-full"
+        style={{
+          WebkitMaskImage: 'linear-gradient(180deg, transparent 0, #000 22%)',
+          maskImage: 'linear-gradient(180deg, transparent 0, #000 22%)',
+        }}
+      />
 
-        {/* Hero Content */}
+      {/* Hero content */}
+      <div className="relative z-[3] mx-auto max-w-[1100px] px-5 pt-[150px]">
         <div
-          id="lead"
-          className="absolute inset-0 grid place-content-center text-center px-[5vw] z-20 pointer-events-none"
+          className="mb-7 inline-flex rounded-full border border-white/10 bg-[#0A0A0B]/80 p-1 backdrop-blur"
+          role="tablist"
+          aria-label={copy.tabLabel}
         >
-          <div className="pointer-events-auto max-w-[1100px] mx-auto">
-            <div
-              className="inline-flex p-1 rounded-full border border-white/10 bg-[#0A0A0B]/80 backdrop-blur mb-7"
-              role="tablist"
-              aria-label={copy.tabLabel}
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={audience === 'co'}
-                onClick={() => setAudience('co')}
-                className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-                  audience === 'co'
-                    ? 'bg-white text-black'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                {copy.tabs.co}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={audience === 'pr'}
-                onClick={() => setAudience('pr')}
-                className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-                  audience === 'pr'
-                    ? 'bg-white text-black'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                {copy.tabs.pr}
-              </button>
-            </div>
-
-            <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] max-w-[1100px] mx-auto text-white">
-              {active.h}
-            </h1>
-
-            <p className="max-w-[34em] mx-auto mt-5 mb-7 text-neutral-300 text-base sm:text-lg font-sans font-normal leading-relaxed">
-              {active.s}
-            </p>
-
-            <div className="flex gap-3 justify-center items-center flex-wrap">
-              <Link
-                href={`/${lang}/${active.ha}`}
-                prefetch={false}
-                onClick={() =>
-                  trackPontLookEvent({
-                    action: 'cta_clicked',
-                    locale: lang,
-                    cta_label: active.a,
-                    destination: `/${lang}/${active.ha}`,
-                    source_section: 'hero',
-                  })
-                }
-                className="inline-flex items-center justify-center border border-white px-6 py-3 font-sans font-semibold tracking-tight text-sm bg-white text-black hover:bg-black hover:text-white transition-colors duration-200"
-              >
-                {active.a}
-              </Link>
-              <Link
-                href={`/${lang}/${active.hb}`}
-                prefetch={false}
-                onClick={() =>
-                  trackPontLookEvent({
-                    action: 'cta_clicked',
-                    locale: lang,
-                    cta_label: active.b,
-                    destination: `/${lang}/${active.hb}`,
-                    source_section: 'hero',
-                  })
-                }
-                className="inline-flex items-center justify-center border border-white px-6 py-3 font-sans font-semibold tracking-tight text-sm text-white bg-black/40 hover:bg-white hover:text-black transition-colors duration-200 backdrop-blur-sm"
-              >
-                {active.b}
-              </Link>
-            </div>
-
-            <p className="mt-5 text-[13px] text-neutral-400">{copy.note}</p>
-          </div>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={audience === 'co'}
+            onClick={() => setAudience('co')}
+            className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+              audience === 'co'
+                ? 'bg-white text-black'
+                : 'text-neutral-400 hover:text-white'
+            }`}
+          >
+            {copy.tabs.co}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={audience === 'pr'}
+            onClick={() => setAudience('pr')}
+            className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+              audience === 'pr'
+                ? 'bg-white text-black'
+                : 'text-neutral-400 hover:text-white'
+            }`}
+          >
+            {copy.tabs.pr}
+          </button>
         </div>
 
-        {/* Lowered Edge-to-Edge "PontLook" Brand Typography at the Bottom Baseline */}
-        <div
+        <h1 className="mx-auto max-w-[13em] font-heading text-[clamp(34px,5.4vw,66px)] font-bold leading-[1.1] tracking-tight text-white">
+          {active.h}
+        </h1>
+
+        <p className="mx-auto mb-7 mt-5 max-w-[34em] font-sans text-base font-normal leading-relaxed text-neutral-300 sm:text-lg">
+          {active.s}
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href={`/${lang}/${active.ha}`}
+            prefetch={false}
+            onClick={() =>
+              trackPontLookEvent({
+                action: 'cta_clicked',
+                locale: lang,
+                cta_label: active.a,
+                destination: `/${lang}/${active.ha}`,
+                source_section: 'hero',
+              })
+            }
+            className="inline-flex items-center justify-center rounded-full border border-white bg-white px-6 py-3 font-sans text-sm font-semibold tracking-tight text-black transition-colors duration-200 hover:bg-neutral-200"
+          >
+            {active.a}
+          </Link>
+          <Link
+            href={`/${lang}/${active.hb}`}
+            prefetch={false}
+            onClick={() =>
+              trackPontLookEvent({
+                action: 'cta_clicked',
+                locale: lang,
+                cta_label: active.b,
+                destination: `/${lang}/${active.hb}`,
+                source_section: 'hero',
+              })
+            }
+            className="inline-flex items-center justify-center rounded-full border border-white/10 bg-black/40 px-6 py-3 font-sans text-sm font-semibold tracking-tight text-white backdrop-blur-sm transition-colors duration-200 hover:border-white hover:bg-white hover:text-black"
+          >
+            {active.b}
+          </Link>
+        </div>
+
+        <p className="mt-5 text-[13px] text-neutral-400">{copy.note}</p>
+      </div>
+
+      {/* Lowered edge-to-edge PontLook brand typography (unchanged) */}
+      <div
+        dir="ltr"
+        style={{ direction: 'ltr' }}
+        className="absolute inset-x-0 bottom-0 z-10 overflow-hidden px-[1vw] pointer-events-none select-none sm:bottom-[0.5vh] sm:px-[1.5vw]"
+      >
+        <h1
+          id="big"
           dir="ltr"
           style={{ direction: 'ltr' }}
-          className="absolute inset-x-0 bottom-0 sm:bottom-[0.5vh] px-[1vw] sm:px-[1.5vw] pointer-events-none z-10 overflow-hidden"
+          className="flex w-full items-baseline justify-between whitespace-nowrap font-heading text-[clamp(4.2rem,22vw,25.5vw)] font-light leading-[0.78] tracking-tight text-[#DCDCDC] select-none"
+          aria-label="PontLook"
         >
-          <h1
-            ref={bigWordRef}
-            id="big"
-            dir="ltr"
-            style={{ direction: 'ltr' }}
-            className="w-full flex justify-between items-baseline font-heading font-light text-[clamp(4.2rem,22vw,25.5vw)] leading-[0.78] tracking-tight whitespace-nowrap text-[#DCDCDC] select-none"
-            aria-label="PontLook"
-          >
-            {['P', 'o', 'n', 't', 'L', 'o', 'o', 'k'].map((char, idx) => (
-              <b
-                key={idx}
-                className="inline-block animate-[in_0.5s_cubic-bezier(0.2,0.8,0.2,1)_forwards] shrink-0"
-                style={{
-                  animationDelay: `${idx * 0.04}s`,
-                }}
+          {['P', 'o', 'n', 't', 'L', 'o', 'o', 'k'].map((char, idx) => (
+            <b
+              key={idx}
+              className="inline-block shrink-0 animate-[in_0.5s_cubic-bezier(0.2,0.8,0.2,1)_forwards]"
+              style={{ animationDelay: `${idx * 0.04}s` }}
+            >
+              <i
+                className="inline-block not-italic will-change-transform"
+                style={{ opacity: 1, transform: 'translateY(0px) scale(1)' }}
               >
-                <i
-                  className="inline-block not-italic will-change-transform"
-                  style={{ opacity: 1, transform: 'translateY(0px) scale(1)' }}
-                >
-                  {char}
-                </i>
-              </b>
-            ))}
-          </h1>
-        </div>
+                {char}
+              </i>
+            </b>
+          ))}
+        </h1>
       </div>
     </section>
   );
