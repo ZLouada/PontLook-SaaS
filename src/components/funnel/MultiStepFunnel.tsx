@@ -23,7 +23,7 @@ import {
 } from '@/components/wizard/steps';
 import { formatSelectedDomains } from '@/components/wizard/trainingDomains';
 import { useFunnelAnalytics } from '@/hooks/useFunnelAnalytics';
-import { trackPontLookEvent } from '@/lib/analytics';
+import { identifyPontLookLead, trackPontLookEvent } from '@/lib/analytics';
 import { getFunnelDictionary, type FunnelLocale } from '@/lib/i18n';
 import TrustBadges from './TrustBadges';
 
@@ -184,7 +184,15 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
     setFormData(updatedData);
 
     const stepNames = ['Training Scope', 'Delivery & Region', 'Cohort & Budget', 'Enterprise Verification'];
-    analytics.trackStepCompleted(currentStep, stepNames[currentStep - 1] || `Step ${currentStep}`, updatedData);
+    const stepName = stepNames[currentStep - 1] || `Step ${currentStep}`;
+    analytics.trackStepCompleted(currentStep, stepName, updatedData);
+    trackPontLookEvent({
+      action: 'intake_step_completed',
+      locale: initialLang,
+      role: 'company',
+      step_number: currentStep,
+      step_name: stepName,
+    });
 
     if (currentStep < 4) {
       const next = currentStep + 1;
@@ -326,11 +334,21 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
         }
         analytics.trackFormSubmitted(finalData);
         setIsSubmitted(true);
+        if (finalData.workEmail) {
+          identifyPontLookLead({
+            email: finalData.workEmail,
+            role: 'company',
+            locale: initialLang,
+            market: finalData.country,
+            companyName: finalData.organizationName,
+          });
+        }
         trackPontLookEvent({
           action: 'company_request_submitted',
           locale: initialLang,
           market: finalData.country,
           training_domain: domainNames && domainNames !== 'N/A' ? domainNames : undefined,
+          cohort_size_band: finalData.cohortSize || undefined,
         });
       } else {
         const errMessage = resData?.message || 'Submission failed. Please verify your details and try again.';
@@ -350,11 +368,21 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
         if (retryRes.ok && retryData?.success !== false) {
           sessionStorage.removeItem(STORAGE_KEY);
           setIsSubmitted(true);
+          if (finalData.workEmail) {
+            identifyPontLookLead({
+              email: finalData.workEmail,
+              role: 'company',
+              locale: initialLang,
+              market: finalData.country,
+              companyName: finalData.organizationName,
+            });
+          }
           trackPontLookEvent({
             action: 'company_request_submitted',
             locale: initialLang,
             market: finalData.country,
             training_domain: domainNames && domainNames !== 'N/A' ? domainNames : undefined,
+            cohort_size_band: finalData.cohortSize || undefined,
           });
           return;
         }

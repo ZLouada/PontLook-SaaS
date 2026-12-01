@@ -11,7 +11,7 @@ import {
 } from '@/components/icons';
 import Signal, { Seal } from '@/components/shared/Signal';
 import CountryFlag from '@/components/shared/CountryFlag';
-import { trackPontLookEvent } from '@/lib/analytics';
+import { identifyPontLookLead, trackPontLookEvent } from '@/lib/analytics';
 
 interface ProviderApplicationWizardProps {
   lang: string;
@@ -229,6 +229,20 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
     }
 
     if (step < 4) {
+      const stepNames = [
+        'Organization & Identity',
+        'Capabilities',
+        'Markets & Scale',
+        'Contact & Verification',
+      ];
+      trackPontLookEvent({
+        action: 'intake_step_completed',
+        locale: lang,
+        role: 'provider',
+        step_number: step,
+        step_name: stepNames[step - 1] || `Step ${step}`,
+      });
+
       setStep((s) => s + 1);
       window.scrollTo({ top: 120, behavior: 'smooth' });
     }
@@ -314,6 +328,13 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
 
       if (res.ok && data?.success !== false) {
         setIsSubmitted(true);
+        identifyPontLookLead({
+          email: formData.businessEmail,
+          role: 'provider',
+          locale: lang,
+          market: formData.markets.join(', ') || undefined,
+          companyName: formData.companyName || undefined,
+        });
         trackPontLookEvent({
           action: 'provider_application_submitted',
           locale: lang,

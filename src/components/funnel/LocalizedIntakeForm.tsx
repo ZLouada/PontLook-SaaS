@@ -15,7 +15,7 @@ import {
   Sparkles,
 } from '@/components/icons';
 import CountryFlag from '@/components/shared/CountryFlag';
-import { trackPontLookEvent } from '@/lib/analytics';
+import { identifyPontLookLead, trackPontLookEvent } from '@/lib/analytics';
 
 interface MarketTokens {
   countryName?: string;
@@ -218,6 +218,18 @@ export default function LocalizedIntakeForm({
       setSubmitSuccess(true);
 
       const market = countryCode ?? country;
+
+      identifyPontLookLead({
+        email: workEmail,
+        role: role === 'provider' ? 'provider' : 'company',
+        locale: lang,
+        market,
+        companyName: organizationName || undefined,
+        accreditation:
+          role === 'provider'
+            ? selectedRegulators.join(', ') || accreditationNumber || undefined
+            : undefined,
+      });
 
       if (role === 'provider') {
         trackPontLookEvent({

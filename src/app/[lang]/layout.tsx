@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { GoogleAnalytics } from '@next/third-parties/google';
+import { MixpanelProvider } from '@/components/analytics/MixpanelProvider';
 import HeaderSwitch from '@/components/layout/HeaderSwitch';
 import Footer from '@/components/layout/Footer';
 import '../globals.css';
@@ -256,6 +257,9 @@ export default async function RootLayout({
             <Footer lang={lang} />
           </FramerMotionProvider>
         </DictionaryProvider>
+        {process.env.NODE_ENV === 'production' ? (
+          <MixpanelProvider locale={lang} />
+        ) : null}
         {enableAnalytics && gaMeasurementId ? (
           <GoogleAnalytics gaId={gaMeasurementId} />
         ) : null}
