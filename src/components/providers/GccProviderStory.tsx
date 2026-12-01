@@ -175,12 +175,6 @@ export default function GccProviderStory({ isAr = false }: GccProviderStoryProps
     <section ref={storyRef} id="story" className="relative h-[240vh] md:h-[480vh] bg-black select-none touch-pan-y">
       {/* Sticky 100vh Viewport */}
       <div className="sticky top-0 h-[100svh] overflow-hidden bg-black text-white flex items-center touch-pan-y">
-        {/* Ambient Subtle Background Glow */}
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-[#FF5C00]/5 rounded-full blur-[150px] pointer-events-none -z-10"
-          aria-hidden="true"
-        />
-
         <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 py-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
             

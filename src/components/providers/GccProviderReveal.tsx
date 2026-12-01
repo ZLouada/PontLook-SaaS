@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 
 interface GccProviderRevealProps {
   isAr?: boolean;
@@ -115,6 +117,8 @@ const FEATURES_AR = [
 ];
 
 export default function GccProviderReveal({ isAr = false }: GccProviderRevealProps) {
+  const params = useParams();
+  const lang = (params?.lang as string) || 'en';
   const containerRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const [tabIdx, setTabIdx] = useState(0);
@@ -188,12 +192,12 @@ export default function GccProviderReveal({ isAr = false }: GccProviderRevealPro
           <a href="#w" className="hover:text-slate-900 transition-colors">
             {isAr ? 'نموذج العمل' : 'The model'}
           </a>
-          <a
-            href="#connection-bridge"
+          <Link
+            href={`/${lang}/for-providers/apply`}
             className="hover:text-[#E05200] transition-colors font-semibold text-[#FF5C00]"
           >
             {isAr ? 'طلب الانضمام' : 'Apply'}
-          </a>
+          </Link>
         </div>
 
         {/* Massive Scroll-Driven Reveal Headline in Deep Ink Slate */}
