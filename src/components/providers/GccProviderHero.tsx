@@ -196,7 +196,7 @@ export default function GccProviderHero({ isAr = false }: GccProviderHeroProps) 
 
     // Pre-cache letter elements to avoid DOM querySelectorAll on scroll
     const letterNodes = bigWordRef.current
-      ? (Array.from(bigWordRef.current.querySelectorAll('i')) as HTMLElement[])
+      ? (Array.from(bigWordRef.current.querySelectorAll('[data-letter]')) as HTMLElement[])
       : [];
 
     let scrollTicking = false;
@@ -233,7 +233,7 @@ export default function GccProviderHero({ isAr = false }: GccProviderHeroProps) 
 
         if (leadRef.current) {
           const leadOpacity = sm(p, 0.45, 0.65) * (1 - sm(p, 0.9, 0.99));
-          const leadY = (1 - sm(p, 0.45, 0.7)) * 40;
+          const leadY = 16 + (1 - sm(p, 0.45, 0.7)) * 40;
           if (
             Math.abs(leadOpacity - prevLeadOpacity) > 0.008 ||
             Math.abs(leadY - prevLeadY) > 0.5
@@ -538,7 +538,7 @@ export default function GccProviderHero({ isAr = false }: GccProviderHeroProps) 
         <div
           ref={leadRef}
           id="lead"
-          className="absolute inset-0 grid place-content-center text-center opacity-0 pointer-events-none px-[5vw] z-10 transition-transform duration-75 ease-out pb-[6vh]"
+          className="absolute inset-0 grid place-content-center text-center opacity-0 pointer-events-none px-[5vw] z-10 transition-transform duration-75 ease-out pb-[1vh] sm:pb-[2vh]"
         >
           <h1 className="font-heading font-bold text-[clamp(2.2rem,6vw,5.6rem)] leading-[1.04] tracking-tight text-white max-w-5xl mx-auto md:drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">
             {isAr ? (
@@ -595,7 +595,7 @@ export default function GccProviderHero({ isAr = false }: GccProviderHeroProps) 
                   animationDelay: `${idx * 0.04}s`,
                 }}
               >
-                <i className="inline-block not-italic will-change-transform">{char}</i>
+                <span data-letter className="inline-block will-change-transform">{char}</span>
               </b>
             ))}
           </div>
