@@ -89,7 +89,7 @@ export default function ProviderConnectionFlow({ lang }: ProviderConnectionFlowP
 
       wrap.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
         <path class="tg" d="${d}"/>
-        <path class="ln" d="M0 ${Y}L${W} ${Y}"/>
+        <path class="ln" d="M${XS[0]} ${Y}L${XS[3]} ${Y}"/>
         <path class="ln th" d="M${XS[2]} ${Y}L${XS[3]} ${Y}"/>
         <g class="mk">
           ${XS.map(
