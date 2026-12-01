@@ -192,7 +192,7 @@ export default function ProviderConnectionFlow({ lang }: ProviderConnectionFlowP
       const x0 = XS[0];
       const x3 = XS[3];
       const span = x3 - x0;
-      let p = cl((T % (SIG + HOLD)) / SIG);
+      let p = T < 0 ? 0 : cl(T / SIG);
       if (RM) p = 1;
       const x = x0 + span * p;
       const live = RM || T >= 0;
@@ -222,7 +222,7 @@ export default function ProviderConnectionFlow({ lang }: ProviderConnectionFlowP
         }
       });
 
-      const rt = live ? ((T % (SIG + HOLD)) - SIG) / 1200 : -1;
+      const rt = live ? (T - SIG) / 1200 : -1;
       if (rt >= 0 && rt < 1 && !RM) {
         E.rp.setAttribute('r', `${11 + rt * 38}`);
         E.rp.setAttribute('opacity', `${1 - rt}`);
