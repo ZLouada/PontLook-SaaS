@@ -350,7 +350,7 @@ export default function Hero() {
       />
 
       {/* Hero content */}
-      <div className="relative z-[3] mx-auto max-w-[1100px] px-5 pt-[150px]">
+      <div className="relative z-[3] mx-auto max-w-[1100px] px-5 pt-[120px]">
         <div
           className="mb-7 inline-flex rounded-full border border-white/10 bg-[#0A0A0B]/80 p-1 backdrop-blur"
           role="tablist"
