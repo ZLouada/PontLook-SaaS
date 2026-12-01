@@ -7,7 +7,7 @@ import { z } from 'zod';
 import { Check, Send, Loader2 } from '@/components/icons';
 import { useDictionary } from '@/components/providers/DictionaryProvider';
 import Signal, { Seal } from '@/components/shared/Signal';
-import { trackLeadSuccess } from '@/lib/analytics';
+import { markLeadCaptured, trackLeadSuccess } from '@/lib/analytics';
 
 const schema = z.object({
   name: z.string().trim().min(2, 'Your name is required').max(100, 'Name is too long'),
@@ -79,11 +79,13 @@ export default function ContactForm() {
       const result = await response.json().catch(() => null);
 
       if (response.ok && result?.success !== false) {
+        markLeadCaptured();
         trackLeadSuccess({
           form_name: 'general_contact',
           lead_type: data.topic === 'provider' ? 'provider' : 'contact',
           locale: typeof document !== 'undefined' ? document.documentElement.lang || 'en' : 'en',
           method: 'contact_form',
+          funnel_side: 'general',
           dedupe_key: `contact:${result?.submission_id || result?.transaction_id || Date.now()}`,
         });
         setSubmitted(true);

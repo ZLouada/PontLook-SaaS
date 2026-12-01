@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, Loader2, Sparkles } from '@/components/icons';
 import { PONTLOOK_CATEGORIES } from '@/constants/categories';
-import { trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
+import { markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
 
 interface SidebarLeadFormProps {
   isAr?: boolean;
@@ -62,11 +62,13 @@ export function SidebarLeadForm({
         locale: isAr ? 'ar' : 'en',
         training_domain: domain,
       });
+      markLeadCaptured();
       trackLeadSuccess({
         form_name: 'resource_sidebar_contact',
         lead_type: 'company',
         locale: isAr ? 'ar' : 'en',
         method: 'intake_form',
+        funnel_side: 'company',
         service_name: domain,
         dedupe_key: `sidebar:${sourceArticleTitle || domain}:${Date.now()}`,
       });

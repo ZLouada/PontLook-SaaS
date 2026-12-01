@@ -90,6 +90,9 @@ export function EndOfPostDownloadCard({
         file_type: download?.format || attachment?.mimeType?.split('/').pop() || 'unknown',
         locale: lang,
         content_id: download?.slug || attachment?.filename || undefined,
+        resource_category: download?.category,
+        resource_slug: download?.slug,
+        funnel_side: 'general',
       });
 
       try {

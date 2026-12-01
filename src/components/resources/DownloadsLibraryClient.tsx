@@ -298,6 +298,9 @@ export function DownloadsLibraryClient({
                         file_type: tool.format,
                         locale: lang,
                         content_id: tool.slug,
+                        resource_category: tool.category,
+                        resource_slug: tool.slug,
+                        funnel_side: 'company',
                       });
                     }}
                     className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-neutral-950 hover:bg-[#FF5C00] text-white hover:text-black font-bold text-xs transition-all active:scale-95 shadow-sm"

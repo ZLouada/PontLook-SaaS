@@ -12,17 +12,18 @@ const consentEnabled = process.env.NEXT_PUBLIC_ANALYTICS_CONSENT_MODE === 'on';
 
 function hasAnalyticsConsent(): boolean {
   if (!consentEnabled) return true;
+  if (typeof window === 'undefined') return true;
   try {
-    return localStorage.getItem('pontlook_analytics_consent') === 'granted';
+    return localStorage.getItem('pontlook_analytics_consent') !== 'denied';
   } catch {
-    return false;
+    return true;
   }
 }
 
 export default function TrackingBase() {
   const pathname = usePathname();
-  const firstGaRoute = useRef(true);
-  const firstPixelRoute = useRef(true);
+  const lastGaPath = useRef<string | null>(pathname);
+  const lastPixelPath = useRef<string | null>(pathname);
   const allowed = typeof window !== 'undefined' && hasAnalyticsConsent();
 
   useEffect(() => {
@@ -47,30 +48,29 @@ export default function TrackingBase() {
           file_type: name.split('.').pop() || 'unknown',
           locale: pathname,
           content_id: url.pathname,
+          resource_slug: name,
+          funnel_side: 'general',
         });
       }
     };
 
     document.addEventListener('click', onDocumentClick, true);
 
-    if (gaId && typeof window.gtag === 'function') {
-      if (firstGaRoute.current) {
-        firstGaRoute.current = false;
-      } else {
-        window.gtag('event', 'page_view', {
-          page_location: window.location.href,
-          page_path: pathname,
-          page_title: document.title,
-        });
-      }
+    if (gaId && typeof window.gtag === 'function' && lastGaPath.current !== pathname) {
+      lastGaPath.current = pathname;
+      window.gtag('event', 'page_view', {
+        page_location: window.location.href,
+        page_path: pathname,
+        page_title: document.title,
+      });
     }
 
-    if (pixelId && typeof window.fbq === 'function') {
-      if (firstPixelRoute.current) {
-        firstPixelRoute.current = false;
-      } else {
-        window.fbq('track', 'PageView');
-      }
+    if (pixelId && typeof window.fbq === 'function' && lastPixelPath.current !== pathname) {
+      lastPixelPath.current = pathname;
+      window.fbq('track', 'PageView', {
+        page_path: pathname,
+        page_location: window.location.href,
+      });
     }
 
     return () => document.removeEventListener('click', onDocumentClick, true);

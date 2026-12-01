@@ -48,12 +48,18 @@ export type PontLookAnalyticsEvent =
       slug: string;
       category: string;
       resource_format?: string;
+      resource_category?: string;
+      resource_slug?: string;
+      funnel_side?: 'company' | 'provider' | 'general';
     }
   | {
       action: 'resource_audio_played';
       locale: string;
       slug: string;
       category: string;
+      resource_category?: string;
+      resource_slug?: string;
+      funnel_side?: 'company' | 'provider' | 'general';
     };
 
 export interface PontLookLeadProfile {
@@ -71,11 +77,11 @@ const isProduction = () => process.env.NODE_ENV === 'production';
 const isBrowser = () => typeof window !== 'undefined';
 const hasAnalyticsConsent = () => {
   if (process.env.NEXT_PUBLIC_ANALYTICS_CONSENT_MODE !== 'on') return true;
-  if (!isBrowser()) return false;
+  if (!isBrowser()) return true;
   try {
-    return localStorage.getItem('pontlook_analytics_consent') === 'granted';
+    return localStorage.getItem('pontlook_analytics_consent') !== 'denied';
   } catch {
-    return false;
+    return true;
   }
 };
 
@@ -88,23 +94,48 @@ declare global {
 
 const PII_KEYS = new Set([
   'email',
+  'workemail',
   'work_email',
+  'businessemail',
   'business_email',
   'phone',
+  'whatsapp',
   'phone_number',
+  'whatsappnumber',
+  'phonenumber',
+  'mobile',
+  'mobilenumber',
   'name',
+  'fullname',
   'full_name',
+  'firstname',
+  'lastname',
+  'company',
+  'companyname',
   'company_name',
+  'companyname',
+  'organization',
+  'organizationname',
   'organization_name',
+  'message',
+  'challenge',
+  'challenges',
+  'description',
   'password',
   'payment',
+  'payment_details',
+  'card',
+  'cardnumber',
+  'card_number',
+  'cvv',
 ]);
 
 export function sanitizeTrackingParams<T extends Record<string, unknown>>(params: T): T {
   const sanitized: Record<string, unknown> = {};
   Object.entries(params).forEach(([key, value]) => {
     const normalizedKey = key.toLowerCase();
-    if (PII_KEYS.has(normalizedKey)) return;
+    const piiPattern = /(email|e_mail|phone|whatsapp|mobile|fullname|full_name|(^|_)name($|_)|company|organization|message|password|payment|card|cvv)/i;
+    if (PII_KEYS.has(normalizedKey) || piiPattern.test(normalizedKey)) return;
     if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
       sanitized[key] = value;
     } else if (value == null) {
@@ -126,9 +157,13 @@ function dispatchDualEvent(
   if (!isBrowser() || !isProduction() || !hasAnalyticsConsent()) return;
 
   if (dedupeKey) {
-    const marker = `pontlook:tracked:${dedupeKey}`;
-    if (sessionStorage.getItem(marker) === '1') return;
-    sessionStorage.setItem(marker, '1');
+    try {
+      const marker = `pontlook:tracked:${dedupeKey}`;
+      if (sessionStorage.getItem(marker) === '1') return;
+      sessionStorage.setItem(marker, '1');
+    } catch {
+      // Session storage can be unavailable; dispatch remains guarded by the caller.
+    }
   }
 
   const { dedupe_key: _dedupeKey, ...cleanParams } = params as Record<string, unknown> & {
@@ -147,6 +182,24 @@ function dispatchDualEvent(
   }
 }
 
+export function markLeadCaptured(): void {
+  if (!isBrowser()) return;
+  try {
+    localStorage.setItem('pontlook_lead_captured', 'true');
+  } catch {
+    // Storage can be unavailable in privacy mode; tracking must still be safe.
+  }
+}
+
+export function isLeadCaptured(): boolean {
+  if (!isBrowser()) return false;
+  try {
+    return localStorage.getItem('pontlook_lead_captured') === 'true';
+  } catch {
+    return false;
+  }
+}
+
 export function trackLeadSuccess(params: {
   form_name: string;
   lead_type: 'company' | 'provider' | 'contact' | 'quote' | 'demo';
@@ -154,6 +207,7 @@ export function trackLeadSuccess(params: {
   method: 'contact_form' | 'quote_form' | 'demo_request' | 'provider_application' | 'intake_form';
   market?: string;
   service_name?: string;
+  funnel_side?: 'company' | 'provider' | 'general';
   dedupe_key: string;
 }): void {
   dispatchDualEvent('generate_lead', 'Lead', params, params.dedupe_key);
@@ -187,6 +241,9 @@ export function trackFileDownload(params: {
   file_type: string;
   locale?: string;
   content_id?: string;
+  resource_category?: string;
+  resource_slug?: string;
+  funnel_side?: 'company' | 'provider' | 'general';
 }): void {
   dispatchDualEvent('file_download', 'ViewContent', {
     ...params,
@@ -289,8 +346,6 @@ export function trackPontLookEvent(payload: PontLookAnalyticsEvent): void {
 
   try {
     const metaEventByAction: Partial<Record<PontLookAnalyticsEvent['action'], string>> = {
-      company_request_submitted: 'Lead',
-      provider_application_submitted: 'Lead',
       resource_downloaded: 'ViewContent',
       cta_clicked: 'ViewContent',
       intake_step_completed: 'ViewContent',
@@ -329,18 +384,10 @@ export function identifyPontLookLead(profile: PontLookLeadProfile): void {
   }
 
   try {
-    const normalizedEmail = profile.email.trim().toLowerCase();
-    if (!normalizedEmail) {
-      return;
-    }
-
-    mixpanel.identify(normalizedEmail);
     mixpanel.people.set({
-      $email: normalizedEmail,
       role: profile.role,
       locale: profile.locale,
       ...(profile.market ? { market: profile.market } : {}),
-      ...(profile.companyName ? { company_name: profile.companyName } : {}),
       ...(profile.accreditation ? { accreditation: profile.accreditation } : {}),
       last_conversion_at: new Date().toISOString(),
     });
