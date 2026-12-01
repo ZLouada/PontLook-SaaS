@@ -11,20 +11,6 @@ interface HomeSectionsProps {
 
 const COPY = {
   en: {
-    principles: [
-      {
-        value: 'Free',
-        desc: 'Matching service for companies, with no platform fees or markups.',
-      },
-      {
-        value: 'Direct',
-        desc: 'Companies contract and pay the chosen provider directly.',
-      },
-      {
-        value: 'Success-based',
-        desc: 'Training providers pay only after a deal is closed.',
-      },
-    ],
     stepsHead: {
       title: 'Four steps from training need to the right provider',
       sub: 'A structured process designed to reduce guesswork for companies and wasted prospecting for providers.',
@@ -113,20 +99,6 @@ const COPY = {
     },
   },
   ar: {
-    principles: [
-      {
-        value: 'مجانية',
-        desc: 'خدمة مطابقة للشركات، دون رسوم منصة أو هوامش.',
-      },
-      {
-        value: 'مباشرة',
-        desc: 'تتعاقد الشركات مع المزود المختار وتدفع له مباشرة.',
-      },
-      {
-        value: 'مبنية على النجاح',
-        desc: 'يدفع مزودو التدريب فقط بعد إغلاق الصفقة.',
-      },
-    ],
     stepsHead: {
       title: 'أربع خطوات من احتياج التدريب إلى المزود المناسب',
       sub: 'عملية منظمة تقلل التخمين على الشركات والتنقيب المهدر على المزودين.',
@@ -232,33 +204,16 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
   };
 
   return (
-    <div data-nav-dark="true" className="relative bg-black text-[#8C8C96]">
-      {/* Principles */}
-      <div className="mx-auto max-w-[1120px] px-6">
-        <div className="grid grid-cols-1 border-y border-white/10 md:grid-cols-3">
-          {content.principles.map((item, index) => (
-            <div
-              key={item.value}
-              className={`py-10 ${
-                index === 0
-                  ? 'md:pr-8'
-                  : 'border-t border-white/10 md:border-t-0 md:border-l md:px-8'
-              } md:py-14`}
-            >
-              <strong className="mb-3.5 block font-heading text-4xl font-bold leading-none tracking-tight text-white md:text-5xl">
-                {item.value}
-              </strong>
-              {item.desc}
-            </div>
-          ))}
-        </div>
-      </div>
-
+    <div
+      data-nav-light="true"
+      data-nav-theme="light"
+      className="relative bg-white text-neutral-600"
+    >
       {/* Four-step process */}
       <section className="py-24 md:py-28">
         <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-9 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 className="max-w-[14em] font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-5xl">
+            <h2 className="max-w-[14em] font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-neutral-950 md:text-5xl">
               {content.stepsHead.title}
             </h2>
             <p className="mt-4 max-w-[34em]">{content.stepsHead.sub}</p>
@@ -268,19 +223,19 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
             {content.steps.map((step, index) => (
               <div
                 key={step.num}
-                className={`grid grid-cols-[48px_1fr] gap-4 border-t border-white/10 py-8 sm:grid-cols-[72px_1fr] ${
+                className={`grid grid-cols-[48px_1fr] gap-4 border-t border-neutral-200 py-8 sm:grid-cols-[72px_1fr] ${
                   index === content.steps.length - 1 ? 'border-b' : ''
                 }`}
               >
-                <span className="font-heading text-sm font-medium text-[#8C8C96]">
+                <span className="font-heading text-sm font-medium text-neutral-400">
                   {step.num}
                 </span>
                 <div>
-                  <h3 className="mb-2 font-heading text-xl font-semibold tracking-tight text-white md:text-2xl">
+                  <h3 className="mb-2 font-heading text-xl font-semibold tracking-tight text-neutral-950 md:text-2xl">
                     {step.title}
                   </h3>
                   <p>{step.desc}</p>
-                  <small className="mt-3.5 block text-[13px] text-white/55">
+                  <small className="mt-3.5 block text-[13px] text-neutral-500">
                     {step.items.join(' · ')}
                   </small>
                 </div>
@@ -293,18 +248,18 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
       {/* Verification standards */}
       <section className="pb-24 md:pb-28">
         <div className="mx-auto max-w-[1120px] px-6">
-          <h2 className="max-w-[14em] font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-5xl">
+          <h2 className="max-w-[14em] font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-neutral-950 md:text-5xl">
             {content.verificationHead.title}
           </h2>
           <p className="mt-4 max-w-[34em]">{content.verificationHead.sub}</p>
 
-          <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2">
+          <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-200 sm:grid-cols-2">
             {content.verification.map((item) => (
               <div
                 key={item.title}
-                className="bg-black p-8 transition-colors duration-300 hover:bg-[#0A0A0B]"
+                className="bg-white p-8 transition-colors duration-300 hover:bg-neutral-50"
               >
-                <h3 className="mb-2 font-heading text-lg font-semibold tracking-tight text-white md:text-xl">
+                <h3 className="mb-2 font-heading text-lg font-semibold tracking-tight text-neutral-950 md:text-xl">
                   {item.title}
                 </h3>
                 <p>{item.desc}</p>
@@ -312,8 +267,8 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
             ))}
           </div>
 
-          <div className="mt-6 rounded-2xl border border-dashed border-white/10 p-5 text-[15px] md:px-7 md:py-6">
-            <b className="font-semibold text-white">{content.dont.label}</b>{' '}
+          <div className="mt-6 rounded-2xl border border-dashed border-neutral-300 p-5 text-[15px] md:px-7 md:py-6">
+            <b className="font-semibold text-neutral-950">{content.dont.label}</b>{' '}
             {content.dont.text}
           </div>
         </div>
@@ -322,9 +277,9 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
       {/* Dual paths */}
       <section className="pb-24 md:pb-28">
         <div className="mx-auto max-w-[1120px] px-6">
-          <div className="grid grid-cols-1 overflow-hidden rounded-[32px] border border-white/10 md:grid-cols-2">
+          <div className="grid grid-cols-1 overflow-hidden rounded-[32px] border border-neutral-200 md:grid-cols-2">
             <div className="flex min-h-[300px] flex-col items-start gap-3.5 p-9 md:p-12">
-              <h3 className="font-heading text-2xl font-semibold tracking-tight text-white md:text-3xl">
+              <h3 className="font-heading text-2xl font-semibold tracking-tight text-neutral-950 md:text-3xl">
                 {content.paths.company.title}
               </h3>
               <p className="mb-6">{content.paths.company.desc}</p>
@@ -338,14 +293,14 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
                     'dual_paths'
                   )
                 }
-                className="mt-auto inline-flex items-center justify-center rounded-full border border-white bg-white px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-neutral-200"
+                className="mt-auto inline-flex items-center justify-center rounded-full border border-neutral-950 bg-neutral-950 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-black"
               >
                 {content.paths.company.cta}
               </Link>
             </div>
 
-            <div className="flex min-h-[300px] flex-col items-start gap-3.5 border-t border-white/10 bg-[#0A0A0B] p-9 md:border-l md:border-t-0 md:p-12">
-              <h3 className="font-heading text-2xl font-semibold tracking-tight text-white md:text-3xl">
+            <div className="flex min-h-[300px] flex-col items-start gap-3.5 border-t border-neutral-200 bg-neutral-50 p-9 md:border-l md:border-t-0 md:p-12">
+              <h3 className="font-heading text-2xl font-semibold tracking-tight text-neutral-950 md:text-3xl">
                 {content.paths.provider.title}
               </h3>
               <p className="mb-6">{content.paths.provider.desc}</p>
@@ -359,7 +314,7 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
                     'dual_paths'
                   )
                 }
-                className="mt-auto inline-flex items-center justify-center rounded-full border border-white bg-white px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-neutral-200"
+                className="mt-auto inline-flex items-center justify-center rounded-full border border-neutral-950 bg-neutral-950 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-black"
               >
                 {content.paths.provider.cta}
               </Link>
@@ -371,7 +326,7 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
       {/* Explore */}
       <section className="pb-24 md:pb-28">
         <div className="mx-auto max-w-[1120px] px-6">
-          <h2 className="mb-9 font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-5xl">
+          <h2 className="mb-9 font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-neutral-950 md:text-5xl">
             {content.explore.title}
           </h2>
 
@@ -384,12 +339,12 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
                   href={destination}
                   prefetch={false}
                   onClick={() => trackCta(item.label, destination, 'explore')}
-                  className={`flex min-h-[44px] items-center justify-between gap-5 border-t border-white/10 py-5 font-heading text-base font-medium text-white transition-[padding] duration-300 hover:pl-3.5 md:text-lg ${
+                  className={`flex min-h-[44px] items-center justify-between gap-5 border-t border-neutral-200 py-5 font-heading text-base font-medium text-neutral-950 transition-[padding] duration-300 hover:pl-3.5 md:text-lg ${
                     index === content.explore.items.length - 1 ? 'border-b' : ''
                   }`}
                 >
                   <span>{item.label}</span>
-                  <span aria-hidden="true" className="text-[#8C8C96]">
+                  <span aria-hidden="true" className="text-neutral-400">
                     →
                   </span>
                 </Link>
