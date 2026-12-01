@@ -716,6 +716,13 @@
 .dcd-in {
   max-width: 1240px;
   margin: 0 auto;
+  position: relative;
+}
+
+@media (min-width: 821px) {
+  .dcd-in {
+    transform: translateX(clamp(8px, 1.5vw, 24px));
+  }
 }
 .dcd-eye {
   font-family: var(--font-mono), monospace;
@@ -1036,6 +1043,13 @@
   .dcd .pri {
     width: 100%;
     justify-content: center;
+  }
+}
+
+@media (min-width: 821px) {
+  [dir="rtl"] .dcd-in,
+  .dcd[dir="rtl"] .dcd-in {
+    transform: translateX(clamp(-24px, -1.5vw, -8px));
   }
 }
 
