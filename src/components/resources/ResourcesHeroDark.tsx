@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useTransition, useCallback } from '
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Locale, isArabicLocale } from '@/i18n/config';
+import { trackSiteSearch } from '@/lib/analytics';
 
 export interface SlideCard {
   id: number;
@@ -245,8 +246,14 @@ export default function ResourcesHeroDark({
     e.preventDefault();
     if (!searchQuery.trim()) return;
 
+    const submittedSearch = searchQuery.trim();
+    trackSiteSearch({
+      search_term: submittedSearch,
+      locale: lang,
+      search_string: submittedSearch,
+    });
     startTransition(() => {
-      router.push(`/${lang}/resources/blog?q=${encodeURIComponent(searchQuery.trim())}`);
+      router.push(`/${lang}/resources/blog?q=${encodeURIComponent(submittedSearch)}`);
     });
   };
 

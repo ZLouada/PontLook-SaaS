@@ -15,7 +15,7 @@ import {
   Sparkles,
 } from '@/components/icons';
 import CountryFlag from '@/components/shared/CountryFlag';
-import { identifyPontLookLead, trackPontLookEvent } from '@/lib/analytics';
+import { identifyPontLookLead, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
 
 interface MarketTokens {
   countryName?: string;
@@ -216,6 +216,15 @@ export default function LocalizedIntakeForm({
 
       setLeadId(data.leadId || `PL-${Date.now().toString(36).toUpperCase()}`);
       setSubmitSuccess(true);
+
+      trackLeadSuccess({
+        form_name: role === 'provider' ? 'provider_intake_form' : 'company_intake_form',
+        lead_type: role === 'provider' ? 'provider' : 'company',
+        locale: lang,
+        method: 'intake_form',
+        market: countryCode ?? country,
+        dedupe_key: `intake:${data.leadId || Date.now()}`,
+      });
 
       const market = countryCode ?? country;
 

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
-import { GoogleAnalytics } from '@next/third-parties/google';
 import { MixpanelProvider } from '@/components/analytics/MixpanelProvider';
+import TrackingBase from '@/components/analytics/TrackingBase';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import '../globals.css';
@@ -159,9 +159,7 @@ export default async function RootLayout({
   const dir = isAr ? 'rtl' : 'ltr';
   const htmlLang = getHtmlLang(lang);
 
-  const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
-  const enableAnalytics =
-    process.env.NODE_ENV === 'production' && Boolean(gaMeasurementId);
+  const enableAnalytics = process.env.NODE_ENV === 'production';
 
   const htmlStyle = isAr
     ? ({
@@ -260,9 +258,7 @@ export default async function RootLayout({
         {process.env.NODE_ENV === 'production' ? (
           <MixpanelProvider locale={lang} />
         ) : null}
-        {enableAnalytics && gaMeasurementId ? (
-          <GoogleAnalytics gaId={gaMeasurementId} />
-        ) : null}
+        {enableAnalytics ? <TrackingBase /> : null}
       </body>
     </html>
   );

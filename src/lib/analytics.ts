@@ -69,6 +69,159 @@ let isMixpanelInitialized = false;
 
 const isProduction = () => process.env.NODE_ENV === 'production';
 const isBrowser = () => typeof window !== 'undefined';
+const hasAnalyticsConsent = () => {
+  if (process.env.NEXT_PUBLIC_ANALYTICS_CONSENT_MODE !== 'on') return true;
+  if (!isBrowser()) return false;
+  try {
+    return localStorage.getItem('pontlook_analytics_consent') === 'granted';
+  } catch {
+    return false;
+  }
+};
+
+declare global {
+  interface Window {
+    gtag?: (...args: any[]) => void;
+    fbq?: (...args: any[]) => void;
+  }
+}
+
+const PII_KEYS = new Set([
+  'email',
+  'work_email',
+  'business_email',
+  'phone',
+  'phone_number',
+  'name',
+  'full_name',
+  'company_name',
+  'organization_name',
+  'password',
+  'payment',
+]);
+
+export function sanitizeTrackingParams<T extends Record<string, unknown>>(params: T): T {
+  const sanitized: Record<string, unknown> = {};
+  Object.entries(params).forEach(([key, value]) => {
+    const normalizedKey = key.toLowerCase();
+    if (PII_KEYS.has(normalizedKey)) return;
+    if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+      sanitized[key] = value;
+    } else if (value == null) {
+      return;
+    } else if (Array.isArray(value)) {
+      const safeValues = value.filter((item) => typeof item === 'string' || typeof item === 'number');
+      if (safeValues.length) sanitized[key] = safeValues.join(', ');
+    }
+  });
+  return sanitized as T;
+}
+
+function dispatchDualEvent(
+  gaEvent: string,
+  metaEvent: string,
+  params: Record<string, unknown>,
+  dedupeKey?: string
+): void {
+  if (!isBrowser() || !isProduction() || !hasAnalyticsConsent()) return;
+
+  if (dedupeKey) {
+    const marker = `pontlook:tracked:${dedupeKey}`;
+    if (sessionStorage.getItem(marker) === '1') return;
+    sessionStorage.setItem(marker, '1');
+  }
+
+  const { dedupe_key: _dedupeKey, ...cleanParams } = params as Record<string, unknown> & {
+    dedupe_key?: string;
+  };
+  const safeParams = sanitizeTrackingParams(cleanParams);
+  try {
+    window.gtag?.('event', gaEvent, safeParams);
+  } catch (error) {
+    console.warn(`[PontLook Analytics] GA4 dispatch failed: ${gaEvent}`, error);
+  }
+  try {
+    window.fbq?.('track', metaEvent, safeParams);
+  } catch (error) {
+    console.warn(`[PontLook Analytics] Meta Pixel dispatch failed: ${metaEvent}`, error);
+  }
+}
+
+export function trackLeadSuccess(params: {
+  form_name: string;
+  lead_type: 'company' | 'provider' | 'contact' | 'quote' | 'demo';
+  locale: string;
+  method: 'contact_form' | 'quote_form' | 'demo_request' | 'provider_application' | 'intake_form';
+  market?: string;
+  service_name?: string;
+  dedupe_key: string;
+}): void {
+  dispatchDualEvent('generate_lead', 'Lead', params, params.dedupe_key);
+}
+
+export function trackMeetingBooked(params: {
+  locale: string;
+  booking_type: string;
+  dedupe_key: string;
+}): void {
+  dispatchDualEvent('generate_lead', 'Schedule', params, params.dedupe_key);
+}
+
+export function trackContactClick(
+  contactMethod: 'phone' | 'whatsapp' | 'email',
+  pageType = 'general'
+): void {
+  const gaEvent = contactMethod === 'phone'
+    ? 'phone_click'
+    : contactMethod === 'whatsapp'
+      ? 'whatsapp_click'
+      : 'email_click';
+  dispatchDualEvent(gaEvent, 'Contact', {
+    contact_method: contactMethod,
+    page_type: pageType,
+  });
+}
+
+export function trackFileDownload(params: {
+  file_name: string;
+  file_type: string;
+  locale?: string;
+  content_id?: string;
+}): void {
+  dispatchDualEvent('file_download', 'ViewContent', {
+    ...params,
+    content_type: 'download',
+  });
+}
+
+export function trackSelectContent(params: {
+  content_id: string;
+  content_type: string;
+  locale?: string;
+  service_name?: string;
+}): void {
+  dispatchDualEvent('select_content', 'ViewContent', params);
+}
+
+export function trackSiteSearch(params: {
+  search_term: string;
+  locale?: string;
+  search_string?: string;
+}): void {
+  dispatchDualEvent('search', 'Search', {
+    search_term: params.search_term,
+    search_string: params.search_string || params.search_term,
+    locale: params.locale,
+  });
+}
+
+export function trackNewsletterSignup(params: {
+  locale: string;
+  registration_type: string;
+  dedupe_key: string;
+}): void {
+  dispatchDualEvent('sign_up', 'CompleteRegistration', params, params.dedupe_key);
+}
 
 /**
  * Initialise the Mixpanel browser SDK once per session and keep the locale
@@ -79,7 +232,7 @@ const isBrowser = () => typeof window !== 'undefined';
  * editor sessions stay out of product analytics.
  */
 export function initMixpanelClient(locale: string): void {
-  if (!isBrowser() || !isProduction()) {
+  if (!isBrowser() || !isProduction() || !hasAnalyticsConsent()) {
     return;
   }
 
@@ -120,7 +273,7 @@ export function initMixpanelClient(locale: string): void {
  * path, so every SDK call is guarded.
  */
 export function trackPontLookEvent(payload: PontLookAnalyticsEvent): void {
-  if (!isBrowser() || !isProduction()) {
+  if (!isBrowser() || !isProduction() || !hasAnalyticsConsent()) {
     return;
   }
 
@@ -128,15 +281,32 @@ export function trackPontLookEvent(payload: PontLookAnalyticsEvent): void {
 
   if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) {
     try {
-      sendGAEvent('event', action, params);
+      sendGAEvent('event', action, sanitizeTrackingParams(params));
     } catch (error) {
       console.warn('[PontLook Analytics] Failed to send GA4 event:', action, error);
     }
   }
 
+  try {
+    const metaEventByAction: Partial<Record<PontLookAnalyticsEvent['action'], string>> = {
+      company_request_submitted: 'Lead',
+      provider_application_submitted: 'Lead',
+      resource_downloaded: 'ViewContent',
+      cta_clicked: 'ViewContent',
+      intake_step_completed: 'ViewContent',
+      resource_audio_played: 'ViewContent',
+    };
+    const metaEvent = metaEventByAction[action];
+    if (metaEvent) {
+      window.fbq?.('track', metaEvent, sanitizeTrackingParams(params));
+    }
+  } catch (error) {
+    console.warn('[PontLook Analytics] Failed to send Meta Pixel event:', action, error);
+  }
+
   if (isMixpanelInitialized) {
     try {
-      mixpanel.track(action, params);
+      mixpanel.track(action, sanitizeTrackingParams(params));
     } catch (error) {
       console.warn(
         '[PontLook Analytics] Failed to send Mixpanel event:',

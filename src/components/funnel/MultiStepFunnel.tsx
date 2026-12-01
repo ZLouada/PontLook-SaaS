@@ -23,7 +23,7 @@ import {
 } from '@/components/wizard/steps';
 import { formatSelectedDomains } from '@/components/wizard/trainingDomains';
 import { useFunnelAnalytics } from '@/hooks/useFunnelAnalytics';
-import { identifyPontLookLead, trackPontLookEvent } from '@/lib/analytics';
+import { identifyPontLookLead, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
 import { getFunnelDictionary, type FunnelLocale } from '@/lib/i18n';
 import TrustBadges from './TrustBadges';
 
@@ -333,6 +333,15 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
           // non-blocking
         }
         analytics.trackFormSubmitted(finalData);
+        trackLeadSuccess({
+          form_name: 'company_training_request',
+          lead_type: 'company',
+          locale: initialLang,
+          method: 'quote_form',
+          market: finalData.country,
+          service_name: domainNames && domainNames !== 'N/A' ? domainNames : undefined,
+          dedupe_key: `company:${initialLang}:${Date.now()}`,
+        });
         setIsSubmitted(true);
         if (finalData.workEmail) {
           identifyPontLookLead({
@@ -367,6 +376,14 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
         const retryData = await retryRes.json().catch(() => null);
         if (retryRes.ok && retryData?.success !== false) {
           sessionStorage.removeItem(STORAGE_KEY);
+          trackLeadSuccess({
+            form_name: 'company_training_request_retry',
+            lead_type: 'company',
+            locale: initialLang,
+            method: 'quote_form',
+            market: finalData.country,
+            dedupe_key: `company_retry:${initialLang}:${Date.now()}`,
+          });
           setIsSubmitted(true);
           if (finalData.workEmail) {
             identifyPontLookLead({

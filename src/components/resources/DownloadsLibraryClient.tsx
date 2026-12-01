@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Search, Download, FileText, SlidersHorizontal, ArrowRight, CheckCircle2 } from '@/components/icons';
 import type { AdaptedDownload } from '@/lib/payload/resources';
-import { trackPontLookEvent } from '@/lib/analytics';
+import { trackFileDownload, trackPontLookEvent } from '@/lib/analytics';
 
 interface DownloadsLibraryClientProps {
   initialToolkits: AdaptedDownload[];
@@ -292,6 +292,12 @@ export function DownloadsLibraryClient({
                         slug: tool.slug,
                         category: tool.category,
                         resource_format: tool.format,
+                      });
+                      trackFileDownload({
+                        file_name: `${tool.slug || 'pontlook-toolkit'}.${tool.format.toLowerCase()}`,
+                        file_type: tool.format,
+                        locale: lang,
+                        content_id: tool.slug,
                       });
                     }}
                     className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-neutral-950 hover:bg-[#FF5C00] text-white hover:text-black font-bold text-xs transition-all active:scale-95 shadow-sm"

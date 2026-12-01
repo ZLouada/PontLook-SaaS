@@ -11,7 +11,7 @@ import {
 } from '@/components/icons';
 import Signal, { Seal } from '@/components/shared/Signal';
 import CountryFlag from '@/components/shared/CountryFlag';
-import { identifyPontLookLead, trackPontLookEvent } from '@/lib/analytics';
+import { identifyPontLookLead, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
 
 interface ProviderApplicationWizardProps {
   lang: string;
@@ -339,6 +339,14 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
           action: 'provider_application_submitted',
           locale: lang,
           market: formData.markets.join(', ') || undefined,
+        });
+        trackLeadSuccess({
+          form_name: 'provider_application',
+          lead_type: 'provider',
+          locale: lang,
+          method: 'provider_application',
+          market: formData.markets.join(', ') || undefined,
+          dedupe_key: `provider:${ref}`,
         });
         window.scrollTo({ top: 100, behavior: 'smooth' });
       } else {

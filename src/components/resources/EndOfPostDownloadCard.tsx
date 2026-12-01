@@ -3,7 +3,7 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import type { AdaptedDownload, AdaptedMediaAttachment } from '@/lib/payload/resources';
 import { formatFileBadge } from '@/utils/formatBytes';
-import { trackPontLookEvent } from '@/lib/analytics';
+import { trackFileDownload, trackPontLookEvent } from '@/lib/analytics';
 import { ResourceImage } from './ResourceImage';
 
 export interface EndOfPostDownloadCardProps {
@@ -84,6 +84,12 @@ export function EndOfPostDownloadCard({
         slug: download?.slug || filename,
         category: download?.category || 'resource',
         resource_format: download?.format || attachment?.mimeType || undefined,
+      });
+      trackFileDownload({
+        file_name: filename,
+        file_type: download?.format || attachment?.mimeType?.split('/').pop() || 'unknown',
+        locale: lang,
+        content_id: download?.slug || attachment?.filename || undefined,
       });
 
       try {

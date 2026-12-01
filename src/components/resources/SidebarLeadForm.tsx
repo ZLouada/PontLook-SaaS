@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, Loader2, Sparkles } from '@/components/icons';
 import { PONTLOOK_CATEGORIES } from '@/constants/categories';
+import { trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
 
 interface SidebarLeadFormProps {
   isAr?: boolean;
@@ -56,6 +57,19 @@ export function SidebarLeadForm({
       }
 
       setIsSuccess(true);
+      trackPontLookEvent({
+        action: 'company_request_submitted',
+        locale: isAr ? 'ar' : 'en',
+        training_domain: domain,
+      });
+      trackLeadSuccess({
+        form_name: 'resource_sidebar_contact',
+        lead_type: 'company',
+        locale: isAr ? 'ar' : 'en',
+        method: 'intake_form',
+        service_name: domain,
+        dedupe_key: `sidebar:${sourceArticleTitle || domain}:${Date.now()}`,
+      });
     } catch (err: any) {
       setErrorMsg(err.message || (isAr ? 'حدث خطأ، يرجى المحاولة لاحقاً.' : 'Something went wrong. Please try again.'));
     } finally {
