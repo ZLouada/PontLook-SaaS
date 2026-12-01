@@ -388,7 +388,7 @@ export default function Hero() {
           {active.h}
         </h1>
 
-        <p className="mx-auto mb-7 mt-5 max-w-[34em] font-sans text-base font-normal leading-relaxed text-neutral-300 sm:text-lg">
+        <p className="mx-auto mb-7 mt-5 max-w-[34em] font-sans text-[17px] font-normal leading-relaxed text-[#8C8C96]">
           {active.s}
         </p>
 
@@ -405,7 +405,7 @@ export default function Hero() {
                 source_section: 'hero',
               })
             }
-            className="inline-flex items-center justify-center rounded-full border border-white bg-white px-6 py-3 font-sans text-sm font-semibold tracking-tight text-black transition-colors duration-200 hover:bg-neutral-200"
+            className="inline-flex items-center justify-center rounded-full border border-white bg-white px-[26px] py-[14px] font-sans text-[15px] font-semibold tracking-tight text-black transition-colors duration-200 hover:bg-[#d8d8dc]"
           >
             {active.a}
           </Link>
@@ -421,42 +421,29 @@ export default function Hero() {
                 source_section: 'hero',
               })
             }
-            className="inline-flex items-center justify-center rounded-full border border-white/10 bg-black/40 px-6 py-3 font-sans text-sm font-semibold tracking-tight text-white backdrop-blur-sm transition-colors duration-200 hover:border-white hover:bg-white hover:text-black"
+            className="inline-flex items-center justify-center rounded-full border border-white/10 bg-transparent px-[26px] py-[14px] font-sans text-[15px] font-semibold tracking-tight text-white transition-colors duration-200 hover:border-white"
           >
             {active.b}
           </Link>
         </div>
 
-        <p className="mt-5 text-[13px] text-neutral-400">{copy.note}</p>
+        <p className="mt-5 text-[13px] text-[#8C8C96]">{copy.note}</p>
       </div>
 
-      {/* Lowered edge-to-edge PontLook brand typography (unchanged) */}
+      {/* Edge-to-edge PontLook brand typography */}
       <div
         dir="ltr"
         style={{ direction: 'ltr' }}
-        className="absolute inset-x-0 bottom-0 z-10 overflow-hidden px-[1vw] pointer-events-none select-none sm:bottom-[0.5vh] sm:px-[1.5vw]"
+        className="pointer-events-none absolute inset-x-0 bottom-[-0.15em] z-[2] select-none"
       >
         <h1
           id="big"
           dir="ltr"
           style={{ direction: 'ltr' }}
-          className="flex w-full items-baseline justify-between whitespace-nowrap font-heading text-[clamp(4.2rem,22vw,25.5vw)] font-light leading-[0.78] tracking-tight text-[#DCDCDC] select-none"
+          className="w-full whitespace-nowrap bg-gradient-to-b from-white via-white/55 to-white/[0.04] bg-clip-text text-center font-heading text-[clamp(90px,21vw,320px)] font-extrabold leading-[0.9] tracking-[-0.05em] text-transparent"
           aria-label="PontLook"
         >
-          {['P', 'o', 'n', 't', 'L', 'o', 'o', 'k'].map((char, idx) => (
-            <b
-              key={idx}
-              className="inline-block shrink-0 animate-[in_0.5s_cubic-bezier(0.2,0.8,0.2,1)_forwards]"
-              style={{ animationDelay: `${idx * 0.04}s` }}
-            >
-              <i
-                className="inline-block not-italic will-change-transform"
-                style={{ opacity: 1, transform: 'translateY(0px) scale(1)' }}
-              >
-                {char}
-              </i>
-            </b>
-          ))}
+          PontLook
         </h1>
       </div>
     </section>

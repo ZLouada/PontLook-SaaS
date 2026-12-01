@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import Navbar from '@/components/layout/Navbar';
+import HeaderSwitch from '@/components/layout/HeaderSwitch';
 import Footer from '@/components/layout/Footer';
 import '../globals.css';
 import { getDictionary, Locale, locales } from '@/i18n';
@@ -251,7 +251,7 @@ export default async function RootLayout({
       <body className="bg-black text-neutral-300 font-sans antialiased selection:bg-[#FF5500]/20 selection:text-[#FF5500]">
         <DictionaryProvider dictionary={dictionary}>
           <FramerMotionProvider>
-            <Navbar lang={lang} resourcesCard={resourcesCard} />
+            <HeaderSwitch lang={lang} resourcesCard={resourcesCard} />
             <main className="min-h-screen">{children}</main>
             <Footer lang={lang} />
           </FramerMotionProvider>
