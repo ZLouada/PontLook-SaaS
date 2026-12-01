@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { isArabicLocale } from '@/i18n/config';
@@ -99,16 +99,61 @@ interface Arc {
   to: CityNode;
 }
 
+const HERO_COPY = {
+  en: {
+    tabLabel: 'I am',
+    tabs: { co: 'I need training', pr: 'I’m a provider' },
+    co: {
+      h: 'Find corporate training providers suited to your organisation.',
+      s: 'Share your corporate training requirement once. We diagnose the need, evaluate suitable providers, and arrange curated introductions at no cost to your organisation.',
+      a: 'Find a Training Partner',
+      b: 'Join the Provider Network',
+      ha: 'find-training',
+      hb: 'for-providers',
+    },
+    pr: {
+      h: 'Meet companies with a real corporate training need.',
+      s: 'Skip cold outreach. We introduce you to organisations with a verified training requirement. No upfront or monthly fees: you pay only after a deal is closed.',
+      a: 'Join the Provider Network',
+      b: 'Find a Training Partner',
+      ha: 'for-providers',
+      hb: 'find-training',
+    },
+    note: 'Free for companies · Accreditation reviewed · Curated introductions',
+  },
+  ar: {
+    tabLabel: 'أنا',
+    tabs: { co: 'أحتاج إلى تدريب', pr: 'أنا مزود تدريب' },
+    co: {
+      h: 'اعثر على مزودي تدريب مؤسسي مناسبين لمنشأتك.',
+      s: 'تشارك احتياجك التدريبي مرة واحدة. نشخّص الاحتياج، ونقيّم المزودين المناسبين، ونرتّب تقديمات مركزة دون أي تكلفة على منشأتك.',
+      a: 'ابحث عن شريك تدريب',
+      b: 'انضم إلى شبكة المزودين',
+      ha: 'find-training',
+      hb: 'for-providers',
+    },
+    pr: {
+      h: 'التقِ بشركات لديها احتياج تدريب مؤسسي حقيقي.',
+      s: 'تجاوز التواصل البارد. نعرّفك بمنشآت لديها احتياج تدريبي موثّق. بدون رسوم مسبقة أو شهرية: تدفع فقط بعد إغلاق الصفقة.',
+      a: 'تقدّم إلى شبكة المزودين',
+      b: 'ابحث عن شريك تدريب',
+      ha: 'for-providers',
+      hb: 'find-training',
+    },
+    note: 'مجاني للشركات · مراجعة الاعتماد · تقديمات مركزة',
+  },
+} as const;
+
 export default function Hero() {
   const params = useParams();
   const lang = (params?.lang as string) || 'en';
   const isAr = isArabicLocale(lang);
+  const [audience, setAudience] = useState<'co' | 'pr'>('co');
+  const copy = HERO_COPY[isAr ? 'ar' : 'en'];
+  const active = copy[audience];
 
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const leadRef = useRef<HTMLDivElement>(null);
-  const h1Ref = useRef<HTMLHeadingElement>(null);
-  const subRef = useRef<HTMLDivElement>(null);
   const bigWordRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -646,15 +691,9 @@ export default function Hero() {
     const letterNodes = bigWordRef.current
       ? (Array.from(bigWordRef.current.querySelectorAll('i')) as HTMLElement[])
       : [];
-    const charNodes = h1Ref.current
-      ? (Array.from(h1Ref.current.querySelectorAll('.char-node')) as HTMLElement[])
-      : [];
 
     let scrollTicking = false;
     const prevLetterProgress: number[] = new Array(letterNodes.length).fill(0);
-    let prevLeadOpacity = 0;
-    let prevN = 0;
-    let prevSubProgress = 0;
 
     const onScroll = () => {
       if (scrollTicking) return;
@@ -689,36 +728,6 @@ export default function Hero() {
           });
         }
 
-        // 2. Scrub center lead container
-        if (leadRef.current) {
-          const leadOpacity = cl((targetP - 0.18) / 0.08);
-          if (Math.abs(leadOpacity - prevLeadOpacity) > 0.008) {
-            prevLeadOpacity = leadOpacity;
-            leadRef.current.style.opacity = `${leadOpacity}`;
-            leadRef.current.style.pointerEvents = targetP > 0.58 ? 'auto' : 'none';
-          }
-        }
-
-        // 3. Sequential character / word scrub on headline
-        if (charNodes.length > 0) {
-          const n = Math.round(cl((targetP - 0.24) / 0.36) * charNodes.length);
-          if (n !== prevN) {
-            prevN = n;
-            charNodes.forEach((c, i) => {
-              c.style.opacity = i < n ? '1' : '0.14';
-            });
-          }
-        }
-
-        // 4. Scrub subtext and CTAs
-        if (subRef.current) {
-          const subProgress = sm(targetP, 0.58, 0.74);
-          if (Math.abs(subProgress - prevSubProgress) > 0.008) {
-            prevSubProgress = subProgress;
-            subRef.current.style.opacity = `${subProgress}`;
-            subRef.current.style.transform = `translateY(${(1 - subProgress) * 24}px)`;
-          }
-        }
       });
     };
 
@@ -762,140 +771,89 @@ export default function Hero() {
           aria-label="Interactive Earth. Drag to rotate. Match arcs connect GCC companies with verified corporate training providers."
         />
 
-        {/* Center Scroll-Revealed Headline & CTAs */}
+        {/* Hero Content */}
         <div
-          ref={leadRef}
           id="lead"
-          className="absolute inset-0 grid place-content-center text-center px-[5vw] opacity-0 pointer-events-none z-20"
+          className="absolute inset-0 grid place-content-center text-center px-[5vw] z-20 pointer-events-none"
         >
-          <h1
-            ref={h1Ref}
-            className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] max-w-[1100px] mx-auto text-white"
-            aria-label={
-              isAr
-                ? 'الجسر بين احتياجات التدريب المؤسسي والخبرات الموثوقة'
-                : 'The Bridge Between Corporate Training Needs and Verified Expertise'
-            }
-          >
-            {isAr ? (
-              <>
-                <span className="inline-block">
-                  {['الجسر', 'بين', 'احتياجات', 'التدريب', 'المؤسسي'].map(
-                    (word, wIdx) => (
-                      <span
-                        key={wIdx}
-                        className="char-node inline-block px-[0.16em] transition-opacity duration-75"
-                        style={{ opacity: 0.14 }}
-                      >
-                        {word}
-                      </span>
-                    )
-                  )}
-                </span>
-                <br />
-                <span className="inline-block">
-                  {['والخبرات', 'الموثوقة'].map(
-                    (word, wIdx) => (
-                      <span
-                        key={wIdx}
-                        className="char-node inline-block px-[0.16em] transition-opacity duration-75"
-                        style={{ opacity: 0.14 }}
-                      >
-                        {word}
-                      </span>
-                    )
-                  )}
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="inline-block">
-                  {'The Bridge Between Corporate Training Needs'.split(' ').map((word, wIdx) => (
-                    <span
-                      key={wIdx}
-                      className="inline-block mr-[0.28em] whitespace-nowrap"
-                    >
-                      {word.split('').map((char, cIdx) => (
-                        <span
-                          key={cIdx}
-                          className="char-node inline-block transition-opacity duration-75"
-                          style={{ opacity: 0.14 }}
-                        >
-                          {char}
-                        </span>
-                      ))}
-                    </span>
-                  ))}
-                </span>
-                <br />
-                <span className="inline-block">
-                  {'and Verified Expertise'.split(' ').map(
-                    (word, wIdx) => (
-                      <span
-                        key={wIdx}
-                        className="inline-block mr-[0.28em] whitespace-nowrap"
-                      >
-                        {word.split('').map((char, cIdx) => (
-                          <span
-                            key={cIdx}
-                            className="char-node inline-block transition-opacity duration-75"
-                            style={{ opacity: 0.14 }}
-                          >
-                            {char}
-                          </span>
-                        ))}
-                      </span>
-                    )
-                  )}
-                </span>
-              </>
-            )}
-          </h1>
+          <div className="pointer-events-auto max-w-[1100px] mx-auto">
+            <div
+              className="inline-flex p-1 rounded-full border border-white/10 bg-[#0A0A0B]/80 backdrop-blur mb-7"
+              role="tablist"
+              aria-label={copy.tabLabel}
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={audience === 'co'}
+                onClick={() => setAudience('co')}
+                className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+                  audience === 'co'
+                    ? 'bg-white text-black'
+                    : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                {copy.tabs.co}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={audience === 'pr'}
+                onClick={() => setAudience('pr')}
+                className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+                  audience === 'pr'
+                    ? 'bg-white text-black'
+                    : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                {copy.tabs.pr}
+              </button>
+            </div>
 
-          <div
-            ref={subRef}
-            id="sub"
-            className="mt-[30px] opacity-0 transition-transform duration-75"
-          >
-            <p className="max-w-[600px] mx-auto mb-7 text-neutral-300 text-base sm:text-lg font-sans font-normal leading-relaxed">
-              {isAr
-                ? 'PontLook وكالة متخصصة في ربط التدريب المؤسسي، تربط الشركات في السعودية والإمارات ودول الخليج بمزودي تدريب موثوقين. خدمة المطابقة مجانية للشركات، ويدفع المزودون فقط بعد إغلاق الصفقة.'
-                : 'PontLook is a corporate training matchmaking agency connecting companies in Saudi Arabia, the UAE, and the GCC with verified training providers. Matching is free for companies; providers pay only after a deal is closed.'}
+            <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] max-w-[1100px] mx-auto text-white">
+              {active.h}
+            </h1>
+
+            <p className="max-w-[34em] mx-auto mt-5 mb-7 text-neutral-300 text-base sm:text-lg font-sans font-normal leading-relaxed">
+              {active.s}
             </p>
+
             <div className="flex gap-3 justify-center items-center flex-wrap">
               <Link
-                href={`/${lang}/find-training`}
+                href={`/${lang}/${active.ha}`}
                 prefetch={false}
                 onClick={() =>
                   trackPontLookEvent({
                     action: 'cta_clicked',
                     locale: lang,
-                    cta_label: 'Find a Training Partner',
-                    destination: `/${lang}/find-training`,
+                    cta_label: active.a,
+                    destination: `/${lang}/${active.ha}`,
                     source_section: 'hero',
                   })
                 }
                 className="inline-flex items-center justify-center border border-white px-6 py-3 font-sans font-semibold tracking-tight text-sm bg-white text-black hover:bg-black hover:text-white transition-colors duration-200"
               >
-                {isAr ? 'ابحث عن شريك تدريب' : 'Find a Training Partner'}
+                {active.a}
               </Link>
               <Link
-                href={`/${lang}/for-providers`}
+                href={`/${lang}/${active.hb}`}
                 prefetch={false}
                 onClick={() =>
                   trackPontLookEvent({
                     action: 'cta_clicked',
                     locale: lang,
-                    cta_label: 'Join as a Training Provider',
-                    destination: `/${lang}/for-providers`,
+                    cta_label: active.b,
+                    destination: `/${lang}/${active.hb}`,
                     source_section: 'hero',
                   })
                 }
                 className="inline-flex items-center justify-center border border-white px-6 py-3 font-sans font-semibold tracking-tight text-sm text-white bg-black/40 hover:bg-white hover:text-black transition-colors duration-200 backdrop-blur-sm"
               >
-                {isAr ? 'انضم كمزود تدريب' : 'Join as a Training Provider'}
+                {active.b}
               </Link>
             </div>
+
+            <p className="mt-5 text-[13px] text-neutral-400">{copy.note}</p>
           </div>
         </div>
 
