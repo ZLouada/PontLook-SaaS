@@ -3,6 +3,7 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import type { AdaptedDownload, AdaptedMediaAttachment } from '@/lib/payload/resources';
 import { formatFileBadge } from '@/utils/formatBytes';
+import { trackPontLookEvent } from '@/lib/analytics';
 import { ResourceImage } from './ResourceImage';
 
 export interface EndOfPostDownloadCardProps {
@@ -11,6 +12,7 @@ export interface EndOfPostDownloadCardProps {
   buttonLabel?: string | null;
   postTitle?: string;
   isAr?: boolean;
+  lang?: string;
   variant?: 'sidebar' | 'banner';
 }
 
@@ -22,6 +24,7 @@ export function EndOfPostDownloadCard({
   buttonLabel,
   postTitle,
   isAr = false,
+  lang = 'en',
   variant = 'sidebar',
 }: EndOfPostDownloadCardProps) {
   const [downloadState, setDownloadState] = useState<DownloadState>('idle');
@@ -75,6 +78,14 @@ export function EndOfPostDownloadCard({
 
       setDownloadState('downloading');
 
+      trackPontLookEvent({
+        action: 'resource_downloaded',
+        locale: lang,
+        slug: download?.slug || filename,
+        category: download?.category || 'resource',
+        resource_format: download?.format || attachment?.mimeType || undefined,
+      });
+
       try {
         const downloadApiUrl = `/api/download?url=${encodeURIComponent(fileUrl)}&filename=${encodeURIComponent(filename)}`;
         const tempLink = document.createElement('a');
@@ -96,7 +107,7 @@ export function EndOfPostDownloadCard({
         }, 2500);
       }, 900);
     },
-    [fileUrl, filename, downloadState]
+    [fileUrl, filename, downloadState, lang, download, attachment]
   );
 
   // If neither is present, render nothing

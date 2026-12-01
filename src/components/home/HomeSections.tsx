@@ -3,6 +3,7 @@
 import { useState, type PointerEvent } from 'react';
 import Link from 'next/link';
 import type { Locale } from '@/i18n/config';
+import { trackPontLookEvent } from '@/lib/analytics';
 import styles from './HomeSections.module.css';
 
 interface HomeSectionsProps {
@@ -294,10 +295,36 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
             <p className={styles.sub}>{activeNet.sub}</p>
 
             <div className={styles.cta}>
-              <Link href={activeNet.href1} prefetch={false} className={`${styles.btn} ${styles.btnPrimary}`}>
+              <Link
+                href={activeNet.href1}
+                prefetch={false}
+                onClick={() =>
+                  trackPontLookEvent({
+                    action: 'cta_clicked',
+                    locale: String(lang),
+                    cta_label: activeNet.cta1,
+                    destination: activeNet.href1,
+                    source_section: 'network_pathway',
+                  })
+                }
+                className={`${styles.btn} ${styles.btnPrimary}`}
+              >
                 {activeNet.cta1}
               </Link>
-              <Link href={activeNet.href2} prefetch={false} className={`${styles.btn} ${styles.btnGhost}`}>
+              <Link
+                href={activeNet.href2}
+                prefetch={false}
+                onClick={() =>
+                  trackPontLookEvent({
+                    action: 'cta_clicked',
+                    locale: String(lang),
+                    cta_label: activeNet.cta2,
+                    destination: activeNet.href2,
+                    source_section: 'network_pathway',
+                  })
+                }
+                className={`${styles.btn} ${styles.btnGhost}`}
+              >
                 {activeNet.cta2}
               </Link>
             </div>
@@ -457,6 +484,15 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
               <Link
                 href={content.paths.company.href}
                 prefetch={false}
+                onClick={() =>
+                  trackPontLookEvent({
+                    action: 'cta_clicked',
+                    locale: String(lang),
+                    cta_label: content.paths.company.cta,
+                    destination: content.paths.company.href,
+                    source_section: 'dual_paths',
+                  })
+                }
                 className={`${styles.btn} ${styles.btnPrimary}`}
               >
                 {content.paths.company.cta}
@@ -468,6 +504,15 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
               <Link
                 href={content.paths.provider.href}
                 prefetch={false}
+                onClick={() =>
+                  trackPontLookEvent({
+                    action: 'cta_clicked',
+                    locale: String(lang),
+                    cta_label: content.paths.provider.cta,
+                    destination: content.paths.provider.href,
+                    source_section: 'dual_paths',
+                  })
+                }
                 className={`${styles.btn} ${styles.btnPrimary}`}
               >
                 {content.paths.provider.cta}

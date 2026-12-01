@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from '@/components/icons';
 import CountryFlag from '@/components/shared/CountryFlag';
+import { trackPontLookEvent } from '@/lib/analytics';
 
 interface MarketTokens {
   countryName?: string;
@@ -215,6 +216,26 @@ export default function LocalizedIntakeForm({
 
       setLeadId(data.leadId || `PL-${Date.now().toString(36).toUpperCase()}`);
       setSubmitSuccess(true);
+
+      const market = countryCode ?? country;
+
+      if (role === 'provider') {
+        trackPontLookEvent({
+          action: 'provider_application_submitted',
+          locale: lang,
+          market,
+          accreditation:
+            selectedRegulators.join(', ') || accreditationNumber || undefined,
+        });
+      } else {
+        trackPontLookEvent({
+          action: 'company_request_submitted',
+          locale: lang,
+          market,
+          training_domain:
+            selectedDomains.length > 0 ? selectedDomains.join(', ') : undefined,
+        });
+      }
     } catch (err: any) {
       setErrorMessage(err.message || 'An unexpected error occurred. Please try again.');
     } finally {

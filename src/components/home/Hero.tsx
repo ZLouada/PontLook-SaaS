@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { isArabicLocale } from '@/i18n/config';
+import { trackPontLookEvent } from '@/lib/analytics';
 import { LAND_DATA } from './landData';
 
 const DR = Math.PI / 180;
@@ -865,6 +866,15 @@ export default function Hero() {
               <Link
                 href={`/${lang}/find-training`}
                 prefetch={false}
+                onClick={() =>
+                  trackPontLookEvent({
+                    action: 'cta_clicked',
+                    locale: lang,
+                    cta_label: 'Find a Training Partner',
+                    destination: `/${lang}/find-training`,
+                    source_section: 'hero',
+                  })
+                }
                 className="inline-flex items-center justify-center border border-white px-6 py-3 font-sans font-semibold tracking-tight text-sm bg-white text-black hover:bg-black hover:text-white transition-colors duration-200"
               >
                 {isAr ? 'ابحث عن شريك تدريب' : 'Find a Training Partner'}
@@ -872,6 +882,15 @@ export default function Hero() {
               <Link
                 href={`/${lang}/for-providers`}
                 prefetch={false}
+                onClick={() =>
+                  trackPontLookEvent({
+                    action: 'cta_clicked',
+                    locale: lang,
+                    cta_label: 'Join as a Training Provider',
+                    destination: `/${lang}/for-providers`,
+                    source_section: 'hero',
+                  })
+                }
                 className="inline-flex items-center justify-center border border-white px-6 py-3 font-sans font-semibold tracking-tight text-sm text-white bg-black/40 hover:bg-white hover:text-black transition-colors duration-200 backdrop-blur-sm"
               >
                 {isAr ? 'انضم كمزود تدريب' : 'Join as a Training Provider'}

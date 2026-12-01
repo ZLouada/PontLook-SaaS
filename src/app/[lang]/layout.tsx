@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
+import { GoogleAnalytics } from '@next/third-parties/google';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import '../globals.css';
@@ -157,6 +158,10 @@ export default async function RootLayout({
   const dir = isAr ? 'rtl' : 'ltr';
   const htmlLang = getHtmlLang(lang);
 
+  const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+  const enableAnalytics =
+    process.env.NODE_ENV === 'production' && Boolean(gaMeasurementId);
+
   const htmlStyle = isAr
     ? ({
         '--font-sans': 'var(--font-cairo)',
@@ -251,6 +256,9 @@ export default async function RootLayout({
             <Footer lang={lang} />
           </FramerMotionProvider>
         </DictionaryProvider>
+        {enableAnalytics && gaMeasurementId ? (
+          <GoogleAnalytics gaId={gaMeasurementId} />
+        ) : null}
       </body>
     </html>
   );

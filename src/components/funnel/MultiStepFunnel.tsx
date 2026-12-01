@@ -23,6 +23,7 @@ import {
 } from '@/components/wizard/steps';
 import { formatSelectedDomains } from '@/components/wizard/trainingDomains';
 import { useFunnelAnalytics } from '@/hooks/useFunnelAnalytics';
+import { trackPontLookEvent } from '@/lib/analytics';
 import { getFunnelDictionary, type FunnelLocale } from '@/lib/i18n';
 import TrustBadges from './TrustBadges';
 
@@ -325,6 +326,12 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
         }
         analytics.trackFormSubmitted(finalData);
         setIsSubmitted(true);
+        trackPontLookEvent({
+          action: 'company_request_submitted',
+          locale: initialLang,
+          market: finalData.country,
+          training_domain: domainNames && domainNames !== 'N/A' ? domainNames : undefined,
+        });
       } else {
         const errMessage = resData?.message || 'Submission failed. Please verify your details and try again.';
         console.error('Submission failed:', errMessage);
@@ -343,6 +350,12 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
         if (retryRes.ok && retryData?.success !== false) {
           sessionStorage.removeItem(STORAGE_KEY);
           setIsSubmitted(true);
+          trackPontLookEvent({
+            action: 'company_request_submitted',
+            locale: initialLang,
+            market: finalData.country,
+            training_domain: domainNames && domainNames !== 'N/A' ? domainNames : undefined,
+          });
           return;
         }
       } catch {

@@ -11,6 +11,7 @@ import {
 } from '@/components/icons';
 import Signal, { Seal } from '@/components/shared/Signal';
 import CountryFlag from '@/components/shared/CountryFlag';
+import { trackPontLookEvent } from '@/lib/analytics';
 
 interface ProviderApplicationWizardProps {
   lang: string;
@@ -313,6 +314,11 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
 
       if (res.ok && data?.success !== false) {
         setIsSubmitted(true);
+        trackPontLookEvent({
+          action: 'provider_application_submitted',
+          locale: lang,
+          market: formData.markets.join(', ') || undefined,
+        });
         window.scrollTo({ top: 100, behavior: 'smooth' });
       } else {
         const msg = data?.message || 'Submission failed. Please verify your details and try again.';

@@ -8,6 +8,7 @@ import CardTilt3D from '@/components/shared/CardTilt3D';
 import Magnetic from '@/components/shared/Magnetic';
 import Press from '@/components/shared/Press';
 import { Locale } from '@/i18n';
+import { trackPontLookEvent } from '@/lib/analytics';
 
 interface FooterCtaCardProps {
   lang: Locale;
@@ -42,6 +43,15 @@ export default function FooterCtaCard({
           <Press className="w-full sm:w-auto" strength={0.4} vibrate>
             <Link
               href={`/${lang}/contact`}
+              onClick={() =>
+                trackPontLookEvent({
+                  action: 'cta_clicked',
+                  locale: String(lang),
+                  cta_label: btnCall,
+                  destination: `/${lang}/contact`,
+                  source_section: 'footer_cta',
+                })
+              }
               className="relative z-10 inline-flex items-center justify-center gap-2.5 bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/10 hover:border-white/30 font-sans font-semibold px-5 xs:px-8 py-3.5 rounded-full text-sm tracking-tight min-h-[48px] backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15)] hover:shadow-[0_0_25px_rgba(255,255,255,0.08)] hover:scale-[1.02] active:scale-[0.98] touch-manipulation transition-all group w-full sm:w-auto"
             >
               <span>{btnCall}</span>

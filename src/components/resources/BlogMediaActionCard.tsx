@@ -5,11 +5,14 @@ import type { Locale } from '@/i18n/config';
 import { isArabicLocale } from '@/i18n/config';
 import type { AdaptedMediaAttachments } from '@/lib/payload/resources';
 import { formatFileBadge, formatAudioDuration } from '@/utils/formatBytes';
+import { trackPontLookEvent } from '@/lib/analytics';
 
 export interface BlogMediaActionCardProps {
   mediaAttachments?: AdaptedMediaAttachments | null;
   postTitle?: string;
   lang?: Locale | string;
+  slug?: string;
+  category?: string;
 }
 
 const DICTIONARY = {
@@ -35,6 +38,8 @@ export const BlogMediaActionCard: React.FC<BlogMediaActionCardProps> = ({
   mediaAttachments,
   postTitle = '',
   lang = 'en',
+  slug,
+  category,
 }) => {
   const isAr = isArabicLocale(String(lang));
   const dict = isAr ? DICTIONARY.ar : DICTIONARY.en;
@@ -43,6 +48,7 @@ export const BlogMediaActionCard: React.FC<BlogMediaActionCardProps> = ({
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const hasTrackedPlayRef = useRef<boolean>(false);
 
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [currentTime, setCurrentTime] = useState<number>(0);
@@ -73,6 +79,19 @@ export const BlogMediaActionCard: React.FC<BlogMediaActionCardProps> = ({
     } else {
       audioRef.current.play().catch((err) => {
         console.warn('[BlogMediaActionCard] Audio play error:', err);
+      });
+    }
+  };
+
+  const handlePlay = () => {
+    setIsPlaying(true);
+    if (!hasTrackedPlayRef.current) {
+      hasTrackedPlayRef.current = true;
+      trackPontLookEvent({
+        action: 'resource_audio_played',
+        locale: String(lang),
+        slug: slug || podcastAudio.filename || postTitle || 'executive-audio-briefing',
+        category: category || 'podcast',
       });
     }
   };
@@ -133,7 +152,7 @@ export const BlogMediaActionCard: React.FC<BlogMediaActionCardProps> = ({
           onTimeUpdate={handleTimeUpdate}
           onLoadedMetadata={handleLoadedMetadata}
           onEnded={handleEnded}
-          onPlay={() => setIsPlaying(true)}
+          onPlay={handlePlay}
           onPause={() => setIsPlaying(false)}
         />
 

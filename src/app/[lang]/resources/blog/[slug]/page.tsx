@@ -337,6 +337,8 @@ export default async function BlogPostDetailPage({
                     mediaAttachments={article.mediaAttachments}
                     postTitle={title}
                     lang={lang}
+                    slug={article.slug || slug}
+                    category={article.category}
                   />
                 </div>
               </Reveal>
@@ -392,6 +394,7 @@ export default async function BlogPostDetailPage({
                   buttonLabel={article.mediaAttachments?.downloadButtonLabel}
                   postTitle={title}
                   isAr={isAr}
+                  lang={lang}
                   variant="sidebar"
                 />
               </Reveal>

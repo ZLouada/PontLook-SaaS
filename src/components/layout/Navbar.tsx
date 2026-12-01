@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
+import { trackPontLookEvent } from '@/lib/analytics';
 import {
   Menu,
   ArrowRight,
@@ -903,6 +904,17 @@ export default function Navbar({ lang, resourcesCard }: Readonly<NavbarProps>) {
               <Link
                 href={isForProviders ? `/${lang}/for-providers/apply` : `/${lang}/contact`}
                 prefetch={false}
+                onClick={() =>
+                  trackPontLookEvent({
+                    action: 'cta_clicked',
+                    locale: String(lang),
+                    cta_label: dict.nav.lets_talk,
+                    destination: isForProviders
+                      ? `/${lang}/for-providers/apply`
+                      : `/${lang}/contact`,
+                    source_section: 'navbar',
+                  })
+                }
                 className={`inline-flex items-center gap-1.5 px-3 xl:px-4 py-1.5 rounded-full font-sans text-xs font-semibold tracking-tight active:scale-95 transition-all shrink-0 whitespace-nowrap ${
                   isLightSection
                     ? 'bg-neutral-950 hover:bg-black text-white shadow-xs hover:shadow-md hover:shadow-black/20'
