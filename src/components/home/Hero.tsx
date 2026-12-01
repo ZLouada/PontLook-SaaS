@@ -73,6 +73,11 @@ export default function Hero() {
   const [audience, setAudience] = useState<'co' | 'pr'>('co');
   const copy = HERO_COPY[isAr ? 'ar' : 'en'];
   const active = copy[audience];
+  const primaryIsProvider = active.ha === 'for-providers';
+  const secondaryIsProvider = active.hb === 'for-providers';
+
+  const providerCtaClass =
+    'border border-[#FF5C00] bg-[#FF5C00] text-white shadow-lg shadow-orange-500/25 hover:border-[#FF6A1A] hover:bg-[#FF6A1A]';
 
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -405,7 +410,11 @@ export default function Hero() {
                 source_section: 'hero',
               })
             }
-            className="inline-flex items-center justify-center rounded-full border border-white bg-white px-[26px] py-[14px] font-sans text-[15px] font-semibold tracking-tight text-black transition-colors duration-200 hover:bg-[#d8d8dc]"
+            className={`inline-flex items-center justify-center rounded-full px-[26px] py-[14px] font-sans text-[15px] font-semibold tracking-tight transition-colors duration-200 ${
+              primaryIsProvider
+                ? providerCtaClass
+                : 'border border-white bg-white text-black hover:bg-[#d8d8dc]'
+            }`}
           >
             {active.a}
           </Link>
@@ -421,7 +430,11 @@ export default function Hero() {
                 source_section: 'hero',
               })
             }
-            className="inline-flex items-center justify-center rounded-full border border-white/10 bg-transparent px-[26px] py-[14px] font-sans text-[15px] font-semibold tracking-tight text-white transition-colors duration-200 hover:border-white"
+            className={`inline-flex items-center justify-center rounded-full px-[26px] py-[14px] font-sans text-[15px] font-semibold tracking-tight transition-colors duration-200 ${
+              secondaryIsProvider
+                ? providerCtaClass
+                : 'border border-white/10 bg-transparent text-white hover:border-white'
+            }`}
           >
             {active.b}
           </Link>

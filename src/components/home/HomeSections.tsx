@@ -314,7 +314,7 @@ export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
                     'dual_paths'
                   )
                 }
-                className="mt-auto inline-flex items-center justify-center rounded-full border border-neutral-950 bg-neutral-950 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-black"
+                className="mt-auto inline-flex items-center justify-center rounded-full border border-[#FF5C00] bg-[#FF5C00] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition-colors hover:border-[#FF6A1A] hover:bg-[#FF6A1A]"
               >
                 {content.paths.provider.cta}
               </Link>
