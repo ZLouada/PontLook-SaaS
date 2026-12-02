@@ -10,26 +10,22 @@ const STANDARDS_EN = [
   {
     code: 'Standard 01 · Commercial registration',
     title: 'A legally registered training business',
-    description:
-      'The provider must be able to contract and invoice corporates as a registered training business.',
+    description: 'The provider must be able to contract and invoice corporates as a registered training business.',
   },
   {
     code: 'Standard 02 · Relevant accreditation',
     title: 'Applicable local accreditation',
-    description:
-      'We look for relevant regulatory accreditation, such as TVTC or HRDF in KSA and KHDA or ACTVET in the UAE where applicable.',
+    description: 'We look for relevant regulatory accreditation, such as TVTC or HRDF in KSA and KHDA or ACTVET in the UAE where applicable.',
   },
   {
     code: 'Standard 03 · Trainer credentials',
     title: 'Recognised trainer credentials',
-    description:
-      'Facilitators are reviewed for subject expertise, recognised certifications, and relevant delivery history.',
+    description: 'Facilitators are reviewed for subject expertise, recognised certifications, and relevant delivery history.',
   },
   {
     code: 'Standard 04 · Corporate capacity',
     title: 'Corporate delivery capacity',
-    description:
-      'We assess whether the provider can deliver to corporate cohorts at the required scale, format, and location.',
+    description: 'We assess whether the provider can deliver to corporate cohorts at the required scale, format, and location.',
   },
 ];
 
@@ -37,26 +33,22 @@ const STANDARDS_AR = [
   {
     code: 'المعيار 01 · السجل التجاري',
     title: 'شركة تدريب مسجلة قانونياً',
-    description:
-      'يجب أن يكون المزود قادراً على التعاقد وإصدار الفواتير للشركات كشركة تدريب مسجلة.',
+    description: 'يجب أن يكون المزود قادراً على التعاقد وإصدار الفواتير للشركات كشركة تدريب مسجلة.',
   },
   {
     code: 'المعيار 02 · الاعتماد ذي الصلة',
     title: 'اعتماد محلي منطبق',
-    description:
-      'نبحث عن الاعتماد التنظيمي ذي الصلة، مثل TVTC أو HRDF في السعودية وKHDA أو ACTVET في الإمارات حيث ينطبق.',
+    description: 'نبحث عن الاعتماد التنظيمي ذي الصلة، مثل TVTC أو HRDF في السعودية وKHDA أو ACTVET في الإمارات حيث ينطبق.',
   },
   {
     code: 'المعيار 03 · مؤهلات المدربين',
     title: 'مؤهلات مدربين معترف بها',
-    description:
-      'تتم مراجعة الميسّرين من حيث الخبرة الموضوعية والاعتمادات المعترف بها وسجل التنفيذ ذي الصلة.',
+    description: 'تتم مراجعة الميسّرين من حيث الخبرة الموضوعية والاعتمادات المعترف بها وسجل التنفيذ ذي الصلة.',
   },
   {
     code: 'المعيار 04 · القدرة المؤسسية',
     title: 'القدرة على التنفيذ المؤسسي',
-    description:
-      'نقيّم قدرة المزود على تقديم التدريب لمجموعات مؤسسية بالحجم والأسلوب والموقع المطلوبين.',
+    description: 'نقيّم قدرة المزود على تقديم التدريب لمجموعات مؤسسية بالحجم والأسلوب والموقع المطلوبين.',
   },
 ];
 
@@ -97,16 +89,13 @@ export default function PinnedStandards({ isAr = false }: PinnedStandardsProps) 
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative h-[440vh] border-t border-white/[0.12]">
-      <div className="sticky top-0 h-[100svh] px-5 py-24 sm:px-8 lg:px-12">
+    <section ref={sectionRef} className="relative h-[440vh]">
+      <div className="sticky top-0 h-[100svh] px-5 py-20 sm:px-8 lg:px-12">
         <div className="mx-auto grid h-full max-w-7xl items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
-            <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
-              {isAr ? 'كيف نتحقق ومعاييرنا' : 'How we verify & our standards'}
-            </div>
             <div
               aria-label={isAr ? `المعيار ${active + 1} من 4` : `Standard ${active + 1} of 4`}
-              className="mt-5 font-heading text-[clamp(110px,19vw,280px)] font-extrabold leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.4)]"
+              className="font-heading text-[clamp(110px,19vw,280px)] font-extrabold leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.4)]"
             >
               0{active + 1}
             </div>
@@ -121,7 +110,7 @@ export default function PinnedStandards({ isAr = false }: PinnedStandardsProps) 
                 />
               ))}
             </div>
-            <p className="mt-5 text-sm text-neutral-400">
+            <p className="mt-5 text-sm">
               {isAr ? 'تابع للتمرير' : 'Keep scrolling'}
             </p>
           </div>
@@ -130,6 +119,7 @@ export default function PinnedStandards({ isAr = false }: PinnedStandardsProps) 
             {standards.map((standard, index) => (
               <article
                 key={standard.code}
+                aria-hidden={index !== active}
                 className={`absolute inset-0 flex flex-col rounded-[32px] border border-white/[0.22] bg-[#0B0B0D] p-7 transition-all duration-700 sm:p-10 ${
                   index === active
                     ? 'translate-y-0 scale-100 opacity-100'
@@ -142,9 +132,7 @@ export default function PinnedStandards({ isAr = false }: PinnedStandardsProps) 
                 <h3 className="mt-5 font-heading text-[clamp(24px,2.8vw,34px)] font-semibold leading-[1.1] tracking-tight text-white">
                   {standard.title}
                 </h3>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-300">
-                  {standard.description}
-                </p>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-300">{standard.description}</p>
                 <span className="mt-auto self-start rounded-full border border-white/[0.12] px-3.5 py-1.5 text-xs text-white">
                   {isAr ? 'مراجعة · فحص' : 'Reviewed · Screening'}
                 </span>
