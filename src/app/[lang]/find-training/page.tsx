@@ -123,19 +123,63 @@ export default async function FindTrainingPage({
     >
       {/* 1. HERO */}
       <section className="relative overflow-hidden bg-[#F8F7F4] pt-[72px] sm:pt-[76px]">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 lg:grid-cols-12">
-          <div className="relative z-10 flex flex-col justify-center px-5 pb-16 pt-12 sm:px-8 sm:pt-16 md:px-12 lg:col-span-6 lg:pb-28 lg:pt-24 lg:ps-14 xl:ps-20">
+        <div className="absolute inset-x-0 bottom-0 top-[72px] sm:top-[76px]">
+          <Image
+            src="/images/find-training/hero-bridge-gcc-hq.webp"
+            alt={
+              isAr
+                ? 'جسر أبيض ممتد فوق الماء باتجاه أفق دبي عند شروق الشمس'
+                : 'A white bridge stretching over the water toward the Dubai skyline at sunrise'
+            }
+            fill
+            priority
+            quality={95}
+            sizes="100vw"
+            className="object-cover object-right rtl:-scale-x-100"
+          />
+
+          {/* Blend the top edge into the paper behind the navigation */}
+          <div
+            className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#F8F7F4] to-transparent"
+            aria-hidden="true"
+          />
+
+          {/* Soften the bottom edge where the floating card overlaps */}
+          <div
+            className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#F8F7F4] to-transparent"
+            aria-hidden="true"
+          />
+
+          {/* Fade the photo into the paper behind the copy (desktop) */}
+          <div
+            className="absolute inset-0 hidden bg-[linear-gradient(to_right,#F8F7F4_0%,rgba(248,247,244,0.97)_26%,rgba(248,247,244,0.82)_42%,rgba(248,247,244,0.35)_58%,rgba(248,247,244,0.04)_74%,rgba(248,247,244,0)_86%)] md:ltr:block"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 hidden bg-[linear-gradient(to_left,#F8F7F4_0%,rgba(248,247,244,0.97)_26%,rgba(248,247,244,0.82)_42%,rgba(248,247,244,0.35)_58%,rgba(248,247,244,0.04)_74%,rgba(248,247,244,0)_86%)] md:rtl:block"
+            aria-hidden="true"
+          />
+
+          {/* Mobile / tablet: vertical fade keeps the copy readable */}
+          <div
+            className="absolute inset-0 bg-[linear-gradient(to_bottom,#F8F7F4_0%,rgba(248,247,244,0.97)_45%,rgba(248,247,244,0.85)_62%,rgba(248,247,244,0.4)_82%,rgba(248,247,244,0.08)_100%)] md:hidden"
+            aria-hidden="true"
+          />
+        </div>
+
+        <div className="relative mx-auto max-w-6xl px-5 pb-40 pt-12 sm:px-8 sm:pt-16 md:pb-48 md:pt-20 lg:pb-52 lg:pt-24">
+          <div className="max-w-xl">
             <SectionLabel>{copy.eyebrow}</SectionLabel>
 
-            <h1 className="mt-6 max-w-[12em] text-balance font-heading text-[clamp(2.5rem,3.8vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0B0B0C]">
+            <h1 className="mt-6 text-balance font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0B0B0C]">
               {copy.h1}
             </h1>
 
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-neutral-600 sm:text-lg">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-neutral-600 sm:text-lg">
               {copy.intro}
             </p>
 
-            <p className="mt-4 max-w-lg border-s-2 border-[#FF5C00] ps-4 text-sm leading-relaxed text-neutral-500">
+            <p className="mt-4 max-w-md border-s-2 border-[#FF5C00] ps-4 text-sm leading-relaxed text-neutral-600">
               {copy.introSecondary}
             </p>
 
@@ -159,51 +203,17 @@ export default async function FindTrainingPage({
               </a>
             </div>
 
-            <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-500">
+            <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-600">
               {isAr
                 ? 'مجانية للشركات · تتعاقد مع المزود مباشرة'
                 : 'Free for companies · You contract the provider directly'}
             </p>
           </div>
-
-          <div className="relative min-h-[320px] sm:min-h-[440px] lg:col-span-6 lg:min-h-[640px]">
-            <Image
-              src="/images/find-training/hero-bridge-gcc-hq.webp"
-              alt={
-                isAr
-                  ? 'جسر أبيض ممتد فوق الماء باتجاه أفق دبي عند شروق الشمس'
-                  : 'A white bridge stretching over the water toward the Dubai skyline at sunrise'
-              }
-              fill
-              priority
-              quality={95}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-center"
-            />
-
-            {/* Blend the image into the paper on the text side */}
-            <div
-              className="absolute inset-0 hidden ltr:block bg-[linear-gradient(to_right,#F8F7F4_0%,rgba(248,247,244,0.78)_6%,rgba(248,247,244,0)_24%)]"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute inset-0 hidden rtl:block bg-[linear-gradient(to_left,#F8F7F4_0%,rgba(248,247,244,0.78)_6%,rgba(248,247,244,0)_24%)]"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute inset-0 bg-gradient-to-t from-transparent via-transparent to-[#F8F7F4] lg:hidden"
-              aria-hidden="true"
-            />
-
-            <div className="absolute bottom-6 start-6 hidden rounded-full border border-white/20 bg-black/35 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white backdrop-blur-md lg:inline-flex">
-              {isAr ? 'جسر PontLook · الخليج' : 'The PontLook bridge · GCC'}
-            </div>
-          </div>
         </div>
       </section>
 
       {/* 2. WHY CHOOSE — floating card */}
-      <section className="relative z-20 mx-auto -mt-14 max-w-5xl px-5 sm:-mt-20 sm:px-8">
+      <section className="relative z-20 mx-auto -mt-20 max-w-5xl px-5 sm:-mt-28 sm:px-8">
         <div className="rounded-3xl border border-neutral-200/80 bg-white p-7 shadow-[0_28px_80px_-30px_rgba(0,0,0,0.3)] sm:p-10">
           <div className="text-center">
             <h2 className="font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
