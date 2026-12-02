@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates, providerIcons } from '@/lib/seo/metadata';
 import { buildProviderNetworkSchema } from '@/lib/seo/schema';
@@ -91,6 +92,34 @@ export default async function ForProvidersPage({
       {/* 3. WHITE CONTRAST CHARACTER-BY-CHARACTER REVEAL & PIPELINE TOGGLE */}
       <GccProviderReveal isAr={isAr} />
 
+      {/* 4. PROVIDER APPLICATION CTA */}
+      <section
+        data-nav-light="true"
+        data-nav-theme="light"
+        className="relative z-10 border-t border-slate-200 bg-[#F8F7F4] px-5 py-16 text-center text-[#0F172A] sm:px-8 sm:py-20"
+      >
+        <div className="mx-auto max-w-3xl">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF5C00]">
+            {isAr ? 'الخطوة التالية' : 'The next step'}
+          </p>
+          <h2 className="mx-auto mt-3 max-w-2xl text-balance font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+            {isAr
+              ? 'هل أنت مستعد للتقديم إلى شبكة مزودي PontLook؟'
+              : 'Ready to apply to the PontLook provider network?'}
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            {isAr
+              ? 'شاركنا مجالات تدريب مؤسستك ومؤهلاتها وقدراتها على التنفيذ. نراجع الطلبات لمدى ملاءمتها للاحتياجات التدريبية التي ندعمها.'
+              : 'Share your organisation’s training focus, credentials, and delivery capabilities. We review applications for relevance to the training needs we support.'}
+          </p>
+          <Link
+            href={`/${lang}/for-providers/apply`}
+            className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[#FF5C00] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 transition-colors hover:bg-[#E65200]"
+          >
+            {isAr ? 'قدّم كمزود تدريب' : 'Apply as a provider'}
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
