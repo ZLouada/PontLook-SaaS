@@ -99,7 +99,7 @@ export default async function FindTrainingPage({
       ...copy.journeys.company,
       icon: JOURNEY_ICONS[0],
       href: `/${lang}/find-training/request`,
-      image: '/images/find-training/company-tower.webp',
+      image: '/images/find-training/company-tower-hq.webp',
       imageAlt: isAr
         ? 'برج مكتبي زجاجي بشريط برتقالي مميز'
         : 'A glass office tower wrapped in a bold orange ribbon',
@@ -108,7 +108,7 @@ export default async function FindTrainingPage({
       ...copy.journeys.provider,
       icon: JOURNEY_ICONS[1],
       href: `/${lang}/for-providers`,
-      image: '/images/find-training/provider-architecture.webp',
+      image: '/images/find-training/provider-architecture-hq.webp',
       imageAlt: isAr
         ? 'واجهة زجاجية مموجة بتصميم معماري حديث'
         : 'A sweeping curved glass facade with a modern architectural form',
@@ -168,7 +168,7 @@ export default async function FindTrainingPage({
 
           <div className="relative min-h-[320px] sm:min-h-[440px] lg:col-span-6 lg:min-h-[640px]">
             <Image
-              src="/images/find-training/hero-bridge-gcc.webp"
+              src="/images/find-training/hero-bridge-gcc-hq.webp"
               alt={
                 isAr
                   ? 'جسر أبيض ممتد فوق الماء باتجاه أفق دبي عند شروق الشمس'
@@ -176,7 +176,7 @@ export default async function FindTrainingPage({
               }
               fill
               priority
-              quality={92}
+              quality={95}
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover object-center"
             />
@@ -256,7 +256,7 @@ export default async function FindTrainingPage({
                     src={card.image}
                     alt={card.imageAlt}
                     fill
-                    quality={92}
+                    quality={95}
                     sizes="100vw"
                     className="object-cover object-center"
                   />
@@ -274,7 +274,7 @@ export default async function FindTrainingPage({
                     src={card.image}
                     alt={card.imageAlt}
                     fill
-                    quality={92}
+                    quality={95}
                     sizes="(min-width: 768px) 25vw, 50vw"
                     className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
                   />
@@ -379,10 +379,10 @@ export default async function FindTrainingPage({
       <section className="mx-auto max-w-5xl px-5 pb-20 sm:px-8 sm:pb-24">
         <div className="relative overflow-hidden rounded-3xl bg-[#0B0B0C] text-white">
           <Image
-            src="/images/find-training/gcc-globe.webp"
+            src="/images/find-training/gcc-globe-hq.webp"
             alt=""
             fill
-            quality={94}
+            quality={95}
             sizes="(min-width: 768px) 80vw, 100vw"
             className="object-cover object-center opacity-100 rtl:-scale-x-100"
           />
