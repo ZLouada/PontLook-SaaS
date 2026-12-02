@@ -87,11 +87,11 @@ export default async function FindTrainingPage({
 
   const imageMask = {
     WebkitMaskImage: isAr
-      ? 'linear-gradient(to right, #000 45%, transparent 100%)'
-      : 'linear-gradient(to left, #000 45%, transparent 100%)',
+      ? 'linear-gradient(to right, #000 70%, transparent 100%)'
+      : 'linear-gradient(to left, #000 70%, transparent 100%)',
     maskImage: isAr
-      ? 'linear-gradient(to right, #000 45%, transparent 100%)'
-      : 'linear-gradient(to left, #000 45%, transparent 100%)',
+      ? 'linear-gradient(to right, #000 70%, transparent 100%)'
+      : 'linear-gradient(to left, #000 70%, transparent 100%)',
   };
 
   const journeyCards = [
@@ -176,17 +176,18 @@ export default async function FindTrainingPage({
               }
               fill
               priority
+              quality={92}
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover object-center"
             />
 
             {/* Blend the image into the paper on the text side */}
             <div
-              className="absolute inset-0 hidden ltr:block bg-[linear-gradient(to_right,#F8F7F4_0%,rgba(248,247,244,0.9)_10%,rgba(248,247,244,0)_42%)]"
+              className="absolute inset-0 hidden ltr:block bg-[linear-gradient(to_right,#F8F7F4_0%,rgba(248,247,244,0.78)_6%,rgba(248,247,244,0)_24%)]"
               aria-hidden="true"
             />
             <div
-              className="absolute inset-0 hidden rtl:block bg-[linear-gradient(to_left,#F8F7F4_0%,rgba(248,247,244,0.9)_10%,rgba(248,247,244,0)_42%)]"
+              className="absolute inset-0 hidden rtl:block bg-[linear-gradient(to_left,#F8F7F4_0%,rgba(248,247,244,0.78)_6%,rgba(248,247,244,0)_24%)]"
               aria-hidden="true"
             />
             <div
@@ -255,6 +256,7 @@ export default async function FindTrainingPage({
                     src={card.image}
                     alt={card.imageAlt}
                     fill
+                    quality={92}
                     sizes="100vw"
                     className="object-cover object-center"
                   />
@@ -272,6 +274,7 @@ export default async function FindTrainingPage({
                     src={card.image}
                     alt={card.imageAlt}
                     fill
+                    quality={92}
                     sizes="(min-width: 768px) 25vw, 50vw"
                     className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
                   />
@@ -379,11 +382,12 @@ export default async function FindTrainingPage({
             src="/images/find-training/gcc-globe.webp"
             alt=""
             fill
+            quality={94}
             sizes="(min-width: 768px) 80vw, 100vw"
-            className="object-cover object-center opacity-90 rtl:-scale-x-100"
+            className="object-cover object-center opacity-100 rtl:-scale-x-100"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-r from-[#0B0B0C] via-[#0B0B0C]/70 to-[#0B0B0C]/10 rtl:bg-gradient-to-l"
+            className="absolute inset-0 bg-gradient-to-r from-[#0B0B0C] via-[#0B0B0C]/65 via-45% to-transparent rtl:bg-gradient-to-l"
             aria-hidden="true"
           />
 
