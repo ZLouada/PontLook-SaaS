@@ -3,9 +3,11 @@
 
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
+import { GoogleTagManager } from '@next/third-parties/google';
 import { useEffect, useRef } from 'react';
 import { inferMarket, trackContactClick, trackServiceView, trackStaticPdfDownload } from '@/lib/analytics';
 
+const gtmId = 'GTM-MSR2K7B3';
 const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
 const consentEnabled = process.env.NEXT_PUBLIC_ANALYTICS_CONSENT_MODE === 'on';
@@ -144,10 +146,11 @@ export default function TrackingBase() {
     return () => document.removeEventListener('click', onDocumentClick, true);
   }, [pathname, allowed]);
 
-  if (!allowed || (!gaId && !pixelId)) return null;
+  if (!allowed || (!gtmId && !gaId && !pixelId)) return null;
 
   return (
     <>
+      {gtmId ? <GoogleTagManager gtmId={gtmId} /> : null}
       {gaId ? (
         <>
           <Script id="ga4-base" src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
