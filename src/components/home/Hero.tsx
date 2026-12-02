@@ -433,7 +433,7 @@ export default function Hero() {
             className={`inline-flex items-center justify-center rounded-full px-[26px] py-[14px] font-sans text-[15px] font-semibold tracking-tight transition-colors duration-200 ${
               secondaryIsProvider
                 ? providerCtaClass
-                : 'border border-white/10 bg-transparent text-white hover:border-white'
+                : 'border border-white bg-white text-black hover:bg-[#d8d8dc]'
             }`}
           >
             {active.b}
