@@ -584,64 +584,125 @@ export const en = {
       }
     },
     findTraining: {
-      eyebrow: "For companies seeking training",
-      h1: "Find Corporate Training Providers Suited to Your Organisation's Needs",
+      eyebrow: "The bridge for corporate training",
+      h1: "Find the Right Training Providers for Your Organisation",
       intro:
-        "Tell PontLook what your workforce needs. We diagnose your requirement, evaluate suitable training providers, and arrange curated introductions at no cost to your organisation.",
-      why: {
-        title: "Why HR and L&D teams use PontLook",
+        "PontLook helps your organisation clarify its training needs, identify suitable training providers, evaluate relevant options and make introductions.",
+      introSecondary:
+        "The matching service is free for companies. You contract and pay the selected provider directly.",
+      cta: "Request Training Matches",
+      ctaSecondary: "How it works",
+      heroMeta: [
+        { value: "Free", label: "For companies" },
+        { value: "Direct", label: "Provider contract" },
+        { value: "GCC", label: "KSA · UAE · wider Gulf" }
+      ],
+      pillars: [
+        {
+          title: "Requirement-led search",
+          desc: "Every search starts from your objective, audience and constraints."
+        },
+        {
+          title: "Provider evaluation",
+          desc: "We review relevant experience, credentials and delivery capability."
+        },
+        {
+          title: "Free for companies",
+          desc: "No fee to your organisation for the matching service."
+        },
+        {
+          title: "Direct contract",
+          desc: "You contract and pay the selected provider directly."
+        }
+      ],
+      role: {
+        label: "How PontLook works",
+        title: "A matchmaking agency, not a training provider.",
         body:
-          "Generic vendor directories put the search burden back on your team. PontLook starts with the requirement, narrows the market to relevant providers, and evaluates fit before making an introduction.",
-        points: [
-          "A structured requirement diagnosis instead of an open vendor search",
-          "Providers reviewed for relevant accreditation and corporate delivery experience",
-          "A focused shortlist rather than an unverified directory",
-          "No cost to your organisation for the matching service"
+          "PontLook identifies your organisation's training needs, searches for suitable training providers, evaluates relevant options and facilitates introductions. Training is delivered — and contracted — directly with the provider you choose.",
+        items: [
+          {
+            title: "We diagnose",
+            desc: "Objectives, audience, format, location and timeline are clarified before any search begins."
+          },
+          {
+            title: "We search and evaluate",
+            desc: "Providers are reviewed against your requirement, not ranked by advertising spend."
+          },
+          {
+            title: "You decide",
+            desc: "You meet suitable providers, compare their proposals and agree terms directly."
+          }
         ]
       },
+      journeys: {
+        title: "Two Simple Journeys",
+        subtitle: "One bridge, two sides. Choose the path that fits your organisation.",
+        company: {
+          label: "For companies",
+          title: "Find the right training partner",
+          desc: "Share your requirement once and meet providers whose expertise matches it. No cost to your organisation.",
+          cta: "Request training matches"
+        },
+        provider: {
+          label: "For training providers",
+          title: "Meet companies with defined training needs",
+          desc: "Reach organisations with a defined requirement. No upfront fees — providers pay only after a deal is closed.",
+          cta: "Join as a provider"
+        }
+      },
       receive: {
-        title: "What you receive",
+        title: "Why Companies Use PontLook",
+        intro:
+          "Searching for training providers can take time and make it difficult to compare relevant options. PontLook helps organise the search around your organisation's actual training requirements.",
         items: [
           {
             title: "Requirement Diagnosis",
-            desc: "We clarify objectives, audience, format, location, timeline, and decision-makers before searching."
+            desc: "We work to understand your organisation's training objectives, audience, requirements and preferences before beginning the search."
           },
           {
-            title: "Vetted Provider Evaluation",
-            desc: "We review accreditation, trainer credentials, sector experience, and delivery capacity."
+            title: "Provider Evaluation",
+            desc: "We review relevant provider experience, credentials and delivery capabilities against your organisation's requirements."
           },
           {
-            title: "Curated Introductions & Direct Proposals",
-            desc: "We introduce you to suitable providers, who share their scope and pricing directly with you."
+            title: "Curated Introductions",
+            desc: "We introduce your organisation to suitable training providers so you can discuss their approach and proposals directly."
           },
           {
             title: "Free Matching Service",
-            desc: "The matching service is free for companies. You contract and pay the chosen provider directly for training delivery."
+            desc: "PontLook's matching service is free for companies. You contract and pay the selected training provider directly for training delivery."
+          }
+        ],
+        note:
+          "PontLook identifies your organisation's training needs, searches for suitable training providers, evaluates relevant options and facilitates introductions. The service is free for companies seeking training. Providers pay PontLook only after a deal is closed."
+      },
+      after: {
+        title: "What Happens Next",
+        intro: "Three clear steps from requirement to introduction.",
+        steps: [
+          {
+            title: "Share your training needs",
+            desc: "Tell us about your organisation's training requirements and what you are looking for."
+          },
+          {
+            title: "Provider search and evaluation",
+            desc: "PontLook searches for relevant training providers and reviews their suitability against your requirements."
+          },
+          {
+            title: "Meet suitable providers",
+            desc: "We facilitate introductions so you can discuss the training approach and proposals directly with the providers."
           }
         ]
       },
-      after: {
-        title: "What happens after you click Request Training Matches",
-        steps: [
-          {
-            title: "A short intake form",
-            desc: "Share your training objective, audience, format, location, timeline, and contact details. It takes about two minutes."
-          },
-          {
-            title: "Scope review by our team",
-            desc: "PontLook reviews the requirement and searches for providers with relevant accreditation and delivery experience."
-          },
-          {
-            title: "Curated provider introductions",
-            desc: "We arrange introductions to suitable providers. You then contract and pay the chosen provider directly."
-          }
-        ]
+      gcc: {
+        title: "Built for the GCC",
+        body: "PontLook focuses on corporate training requirements across Saudi Arabia, the United Arab Emirates and the wider Gulf.",
+        cta: "Learn about PontLook"
       },
       freeNote:
         "The matching service is free for companies. PontLook does not deliver training courses and does not add a markup to provider pricing.",
-      cta: "Request Training Matches",
-      faqLink: "Read common questions from companies",
-      resourcesLink: "Explore corporate training resources"
+      faqLink: "Read common questions",
+      resourcesLink: "Explore training resources"
     },
     forProviders: {
       eyebrow: "For training providers",

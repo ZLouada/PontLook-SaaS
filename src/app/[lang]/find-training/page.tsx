@@ -1,10 +1,19 @@
-import React from 'react';
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import BurjSkylineCanvas from '@/components/find-training/BurjSkylineCanvas';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
 import { constructAlternates } from '@/lib/seo';
+import {
+  ArrowRight,
+  Building2,
+  FileText,
+  GraduationCap,
+  Handshake,
+  ShieldCheck,
+  Target,
+} from '@/components/icons';
 
 export async function generateMetadata({
   params,
@@ -19,8 +28,8 @@ export async function generateMetadata({
     ? 'ابحث عن مزودي تدريب مؤسسي في الخليج | PontLook'
     : 'Find Corporate Training Providers in the GCC | PontLook';
   const description = isAr
-    ? 'أخبر PontLook بما يحتاجه فريقك. تشخّص وكالة المطابقة احتياجك، وتقيّم مزودي تدريب مؤسسي موثوقين في السعودية والإمارات، وتربطك بهم مجاناً.'
-    : 'Tell PontLook what your workforce needs. Our matchmaking agency diagnoses your requirement, evaluates vetted corporate training providers in KSA and the UAE, and connects you free of charge.';
+    ? 'تساعد PontLook منشأتك على توضيح احتياجها التدريبي، وتقييم مزودي تدريب مناسبين، وترتيب تقديمات مركزة مجاناً للشركات.'
+    : 'PontLook helps your organisation clarify its training needs, evaluate suitable corporate training providers, and arrange introductions at no cost to companies.';
 
   return {
     title: {
@@ -53,6 +62,18 @@ export async function generateStaticParams() {
   return i18n.locales.map((lang) => ({ lang }));
 }
 
+function SectionLabel({ children }: { children: ReactNode }) {
+  return (
+    <p className="flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FF5C00]">
+      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF5C00]" aria-hidden="true" />
+      <span>{children}</span>
+    </p>
+  );
+}
+
+const PILLAR_ICONS = [Target, ShieldCheck, Handshake, FileText];
+const JOURNEY_ICONS = [Building2, GraduationCap];
+
 export default async function FindTrainingPage({
   params,
 }: {
@@ -64,170 +85,366 @@ export default async function FindTrainingPage({
   const dict = await getDictionary(lang);
   const copy = dict.pages.findTraining;
 
+  const imageMask = {
+    WebkitMaskImage: isAr
+      ? 'linear-gradient(to right, #000 45%, transparent 100%)'
+      : 'linear-gradient(to left, #000 45%, transparent 100%)',
+    maskImage: isAr
+      ? 'linear-gradient(to right, #000 45%, transparent 100%)'
+      : 'linear-gradient(to left, #000 45%, transparent 100%)',
+  };
+
+  const journeyCards = [
+    {
+      ...copy.journeys.company,
+      icon: JOURNEY_ICONS[0],
+      href: `/${lang}/find-training/request`,
+      image: '/images/find-training/company-tower.webp',
+      imageAlt: isAr
+        ? 'برج مكتبي زجاجي بشريط برتقالي مميز'
+        : 'A glass office tower wrapped in a bold orange ribbon',
+    },
+    {
+      ...copy.journeys.provider,
+      icon: JOURNEY_ICONS[1],
+      href: `/${lang}/for-providers`,
+      image: '/images/find-training/provider-architecture.webp',
+      imageAlt: isAr
+        ? 'واجهة زجاجية مموجة بتصميم معماري حديث'
+        : 'A sweeping curved glass facade with a modern architectural form',
+    },
+  ];
+
   return (
-    <div className="bg-black text-white min-h-screen selection:bg-white selection:text-black font-sans">
-      {/* 1. HERO: Two-column architecture + Dubai skyline canvas */}
-      <section className="relative min-h-[100dvh] grid grid-cols-1 lg:grid-cols-12 items-stretch pt-[72px] sm:pt-[76px] border-b border-white/20">
-        <div className="lg:col-span-6 xl:col-span-5 px-5 sm:px-8 md:px-12 lg:px-14 py-12 sm:py-16 lg:py-24 flex flex-col justify-center text-start z-10">
-          <div className="inline-flex items-center gap-2 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-            <span className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.06em] text-neutral-400">
-              {copy.eyebrow}
-            </span>
+    <div
+      data-nav-light="true"
+      data-nav-theme="light"
+      className="min-h-screen overflow-x-hidden bg-[#F8F7F4] font-sans text-[#0B0B0C] selection:bg-[#FF5C00] selection:text-white"
+    >
+      {/* 1. HERO */}
+      <section className="relative overflow-hidden bg-[#F8F7F4] pt-[72px] sm:pt-[76px]">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 lg:grid-cols-12">
+          <div className="relative z-10 flex flex-col justify-center px-5 pb-16 pt-12 sm:px-8 sm:pt-16 md:px-12 lg:col-span-6 lg:pb-28 lg:pt-24 lg:ps-14 xl:ps-20">
+            <SectionLabel>{copy.eyebrow}</SectionLabel>
+
+            <h1 className="mt-6 max-w-[12em] text-balance font-heading text-[clamp(2.5rem,3.8vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0B0B0C]">
+              {copy.h1}
+            </h1>
+
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-neutral-600 sm:text-lg">
+              {copy.intro}
+            </p>
+
+            <p className="mt-4 max-w-lg border-s-2 border-[#FF5C00] ps-4 text-sm leading-relaxed text-neutral-500">
+              {copy.introSecondary}
+            </p>
+
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href={`/${lang}/find-training/request`}
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FF5C00] px-7 py-3.5 text-sm font-semibold tracking-tight text-white shadow-lg shadow-orange-500/25 transition-colors duration-200 hover:bg-[#E65200]"
+              >
+                <span>{copy.cta}</span>
+                <ArrowRight
+                  size={16}
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+                />
+              </Link>
+
+              <a
+                href="#how"
+                className="inline-flex items-center justify-center rounded-full border border-neutral-300 bg-white px-7 py-3.5 text-sm font-semibold tracking-tight text-[#0B0B0C] transition-colors duration-200 hover:border-[#0B0B0C]"
+              >
+                {copy.ctaSecondary}
+              </a>
+            </div>
+
+            <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-500">
+              {isAr
+                ? 'مجانية للشركات · تتعاقد مع المزود مباشرة'
+                : 'Free for companies · You contract the provider directly'}
+            </p>
           </div>
 
-          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white">
-            {copy.h1}
-          </h1>
+          <div className="relative min-h-[320px] sm:min-h-[440px] lg:col-span-6 lg:min-h-[640px]">
+            <Image
+              src="/images/find-training/hero-bridge-gcc.webp"
+              alt={
+                isAr
+                  ? 'جسر أبيض ممتد فوق الماء باتجاه أفق دبي عند شروق الشمس'
+                  : 'A white bridge stretching over the water toward the Dubai skyline at sunrise'
+              }
+              fill
+              priority
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-center"
+            />
 
-          <p className="mt-6 sm:mt-8 font-sans text-base sm:text-lg font-normal leading-relaxed text-neutral-300 max-w-xl">
-            {copy.intro}
-          </p>
+            {/* Blend the image into the paper on the text side */}
+            <div
+              className="absolute inset-0 hidden ltr:block bg-[linear-gradient(to_right,#F8F7F4_0%,rgba(248,247,244,0.9)_10%,rgba(248,247,244,0)_42%)]"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-0 hidden rtl:block bg-[linear-gradient(to_left,#F8F7F4_0%,rgba(248,247,244,0.9)_10%,rgba(248,247,244,0)_42%)]"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-transparent via-transparent to-[#F8F7F4] lg:hidden"
+              aria-hidden="true"
+            />
 
-          <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3.5 sm:gap-4">
-            <Link
-              href={`/${lang}/find-training/request`}
-              className="inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 bg-white text-black font-sans text-sm font-semibold tracking-tight rounded-none border border-white hover:bg-black hover:text-white transition-all duration-200"
-            >
-              <span>{copy.cta}</span>
-            </Link>
-
-            <a
-              href="#how"
-              className="inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 bg-transparent text-white font-sans text-sm font-medium tracking-tight rounded-none border border-white/40 hover:border-white hover:bg-white/10 transition-all duration-200"
-            >
-              <span>{isAr ? 'كيف تعمل المطابقة' : 'How matchmaking works'}</span>
-            </a>
-          </div>
-
-          <div className="mt-10 sm:mt-12 pt-6 border-t border-white/10 flex flex-wrap items-center gap-6 font-mono text-xs text-neutral-400">
-            <div>
-              <span className="text-white font-heading font-bold block text-sm">
-                {isAr ? '~دقيقتان' : '~2 min'}
-              </span>
-              <span>{isAr ? 'لاكمال الطلب' : 'Intake time'}</span>
-            </div>
-            <div className="w-[1px] h-8 bg-white/10" />
-            <div>
-              <span className="text-white font-heading font-bold block text-sm">
-                {isAr ? 'مجانية' : 'Free'}
-              </span>
-              <span>{isAr ? 'للشركات' : 'For companies'}</span>
-            </div>
-            <div className="w-[1px] h-8 bg-white/10" />
-            <div>
-              <span className="text-white font-heading font-bold block text-sm">
-                {isAr ? 'مباشر' : 'Direct'}
-              </span>
-              <span>{isAr ? 'تعاقد مع المزود' : 'Provider contract'}</span>
+            <div className="absolute bottom-6 start-6 hidden rounded-full border border-white/20 bg-black/35 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white backdrop-blur-md lg:inline-flex">
+              {isAr ? 'جسر PontLook · الخليج' : 'The PontLook bridge · GCC'}
             </div>
           </div>
-        </div>
-
-        <div className="lg:col-span-6 xl:col-span-7 relative border-t lg:border-t-0 ltr:lg:border-s rtl:lg:border-e border-white/20 min-h-[500px] sm:min-h-[580px] lg:min-h-[640px] flex items-stretch">
-          <BurjSkylineCanvas isAr={isAr} className="w-full h-full" />
         </div>
       </section>
 
-      {/* 2. Why HR & L&D teams use PontLook */}
-      <section className="py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:px-16 border-b border-white/20">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-          <div className="lg:col-span-5">
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.12] text-white">
-              {copy.why.title}
+      {/* 2. WHY CHOOSE — floating card */}
+      <section className="relative z-20 mx-auto -mt-14 max-w-5xl px-5 sm:-mt-20 sm:px-8">
+        <div className="rounded-3xl border border-neutral-200/80 bg-white p-7 shadow-[0_28px_80px_-30px_rgba(0,0,0,0.3)] sm:p-10">
+          <div className="text-center">
+            <h2 className="font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
+              {isAr ? 'لماذا تختار PontLook؟' : 'Why Choose PontLook?'}
             </h2>
           </div>
-          <div className="lg:col-span-7">
-            <p className="font-sans text-base sm:text-lg text-neutral-300 leading-relaxed">
-              {copy.why.body}
-            </p>
-            <ul className="mt-6 space-y-3">
-              {copy.why.points.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-sm sm:text-base text-neutral-300">
-                  <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+
+          <div className="mt-8 grid grid-cols-1 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-neutral-200">
+            {copy.pillars.map((pillar, index) => {
+              const Icon = PILLAR_ICONS[index] ?? Target;
+              return (
+                <div key={pillar.title} className="px-4 text-center">
+                  <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#FFF1E8] text-[#FF5C00]">
+                    <Icon size={21} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 font-heading text-sm font-semibold text-[#0B0B0C]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-neutral-500">{pillar.desc}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 3. What you receive */}
-      <section id="how" className="py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:px-16 border-b border-white/20">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-10 sm:mb-14">
-            {copy.receive.title}
+      {/* 3. TWO JOURNEYS */}
+      <section className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-2xl text-center">
+          <SectionLabel>{isAr ? 'اختر مسارك' : 'Choose your side'}</SectionLabel>
+          <h2 className="mt-4 font-heading text-3xl font-bold tracking-[-0.03em] text-[#0B0B0C] sm:text-4xl">
+            {copy.journeys.title}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+            {copy.journeys.subtitle}
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {journeyCards.map((card) => {
+            const Icon = card.icon;
+            return (
+              <article
+                key={card.title}
+                className="group relative min-h-[300px] overflow-hidden rounded-2xl border border-neutral-200 bg-white p-7 shadow-sm transition-shadow duration-300 hover:shadow-xl sm:p-8"
+              >
+                {/* Mobile image band */}
+                <div className="relative -mx-7 -mt-7 mb-6 h-48 overflow-hidden sm:-mx-8 sm:-mt-8 md:hidden">
+                  <Image
+                    src={card.image}
+                    alt={card.imageAlt}
+                    fill
+                    sizes="100vw"
+                    className="object-cover object-center"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-white via-white/10 to-transparent"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <div
+                  className="absolute inset-y-0 end-0 hidden w-1/2 md:block"
+                  style={imageMask}
+                >
+                  <Image
+                    src={card.image}
+                    alt={card.imageAlt}
+                    fill
+                    sizes="(min-width: 768px) 25vw, 50vw"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                </div>
+
+                <div className="relative max-w-full md:max-w-[62%]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF1E8] text-[#FF5C00]">
+                    <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+
+                  <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
+                    {card.label}
+                  </p>
+                  <h3 className="mt-2 font-heading text-xl font-bold tracking-tight text-[#0B0B0C] sm:text-2xl">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-neutral-600">{card.desc}</p>
+
+                  <Link
+                    href={card.href}
+                    className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#FF5C00] transition-colors hover:text-[#E65200]"
+                  >
+                    <span>{card.cta}</span>
+                    <ArrowRight size={15} className="rtl:rotate-180" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 4. HOW IT WORKS */}
+      <section id="how" className="scroll-mt-24 border-y border-neutral-200 bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <SectionLabel>{isAr ? 'الخطوات' : 'The process'}</SectionLabel>
+            <h2 className="mt-4 font-heading text-3xl font-bold tracking-[-0.03em] text-[#0B0B0C] sm:text-4xl">
+              {copy.after.title}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+              {copy.after.intro}
+            </p>
+          </div>
+
+          <ol className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+            <div
+              className="absolute left-[16%] right-[16%] top-5 hidden h-px bg-neutral-200 md:block"
+              aria-hidden="true"
+            />
+            {copy.after.steps.map((step, index) => (
+              <li key={step.title} className="relative text-center">
+                <span className="relative z-10 mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#0B0B0C] font-heading text-sm font-bold text-white ring-8 ring-white">
+                  {index + 1}
+                </span>
+                <h3 className="mt-5 font-heading text-lg font-semibold tracking-tight text-[#0B0B0C]">
+                  {step.title}
+                </h3>
+                <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-neutral-600">
+                  {step.desc}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 5. WHY COMPANIES USE PONTLOOK */}
+      <section className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-24">
+        <div className="rounded-3xl border border-neutral-200 bg-white p-7 shadow-sm sm:p-10">
+          <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-10">
+            <h2 className="text-balance font-heading text-3xl font-bold tracking-[-0.03em] text-[#0B0B0C] sm:text-4xl">
+              {copy.receive.title}
+            </h2>
+            <p className="text-sm leading-relaxed text-neutral-600 sm:text-base">
+              {copy.receive.intro}
+            </p>
+          </div>
+
+          <div className="mt-9 grid gap-4 sm:grid-cols-2">
             {copy.receive.items.map((item, index) => (
               <article
                 key={item.title}
-                className="border border-white/15 bg-white/[0.02] p-6 sm:p-8 hover:border-white/30 transition-colors"
+                className="rounded-2xl bg-[#F4F3EF] p-6 transition-colors duration-300 hover:bg-[#EFEDE7]"
               >
-                <span className="font-mono text-xs text-neutral-500 block mb-4">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white mb-2">
+                <span className="text-xs font-bold text-[#FF5C00]">0{index + 1}</span>
+                <h3 className="mt-2 font-heading text-lg font-bold tracking-tight text-[#0B0B0C]">
                   {item.title}
                 </h3>
-                <p className="font-sans text-sm sm:text-base text-neutral-400 leading-relaxed">
-                  {item.desc}
-                </p>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600">{item.desc}</p>
               </article>
             ))}
+          </div>
+
+          <p className="mt-8 border-t border-neutral-200 pt-6 text-xs leading-relaxed text-neutral-500">
+            {copy.receive.note}
+          </p>
+        </div>
+      </section>
+
+      {/* 6. GCC BANNER */}
+      <section className="mx-auto max-w-5xl px-5 pb-20 sm:px-8 sm:pb-24">
+        <div className="relative overflow-hidden rounded-3xl bg-[#0B0B0C] text-white">
+          <Image
+            src="/images/find-training/gcc-globe.webp"
+            alt=""
+            fill
+            sizes="(min-width: 768px) 80vw, 100vw"
+            className="object-cover object-center opacity-90 rtl:-scale-x-100"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-[#0B0B0C] via-[#0B0B0C]/70 to-[#0B0B0C]/10 rtl:bg-gradient-to-l"
+            aria-hidden="true"
+          />
+
+          <div className="relative max-w-md p-8 sm:p-12">
+            <SectionLabel>{isAr ? 'نطاق عملنا' : 'Our focus'}</SectionLabel>
+            <h2 className="mt-4 font-heading text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+              {copy.gcc.title}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-300 sm:text-base">
+              {copy.gcc.body}
+            </p>
+
+            <Link
+              href={`/${lang}/who-we-are`}
+              className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#FF5C00] px-5 py-2.5 text-sm font-semibold text-[#FF5C00] transition-colors duration-200 hover:bg-[#FF5C00] hover:text-white"
+            >
+              <span>{copy.gcc.cta}</span>
+              <ArrowRight size={15} className="rtl:rotate-180" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* 4. What happens after you click Request Training Matches */}
-      <section className="py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:px-16 border-b border-white/20">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white max-w-3xl mb-10 sm:mb-14">
-            {copy.after.title}
+      {/* 7. FINAL ACTION */}
+      <section className="border-t border-neutral-200 bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
+          <SectionLabel>{isAr ? 'ابدأ الآن' : 'Start here'}</SectionLabel>
+          <h2 className="mx-auto mt-4 max-w-[18em] text-balance font-heading text-3xl font-bold tracking-[-0.03em] text-[#0B0B0C] sm:text-4xl">
+            {isAr ? 'أخبرنا بما تحتاجه منشأتك.' : 'Tell us what your organisation needs.'}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {copy.after.steps.map((step, index) => (
-              <article key={step.title} className="border-t-[3px] border-white pt-5">
-                <span className="font-mono text-xs text-neutral-500 block mb-3">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="font-heading text-lg sm:text-xl font-semibold tracking-tight text-white mb-2">
-                  {step.title}
-                </h3>
-                <p className="font-sans text-sm text-neutral-400 leading-relaxed">{step.desc}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Free matching note + contextual links */}
-      <section className="py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:px-16">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="font-sans text-base sm:text-lg text-neutral-300 leading-relaxed">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 sm:text-base">
             {copy.freeNote}
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href={`/${lang}/find-training/request`}
-              className="inline-flex items-center justify-center px-8 py-4 bg-white text-black font-sans text-sm font-semibold tracking-tight border border-white hover:bg-black hover:text-white transition-all duration-200"
+              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#FF5C00] px-7 py-3.5 text-sm font-semibold tracking-tight text-white shadow-lg shadow-orange-500/25 transition-colors duration-200 hover:bg-[#E65200] sm:w-auto"
             >
-              {copy.cta}
+              <span>{copy.cta}</span>
+              <ArrowRight
+                size={16}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+              />
             </Link>
+
             <Link
               href={`/${lang}/faq`}
-              className="inline-flex items-center justify-center px-8 py-4 bg-transparent text-white font-sans text-sm font-medium tracking-tight border border-white/40 hover:border-white hover:bg-white/10 transition-all duration-200"
+              className="inline-flex w-full items-center justify-center rounded-full border border-neutral-300 bg-white px-6 py-3.5 text-sm font-semibold tracking-tight text-[#0B0B0C] transition-colors duration-200 hover:border-[#0B0B0C] sm:w-auto"
             >
               {copy.faqLink}
             </Link>
-            <Link
-              href={`/${lang}/resources`}
-              className="inline-flex items-center justify-center px-8 py-4 bg-transparent text-white font-sans text-sm font-medium tracking-tight border border-white/40 hover:border-white hover:bg-white/10 transition-all duration-200"
-            >
-              {copy.resourcesLink}
-            </Link>
           </div>
+
+          <Link
+            href={`/${lang}/resources`}
+            className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#FF5C00] transition-colors hover:text-[#E65200]"
+          >
+            <span>{copy.resourcesLink}</span>
+            <ArrowRight size={14} className="rtl:rotate-180" aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </div>
