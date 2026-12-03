@@ -108,24 +108,6 @@ export default async function WhoWeArePage({
         },
       ];
 
-  const countries = isAr
-    ? [
-        { name: 'المملكة العربية السعودية', filled: true },
-        { name: 'الإمارات العربية المتحدة', filled: true },
-        { name: 'قطر', filled: false },
-        { name: 'الكويت', filled: false },
-        { name: 'البحرين', filled: false },
-        { name: 'عُمان', filled: false },
-      ]
-    : [
-        { name: 'Saudi Arabia', filled: true },
-        { name: 'United Arab Emirates', filled: true },
-        { name: 'Qatar', filled: false },
-        { name: 'Kuwait', filled: false },
-        { name: 'Bahrain', filled: false },
-        { name: 'Oman', filled: false },
-      ];
-
   return (
     <div className="min-h-screen overflow-x-hidden bg-black text-[#A8A8B3] selection:bg-white selection:text-black">
       {/* 1. HERO */}
@@ -257,48 +239,7 @@ export default async function WhoWeArePage({
         </div>
       </section>
 
-      {/* 6. FOOTPRINT */}
-      <section className="px-5 pb-28 pt-0 sm:px-8 lg:px-12">
-        <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2">
-          <div>
-            <p className="text-sm text-neutral-400">
-              {isAr ? 'النطاق الإقليمي' : 'Regional footprint'}
-            </p>
-            <h2 className="mt-4 font-heading text-[clamp(30px,4vw,48px)] font-semibold leading-[1.1] tracking-[-0.025em] text-white">
-              {copy.footprint.title}
-            </h2>
-            <div className="mt-7 flex flex-wrap gap-2.5">
-              {countries.map((country) => (
-                <span
-                  key={country.name}
-                  className={`rounded-full border px-5 py-2.5 text-sm font-medium ${
-                    country.filled
-                      ? 'border-white bg-white font-heading text-black'
-                      : 'border-white/[0.12] text-white'
-                  }`}
-                >
-                  {country.name}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="mt-0 text-base leading-relaxed text-neutral-300 sm:text-lg">
-              {copy.footprint.body}
-            </p>
-            <ul className="mt-7">
-              {copy.footprint.points.map((point) => (
-                <li key={point} className="border-t border-white/[0.12] py-4 text-neutral-300 last:border-b">
-                  <b className="text-white">{point.split(':')[0]}</b>
-                  {point.includes(':') ? `: ${point.split(':').slice(1).join(':').trim()}` : ''}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. READY TO BEGIN */}
+      {/* 6. READY TO BEGIN */}
       <section className="border-t border-white/[0.12] px-5 py-24 text-center sm:px-8 sm:py-28 lg:px-12 lg:py-28">
         <div className="mx-auto max-w-3xl">
           <p className="text-sm text-neutral-400">{isAr ? 'الخطوة التالية' : 'Next step'}</p>
@@ -328,7 +269,7 @@ export default async function WhoWeArePage({
         </div>
       </section>
 
-      {/* 8. WORDMARK CTA */}
+      {/* 7. WORDMARK CTA */}
       <section className="relative overflow-hidden px-5 pb-24 pt-0 text-center sm:px-8 lg:px-12">
         <div
           aria-hidden="true"
