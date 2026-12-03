@@ -66,9 +66,14 @@ export default function PinnedStandards({ isAr = false }: PinnedStandardsProps) 
 
     const update = () => {
       frame = 0;
+      if (window.innerWidth < 1024) {
+        setActive(0);
+        return;
+      }
+
       const rect = section.getBoundingClientRect();
-      const usable = Math.max(1, rect.height - window.innerHeight);
-      const progress = Math.max(0, Math.min(0.999, -rect.top / usable));
+      const travel = Math.max(1, section.getBoundingClientRect().height - window.innerHeight);
+      const progress = Math.max(0, Math.min(0.999, -rect.top / travel));
       setActive(Math.min(3, Math.floor(progress * 4)));
     };
 
@@ -89,9 +94,9 @@ export default function PinnedStandards({ isAr = false }: PinnedStandardsProps) 
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative h-[440vh]">
-      <div className="sticky top-0 h-[100svh] px-5 py-20 sm:px-8 lg:px-12">
-        <div className="mx-auto grid h-full max-w-7xl items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+    <section ref={sectionRef} className="relative h-auto py-16 sm:py-20 lg:h-[440vh] lg:py-0">
+      <div className="lg:sticky lg:top-0 lg:h-[100svh] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:h-full lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
             <div
               aria-label={isAr ? `المعيار ${active + 1} من 4` : `Standard ${active + 1} of 4`}
@@ -115,17 +120,17 @@ export default function PinnedStandards({ isAr = false }: PinnedStandardsProps) 
             </p>
           </div>
 
-          <div className="relative h-[min(420px,52vh)] min-h-[290px]">
+          <div className="grid gap-4 lg:relative lg:h-[min(420px,52vh)] lg:min-h-[290px] lg:gap-0">
             {standards.map((standard, index) => (
               <article
                 key={standard.code}
-                aria-hidden={index !== active}
-                className={`absolute inset-0 flex flex-col rounded-[32px] border border-white/[0.22] bg-[#0B0B0D] p-7 transition-all duration-700 sm:p-10 ${
+                aria-hidden={undefined}
+                className={`relative flex min-h-[260px] flex-col rounded-[32px] border border-white/[0.22] bg-[#0B0B0D] p-7 sm:p-10 lg:pointer-events-none lg:absolute lg:inset-0 lg:min-h-0 lg:will-change-transform lg:will-change-opacity lg:transition-[opacity,transform] lg:duration-250 lg:ease-out ${
                   index === active
-                    ? 'translate-y-0 scale-100 opacity-100'
+                    ? 'lg:translate-y-0 lg:scale-100 lg:opacity-100'
                     : index < active
-                      ? '-translate-y-16 scale-[0.96] opacity-0'
-                      : 'translate-y-16 scale-[0.96] opacity-0'
+                      ? 'lg:-translate-y-10 lg:scale-[0.98] lg:opacity-0'
+                      : 'lg:translate-y-10 lg:scale-[0.98] lg:opacity-0'
                 }`}
               >
                 <small className="text-xs text-neutral-400">{standard.code}</small>
