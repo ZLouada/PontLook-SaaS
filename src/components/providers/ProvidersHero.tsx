@@ -11,7 +11,7 @@ export default function ProvidersHero({ isAr = false, lang }: ProvidersHeroProps
       id="hero"
       data-nav-light="true"
       data-nav-theme="light"
-      className="relative min-h-[max(780px,100svh)] overflow-hidden rounded-b-[48px] bg-white pt-[140px] text-[#0A0A0B]"
+      className="relative min-h-[max(780px,100svh)] overflow-hidden rounded-b-[48px] bg-white pt-[116px] text-[#0A0A0B]"
     >
       <div
         aria-hidden="true"
