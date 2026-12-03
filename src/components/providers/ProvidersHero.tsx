@@ -11,14 +11,21 @@ export default function ProvidersHero({ isAr = false, lang }: ProvidersHeroProps
       id="hero"
       data-nav-light="true"
       data-nav-theme="light"
-      className="relative flex min-h-[100svh] flex-col overflow-hidden rounded-b-[48px] bg-white pt-[140px] text-[#0A0A0B] [@media(max-height:1020px)]:pt-[108px]"
+      className="relative min-h-[max(780px,100svh)] overflow-hidden rounded-b-[48px] bg-white pt-[140px] text-[#0A0A0B]"
     >
-      <div className="relative z-[3] mx-auto grid w-full max-w-[1120px] grid-cols-[1.2fr_0.8fr] items-start gap-10 px-6 pb-6 max-[900px]:grid-cols-1">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[-0.17em] left-1/2 z-[1] -translate-x-1/2 select-none whitespace-nowrap bg-gradient-to-b from-[#FF6A1A] to-[#FF6A1A]/[0.05] bg-clip-text font-heading text-[clamp(100px,24vw,380px)] font-extrabold leading-[0.9] tracking-[-0.05em] text-transparent"
+      >
+        {isAr ? 'المزودون' : 'Providers'}
+      </div>
+
+      <div className="relative z-[3] mx-auto grid w-full max-w-[1120px] grid-cols-[1.2fr_0.8fr] items-start gap-10 px-6 max-[900px]:grid-cols-1">
         <div>
-          <p className="mb-[22px] text-sm font-medium text-[#FF6A1A] [@media(max-height:1020px)]:mb-[16px]">
+          <p className="mb-[22px] text-sm font-medium text-[#FF6A1A]">
             {isAr ? 'لمزودي التدريب' : 'For training providers'}
           </p>
-          <h1 className="max-w-[11em] font-heading text-[clamp(34px,5.4vw,76px)] font-bold leading-[1.05] tracking-[-0.04em] text-[#0A0A0B] [@media(max-height:1020px)]:text-[clamp(34px,min(5.4vw,7.2svh),76px)]">
+          <h1 className="max-w-[11em] font-heading text-[clamp(34px,5.4vw,76px)] font-bold leading-[1.05] tracking-[-0.04em] text-[#0A0A0B]">
             {isAr ? (
               <>
                 وفّر وقت البحث. قابل شركات لديها{' '}
@@ -47,15 +54,6 @@ export default function ProvidersHero({ isAr = false, lang }: ProvidersHeroProps
             {isAr ? 'شاهد كيف تعمل' : 'See how it works'}
           </a>
         </div>
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none relative z-[1] mt-auto -mb-[0.17em] flex select-none justify-center text-[clamp(100px,24vw,380px)] font-extrabold [@media(max-height:640px)]:text-[clamp(90px,min(24vw,20svh),380px)]"
-      >
-        <span className="whitespace-nowrap bg-gradient-to-b from-[#FF6A1A] to-[#FF6A1A]/[0.05] bg-clip-text font-heading font-extrabold leading-[0.9] tracking-[-0.05em] text-transparent">
-          {isAr ? 'المزودون' : 'Providers'}
-        </span>
       </div>
     </section>
   );
