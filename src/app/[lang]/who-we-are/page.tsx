@@ -109,20 +109,6 @@ export default async function WhoWeArePage({
         },
       ];
 
-  const footprintPoints = isAr
-    ? [
-        { label: 'التركيز الأساسي', detail: 'المملكة العربية السعودية والإمارات العربية المتحدة' },
-        { label: 'الخليج الأوسع', detail: 'مراجعة الطلبات وفق توافر مزودين موثوقين' },
-        { label: 'الأدلة قبل المبالغة', detail: 'لا إحصاءات أداء غير موثوقة ولا نتائج مضمونة' },
-        { label: 'شروط تجارية واضحة', detail: 'مجانية للشركات؛ ويدفع المزودون فقط بعد إغلاق الصفقة' },
-      ]
-    : [
-        { label: 'Primary focus', detail: 'Saudi Arabia (KSA) and the United Arab Emirates (UAE)' },
-        { label: 'Wider GCC', detail: 'requests reviewed based on verified provider availability' },
-        { label: 'Evidence over hype', detail: 'no unverified performance statistics or guaranteed outcomes' },
-        { label: 'Clear commercial terms', detail: 'free for companies; providers pay only after a deal is closed' },
-      ];
-
   return (
     <div className="who-we-are-page min-h-screen bg-black text-[#A8A8B3] selection:bg-white selection:text-black">
       <RevealObserver />
@@ -255,45 +241,7 @@ export default async function WhoWeArePage({
         </div>
       </section>
 
-      {/* 6. REGIONAL FOOTPRINT */}
-      <section className="pt-0 pb-[110px]">
-        <div className="mx-auto grid w-full max-w-[1120px] grid-cols-2 items-center gap-14 px-6 max-[860px]:grid-cols-1">
-          <div className="rv">
-            <div className="mb-[22px] text-sm text-white/70">
-              {isAr ? 'النطاق الإقليمي' : 'Regional footprint'}
-            </div>
-            <h2 className="font-heading text-[clamp(30px,4vw,48px)] font-semibold leading-[1.1] tracking-[-0.025em] text-white">
-              {copy.footprint.title}
-            </h2>
-            <div className="mt-[26px] flex flex-wrap gap-[10px]">
-              {(isAr
-                ? ['السعودية', 'الإمارات العربية المتحدة', 'قطر', 'الكويت', 'البحرين', 'عُمان']
-                : ['Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Kuwait', 'Bahrain', 'Oman']
-              ).map((country, index) => (
-                <span
-                  key={country}
-                  className={`rounded-full border border-white/[0.12] px-5 py-[10px] text-[15px] font-medium ${index < 2 ? 'bg-white text-black font-heading text-[19px] font-semibold px-7 py-[14px]' : 'text-white'}`}
-                >
-                  {country}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="rv">
-            <p className="m-0 text-[17px] leading-[1.7]">{copy.footprint.body}</p>
-            <ul className="mt-7 grid list-none gap-0 p-0">
-              {footprintPoints.map((point) => (
-                <li key={point.label} className="border-t border-white/[0.12] py-4 leading-[1.7] last:border-b">
-                  <b className="font-semibold text-white">{point.label}: </b>
-                  {point.detail}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. READY TO BEGIN */}
+      {/* 6. READY TO BEGIN */}
       <section className="border-t border-white/[0.12] py-[100px] text-center">
         <div className="rv mx-auto w-full max-w-[1120px] px-6">
           <div className="mb-[22px] text-sm text-white/70">{isAr ? 'الخطوة التالية' : 'Next step'}</div>
@@ -323,7 +271,7 @@ export default async function WhoWeArePage({
         </div>
       </section>
 
-      {/* 8. WORDMARK CTA */}
+      {/* 7. WORDMARK CTA */}
       <section className="relative overflow-hidden pb-[100px] pt-[130px] text-center">
         <div
           aria-hidden="true"
