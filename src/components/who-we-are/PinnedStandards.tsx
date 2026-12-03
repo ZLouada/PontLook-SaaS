@@ -65,11 +65,6 @@ export default function PinnedStandards({ isAr = false }: PinnedStandardsProps) 
 
     const update = () => {
       frame = 0;
-      if (window.innerWidth < 1024) {
-        setActive(0);
-        return;
-      }
-
       const rect = section.getBoundingClientRect();
       const travel = Math.max(1, section.offsetHeight - window.innerHeight);
       const progress = Math.max(0, Math.min(0.999, -rect.top / travel));
@@ -92,65 +87,56 @@ export default function PinnedStandards({ isAr = false }: PinnedStandardsProps) 
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative h-auto py-16 sm:py-20 lg:h-[500svh] lg:py-0">
-      <div className="lg:sticky lg:top-0 lg:h-[100svh] px-5 sm:px-8 lg:px-12">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:h-full lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+    <section ref={sectionRef} className="relative h-[440vh]">
+      <div className="sticky top-0 h-[100svh] pt-[70px] pb-5">
+        <div className="mx-auto grid h-full w-full max-w-[1120px] grid-cols-[0.95fr_1.05fr] items-center gap-14 px-6 max-[860px]:grid-cols-1 max-[860px]:content-center max-[860px]:gap-[18px]">
           <div>
             <div
               aria-label={isAr ? `المعيار ${active + 1} من 4` : `Standard ${active + 1} of 4`}
-              className="font-heading text-[clamp(110px,19vw,280px)] font-extrabold leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.4)]"
+              className="mb-[18px] font-heading text-[clamp(110px,19vw,280px)] font-extrabold leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.4)]"
             >
               0{active + 1}
             </div>
-            <h2 className="mt-6 max-w-[11em] font-heading text-[clamp(26px,3.2vw,40px)] font-semibold leading-[1.1] tracking-tight text-white">
+            <h2 className="max-w-[11em] font-heading text-[clamp(26px,3.2vw,40px)] font-semibold leading-[1.1] tracking-tight text-white">
               {isAr ? 'أربعة معايير قبل أي تقديم.' : 'Four standards before any introduction.'}
             </h2>
-            <div className="mt-7 flex max-w-[360px] gap-2" aria-hidden="true">
+            <div className="mt-[26px] flex max-w-[344px] gap-2" aria-hidden="true">
               {standards.map((_, index) => (
                 <span
                   key={index}
-                  className={`h-[3px] flex-1 rounded-full ${index <= active ? 'bg-white' : 'bg-white/[0.12]'}`}
+                  className={`h-[3px] max-w-[80px] flex-1 rounded-full transition-colors duration-300 ${index <= active ? 'bg-white' : 'bg-white/[0.12]'}`}
                 />
               ))}
             </div>
-            <p className="mt-5 text-sm">
+            <p className="mt-5 text-[13px]">
               {isAr ? 'تابع للتمرير' : 'Keep scrolling'}
             </p>
           </div>
 
-          <div className="grid gap-4 lg:relative lg:h-[min(420px,52vh)] lg:min-h-[290px] lg:gap-0">
+          <div className="relative h-[min(420px,52vh)] min-h-[290px]">
             {standards.map((standard, index) => (
               <article
                 key={standard.code}
-                aria-hidden={undefined}
-                className={`relative flex min-h-[260px] flex-col rounded-[32px] border border-white/[0.22] bg-[#0B0B0D] p-7 sm:p-10 lg:pointer-events-none lg:absolute lg:inset-0 lg:min-h-0 lg:will-change-transform lg:will-change-opacity lg:transition-[opacity,transform] lg:duration-250 lg:ease-out ${
+                aria-hidden={index !== active}
+                className={`absolute inset-0 flex flex-col gap-[14px] rounded-[32px] border border-white/[0.22] bg-[#0B0B0D] p-[clamp(24px,3.4vw,44px)] transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] max-[860px]:p-6 ${
                   index === active
-                    ? 'lg:translate-y-0 lg:scale-100 lg:opacity-100'
+                    ? 'translate-y-0 scale-100 opacity-100'
                     : index < active
-                      ? 'lg:-translate-y-10 lg:scale-[0.98] lg:opacity-0'
-                      : 'lg:translate-y-10 lg:scale-[0.98] lg:opacity-0'
+                      ? '-translate-y-[60px] scale-[0.96] opacity-0'
+                      : 'translate-y-[60px] scale-[0.96] opacity-0'
                 }`}
               >
-                <small className="text-xs text-neutral-400">{standard.code}</small>
-                <h3 className="mt-5 font-heading text-[clamp(24px,2.8vw,34px)] font-semibold leading-[1.1] tracking-tight text-white">
+                <small className="text-[13px] text-neutral-400">{standard.code}</small>
+                <h3 className="mt-1 font-heading text-[clamp(24px,2.8vw,34px)] font-semibold leading-[1.1] tracking-tight text-white">
                   {standard.title}
                 </h3>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-300">{standard.description}</p>
-                <span className="mt-auto self-start rounded-full border border-white/[0.12] px-3.5 py-1.5 text-xs text-white">
+                <p className="m-0 text-[17px] leading-[1.7] text-neutral-300">{standard.description}</p>
+                <em className="mt-auto self-start rounded-full border border-white/[0.12] px-[14px] py-1.5 text-xs not-italic text-white">
                   {isAr ? 'مراجعة · فحص' : 'Reviewed · Screening'}
-                </span>
+                </em>
               </article>
             ))}
           </div>
-        </div>
-
-        <div className="sr-only">
-          {standards.map((standard) => (
-            <article key={standard.code}>
-              <h3>{standard.title}</h3>
-              <p>{standard.description}</p>
-            </article>
-          ))}
         </div>
       </div>
     </section>
