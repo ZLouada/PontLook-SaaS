@@ -61,7 +61,6 @@ export default function PinnedStandards({ isAr = false }: PinnedStandardsProps) 
     const section = sectionRef.current;
     if (!section) return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let frame = 0;
 
     const update = () => {
@@ -72,13 +71,12 @@ export default function PinnedStandards({ isAr = false }: PinnedStandardsProps) 
       }
 
       const rect = section.getBoundingClientRect();
-      const travel = Math.max(1, section.getBoundingClientRect().height - window.innerHeight);
+      const travel = Math.max(1, section.offsetHeight - window.innerHeight);
       const progress = Math.max(0, Math.min(0.999, -rect.top / travel));
       setActive(Math.min(3, Math.floor(progress * 4)));
     };
 
     const onScroll = () => {
-      if (reducedMotion) return;
       if (!frame) frame = requestAnimationFrame(update);
     };
 
@@ -94,7 +92,7 @@ export default function PinnedStandards({ isAr = false }: PinnedStandardsProps) 
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative h-auto py-16 sm:py-20 lg:h-[440vh] lg:py-0">
+    <section ref={sectionRef} className="relative h-auto py-16 sm:py-20 lg:h-[500svh] lg:py-0">
       <div className="lg:sticky lg:top-0 lg:h-[100svh] px-5 sm:px-8 lg:px-12">
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:h-full lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
