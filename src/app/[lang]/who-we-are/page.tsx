@@ -271,33 +271,6 @@ export default async function WhoWeArePage({
         </div>
       </section>
 
-      {/* 7. WORDMARK CTA */}
-      <section className="relative overflow-hidden pb-[100px] pt-[130px] text-center">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 whitespace-nowrap bg-gradient-to-b from-white/[0.55] to-white/0 bg-clip-text font-heading text-[clamp(80px,19vw,280px)] font-extrabold leading-[0.9] tracking-[-0.05em] text-transparent"
-        >
-          PontLook
-        </div>
-        <div className="relative mx-auto mt-[60px] w-full max-w-[620px] px-6">
-          <div className="rv rounded-[28px] border border-white/[0.12] bg-[rgba(10,10,11,0.88)] px-9 py-12 backdrop-blur-2xl">
-            <h2 className="mb-[14px] font-heading text-[clamp(26px,3.4vw,36px)] font-semibold leading-[1.1] text-white">
-              {isAr ? 'جاهز لمناقشة أهداف تدريبك؟' : 'Ready to discuss your training objectives?'}
-            </h2>
-            <p className="mb-[26px] leading-[1.7]">
-              {isAr
-                ? 'تحدث مع فريق PontLook لاستكشاف مطابقة المزودين لمنشأتك أو مناقشة الانضمام إلى شبكة المزودين.'
-                : 'Speak with the PontLook team to explore provider matching for your organisation or discuss joining the provider network.'}
-            </p>
-            <Link
-              href={`/${lang}/contact`}
-              className="inline-flex items-center gap-2 rounded-full border border-white bg-white px-[26px] py-[14px] text-[15px] font-semibold text-black transition-colors hover:bg-[#D8D8DC]"
-            >
-              {isAr ? 'احجز محادثة' : 'Book a conversation'}
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
