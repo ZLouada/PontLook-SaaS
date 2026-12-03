@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates, providerIcons } from '@/lib/seo/metadata';
 import { buildProviderNetworkSchema } from '@/lib/seo/schema';
-import GccProviderHero from '@/components/providers/GccProviderHero';
-import GccProviderStory from '@/components/providers/GccProviderStory';
-import GccProviderReveal from '@/components/providers/GccProviderReveal';
+import ProvidersHero from '@/components/providers/ProvidersHero';
+import ProvidersDna from '@/components/providers/ProvidersDna';
+import ProvidersModel from '@/components/providers/ProvidersModel';
+import RevealObserver from '@/components/who-we-are/RevealObserver';
 
 export async function generateMetadata({
   params,
@@ -76,45 +77,43 @@ export default async function ForProvidersPage({
   });
 
   return (
-    <div className="bg-[#05070D] min-h-screen text-[#E6ECF8] font-sans selection:bg-[#3D7BFF] selection:text-white touch-pan-y">
+    <div className="providers-page min-h-screen touch-pan-y bg-black font-sans text-[#A8A8B3] selection:bg-[#FF6A1A] selection:text-white">
       {/* Search Engine & Rich Snippets Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(providerSchema) }}
       />
 
-      {/* 1. HERO PINNED 3D CANVAS & LEAD REVEAL */}
-      <GccProviderHero isAr={isAr} />
+      <RevealObserver rootSelector=".providers-page" />
 
-      {/* 2. PINNED ABCD STORY NARRATIVE & MORPHING BLUEPRINT PANEL */}
-      <GccProviderStory isAr={isAr} />
+      {/* 1. LIGHT HERO */}
+      <ProvidersHero isAr={isAr} lang={lang} />
 
-      {/* 3. WHITE CONTRAST CHARACTER-BY-CHARACTER REVEAL & PIPELINE TOGGLE */}
-      <GccProviderReveal isAr={isAr} />
+      {/* 2. DNA INTRO + PINNED HELIX */}
+      <ProvidersDna isAr={isAr} />
+
+      {/* 3. THE MODEL IN PLAIN TERMS */}
+      <ProvidersModel isAr={isAr} />
 
       {/* 4. PROVIDER APPLICATION CTA */}
-      <section
-        data-nav-light="true"
-        data-nav-theme="light"
-        className="relative z-10 border-t border-slate-200 bg-[#F8F7F4] px-5 py-16 text-center text-[#0F172A] sm:px-8 sm:py-20"
-      >
-        <div className="mx-auto max-w-3xl">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF5C00]">
+      <section className="border-t border-white/[0.12] pb-[70px] pt-[110px] text-center">
+        <div className="rv mx-auto w-full max-w-[1120px] px-6">
+          <p className="mb-[22px] text-sm font-medium text-[#FF6A1A]">
             {isAr ? 'الخطوة التالية' : 'The next step'}
           </p>
-          <h2 className="mx-auto mt-3 max-w-2xl text-balance font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="mx-auto mb-4 max-w-[13em] font-heading text-[clamp(32px,4.6vw,56px)] font-semibold leading-[1.1] tracking-[-0.025em] text-white">
             {isAr
               ? 'هل أنت مستعد للتقديم إلى شبكة مزودي PontLook؟'
               : 'Ready to apply to the PontLook provider network?'}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mx-auto mb-[30px] max-w-[34em] text-base leading-[1.7]">
             {isAr
               ? 'شاركنا مجالات تدريب مؤسستك ومؤهلاتها وقدراتها على التنفيذ. نراجع الطلبات لمدى ملاءمتها للاحتياجات التدريبية التي ندعمها.'
               : 'Share your organisation’s training focus, credentials, and delivery capabilities. We review applications for relevance to the training needs we support.'}
           </p>
           <Link
             href={`/${lang}/for-providers/apply`}
-            className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[#FF5C00] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 transition-colors hover:bg-[#E65200]"
+            className="inline-flex items-center justify-center rounded-full border border-white bg-white px-7 py-[15px] text-[15px] font-semibold text-black transition-colors hover:bg-[#D8D8DC]"
           >
             {isAr ? 'قدّم كمزود تدريب' : 'Apply as a provider'}
           </Link>

@@ -2,9 +2,13 @@
 
 import { useEffect } from 'react';
 
-export default function RevealObserver() {
+interface RevealObserverProps {
+  rootSelector?: string;
+}
+
+export default function RevealObserver({ rootSelector = '.who-we-are-page' }: RevealObserverProps) {
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>('.who-we-are-page');
+    const root = document.querySelector<HTMLElement>(rootSelector);
     if (!root) return;
 
     const elements = root.querySelectorAll<HTMLElement>('.rv');
@@ -34,7 +38,7 @@ export default function RevealObserver() {
       observer.disconnect();
       root.classList.remove('reveal-ready');
     };
-  }, []);
+  }, [rootSelector]);
 
   return null;
 }

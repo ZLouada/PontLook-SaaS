@@ -1806,20 +1806,41 @@
   }
 }
 
-.who-we-are-page.reveal-ready .rv {
+@keyframes story-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.story-fade {
+  animation: story-fade 0.5s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-fade {
+    animation: none;
+  }
+}
+
+.reveal-ready .rv {
   opacity: 0;
   transform: translateY(26px);
   transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.who-we-are-page.reveal-ready .rv.on {
+.reveal-ready .rv.on {
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .who-we-are-page.reveal-ready .rv,
-  .who-we-are-page.reveal-ready .rv.on {
+  .reveal-ready .rv,
+  .reveal-ready .rv.on {
     opacity: 1;
     transform: none;
     transition: none;
