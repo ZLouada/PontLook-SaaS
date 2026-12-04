@@ -368,19 +368,6 @@ export default function ResourcesHeroDark({
                 </svg>
               </button>
             </div>
-
-            {/* Trust metrics */}
-            <div className="mt-10 flex items-center gap-6 sm:gap-8 border-t border-white/10 pt-5 text-xs text-slate-400">
-              <div>
-                <span className="block font-heading text-xl font-bold tracking-tight text-white">84%</span>
-                <span className="text-[11px]">{isAr ? 'معدل تبني التدريب بالخليج' : 'GCC L&D adoption'}</span>
-              </div>
-              <div className="h-8 w-px bg-white/10" />
-              <div>
-                <span className="block font-heading text-xl font-bold tracking-tight text-white">3.2x</span>
-                <span className="text-[11px]">{isAr ? 'مؤشر استبقاء المهارات' : 'Skill retention index'}</span>
-              </div>
-            </div>
           </div>
 
           {/* ========================================================= */}
