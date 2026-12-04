@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { Locale } from '@/i18n/config';
-import { isArabicLocale } from '@/i18n/config';
+import { getBaseLanguage } from '@/i18n/config';
 import type { HeroDeckCard } from './hero-deck.types';
 
 const ORANGE = '#FF5500';
@@ -19,10 +19,11 @@ interface HeroFeaturedDeckProps {
  * active-card index, keyboard/swipe controls, and CSS transitions.
  */
 export default function HeroFeaturedDeck({ cards, lang }: HeroFeaturedDeckProps) {
-  const isAr = isArabicLocale(lang);
+  const isAr = getBaseLanguage(lang) === 'ar';
   const total = cards.length;
   const [activeIndex, setActiveIndex] = useState(0);
   const touchStartXRef = useRef(0);
+  const touchStartYRef = useRef(0);
   const deckRef = useRef<HTMLDivElement>(null);
 
   const go = useCallback(
@@ -67,13 +68,22 @@ export default function HeroFeaturedDeck({ cards, lang }: HeroFeaturedDeckProps)
   const metaFont = isAr ? 'font-sans' : 'font-mono';
 
   const handleTouchStart = (event: React.TouchEvent) => {
-    touchStartXRef.current = event.changedTouches[0].screenX;
+    const touch = event.changedTouches[0];
+    touchStartXRef.current = touch.screenX;
+    touchStartYRef.current = touch.screenY;
   };
 
   const handleTouchEnd = (event: React.TouchEvent) => {
-    const diff = event.changedTouches[0].screenX - touchStartXRef.current;
-    if (diff > 45) go(isAr ? 1 : -1);
-    else if (diff < -45) go(isAr ? -1 : 1);
+    const touch = event.changedTouches[0];
+    const diffX = touch.screenX - touchStartXRef.current;
+    const diffY = touch.screenY - touchStartYRef.current;
+
+    // Ignore vertical scrolling and ambiguous diagonal gestures so the
+    // browser's page scroll and edge-swipe navigation keep priority.
+    if (Math.abs(diffX) < 45 || Math.abs(diffX) < Math.abs(diffY)) return;
+
+    if (diffX > 0) go(isAr ? 1 : -1);
+    else go(isAr ? -1 : 1);
   };
 
   const stackStyle = (offset: number): React.CSSProperties => {
@@ -122,7 +132,7 @@ export default function HeroFeaturedDeck({ cards, lang }: HeroFeaturedDeckProps)
 
       <div
         ref={deckRef}
-        className="relative z-10 h-[430px] select-none sm:h-[470px]"
+        className="relative z-10 h-[430px] touch-pan-y overscroll-x-contain select-none sm:h-[470px]"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >

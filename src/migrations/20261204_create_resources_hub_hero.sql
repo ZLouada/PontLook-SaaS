@@ -126,3 +126,17 @@ CREATE INDEX IF NOT EXISTS resources_hub_hero_rels_events_id_idx
     ON public.resources_hub_hero_rels (events_id);
 
 COMMIT;
+
+-- ==============================================================================
+-- Rollback (manual, destructive). Safe because every object is new and additive.
+-- Drop children before parents to satisfy foreign keys. Commented out by default.
+-- ==============================================================================
+-- BEGIN;
+-- DROP TABLE IF EXISTS public.resources_hub_hero_rels;
+-- DROP TABLE IF EXISTS public.resources_hub_hero_featured_deck_cards_locales;
+-- DROP TABLE IF EXISTS public.resources_hub_hero_featured_deck_cards;
+-- DROP TABLE IF EXISTS public.resources_hub_hero_stats_locales;
+-- DROP TABLE IF EXISTS public.resources_hub_hero_stats;
+-- DROP TABLE IF EXISTS public.resources_hub_hero_locales;
+-- DROP TABLE IF EXISTS public.resources_hub_hero;
+-- COMMIT;

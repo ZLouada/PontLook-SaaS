@@ -4,6 +4,7 @@ import { cache } from 'react'
 import { getPayload } from 'payload'
 import configPromise from '@/payload.config'
 import type { Locale } from '@/i18n/config'
+import { getBaseLanguage } from '@/i18n/config'
 import {
   PontLookCategorySlug,
   normalizeCategorySlug,
@@ -17,7 +18,7 @@ import type {
 
 export type PayloadLocale = 'en' | 'ar';
 export function toPayloadLocale(locale?: string | null): PayloadLocale {
-  return locale?.startsWith('ar') ? 'ar' : 'en';
+  return getBaseLanguage(locale ?? 'en');
 }
 
 export function getLocalizedValue<T = string>(val: any, locale?: string | null, fallback: T | null = null): T | null {
@@ -375,7 +376,7 @@ export function adaptDownloadDoc(dl: any, locale: Locale = 'en'): AdaptedDownloa
   const categorySlug = normalizeCategorySlug(dl.category)
   const categoryLabel = getCategoryLabel(dl.category, locale)
   const contentTypeRaw = dl.contentType || 'guide'
-  const isAr = locale.startsWith('ar')
+  const isAr = getBaseLanguage(locale) === 'ar'
   const contentTypeLabels: Record<string, { en: string; ar: string }> = {
     ebook: { en: 'Ebook', ar: 'كتاب إلكتروني' },
     guide: { en: 'Guide', ar: 'دليل تنفيذي' },
@@ -902,7 +903,7 @@ export const getEvents = cache(async (locale: Locale = 'en'): Promise<AdaptedEve
     return result.docs.map((ev: any) => {
       const displayDate = formatDisplayDate(ev.date, locale)
       const seatsStr = ev.spotsLeft
-        ? locale.startsWith('ar')
+        ? getBaseLanguage(locale) === 'ar'
           ? `باقي ${ev.spotsLeft} مقاعد`
           : `${ev.spotsLeft} Seats Remaining`
         : ''
@@ -914,7 +915,7 @@ export const getEvents = cache(async (locale: Locale = 'en'): Promise<AdaptedEve
         date: displayDate,
         time: ev.time || '',
         location: ev.location || '',
-        type: ev.type || (locale.startsWith('ar') ? 'فعالية' : 'Event'),
+        type: ev.type || (getBaseLanguage(locale) === 'ar' ? 'فعالية' : 'Event'),
         desc: ev.description || '',
         spotsLeft: seatsStr,
         link: ev.rsvpLink || '',
@@ -1042,7 +1043,7 @@ export const FALLBACK_HERO_CARDS: AdaptedHeroCard[] = [
 ]
 
 export const getResourcesHero = cache(async (locale: Locale = 'en'): Promise<AdaptedHero> => {
-  const isAr = locale.startsWith('ar');
+  const isAr = getBaseLanguage(locale) === 'ar';
   try {
     const payload = await getPayloadClient()
     const hero = await payload.findGlobal({
@@ -1223,7 +1224,7 @@ const HERO_COPY_DEFAULTS = {
 } as const
 
 function getHeroCopy(locale: Locale) {
-  return locale.startsWith('ar') ? HERO_COPY_DEFAULTS.ar : HERO_COPY_DEFAULTS.en
+  return getBaseLanguage(locale) === 'ar' ? HERO_COPY_DEFAULTS.ar : HERO_COPY_DEFAULTS.en
 }
 
 type HeroCopyKey =
@@ -1261,7 +1262,7 @@ function getFooterTag(
   doc: any,
   locale: Locale
 ): string {
-  const isAr = locale.startsWith('ar')
+  const isAr = getBaseLanguage(locale) === 'ar'
 
   switch (relationTo) {
     case 'articles': {
@@ -1431,7 +1432,7 @@ async function getFallbackPublishedDeck(
  * These are editorial entry points into the three resource hubs, not mock data.
  */
 function getStaticFallbackDeck(locale: Locale): HeroDeckCard[] {
-  const isAr = locale.startsWith('ar')
+  const isAr = getBaseLanguage(locale) === 'ar'
   const base = `/${locale}/resources`
 
   const cards = isAr
@@ -1567,7 +1568,7 @@ export const getResourcesHubHero = cache(
       // The same guard applies when a saved row still holds the untouched
       // English defaults for an Arabic locale.
       const hasRow = typeof global?.id === 'number'
-      const isAr = locale.startsWith('ar')
+      const isAr = getBaseLanguage(locale) === 'ar'
       const pickCopy = (value: string | null | undefined, key: HeroCopyKey) => {
         const fallback = copy[key]
         if (!hasRow || !value) return fallback
@@ -1601,7 +1602,7 @@ export const getResourcesHubHero = cache(
 
 // 9. Get Resources Featured Global (with resolved relationships)
 export const getResourcesFeatured = cache(async (locale: Locale = 'en'): Promise<AdaptedFeatured> => {
-  const isAr = locale.startsWith('ar')
+  const isAr = getBaseLanguage(locale) === 'ar'
 
   try {
     const payload = await getPayloadClient()
@@ -1770,7 +1771,7 @@ export const getResourcesFeatured = cache(async (locale: Locale = 'en'): Promise
 
 // 9. Get Navbar Resources Card Global
 export const getNavbarResourcesCard = cache(async (locale: Locale = 'en'): Promise<AdaptedNavbarResourcesCard> => {
-  const isAr = locale.startsWith('ar')
+  const isAr = getBaseLanguage(locale) === 'ar'
 
   const defaultCard: AdaptedNavbarResourcesCard = {
     enabled: true,
