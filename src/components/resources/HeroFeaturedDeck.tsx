@@ -100,7 +100,7 @@ export default function HeroFeaturedDeck({ cards, lang }: HeroFeaturedDeckProps)
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-[440px]">
+    <div className="relative mx-auto w-full max-w-[400px]">
       <style jsx global>{`
         @keyframes heroDeckEnter {
           0% {
@@ -161,10 +161,10 @@ export default function HeroFeaturedDeck({ cards, lang }: HeroFeaturedDeckProps)
         })}
 
         {/* Active white paper card */}
-        <article className="relative z-40 min-h-[340px] overflow-hidden rounded-2xl bg-white text-slate-950 shadow-2xl ring-1 ring-black/5">
+        <article className="relative z-40 min-h-[300px] overflow-hidden rounded-2xl bg-white text-slate-950 shadow-2xl ring-1 ring-black/5">
           <div className="h-1 w-full shrink-0" style={{ backgroundColor: ORANGE }} />
 
-          <div key={active.id} className="hero-deck-enter flex min-h-[336px] flex-col p-6 sm:p-8">
+          <div key={active.id} className="hero-deck-enter flex min-h-[296px] flex-col p-6 sm:p-7">
             {/* Metadata */}
             <div
               className={`flex items-center justify-between gap-3 border-b border-slate-200 pb-3.5 text-[10px] uppercase tracking-[0.14em] text-slate-500 sm:text-[11px] ${metaFont}`}
@@ -184,7 +184,7 @@ export default function HeroFeaturedDeck({ cards, lang }: HeroFeaturedDeckProps)
             </div>
 
             {/* Body */}
-            <div className="mt-6 flex min-h-0 flex-1 items-start gap-4">
+            <div className="mt-4 flex min-h-0 flex-1 items-start gap-3">
               <span
                 className="font-heading text-[52px] font-extrabold leading-[0.9] tracking-[-0.05em] tabular-nums sm:text-[64px]"
                 style={{ color: ORANGE }}
