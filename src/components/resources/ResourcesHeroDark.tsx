@@ -293,13 +293,6 @@ export default function ResourcesHeroDark({
                 {isAr ? 'استخبارات PontLook' : 'PontLook Intelligence'}
               </span>
               <span className="h-px w-8 bg-white/20" />
-              <span>{isAr ? 'العدد ٠٤' : 'Issue 04'}</span>
-              <span className="hidden sm:inline text-slate-600">/</span>
-              <span className="hidden sm:inline">{isAr ? 'مركز الموارد' : 'Resource Hub'}</span>
-              <span className="ms-auto hidden items-center gap-2 text-slate-500 lg:flex">
-                <span className="inline-block h-1 w-1 rounded-full bg-white/40" />
-                {isAr ? 'الرياض · دبي' : 'Riyadh · Dubai'}
-              </span>
             </div>
 
             {/* Headline */}
@@ -386,13 +379,6 @@ export default function ResourcesHeroDark({
               <div>
                 <span className="block font-heading text-xl font-bold tracking-tight text-white">3.2x</span>
                 <span className="text-[11px]">{isAr ? 'مؤشر استبقاء المهارات' : 'Skill retention index'}</span>
-              </div>
-              <div className="h-8 w-px bg-white/10" />
-              <div className="flex items-center gap-2">
-                <span className="inline-block h-2 w-2 rounded-full bg-[#FF5C00] animate-live-pulse" />
-                <span className="text-[11px] text-slate-300">
-                  {isAr ? 'جلسات الربع الثاني متاحة' : 'Q2 Briefings live'}
-                </span>
               </div>
             </div>
           </div>
@@ -555,22 +541,6 @@ export default function ResourcesHeroDark({
               )}
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={handleDownloadGuide}
-            className="group flex items-center gap-2 self-start text-xs font-medium text-slate-300 transition-colors hover:text-white sm:self-auto cursor-pointer"
-          >
-            <span>{isAr ? 'تحميل دليل التقارير كاملاً (PDF)' : 'Download Complete PDF Guide'}</span>
-            <svg
-              className="h-4 w-4 text-slate-400 transition-all group-hover:translate-y-0.5 group-hover:text-[#FF5C00]"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </button>
         </div>
       </div>
 
