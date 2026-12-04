@@ -271,20 +271,6 @@ export default function ResourcesHeroDark({
             'radial-gradient(ellipse 60% 70% at 72% 20%, rgba(255, 92, 0, 0.13) 0%, rgba(255, 92, 0, 0.03) 45%, transparent 75%)',
         }}
       />
-      <div
-        className="absolute inset-0 pointer-events-none z-0 opacity-[0.18]"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(255,255,255,0.14) 0.5px, transparent 0.5px)',
-          backgroundSize: '24px 24px',
-          maskImage: 'radial-gradient(ellipse 70% 80% at 50% 40%, black 20%, transparent 80%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 70% 80% at 50% 40%, black 20%, transparent 80%)',
-        }}
-      />
-      <div className="absolute inset-0 pointer-events-none z-0 opacity-[0.35]">
-        <div className="absolute top-0 bottom-0 start-[8%] w-px bg-white/[0.05]" />
-        <div className="absolute top-0 bottom-0 start-1/2 w-px bg-white/[0.04]" />
-        <div className="absolute top-0 bottom-0 end-[8%] w-px bg-white/[0.05]" />
-      </div>
 
       {/* Oversized active index numeral */}
       <div
@@ -487,78 +473,6 @@ export default function ResourcesHeroDark({
                     </div>
                   </div>
                 </article>
-              </div>
-
-              {/* Sheet selector: the file index */}
-              <div className="relative z-10 mt-7">
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
-                  <span>{isAr ? 'فهرس الملخصات' : 'Brief index'}</span>
-                  <span className="tabular-nums text-slate-400">
-                    {String(currentIndex + 1).padStart(2, '0')} / {String(totalCards).padStart(2, '0')}
-                  </span>
-                </div>
-
-                <div className="mt-3 flex items-center gap-1.5">
-                  {cards.map((card, i) => (
-                    <span
-                      key={`bar-${card.id ?? i}`}
-                      className={`h-[2px] flex-1 transition-colors duration-300 ${
-                        i === currentIndex ? 'bg-[#FF5C00]' : 'bg-white/10'
-                      }`}
-                    />
-                  ))}
-                </div>
-
-                <div className="mt-4 grid grid-cols-1 gap-1.5">
-                  {cards.map((card, i) => {
-                    const isActive = i === currentIndex;
-                    return (
-                      <button
-                        key={card.id ?? i}
-                        type="button"
-                        onClick={() => setCurrentIndex(i)}
-                        aria-current={isActive}
-                        className={`group flex items-center gap-3 border-s-2 px-3 py-2 text-start transition-all duration-200 cursor-pointer ${
-                          isActive
-                            ? 'border-[#FF5C00] bg-white/[0.06]'
-                            : 'border-white/10 hover:border-white/30 hover:bg-white/[0.03]'
-                        }`}
-                      >
-                        <span
-                          className={`font-mono text-[11px] tabular-nums ${
-                            isActive ? 'text-[#FF5C00]' : 'text-slate-500 group-hover:text-slate-300'
-                          }`}
-                        >
-                          {String(i + 1).padStart(2, '0')}
-                        </span>
-                        <span
-                          className={`flex-1 truncate text-[13px] ${
-                            isActive ? 'font-semibold text-white' : 'text-slate-400 group-hover:text-slate-200'
-                          }`}
-                        >
-                          {isAr ? card.titleAr : card.titleEn}
-                        </span>
-                        <span
-                          className={`hidden sm:inline font-mono text-[10px] uppercase tracking-[0.12em] ${
-                            isActive ? 'text-[#FF5C00]' : 'text-slate-600'
-                          }`}
-                        >
-                          {isAr ? card.docTypeAr : card.docTypeEn}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className={`text-xs transition-all duration-200 ${
-                            isActive
-                              ? 'text-[#FF5C00]'
-                              : '-translate-x-1 text-slate-600 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 rtl:translate-x-1 rtl:group-hover:translate-x-0'
-                          }`}
-                        >
-                          {isAr ? '←' : '→'}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
               </div>
             </div>
           </div>
