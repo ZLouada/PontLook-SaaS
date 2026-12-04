@@ -60,6 +60,7 @@ const COPY = {
       body: 'Whether you are a company or a provider, the next step is a short conversation.',
       primary: 'Find a training partner',
       secondary: 'Apply to join the network',
+      resources: 'Explore resources',
     },
   },
   ar: {
@@ -113,6 +114,7 @@ const COPY = {
       body: 'سواء كنت شركة أو مزوداً، الخطوة التالية هي محادثة قصيرة.',
       primary: 'ابحث عن شريك تدريب',
       secondary: 'قدّم للانضمام إلى الشبكة',
+      resources: 'استكشف الموارد',
     },
   },
 } as const;
@@ -291,6 +293,14 @@ export function WhoWeAreCta({ lang }: SectionProps) {
             className="inline-flex items-center justify-center rounded-full border border-black/[0.22] px-7 py-[15px] text-base font-semibold text-[#0A0A0B] transition-colors hover:border-[#FF6A1A] hover:text-[#FF6A1A]"
           >
             {t.secondary}
+          </Link>
+        </div>
+        <div className="mt-4 flex justify-center">
+          <Link
+            href={`/${lang}/resources`}
+            className="inline-flex items-center justify-center rounded-full border border-black/[0.22] px-7 py-[15px] text-base font-semibold text-[#0A0A0B] transition-colors hover:border-[#FF6A1A] hover:text-[#FF6A1A]"
+          >
+            {t.resources} <span aria-hidden="true" className="ms-2">{isAr ? '←' : '→'}</span>
           </Link>
         </div>
       </div>
