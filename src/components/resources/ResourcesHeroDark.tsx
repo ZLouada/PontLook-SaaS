@@ -271,10 +271,27 @@ export default function ResourcesHeroDark({
             'radial-gradient(ellipse 60% 70% at 72% 20%, rgba(255, 92, 0, 0.13) 0%, rgba(255, 92, 0, 0.03) 45%, transparent 75%)',
         }}
       />
+      <div
+        className="absolute inset-0 pointer-events-none z-0 opacity-[0.18]"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(255,255,255,0.14) 0.5px, transparent 0.5px)',
+          backgroundSize: '24px 24px',
+          maskImage: 'radial-gradient(ellipse 70% 80% at 50% 40%, black 20%, transparent 80%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 70% 80% at 50% 40%, black 20%, transparent 80%)',
+        }}
+      />
       <div className="absolute inset-0 pointer-events-none z-0 opacity-[0.35]">
         <div className="absolute top-0 bottom-0 start-[8%] w-px bg-white/[0.05]" />
         <div className="absolute top-0 bottom-0 start-1/2 w-px bg-white/[0.04]" />
         <div className="absolute top-0 bottom-0 end-[8%] w-px bg-white/[0.05]" />
+      </div>
+
+      {/* Oversized active index numeral */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -end-6 top-16 z-0 select-none font-heading text-[clamp(180px,26vw,360px)] font-extrabold leading-none tracking-[-0.06em] text-white/[0.035] lg:top-10"
+      >
+        {String(currentIndex + 1).padStart(2, '0')}
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -293,12 +310,42 @@ export default function ResourcesHeroDark({
               <span>{isAr ? 'العدد ٠٤' : 'Issue 04'}</span>
               <span className="hidden sm:inline text-slate-600">/</span>
               <span className="hidden sm:inline">{isAr ? 'مركز الموارد' : 'Resource Hub'}</span>
+              <span className="ms-auto hidden items-center gap-2 text-slate-500 lg:flex">
+                <span className="inline-block h-1 w-1 rounded-full bg-white/40" />
+                {isAr ? 'الرياض · دبي' : 'Riyadh · Dubai'}
+              </span>
             </div>
 
             {/* Headline */}
             <h1 className="mt-6 font-heading text-[clamp(42px,7vw,74px)] font-extrabold leading-[0.98] tracking-[-0.035em] text-white">
-              {displayTitle}
-              <span className="text-[#FF5C00]">.</span>
+              {(() => {
+                const words = displayTitle.trim().split(/\s+/);
+                const last = words.pop() ?? '';
+                const lead = words.join(' ');
+                return (
+                  <>
+                    {lead && <>{lead} </>}
+                    <span className="relative inline-block">
+                      {last}
+                      <svg
+                        aria-hidden="true"
+                        className="absolute -bottom-2 start-0 h-[7px] w-full text-[#FF5C00]"
+                        viewBox="0 0 200 8"
+                        preserveAspectRatio="none"
+                        fill="none"
+                      >
+                        <path
+                          d="M2 6 C 40 2, 90 2, 128 4 C 156 5.5, 178 5, 198 3"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-[#FF5C00]">.</span>
+                  </>
+                );
+              })()}
             </h1>
 
             {/* Orange rule + subtitle */}
@@ -313,7 +360,7 @@ export default function ResourcesHeroDark({
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={`/${lang}/resources/blog`}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#FF5C00] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#0A0A0B]"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#FF5C00] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_40px_-14px_rgba(255,92,0,0.8)] transition-all hover:bg-white hover:text-[#0A0A0B] hover:shadow-[0_14px_40px_-14px_rgba(255,255,255,0.45)]"
               >
                 <span>{isAr ? 'تصفح المكتبة' : 'Browse the library'}</span>
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
@@ -388,99 +435,130 @@ export default function ResourcesHeroDark({
 
                 {/* Active brief: white paper */}
                 <article
-                key={activeCard.id ?? currentIndex}
-                className="relative animate-sheet-in rounded-[6px] bg-[#FBFBF9] text-[#0A0A0B] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]"
-              >
-                {/* Orange top rule */}
-                <div className="h-[5px] w-full rounded-t-[6px] bg-[#FF5C00]" />
+                  key={activeCard.id ?? currentIndex}
+                  aria-live="polite"
+                  className="relative animate-sheet-in rounded-[6px] bg-[#FBFBF9] text-[#0A0A0B] ring-1 ring-black/5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] transition-transform duration-300 hover:-translate-y-1"
+                >
+                  {/* Orange top rule */}
+                  <div className="h-[5px] w-full rounded-t-[6px] bg-[#FF5C00]" />
 
-                <div className="p-6 sm:p-8">
-                  {/* Meta row */}
-                  <div className="flex items-center justify-between border-b border-black/10 pb-4 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
-                    <span className="flex items-center gap-2">
-                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#FF5C00]" />
-                      {isAr ? activeCard.badgeAr : activeCard.badgeEn}
-                    </span>
-                    <span className="tabular-nums">{activeCard.number}</span>
-                  </div>
+                  <div className="p-6 sm:p-8">
+                    {/* Meta row */}
+                    <div className="flex items-center justify-between border-b border-black/10 pb-4 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+                      <span className="flex items-center gap-2">
+                        <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#FF5C00]" />
+                        {isAr ? activeCard.badgeAr : activeCard.badgeEn}
+                      </span>
+                      <span className="tabular-nums">{activeCard.number}</span>
+                    </div>
 
-                  {/* Oversized index + title */}
-                  <div className="mt-6 flex items-start gap-4">
-                    <span className="font-heading text-[54px] sm:text-[64px] font-extrabold leading-none tracking-[-0.05em] text-[#FF5C00]">
-                      {String(currentIndex + 1).padStart(2, '0')}
-                    </span>
-                    <div className="min-w-0 pt-1">
-                      <h2 className="font-heading text-[22px] sm:text-[27px] font-bold leading-[1.12] tracking-[-0.02em]">
-                        {isAr ? activeCard.titleAr : activeCard.titleEn}
-                      </h2>
-                      <p className="mt-3 text-[13px] sm:text-[14px] leading-[1.65] text-neutral-600">
-                        {isAr ? activeCard.descAr : activeCard.descEn}
-                      </p>
+                    {/* Oversized index + title */}
+                    <div className="mt-6 flex items-start gap-4">
+                      <span className="font-heading text-[54px] sm:text-[64px] font-extrabold leading-none tracking-[-0.05em] text-[#FF5C00]">
+                        {String(currentIndex + 1).padStart(2, '0')}
+                      </span>
+                      <div className="min-w-0 pt-1">
+                        <h2 className="font-heading text-[22px] sm:text-[27px] font-bold leading-[1.12] tracking-[-0.02em]">
+                          {isAr ? activeCard.titleAr : activeCard.titleEn}
+                        </h2>
+                        <p className="mt-3 text-[13px] sm:text-[14px] leading-[1.65] text-neutral-600">
+                          {isAr ? activeCard.descAr : activeCard.descEn}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Footer */}
+                    <div className="mt-7 flex items-center justify-between border-t border-black/10 pt-4">
+                      <Link
+                        href={activeHref}
+                        className="group/link inline-flex items-center gap-2 text-[13px] font-semibold text-[#0A0A0B] transition-colors hover:text-[#FF5C00]"
+                      >
+                        <span>{isAr ? activeCard.ctaAr : activeCard.ctaEn}</span>
+                        <span
+                          aria-hidden="true"
+                          className="transition-transform group-hover/link:translate-x-1 rtl:group-hover/link:-translate-x-1"
+                        >
+                          {isAr ? '←' : '→'}
+                        </span>
+                      </Link>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+                        {isAr ? activeCard.docTypeAr : activeCard.docTypeEn}
+                      </span>
                     </div>
                   </div>
-
-                  {/* Footer */}
-                  <div className="mt-7 flex items-center justify-between border-t border-black/10 pt-4">
-                    <Link
-                      href={activeHref}
-                      className="group/link inline-flex items-center gap-2 text-[13px] font-semibold text-[#0A0A0B] transition-colors hover:text-[#FF5C00]"
-                    >
-                      <span>{isAr ? activeCard.ctaAr : activeCard.ctaEn}</span>
-                      <span
-                        aria-hidden="true"
-                        className="transition-transform group-hover/link:translate-x-1 rtl:group-hover/link:-translate-x-1"
-                      >
-                        {isAr ? '←' : '→'}
-                      </span>
-                    </Link>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
-                      {isAr ? activeCard.docTypeAr : activeCard.docTypeEn}
-                    </span>
-                  </div>
-                </div>
-              </article>
+                </article>
               </div>
 
               {/* Sheet selector: the file index */}
-              <div className="relative z-10 mt-7 grid grid-cols-1 gap-1.5">
-                {cards.map((card, i) => {
-                  const isActive = i === currentIndex;
-                  return (
-                    <button
-                      key={card.id ?? i}
-                      type="button"
-                      onClick={() => setCurrentIndex(i)}
-                      aria-current={isActive}
-                      className={`group flex items-center gap-3 border-s-2 px-3 py-2 text-start transition-all duration-200 cursor-pointer ${
-                        isActive
-                          ? 'border-[#FF5C00] bg-white/[0.06]'
-                          : 'border-white/10 hover:border-white/30 hover:bg-white/[0.03]'
+              <div className="relative z-10 mt-7">
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
+                  <span>{isAr ? 'فهرس الملخصات' : 'Brief index'}</span>
+                  <span className="tabular-nums text-slate-400">
+                    {String(currentIndex + 1).padStart(2, '0')} / {String(totalCards).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <div className="mt-3 flex items-center gap-1.5">
+                  {cards.map((card, i) => (
+                    <span
+                      key={`bar-${card.id ?? i}`}
+                      className={`h-[2px] flex-1 transition-colors duration-300 ${
+                        i === currentIndex ? 'bg-[#FF5C00]' : 'bg-white/10'
                       }`}
-                    >
-                      <span
-                        className={`font-mono text-[11px] tabular-nums ${
-                          isActive ? 'text-[#FF5C00]' : 'text-slate-500 group-hover:text-slate-300'
+                    />
+                  ))}
+                </div>
+
+                <div className="mt-4 grid grid-cols-1 gap-1.5">
+                  {cards.map((card, i) => {
+                    const isActive = i === currentIndex;
+                    return (
+                      <button
+                        key={card.id ?? i}
+                        type="button"
+                        onClick={() => setCurrentIndex(i)}
+                        aria-current={isActive}
+                        className={`group flex items-center gap-3 border-s-2 px-3 py-2 text-start transition-all duration-200 cursor-pointer ${
+                          isActive
+                            ? 'border-[#FF5C00] bg-white/[0.06]'
+                            : 'border-white/10 hover:border-white/30 hover:bg-white/[0.03]'
                         }`}
                       >
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                      <span
-                        className={`flex-1 truncate text-[13px] ${
-                          isActive ? 'font-semibold text-white' : 'text-slate-400 group-hover:text-slate-200'
-                        }`}
-                      >
-                        {isAr ? card.titleAr : card.titleEn}
-                      </span>
-                      <span
-                        className={`font-mono text-[10px] uppercase tracking-[0.12em] ${
-                          isActive ? 'text-[#FF5C00]' : 'text-slate-600'
-                        }`}
-                      >
-                        {isAr ? card.docTypeAr : card.docTypeEn}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <span
+                          className={`font-mono text-[11px] tabular-nums ${
+                            isActive ? 'text-[#FF5C00]' : 'text-slate-500 group-hover:text-slate-300'
+                          }`}
+                        >
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span
+                          className={`flex-1 truncate text-[13px] ${
+                            isActive ? 'font-semibold text-white' : 'text-slate-400 group-hover:text-slate-200'
+                          }`}
+                        >
+                          {isAr ? card.titleAr : card.titleEn}
+                        </span>
+                        <span
+                          className={`hidden sm:inline font-mono text-[10px] uppercase tracking-[0.12em] ${
+                            isActive ? 'text-[#FF5C00]' : 'text-slate-600'
+                          }`}
+                        >
+                          {isAr ? card.docTypeAr : card.docTypeEn}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`text-xs transition-all duration-200 ${
+                            isActive
+                              ? 'text-[#FF5C00]'
+                              : '-translate-x-1 text-slate-600 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 rtl:translate-x-1 rtl:group-hover:translate-x-0'
+                          }`}
+                        >
+                          {isAr ? '←' : '→'}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
