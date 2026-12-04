@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ResourceImage } from '@/components/resources/ResourceImage';
-import { Locale, i18n, isArabicLocale } from '@/i18n/config';
+import { Locale, i18n, getBaseLanguage } from '@/i18n/config';
 import { constructAlternates } from '@/lib/seo';
 import {
   getResourcesHubHero,
@@ -40,7 +40,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
-  const isAr = isArabicLocale(lang);
+  const isAr = getBaseLanguage(lang) === 'ar';
 
   const title = isAr
     ? 'مركز موارد التدريب والتطوير | PontLook'
@@ -85,7 +85,7 @@ export default async function ResourcesPage({
 }) {
   const { lang: rawLang } = await params;
   const lang = (rawLang as Locale) || 'en';
-  const isAr = isArabicLocale(lang);
+  const isAr = getBaseLanguage(lang) === 'ar';
 
   // Load published content from Payload CMS Local API
   const [hubHero, featured, dynamicArticles, downloadsList, eventsList] = await Promise.all([
