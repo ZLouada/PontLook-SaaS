@@ -978,7 +978,7 @@ export const FALLBACK_HERO_CARDS: AdaptedHeroCard[] = [
     titleEn: 'The Future of B2B Training',
     titleAr: 'مستقبل التدريب المؤسسي B2B',
     descEn:
-      'How GCC enterprises are shifting from broad catalog subscriptions to verified, outcome-based capability delivery.',
+      'How GCC enterprises are shifting from broad catalog subscriptions to verified capability delivery, focused on outcomes.',
     descAr:
       'كيف تتحول المنشآت في الخليج من الاشتراكات العامة إلى برامج بناء الكفاءات الموجهة بالنتائج وقابلة للقياس.',
     href: '/resources/blog',
@@ -1469,7 +1469,7 @@ function getStaticFallbackDeck(locale: Locale): HeroDeckCard[] {
         {
           title: 'The Future of B2B Training',
           excerpt:
-            'How GCC enterprises are shifting from broad catalog subscriptions to verified, outcome-based capability delivery.',
+            'How GCC enterprises are shifting from broad catalog subscriptions to verified capability delivery, focused on outcomes.',
           footerTag: 'Q2 REPORT',
           href: `${base}/blog`,
           readingTimeLabel: '8 min read',

@@ -181,7 +181,6 @@ export default async function ResourcesPage({
                   <span className="inline-block h-1.5 w-1.5 bg-[#FF5500]" />
                   {hubHero.eyebrow}
                 </span>
-                <span className="h-px w-8 bg-white/20" />
               </div>
 
               <h1 className="mt-6 font-heading text-[clamp(42px,7vw,74px)] font-extrabold leading-[0.98] tracking-[-0.035em] text-white">
@@ -208,12 +207,9 @@ export default async function ResourcesPage({
                 )}
               </h1>
 
-              <div className="mt-6 flex gap-4">
-                <span className="mt-1.5 h-[2px] w-10 shrink-0 bg-[#FF5500]" />
-                <p className="max-w-[34em] text-[15px] leading-[1.7] text-slate-300 sm:text-[17px]">
-                  {hubHero.subtitle}
-                </p>
-              </div>
+              <p className="mt-6 max-w-[34em] text-[15px] leading-[1.7] text-slate-300 sm:text-[17px]">
+                {hubHero.subtitle}
+              </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
@@ -227,26 +223,6 @@ export default async function ResourcesPage({
                   >
                     {isAr ? '←' : '→'}
                   </span>
-                </Link>
-                <Link
-                  href={`/${lang}/resources/downloads`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#FF5500] hover:text-[#FF5500]"
-                >
-                  <span>{hubHero.secondaryCtaLabel}</span>
-                  <svg
-                    className="h-3.5 w-3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M19 14l-7 7m0 0l-7-7m7 7V3"
-                    />
-                  </svg>
                 </Link>
               </div>
 
