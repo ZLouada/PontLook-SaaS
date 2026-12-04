@@ -6,7 +6,7 @@ import { ResourceImage } from '@/components/resources/ResourceImage';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates } from '@/lib/seo';
 import {
-  getResourcesHero,
+  getResourcesHubHero,
   getResourcesFeatured,
   getArticles,
   getDownloads,
@@ -14,7 +14,7 @@ import {
   AdaptedFeaturedItem,
 } from '@/lib/payload/resources';
 import ResourcesCategoryTabs, { ResourceTabItem } from '@/components/resources/ResourcesCategoryTabs';
-import ResourcesHeroDark from '@/components/resources/ResourcesHeroDark';
+import HeroFeaturedDeck from '@/components/resources/HeroFeaturedDeck';
 import {
   BookOpen,
   Headphones,
@@ -88,16 +88,14 @@ export default async function ResourcesPage({
   const isAr = isArabicLocale(lang);
 
   // Load published content from Payload CMS Local API
-  const [hero, featured, dynamicArticles, downloadsList, eventsList] = await Promise.all([
-    getResourcesHero(lang),
+  const [hubHero, featured, dynamicArticles, downloadsList, eventsList] = await Promise.all([
+    getResourcesHubHero(lang),
     getResourcesFeatured(lang),
     getArticles(lang),
     getDownloads(lang),
     getEvents(lang),
   ]);
 
-  const heroTitle = hero.title;
-  const heroSubtitle = hero.subtitle;
   const spotlight = featured.spotlight;
 
   // Build unified items for the Featured Resources category tabs
@@ -151,17 +149,131 @@ export default async function ResourcesPage({
     { label: isAr ? 'البودكاست' : 'Podcasts', href: `/${lang}/resources/podcasts` },
   ];
 
+  // Headline accent: underline the final word and tint a trailing period.
+  const headlineRaw = hubHero.headline.trim();
+  const headlineTrailing = headlineRaw.endsWith('.') ? '.' : '';
+  const headlineCore = headlineTrailing ? headlineRaw.slice(0, -1) : headlineRaw;
+  const headlineWords = headlineCore.split(/\s+/);
+  const headlineLastWord = headlineWords.pop() ?? '';
+  const headlineLead = headlineWords.join(' ');
+
   return (
     <div className="min-h-screen bg-white text-neutral-900 transition-colors duration-200">
       {/* ======================================================== */}
-      {/* 1. DARK NETWORK HERO (Futuristic L&D Hub Style)           */}
+      {/* 1. RESOURCES HUB HERO (CMS-driven, server rendered)       */}
       {/* ======================================================== */}
-      <ResourcesHeroDark
-        lang={lang}
-        customTitle={heroTitle}
-        customSubtitle={heroSubtitle}
-        cmsCards={hero.cards}
-      />
+      <section className="relative w-full overflow-hidden rounded-b-[2.5rem] border-b border-neutral-900 bg-[#070707] pt-20 pb-10 text-white shadow-2xl selection:bg-[#FF5500]/30 selection:text-white sm:rounded-b-[3.5rem] sm:pt-24 sm:pb-12 lg:rounded-b-[48px] lg:pt-28 lg:pb-14">
+        {/* Warm spotlight, no grid textures */}
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 60% 70% at 72% 20%, rgba(255, 85, 0, 0.13) 0%, rgba(255, 85, 0, 0.03) 45%, transparent 75%)',
+          }}
+        />
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">
+            {/* Left: copy, actions, KPI stats (server rendered) */}
+            <div className="flex flex-col lg:col-span-6">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400 sm:text-[11px]">
+                <span className="flex items-center gap-2 text-[#FF5500]">
+                  <span className="inline-block h-1.5 w-1.5 bg-[#FF5500]" />
+                  {hubHero.eyebrow}
+                </span>
+                <span className="h-px w-8 bg-white/20" />
+              </div>
+
+              <h1 className="mt-6 font-heading text-[clamp(42px,7vw,74px)] font-extrabold leading-[0.98] tracking-[-0.035em] text-white">
+                {headlineLead && <>{headlineLead} </>}
+                <span className="relative inline-block">
+                  {headlineLastWord}
+                  <svg
+                    aria-hidden="true"
+                    className="absolute -bottom-2 start-0 h-[7px] w-full text-[#FF5500]"
+                    viewBox="0 0 200 8"
+                    preserveAspectRatio="none"
+                    fill="none"
+                  >
+                    <path
+                      d="M2 6 C 40 2, 90 2, 128 4 C 156 5.5, 178 5, 198 3"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+                {headlineTrailing && (
+                  <span className="text-[#FF5500]">{headlineTrailing}</span>
+                )}
+              </h1>
+
+              <div className="mt-6 flex gap-4">
+                <span className="mt-1.5 h-[2px] w-10 shrink-0 bg-[#FF5500]" />
+                <p className="max-w-[34em] text-[15px] leading-[1.7] text-slate-300 sm:text-[17px]">
+                  {hubHero.subtitle}
+                </p>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link
+                  href={`/${lang}/resources/blog`}
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-[#FF5500] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_40px_-14px_rgba(255,85,0,0.8)] transition-all hover:bg-white hover:text-[#0A0A0B] hover:shadow-[0_14px_40px_-14px_rgba(255,255,255,0.45)]"
+                >
+                  <span>{hubHero.primaryCtaLabel}</span>
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+                  >
+                    {isAr ? '←' : '→'}
+                  </span>
+                </Link>
+                <Link
+                  href={`/${lang}/resources/downloads`}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#FF5500] hover:text-[#FF5500]"
+                >
+                  <span>{hubHero.secondaryCtaLabel}</span>
+                  <svg
+                    className="h-3.5 w-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                    />
+                  </svg>
+                </Link>
+              </div>
+
+              {hubHero.stats.length > 0 && (
+                <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/10 pt-5 text-xs text-slate-400 sm:gap-8">
+                  {hubHero.stats.map((stat, index) => (
+                    <div key={`${stat.label}-${index}`} className="flex items-center gap-6 sm:gap-8">
+                      {index > 0 && <div className="h-8 w-px bg-white/10" />}
+                      <div>
+                        <span className="block font-heading text-xl font-bold tracking-tight text-white">
+                          {stat.value}
+                        </span>
+                        <span className="text-[11px]">{stat.label}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Right: interactive stacked deck (client island) */}
+            <div className="lg:col-span-6">
+              <HeroFeaturedDeck cards={hubHero.deck} lang={lang} />
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ======================================================== */}
       {/* WHITE CONTENT BODY (Triggers light theme navbar on scroll)*/}

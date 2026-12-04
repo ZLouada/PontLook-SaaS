@@ -98,11 +98,13 @@ export interface Config {
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'ar') | ('en' | 'ar')[];
   globals: {
+    'resources-hub-hero': ResourcesHubHero;
     'resources-hero': ResourcesHero;
     'resources-featured': ResourcesFeatured;
     'navbar-resources-card': NavbarResourcesCard;
   };
   globalsSelect: {
+    'resources-hub-hero': ResourcesHubHeroSelect<false> | ResourcesHubHeroSelect<true>;
     'resources-hero': ResourcesHeroSelect<false> | ResourcesHeroSelect<true>;
     'resources-featured': ResourcesFeaturedSelect<false> | ResourcesFeaturedSelect<true>;
     'navbar-resources-card': NavbarResourcesCardSelect<false> | NavbarResourcesCardSelect<true>;
@@ -936,6 +938,105 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Hero copy, KPI stats, and the curated stacked card deck for the Resources Hub.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resources-hub-hero".
+ */
+export interface ResourcesHubHero {
+  id: number;
+  /**
+   * Small uppercase eyebrow above the headline (e.g. PONTLOOK INTELLIGENCE).
+   */
+  eyebrow?: string | null;
+  /**
+   * Main hero headline. The final word receives the orange editorial underline automatically.
+   */
+  headline?: string | null;
+  /**
+   * Supporting paragraph beneath the headline.
+   */
+  subtitle?: string | null;
+  /**
+   * Label for the filled orange primary button.
+   */
+  primaryCtaLabel?: string | null;
+  /**
+   * Label for the outlined secondary button.
+   */
+  secondaryCtaLabel?: string | null;
+  /**
+   * Up to two proof-point stats displayed beneath the hero actions. Leave empty to hide the row.
+   */
+  stats?:
+    | {
+        /**
+         * Display value, e.g. "92%" or "4.8/5".
+         */
+        value: string;
+        /**
+         * Supporting label, e.g. "Learner satisfaction".
+         */
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Pick an existing Blog or Resource and optionally override its card labels. Order maps to DOC // 01, DOC // 02, etc.
+   */
+  featuredDeckCards?:
+    | {
+        /**
+         * Select a published Blog post, E-Book / Toolkit, Podcast / Audio Briefing, or Event.
+         */
+        contentItem:
+          | {
+              relationTo: 'articles';
+              value: number | Article;
+            }
+          | {
+              relationTo: 'downloads';
+              value: number | Download;
+            }
+          | {
+              relationTo: 'podcasts';
+              value: number | Podcast;
+            }
+          | {
+              relationTo: 'events';
+              value: number | Event;
+            };
+        /**
+         * Status label shown before the reading time (default: FEATURED / مميز).
+         */
+        statusBadge?: string | null;
+        /**
+         * Optional document code (e.g. "Q2 REPORT"). Leave blank to auto-generate "DOC // 01" from the row order.
+         */
+        docCodeOverride?: string | null;
+        /**
+         * Optional card title. Falls back to the linked item title.
+         */
+        titleOverride?: string | null;
+        /**
+         * Optional card excerpt. Falls back to the linked item excerpt or summary.
+         */
+        excerptOverride?: string | null;
+        /**
+         * Card link label (default: Read Brief / اقرأ الملخص).
+         */
+        ctaLabel?: string | null;
+        /**
+         * Optional footer tag, e.g. "Q2 REPORT", "2026 PLAYBOOK", "AUDIO BRIEF". Falls back to the linked item format/category.
+         */
+        footerTag?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "resources-hero".
  */
@@ -1029,6 +1130,39 @@ export interface NavbarResourcesCard {
   customImage?: (number | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resources-hub-hero_select".
+ */
+export interface ResourcesHubHeroSelect<T extends boolean = true> {
+  eyebrow?: T;
+  headline?: T;
+  subtitle?: T;
+  primaryCtaLabel?: T;
+  secondaryCtaLabel?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  featuredDeckCards?:
+    | T
+    | {
+        contentItem?: T;
+        statusBadge?: T;
+        docCodeOverride?: T;
+        titleOverride?: T;
+        excerptOverride?: T;
+        ctaLabel?: T;
+        footerTag?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

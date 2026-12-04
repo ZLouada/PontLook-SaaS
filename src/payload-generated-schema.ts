@@ -15,8 +15,8 @@ import {
   serial,
   varchar,
   integer,
-  timestamp,
   boolean,
+  timestamp,
   jsonb,
   numeric,
   pgEnum,
@@ -120,6 +120,7 @@ export const articles = pgTable(
     author_socialLinkedIn: varchar("author_social_linked_in"),
     author_socialTwitter: varchar("author_social_twitter"),
     readTime: varchar("read_time"),
+    featuredInHero: boolean("featured_in_hero").default(false),
     publishedAt: timestamp("published_at", {
       mode: "string",
       withTimezone: true,
@@ -179,6 +180,7 @@ export const articles = pgTable(
     uniqueIndex("articles_slug_idx").on(columns.slug),
     index("articles_category_idx").on(columns.category),
     index("articles_author_author_avatar_idx").on(columns.author_avatar),
+    index("articles_featured_in_hero_idx").on(columns.featuredInHero),
     index("articles_published_at_idx").on(columns.publishedAt),
     index("articles_featured_image_idx").on(columns.featuredImage),
     index("articles_status_idx").on(columns.status),
@@ -205,6 +207,7 @@ export const articles_locales = pgTable(
       "Editorial & Intelligence Team",
     ),
     author_bio: varchar("author_bio"),
+    docType: varchar("doc_type"),
     excerpt: varchar("excerpt"),
     content: jsonb("content"),
     mediaAttachments_podcastTitle: varchar("media_attachments_podcast_title"),
@@ -852,7 +855,94 @@ export const payload_migrations = pgTable(
   ],
 );
 
-export const resources_hero = pgTable("resources_hero", {
+export const resources_hub_hero_stats = pgTable(
+  "resources_hub_hero_stats",
+  {
+    _order: integer("_order").notNull(),
+    _parentID: integer("_parent_id").notNull(),
+    id: varchar("id").primaryKey(),
+  },
+  (columns) => [
+    index("resources_hub_hero_stats_order_idx").on(columns._order),
+    index("resources_hub_hero_stats_parent_id_idx").on(columns._parentID),
+    foreignKey({
+      columns: [columns["_parentID"]],
+      foreignColumns: [resources_hub_hero.id],
+      name: "resources_hub_hero_stats_parent_id_fk",
+    }).onDelete("cascade"),
+  ],
+);
+
+export const resources_hub_hero_stats_locales = pgTable(
+  "resources_hub_hero_stats_locales",
+  {
+    value: varchar("value").notNull(),
+    label: varchar("label").notNull(),
+    id: serial("id").primaryKey(),
+    _locale: enum__locales("_locale").notNull(),
+    _parentID: varchar("_parent_id").notNull(),
+  },
+  (columns) => [
+    uniqueIndex("resources_hub_hero_stats_locales_locale_parent_id_unique").on(
+      columns._locale,
+      columns._parentID,
+    ),
+    foreignKey({
+      columns: [columns["_parentID"]],
+      foreignColumns: [resources_hub_hero_stats.id],
+      name: "resources_hub_hero_stats_locales_parent_id_fk",
+    }).onDelete("cascade"),
+  ],
+);
+
+export const resources_hub_hero_featured_deck_cards = pgTable(
+  "resources_hub_hero_featured_deck_cards",
+  {
+    _order: integer("_order").notNull(),
+    _parentID: integer("_parent_id").notNull(),
+    id: varchar("id").primaryKey(),
+    docCodeOverride: varchar("doc_code_override"),
+  },
+  (columns) => [
+    index("resources_hub_hero_featured_deck_cards_order_idx").on(
+      columns._order,
+    ),
+    index("resources_hub_hero_featured_deck_cards_parent_id_idx").on(
+      columns._parentID,
+    ),
+    foreignKey({
+      columns: [columns["_parentID"]],
+      foreignColumns: [resources_hub_hero.id],
+      name: "resources_hub_hero_featured_deck_cards_parent_id_fk",
+    }).onDelete("cascade"),
+  ],
+);
+
+export const resources_hub_hero_featured_deck_cards_locales = pgTable(
+  "resources_hub_hero_featured_deck_cards_locales",
+  {
+    statusBadge: varchar("status_badge").default("FEATURED"),
+    titleOverride: varchar("title_override"),
+    excerptOverride: varchar("excerpt_override"),
+    ctaLabel: varchar("cta_label").default("Read Brief"),
+    footerTag: varchar("footer_tag"),
+    id: serial("id").primaryKey(),
+    _locale: enum__locales("_locale").notNull(),
+    _parentID: varchar("_parent_id").notNull(),
+  },
+  (columns) => [
+    uniqueIndex(
+      "resources_hub_hero_featured_deck_cards_locales_locale_parent",
+    ).on(columns._locale, columns._parentID),
+    foreignKey({
+      columns: [columns["_parentID"]],
+      foreignColumns: [resources_hub_hero_featured_deck_cards.id],
+      name: "resources_hub_hero_featured_deck_cards_locales_parent_id_fk",
+    }).onDelete("cascade"),
+  ],
+);
+
+export const resources_hub_hero = pgTable("resources_hub_hero", {
   id: serial("id").primaryKey(),
   updatedAt: timestamp("updated_at", {
     mode: "string",
@@ -865,6 +955,116 @@ export const resources_hero = pgTable("resources_hero", {
     precision: 3,
   }),
 });
+
+export const resources_hub_hero_locales = pgTable(
+  "resources_hub_hero_locales",
+  {
+    eyebrow: varchar("eyebrow").default("PONTLOOK INTELLIGENCE"),
+    headline: varchar("headline").default("L&D Resource Hub."),
+    subtitle: varchar("subtitle"),
+    primaryCtaLabel: varchar("primary_cta_label").default("Browse the library"),
+    secondaryCtaLabel: varchar("secondary_cta_label").default(
+      "Download the guide",
+    ),
+    id: serial("id").primaryKey(),
+    _locale: enum__locales("_locale").notNull(),
+    _parentID: integer("_parent_id").notNull(),
+  },
+  (columns) => [
+    uniqueIndex("resources_hub_hero_locales_locale_parent_id_unique").on(
+      columns._locale,
+      columns._parentID,
+    ),
+    foreignKey({
+      columns: [columns["_parentID"]],
+      foreignColumns: [resources_hub_hero.id],
+      name: "resources_hub_hero_locales_parent_id_fk",
+    }).onDelete("cascade"),
+  ],
+);
+
+export const resources_hub_hero_rels = pgTable(
+  "resources_hub_hero_rels",
+  {
+    id: serial("id").primaryKey(),
+    order: integer("order"),
+    parent: integer("parent_id").notNull(),
+    path: varchar("path").notNull(),
+    articlesID: integer("articles_id"),
+    downloadsID: integer("downloads_id"),
+    podcastsID: integer("podcasts_id"),
+    eventsID: integer("events_id"),
+  },
+  (columns) => [
+    index("resources_hub_hero_rels_order_idx").on(columns.order),
+    index("resources_hub_hero_rels_parent_idx").on(columns.parent),
+    index("resources_hub_hero_rels_path_idx").on(columns.path),
+    index("resources_hub_hero_rels_articles_id_idx").on(columns.articlesID),
+    index("resources_hub_hero_rels_downloads_id_idx").on(columns.downloadsID),
+    index("resources_hub_hero_rels_podcasts_id_idx").on(columns.podcastsID),
+    index("resources_hub_hero_rels_events_id_idx").on(columns.eventsID),
+    foreignKey({
+      columns: [columns["parent"]],
+      foreignColumns: [resources_hub_hero.id],
+      name: "resources_hub_hero_rels_parent_fk",
+    }).onDelete("cascade"),
+    foreignKey({
+      columns: [columns["articlesID"]],
+      foreignColumns: [articles.id],
+      name: "resources_hub_hero_rels_articles_fk",
+    }).onDelete("cascade"),
+    foreignKey({
+      columns: [columns["downloadsID"]],
+      foreignColumns: [downloads.id],
+      name: "resources_hub_hero_rels_downloads_fk",
+    }).onDelete("cascade"),
+    foreignKey({
+      columns: [columns["podcastsID"]],
+      foreignColumns: [podcasts.id],
+      name: "resources_hub_hero_rels_podcasts_fk",
+    }).onDelete("cascade"),
+    foreignKey({
+      columns: [columns["eventsID"]],
+      foreignColumns: [events.id],
+      name: "resources_hub_hero_rels_events_fk",
+    }).onDelete("cascade"),
+  ],
+);
+
+export const resources_hero = pgTable(
+  "resources_hero",
+  {
+    id: serial("id").primaryKey(),
+    card1Article: integer("card1_article_id").references(() => articles.id, {
+      onDelete: "set null",
+    }),
+    card2Article: integer("card2_article_id").references(() => articles.id, {
+      onDelete: "set null",
+    }),
+    card3Article: integer("card3_article_id").references(() => articles.id, {
+      onDelete: "set null",
+    }),
+    card4Article: integer("card4_article_id").references(() => articles.id, {
+      onDelete: "set null",
+    }),
+    updatedAt: timestamp("updated_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    createdAt: timestamp("created_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+  },
+  (columns) => [
+    index("resources_hero_card1_article_idx").on(columns.card1Article),
+    index("resources_hero_card2_article_idx").on(columns.card2Article),
+    index("resources_hero_card3_article_idx").on(columns.card3Article),
+    index("resources_hero_card4_article_idx").on(columns.card4Article),
+  ],
+);
 
 export const resources_hero_locales = pgTable(
   "resources_hero_locales",
@@ -1206,6 +1406,107 @@ export const relations_payload_migrations = relations(
   payload_migrations,
   () => ({}),
 );
+export const relations_resources_hub_hero_stats_locales = relations(
+  resources_hub_hero_stats_locales,
+  ({ one }) => ({
+    _parentID: one(resources_hub_hero_stats, {
+      fields: [resources_hub_hero_stats_locales._parentID],
+      references: [resources_hub_hero_stats.id],
+      relationName: "_locales",
+    }),
+  }),
+);
+export const relations_resources_hub_hero_stats = relations(
+  resources_hub_hero_stats,
+  ({ one, many }) => ({
+    _parentID: one(resources_hub_hero, {
+      fields: [resources_hub_hero_stats._parentID],
+      references: [resources_hub_hero.id],
+      relationName: "stats",
+    }),
+    _locales: many(resources_hub_hero_stats_locales, {
+      relationName: "_locales",
+    }),
+  }),
+);
+export const relations_resources_hub_hero_featured_deck_cards_locales =
+  relations(resources_hub_hero_featured_deck_cards_locales, ({ one }) => ({
+    _parentID: one(resources_hub_hero_featured_deck_cards, {
+      fields: [resources_hub_hero_featured_deck_cards_locales._parentID],
+      references: [resources_hub_hero_featured_deck_cards.id],
+      relationName: "_locales",
+    }),
+  }));
+export const relations_resources_hub_hero_featured_deck_cards = relations(
+  resources_hub_hero_featured_deck_cards,
+  ({ one, many }) => ({
+    _parentID: one(resources_hub_hero, {
+      fields: [resources_hub_hero_featured_deck_cards._parentID],
+      references: [resources_hub_hero.id],
+      relationName: "featuredDeckCards",
+    }),
+    _locales: many(resources_hub_hero_featured_deck_cards_locales, {
+      relationName: "_locales",
+    }),
+  }),
+);
+export const relations_resources_hub_hero_locales = relations(
+  resources_hub_hero_locales,
+  ({ one }) => ({
+    _parentID: one(resources_hub_hero, {
+      fields: [resources_hub_hero_locales._parentID],
+      references: [resources_hub_hero.id],
+      relationName: "_locales",
+    }),
+  }),
+);
+export const relations_resources_hub_hero_rels = relations(
+  resources_hub_hero_rels,
+  ({ one }) => ({
+    parent: one(resources_hub_hero, {
+      fields: [resources_hub_hero_rels.parent],
+      references: [resources_hub_hero.id],
+      relationName: "_rels",
+    }),
+    articlesID: one(articles, {
+      fields: [resources_hub_hero_rels.articlesID],
+      references: [articles.id],
+      relationName: "articles",
+    }),
+    downloadsID: one(downloads, {
+      fields: [resources_hub_hero_rels.downloadsID],
+      references: [downloads.id],
+      relationName: "downloads",
+    }),
+    podcastsID: one(podcasts, {
+      fields: [resources_hub_hero_rels.podcastsID],
+      references: [podcasts.id],
+      relationName: "podcasts",
+    }),
+    eventsID: one(events, {
+      fields: [resources_hub_hero_rels.eventsID],
+      references: [events.id],
+      relationName: "events",
+    }),
+  }),
+);
+export const relations_resources_hub_hero = relations(
+  resources_hub_hero,
+  ({ many }) => ({
+    stats: many(resources_hub_hero_stats, {
+      relationName: "stats",
+    }),
+    featuredDeckCards: many(resources_hub_hero_featured_deck_cards, {
+      relationName: "featuredDeckCards",
+    }),
+    _locales: many(resources_hub_hero_locales, {
+      relationName: "_locales",
+    }),
+    _rels: many(resources_hub_hero_rels, {
+      relationName: "_rels",
+    }),
+  }),
+);
 export const relations_resources_hero_locales = relations(
   resources_hero_locales,
   ({ one }) => ({
@@ -1218,7 +1519,27 @@ export const relations_resources_hero_locales = relations(
 );
 export const relations_resources_hero = relations(
   resources_hero,
-  ({ many }) => ({
+  ({ one, many }) => ({
+    card1Article: one(articles, {
+      fields: [resources_hero.card1Article],
+      references: [articles.id],
+      relationName: "card1Article",
+    }),
+    card2Article: one(articles, {
+      fields: [resources_hero.card2Article],
+      references: [articles.id],
+      relationName: "card2Article",
+    }),
+    card3Article: one(articles, {
+      fields: [resources_hero.card3Article],
+      references: [articles.id],
+      relationName: "card3Article",
+    }),
+    card4Article: one(articles, {
+      fields: [resources_hero.card4Article],
+      references: [articles.id],
+      relationName: "card4Article",
+    }),
     _locales: many(resources_hero_locales, {
       relationName: "_locales",
     }),
@@ -1319,6 +1640,13 @@ type DatabaseSchema = {
   payload_preferences: typeof payload_preferences;
   payload_preferences_rels: typeof payload_preferences_rels;
   payload_migrations: typeof payload_migrations;
+  resources_hub_hero_stats: typeof resources_hub_hero_stats;
+  resources_hub_hero_stats_locales: typeof resources_hub_hero_stats_locales;
+  resources_hub_hero_featured_deck_cards: typeof resources_hub_hero_featured_deck_cards;
+  resources_hub_hero_featured_deck_cards_locales: typeof resources_hub_hero_featured_deck_cards_locales;
+  resources_hub_hero: typeof resources_hub_hero;
+  resources_hub_hero_locales: typeof resources_hub_hero_locales;
+  resources_hub_hero_rels: typeof resources_hub_hero_rels;
   resources_hero: typeof resources_hero;
   resources_hero_locales: typeof resources_hero_locales;
   resources_featured: typeof resources_featured;
@@ -1345,6 +1673,13 @@ type DatabaseSchema = {
   relations_payload_preferences_rels: typeof relations_payload_preferences_rels;
   relations_payload_preferences: typeof relations_payload_preferences;
   relations_payload_migrations: typeof relations_payload_migrations;
+  relations_resources_hub_hero_stats_locales: typeof relations_resources_hub_hero_stats_locales;
+  relations_resources_hub_hero_stats: typeof relations_resources_hub_hero_stats;
+  relations_resources_hub_hero_featured_deck_cards_locales: typeof relations_resources_hub_hero_featured_deck_cards_locales;
+  relations_resources_hub_hero_featured_deck_cards: typeof relations_resources_hub_hero_featured_deck_cards;
+  relations_resources_hub_hero_locales: typeof relations_resources_hub_hero_locales;
+  relations_resources_hub_hero_rels: typeof relations_resources_hub_hero_rels;
+  relations_resources_hub_hero: typeof relations_resources_hub_hero;
   relations_resources_hero_locales: typeof relations_resources_hero_locales;
   relations_resources_hero: typeof relations_resources_hero;
   relations_resources_featured: typeof relations_resources_featured;

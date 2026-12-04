@@ -16,6 +16,7 @@ import { Users } from './payload/collections/Users'
 import { NavbarResourcesCard } from './payload/globals/NavbarResourcesCard'
 import { ResourcesFeatured } from './payload/globals/ResourcesFeatured'
 import { ResourcesHero } from './payload/globals/ResourcesHero'
+import { ResourcesHubHero } from './payload/globals/ResourcesHubHero'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -63,6 +64,7 @@ export default buildConfig({
     }),
   ],
   globals: [
+    ResourcesHubHero,
     ResourcesHero,
     ResourcesFeatured,
     NavbarResourcesCard,

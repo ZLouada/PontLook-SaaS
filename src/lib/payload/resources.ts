@@ -10,6 +10,10 @@ import {
   getCategoryLabel,
 } from '@/constants/categories'
 import { slugify } from '@/payload/utilities/formatSlug'
+import type {
+  HeroDeckCard,
+  HeroDeckSourceType,
+} from '@/components/resources/hero-deck.types'
 
 export type PayloadLocale = 'en' | 'ar';
 export function toPayloadLocale(locale?: string | null): PayloadLocale {
@@ -1164,7 +1168,438 @@ export const getResourcesHero = cache(async (locale: Locale = 'en'): Promise<Ada
   }
 })
 
-// 8. Get Resources Featured Global (with resolved relationships)
+// 8. Resources Hub Hero (curated stacked deck)
+// ---------------------------------------------------------------------------
+export type { HeroDeckCard, HeroDeckSourceType }
+
+export interface AdaptedResourcesHubHero {
+  eyebrow: string
+  headline: string
+  subtitle: string
+  primaryCtaLabel: string
+  secondaryCtaLabel: string
+  stats: { value: string; label: string }[]
+  deck: HeroDeckCard[]
+}
+
+type HeroRelationTo = 'articles' | 'downloads' | 'podcasts' | 'events'
+
+const HERO_SOURCE_TYPES: Record<HeroRelationTo, HeroDeckSourceType> = {
+  articles: 'article',
+  downloads: 'download',
+  podcasts: 'podcast',
+  events: 'event',
+}
+
+const HERO_COPY_DEFAULTS = {
+  en: {
+    eyebrow: 'PONTLOOK INTELLIGENCE',
+    headline: 'L&D Resource Hub.',
+    subtitle:
+      'Explore actionable insights, industry trends, and the future of enterprise training.',
+    primaryCtaLabel: 'Browse the library',
+    secondaryCtaLabel: 'Download the guide',
+    statusBadge: 'FEATURED',
+    ctaLabel: 'Read Brief',
+    quickRead: 'Quick read',
+    downloadable: 'Downloadable',
+    audioBrief: 'Audio brief',
+    event: 'Event',
+  },
+  ar: {
+    eyebrow: 'استخبارات PontLook',
+    headline: 'مركز موارد التدريب والتطوير',
+    subtitle:
+      'استكشف أحدث الرؤى العملية، واتجاهات القطاع، ومستقبل تدريب وتطوير الكفاءات المؤسسية.',
+    primaryCtaLabel: 'تصفح المكتبة',
+    secondaryCtaLabel: 'تحميل الدليل',
+    statusBadge: 'مميز',
+    ctaLabel: 'اقرأ الملخص',
+    quickRead: 'قراءة سريعة',
+    downloadable: 'ملف قابل للتحميل',
+    audioBrief: 'ملخص صوتي',
+    event: 'فعالية',
+  },
+} as const
+
+function getHeroCopy(locale: Locale) {
+  return locale.startsWith('ar') ? HERO_COPY_DEFAULTS.ar : HERO_COPY_DEFAULTS.en
+}
+
+type HeroCopyKey =
+  | 'eyebrow'
+  | 'headline'
+  | 'subtitle'
+  | 'primaryCtaLabel'
+  | 'secondaryCtaLabel'
+
+function getReadingTimeLabel(
+  relationTo: HeroRelationTo,
+  doc: any,
+  locale: Locale
+): string {
+  const copy = getHeroCopy(locale)
+
+  switch (relationTo) {
+    case 'articles':
+      return doc.readTime || copy.quickRead
+    case 'downloads': {
+      const parts = [doc.format, doc.fileSize].filter(Boolean)
+      return parts.length ? parts.join(' · ') : copy.downloadable
+    }
+    case 'podcasts':
+      return doc.duration || copy.audioBrief
+    case 'events':
+      return doc.time || formatDisplayDate(doc.date, locale) || copy.event
+    default:
+      return copy.quickRead
+  }
+}
+
+function getFooterTag(
+  relationTo: HeroRelationTo,
+  doc: any,
+  locale: Locale
+): string {
+  const isAr = locale.startsWith('ar')
+
+  switch (relationTo) {
+    case 'articles': {
+      const raw = doc.docType || getCategoryLabel(doc.category || 'leadership', isAr ? 'ar' : 'en')
+      return String(raw || '').toUpperCase()
+    }
+    case 'downloads':
+      return String(doc.contentType || 'toolkit').replace(/-/g, ' ').toUpperCase()
+    case 'podcasts':
+      return String(doc.tag || (isAr ? 'ملخص صوتي' : 'AUDIO BRIEF')).toUpperCase()
+    case 'events':
+      return String(doc.type || (isAr ? 'فعالية' : 'EVENT')).toUpperCase()
+    default:
+      return ''
+  }
+}
+
+function getExcerptForDoc(relationTo: HeroRelationTo, doc: any): string {
+  switch (relationTo) {
+    case 'articles':
+      return doc.excerpt || doc.meta?.description || ''
+    case 'downloads':
+    case 'podcasts':
+    case 'events':
+      return doc.description || ''
+    default:
+      return ''
+  }
+}
+
+function getCardHref(relationTo: HeroRelationTo, doc: any, locale: Locale): string {
+  const base = `/${locale}/resources`
+
+  switch (relationTo) {
+    case 'articles':
+      return doc.slug ? `${base}/blog/${doc.slug}` : `${base}/blog`
+    case 'downloads':
+      return `${base}/downloads`
+    case 'podcasts':
+      return `${base}/podcasts`
+    case 'events':
+      return `${base}/events`
+    default:
+      return base
+  }
+}
+
+function buildHeroDeckCard(
+  row: any,
+  index: number,
+  locale: Locale
+): HeroDeckCard | null {
+  const relation = row?.contentItem
+  const relationTo: HeroRelationTo | undefined = relation?.relationTo
+  const doc = relation?.value
+
+  if (!relationTo || !HERO_SOURCE_TYPES[relationTo]) return null
+  if (!doc || typeof doc !== 'object') return null
+
+  // Never surface unpublished content, even if an editor left a stale pick.
+  if (doc.status && doc.status !== 'published') return null
+
+  const copy = getHeroCopy(locale)
+  const title = row.titleOverride || doc.title
+  if (!title) return null
+
+  const num = String(index + 1).padStart(2, '0')
+
+  return {
+    id: `${relationTo}-${doc.id ?? doc.slug ?? num}`,
+    indexLabel: num,
+    statusBadge: row.statusBadge || copy.statusBadge,
+    readingTimeLabel: getReadingTimeLabel(relationTo, doc, locale),
+    docCode: row.docCodeOverride || `DOC // ${num}`,
+    title,
+    excerpt: row.excerptOverride || getExcerptForDoc(relationTo, doc),
+    ctaLabel: row.ctaLabel || copy.ctaLabel,
+    footerTag: row.footerTag || getFooterTag(relationTo, doc, locale),
+    href: getCardHref(relationTo, doc, locale),
+    sourceType: HERO_SOURCE_TYPES[relationTo],
+  }
+}
+
+async function getFallbackPublishedDeck(
+  payload: any,
+  locale: Locale,
+  limit = 3,
+  startIndex = 0,
+  excludeIds?: Set<string>
+): Promise<HeroDeckCard[]> {
+  const published = { equals: 'published' }
+
+  const [articlesRes, downloadsRes, podcastsRes, eventsRes] = await Promise.all([
+    payload
+      .find({
+        collection: 'articles',
+        where: { status: published },
+        sort: '-publishedAt',
+        limit,
+        depth: 0,
+        locale: toPayloadLocale(locale),
+        overrideAccess: false,
+      })
+      .catch(() => ({ docs: [] })),
+    payload
+      .find({
+        collection: 'downloads',
+        where: { status: published },
+        sort: '-createdAt',
+        limit,
+        depth: 0,
+        locale: toPayloadLocale(locale),
+        overrideAccess: false,
+      })
+      .catch(() => ({ docs: [] })),
+    payload
+      .find({
+        collection: 'podcasts',
+        where: { status: published },
+        sort: '-date',
+        limit,
+        depth: 0,
+        locale: toPayloadLocale(locale),
+        overrideAccess: false,
+      })
+      .catch(() => ({ docs: [] })),
+    payload
+      .find({
+        collection: 'events',
+        where: { status: published },
+        sort: '-date',
+        limit: 3,
+        depth: 0,
+        locale: toPayloadLocale(locale),
+        overrideAccess: false,
+      })
+      .catch(() => ({ docs: [] })),
+  ])
+
+  const candidates: { relationTo: HeroRelationTo; value: any }[] = [
+    ...articlesRes.docs.map((doc: any) => ({ relationTo: 'articles' as const, value: doc })),
+    ...downloadsRes.docs.map((doc: any) => ({ relationTo: 'downloads' as const, value: doc })),
+    ...podcastsRes.docs.map((doc: any) => ({ relationTo: 'podcasts' as const, value: doc })),
+    ...eventsRes.docs.map((doc: any) => ({ relationTo: 'events' as const, value: doc })),
+  ]
+
+  const deck: HeroDeckCard[] = []
+  for (const candidate of candidates) {
+    const doc = candidate.value
+    const candidateId = `${candidate.relationTo}-${doc?.id ?? doc?.slug ?? 'unknown'}`
+    if (excludeIds?.has(candidateId)) continue
+
+    const card = buildHeroDeckCard(
+      { contentItem: { relationTo: candidate.relationTo, value: candidate.value } },
+      startIndex + deck.length,
+      locale
+    )
+    if (card) deck.push(card)
+    if (deck.length >= limit) break
+  }
+
+  return deck
+}
+
+/**
+ * Last-resort deck so the hero never collapses when the CMS library is empty.
+ * These are editorial entry points into the three resource hubs, not mock data.
+ */
+function getStaticFallbackDeck(locale: Locale): HeroDeckCard[] {
+  const isAr = locale.startsWith('ar')
+  const base = `/${locale}/resources`
+
+  const cards = isAr
+    ? [
+        {
+          title: 'مستقبل التدريب المؤسسي B2B',
+          excerpt:
+            'كيف تتحول المنشآت في الخليج من الاشتراكات العامة إلى برامج بناء الكفاءات الموجهة بالنتائج.',
+          footerTag: 'تقرير الربع الثاني',
+          href: `${base}/blog`,
+          readingTimeLabel: '٨ دقائق قراءة',
+          sourceType: 'article' as const,
+        },
+        {
+          title: 'مكتبة الأدوات التنفيذية',
+          excerpt:
+            'أدلة وقوالب جاهزة للتنفيذ تساعد فرق التدريب والتطوير على بناء برامج قابلة للقياس.',
+          footerTag: 'دليل ٢٠٢٦',
+          href: `${base}/downloads`,
+          readingTimeLabel: 'PDF',
+          sourceType: 'download' as const,
+        },
+        {
+          title: 'ملخصات صوتية للقادة',
+          excerpt:
+            'جلسات مختصرة مع خبراء التدريب والتطوير لاستكشاف الاتجاهات والأدوات العملية.',
+          footerTag: 'ملخص صوتي',
+          href: `${base}/podcasts`,
+          readingTimeLabel: '١٢ دقيقة',
+          sourceType: 'podcast' as const,
+        },
+      ]
+    : [
+        {
+          title: 'The Future of B2B Training',
+          excerpt:
+            'How GCC enterprises are shifting from broad catalog subscriptions to verified, outcome-based capability delivery.',
+          footerTag: 'Q2 REPORT',
+          href: `${base}/blog`,
+          readingTimeLabel: '8 min read',
+          sourceType: 'article' as const,
+        },
+        {
+          title: 'The Executive Toolkit Library',
+          excerpt:
+            'Ready-to-run guides and templates that help L&D teams design measurable capability programs.',
+          footerTag: '2026 PLAYBOOK',
+          href: `${base}/downloads`,
+          readingTimeLabel: 'PDF',
+          sourceType: 'download' as const,
+        },
+        {
+          title: 'Audio Briefings for Leaders',
+          excerpt:
+            'Short expert conversations on the trends, tools, and operating models shaping enterprise training.',
+          footerTag: 'AUDIO BRIEF',
+          href: `${base}/podcasts`,
+          readingTimeLabel: '12 mins',
+          sourceType: 'podcast' as const,
+        },
+      ]
+
+  const copy = getHeroCopy(locale)
+
+  return cards.map((card, index) => ({
+    id: `fallback-${index + 1}`,
+    indexLabel: String(index + 1).padStart(2, '0'),
+    statusBadge: copy.statusBadge,
+    readingTimeLabel: card.readingTimeLabel,
+    docCode: `DOC // ${String(index + 1).padStart(2, '0')}`,
+    title: card.title,
+    excerpt: card.excerpt,
+    ctaLabel: copy.ctaLabel,
+    footerTag: card.footerTag,
+    href: card.href,
+    sourceType: card.sourceType,
+  }))
+}
+
+export const getResourcesHubHero = cache(
+  async (locale: Locale = 'en'): Promise<AdaptedResourcesHubHero> => {
+    const copy = getHeroCopy(locale)
+
+    try {
+      const payload = await getPayloadClient()
+      const global = (await payload.findGlobal({
+        slug: 'resources-hub-hero',
+        locale: toPayloadLocale(locale),
+        depth: 2,
+        overrideAccess: false,
+      })) as any
+
+      const curatedRows: any[] = Array.isArray(global?.featuredDeckCards)
+        ? global.featuredDeckCards
+        : []
+
+      const deck: HeroDeckCard[] = []
+      for (const row of curatedRows) {
+        const card = buildHeroDeckCard(row, deck.length, locale)
+        if (card) deck.push(card)
+      }
+
+      // Curated cards win. When none survive (empty deck, or every pick was
+      // unpublished) fall back to the latest published library. If only some
+      // picks were skipped, top the deck back up to the curated count so the
+      // editor's intended stack size is preserved.
+      let resolvedDeck = deck
+      if (deck.length === 0) {
+        resolvedDeck = await getFallbackPublishedDeck(payload, locale)
+      } else if (deck.length < curatedRows.length) {
+        const filler = await getFallbackPublishedDeck(
+          payload,
+          locale,
+          curatedRows.length - deck.length,
+          deck.length,
+          new Set(deck.map((card) => card.id))
+        )
+        resolvedDeck = [...deck, ...filler]
+      }
+
+      const stats = Array.isArray(global?.stats)
+        ? global.stats
+            .map((stat: any) => ({
+              value: String(stat?.value || '').trim(),
+              label: String(stat?.label || '').trim(),
+            }))
+            .filter((stat: { value: string; label: string }) => stat.value && stat.label)
+        : []
+
+      // Until an editor saves the global there is no row (no `id`). Payload
+      // still returns the English field defaults in that case, so ignore them
+      // and use locale-native copy instead of leaking English into RTL pages.
+      // The same guard applies when a saved row still holds the untouched
+      // English defaults for an Arabic locale.
+      const hasRow = typeof global?.id === 'number'
+      const isAr = locale.startsWith('ar')
+      const pickCopy = (value: string | null | undefined, key: HeroCopyKey) => {
+        const fallback = copy[key]
+        if (!hasRow || !value) return fallback
+        if (isAr && value === HERO_COPY_DEFAULTS.en[key]) return fallback
+        return value
+      }
+
+      return {
+        eyebrow: pickCopy(global?.eyebrow, 'eyebrow'),
+        headline: pickCopy(global?.headline, 'headline'),
+        subtitle: pickCopy(global?.subtitle, 'subtitle'),
+        primaryCtaLabel: pickCopy(global?.primaryCtaLabel, 'primaryCtaLabel'),
+        secondaryCtaLabel: pickCopy(global?.secondaryCtaLabel, 'secondaryCtaLabel'),
+        stats,
+        deck: resolvedDeck.length > 0 ? resolvedDeck : getStaticFallbackDeck(locale),
+      }
+    } catch (error) {
+      console.error('[Payload Data Layer] Failed to get resources hub hero:', error)
+      return {
+        eyebrow: copy.eyebrow,
+        headline: copy.headline,
+        subtitle: copy.subtitle,
+        primaryCtaLabel: copy.primaryCtaLabel,
+        secondaryCtaLabel: copy.secondaryCtaLabel,
+        stats: [],
+        deck: getStaticFallbackDeck(locale),
+      }
+    }
+  }
+)
+
+// 9. Get Resources Featured Global (with resolved relationships)
 export const getResourcesFeatured = cache(async (locale: Locale = 'en'): Promise<AdaptedFeatured> => {
   const isAr = locale.startsWith('ar')
 

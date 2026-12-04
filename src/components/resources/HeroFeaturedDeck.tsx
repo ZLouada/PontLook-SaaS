@@ -1,0 +1,293 @@
+'use client';
+
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import type { Locale } from '@/i18n/config';
+import { isArabicLocale } from '@/i18n/config';
+import type { HeroDeckCard } from './hero-deck.types';
+
+const ORANGE = '#FF5500';
+
+interface HeroFeaturedDeckProps {
+  cards: HeroDeckCard[];
+  lang: Locale;
+}
+
+/**
+ * Client island for the Resources Hub stacked card deck.
+ * All content is resolved on the server; this component only owns the
+ * active-card index, keyboard/swipe controls, and CSS transitions.
+ */
+export default function HeroFeaturedDeck({ cards, lang }: HeroFeaturedDeckProps) {
+  const isAr = isArabicLocale(lang);
+  const total = cards.length;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartXRef = useRef(0);
+  const deckRef = useRef<HTMLDivElement>(null);
+
+  const go = useCallback(
+    (direction: 1 | -1) => {
+      if (total < 2) return;
+      setActiveIndex((prev) => (prev + direction + total) % total);
+    },
+    [total]
+  );
+
+  useEffect(() => {
+    if (total < 2) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      // Only react when the deck (or the page body) owns focus, so arrow
+      // keys still work normally inside forms and other page widgets.
+      const target = event.target as Node | null;
+      const withinDeck = target ? deckRef.current?.contains(target) : false;
+      if (target !== document.body && !withinDeck) return;
+
+      if (
+        event.target instanceof HTMLInputElement ||
+        event.target instanceof HTMLTextAreaElement ||
+        event.target instanceof HTMLSelectElement ||
+        (event.target as HTMLElement)?.isContentEditable
+      ) {
+        return;
+      }
+      if (event.key === 'ArrowRight') go(isAr ? -1 : 1);
+      if (event.key === 'ArrowLeft') go(isAr ? 1 : -1);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [go, isAr, total]);
+
+  if (total === 0) return null;
+
+  const safeIndex = Math.min(activeIndex, total - 1);
+  const active = cards[safeIndex] ?? cards[0];
+  const sign = isAr ? -1 : 1;
+  const metaFont = isAr ? 'font-sans' : 'font-mono';
+
+  const handleTouchStart = (event: React.TouchEvent) => {
+    touchStartXRef.current = event.changedTouches[0].screenX;
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent) => {
+    const diff = event.changedTouches[0].screenX - touchStartXRef.current;
+    if (diff > 45) go(isAr ? 1 : -1);
+    else if (diff < -45) go(isAr ? -1 : 1);
+  };
+
+  const stackStyle = (offset: number): React.CSSProperties => {
+    if (offset === 1) {
+      return {
+        transform: `translate3d(${sign * 18}px, 16px, 0) scale(0.965) rotate(${sign * 1.1}deg)`,
+        zIndex: 30,
+      };
+    }
+    return {
+      transform: `translate3d(${sign * 34}px, 32px, 0) scale(0.93) rotate(${sign * -1.2}deg)`,
+      zIndex: 20,
+    };
+  };
+
+  return (
+    <div className="relative mx-auto w-full max-w-[460px]">
+      <style jsx global>{`
+        @keyframes heroDeckEnter {
+          0% {
+            opacity: 0;
+            transform: translateY(10px) scale(0.992);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+        .hero-deck-enter {
+          animation: heroDeckEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-deck-enter {
+            animation: none;
+          }
+        }
+      `}</style>
+
+      {/* Oversized background index watermark */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-12 end-0 z-0 select-none font-heading text-[clamp(130px,18vw,220px)] font-extrabold leading-none tracking-[-0.06em] text-white/[0.05]"
+      >
+        {active.indexLabel}
+      </span>
+
+      <div
+        ref={deckRef}
+        className="relative z-10 h-[430px] select-none sm:h-[470px]"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        {/* Dark slate cards layered behind the active paper card */}
+        {[1, 2].map((offset) => {
+          if (total <= offset) return null;
+          const stackIndex = (safeIndex + offset) % total;
+          const stackCard = cards[stackIndex];
+
+          return (
+            <button
+              key={`stack-${stackCard.id}-${offset}`}
+              type="button"
+              onClick={() => setActiveIndex(stackIndex)}
+              aria-label={
+                isAr
+                  ? `عرض الملخص: ${stackCard.title}`
+                  : `View brief: ${stackCard.title}`
+              }
+              className="absolute inset-x-0 top-0 h-full rounded-2xl border border-white/10 bg-[#0F172A] shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5500]"
+              style={stackStyle(offset)}
+            >
+              <span className="sr-only">{stackCard.title}</span>
+            </button>
+          );
+        })}
+
+        {/* Active white paper card */}
+        <article className="relative z-40 h-full overflow-hidden rounded-2xl bg-white text-slate-950 shadow-2xl ring-1 ring-black/5">
+          <div className="h-1 w-full shrink-0" style={{ backgroundColor: ORANGE }} />
+
+          <div key={active.id} className="hero-deck-enter flex h-[calc(100%-4px)] flex-col p-6 sm:p-8">
+            {/* Metadata */}
+            <div
+              className={`flex items-center justify-between gap-3 border-b border-slate-200 pb-3.5 text-[10px] uppercase tracking-[0.14em] text-slate-500 sm:text-[11px] ${metaFont}`}
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                <span
+                  className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: ORANGE }}
+                />
+                <span className="truncate">
+                  {active.statusBadge}
+                  <span aria-hidden="true"> • </span>
+                  {active.readingTimeLabel}
+                </span>
+              </span>
+              <span className="shrink-0 tabular-nums">{active.docCode}</span>
+            </div>
+
+            {/* Body */}
+            <div className="mt-6 flex min-h-0 flex-1 items-start gap-4">
+              <span
+                className="font-heading text-[52px] font-extrabold leading-[0.9] tracking-[-0.05em] tabular-nums sm:text-[64px]"
+                style={{ color: ORANGE }}
+              >
+                {active.indexLabel}
+              </span>
+              <div className="min-w-0 pt-1">
+                <h2 className="line-clamp-2 font-heading text-[21px] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[26px]">
+                  {active.title}
+                </h2>
+                <p className="mt-3 line-clamp-3 text-[13px] leading-[1.65] text-slate-600 sm:text-[14px]">
+                  {active.excerpt}
+                </p>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="mt-auto flex items-center justify-between gap-4 border-t border-slate-200 pt-4">
+              <Link
+                href={active.href}
+                className="group/link inline-flex items-center gap-2 text-[13px] font-semibold text-slate-950 transition-colors hover:text-[#FF5500]"
+              >
+                <span>{active.ctaLabel}</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover/link:translate-x-1 rtl:group-hover/link:-translate-x-1"
+                >
+                  {isAr ? '←' : '→'}
+                </span>
+              </Link>
+              <span
+                className={`shrink-0 text-[10px] uppercase tracking-[0.14em] text-slate-500 ${metaFont}`}
+              >
+                {active.footerTag}
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      {/* Controls: compact index pills + arrows */}
+      <div className="relative z-50 mt-9 flex items-center justify-between gap-4">
+        <div
+          className="flex items-center gap-1.5"
+          role="group"
+          aria-label={isAr ? 'اختيار الملخص' : 'Select brief'}
+        >
+          {cards.map((card, index) => {
+            const isActive = index === safeIndex;
+            return (
+              <button
+                key={`pill-${card.id}`}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                aria-current={isActive}
+                aria-label={
+                  isAr
+                    ? `الملخص ${card.indexLabel}: ${card.title}`
+                    : `Brief ${card.indexLabel}: ${card.title}`
+                }
+                className={`flex h-8 min-w-8 items-center justify-center rounded-full border px-2 text-[11px] font-semibold tabular-nums transition-colors duration-200 cursor-pointer ${
+                  isActive
+                    ? 'border-[#FF5500] bg-[#FF5500] text-white'
+                    : 'border-white/20 text-slate-300 hover:border-white/50 hover:text-white'
+                }`}
+              >
+                {card.indexLabel}
+              </button>
+            );
+          })}
+        </div>
+
+        {total > 1 && (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label={isAr ? 'الملخص السابق' : 'Previous brief'}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-slate-300 transition-colors hover:border-white/50 hover:text-white cursor-pointer"
+            >
+              <svg
+                className={`h-3.5 w-3.5 ${isAr ? 'rotate-180' : ''}`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label={isAr ? 'الملخص التالي' : 'Next brief'}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-slate-300 transition-colors hover:border-white/50 hover:text-white cursor-pointer"
+            >
+              <svg
+                className={`h-3.5 w-3.5 ${isAr ? 'rotate-180' : ''}`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        )}
+      </div>
+
+      <span aria-live="polite" className="sr-only">
+        {active.indexLabel} / {String(total).padStart(2, '0')} — {active.title}
+      </span>
+    </div>
+  );
+}

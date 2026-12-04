@@ -217,6 +217,17 @@ export const revalidateResourcesHero: GlobalAfterChangeHook = ({ doc }) => {
   return doc
 }
 
+// Every regional locale serves the Resources Hub, so invalidate all six.
+const ALL_LOCALES = ['en', 'ar', 'en-sa', 'ar-sa', 'en-ae', 'ar-ae'] as const
+
+export const revalidateResourcesHubHero: GlobalAfterChangeHook = ({ doc }) => {
+  revalidatePaths([
+    ...ALL_LOCALES.map((locale) => `/${locale}/resources`),
+    { path: '/[lang]/resources', type: 'page' },
+  ])
+  return doc
+}
+
 export const revalidateResourcesFeatured: GlobalAfterChangeHook = ({ doc }) => {
   revalidatePaths([
     '/en/resources',
