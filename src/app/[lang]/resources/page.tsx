@@ -172,83 +172,74 @@ export default async function ResourcesPage({
           }}
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">
-            {/* Left: copy, actions, KPI stats (server rendered) */}
-            <div className="flex flex-col lg:col-span-6">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400 sm:text-[11px]">
-                <span className="flex items-center gap-2 text-[#FF5500]">
-                  <span className="inline-block h-1.5 w-1.5 bg-[#FF5500]" />
-                  {hubHero.eyebrow}
-                </span>
-              </div>
+        <HeroFeaturedDeck cards={hubHero.deck} lang={lang}>
+          <>
+            {/* Server-rendered hero copy, actions, and KPI stats */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400 sm:text-[11px]">
+              <span className="flex items-center gap-2 text-[#FF5500]">
+                <span className="inline-block h-1.5 w-1.5 bg-[#FF5500]" />
+                {hubHero.eyebrow}
+              </span>
+            </div>
 
-              <h1 className="mt-6 font-heading text-[clamp(42px,7vw,74px)] font-extrabold leading-[0.98] tracking-[-0.035em] text-white">
-                {headlineLead && <>{headlineLead} </>}
-                <span className="relative inline-block">
-                  {headlineLastWord}
-                  <svg
-                    aria-hidden="true"
-                    className="absolute -bottom-2 start-0 h-[7px] w-full text-[#FF5500]"
-                    viewBox="0 0 200 8"
-                    preserveAspectRatio="none"
-                    fill="none"
-                  >
-                    <path
-                      d="M2 6 C 40 2, 90 2, 128 4 C 156 5.5, 178 5, 198 3"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-                {headlineTrailing && (
-                  <span className="text-[#FF5500]">{headlineTrailing}</span>
-                )}
-              </h1>
-
-              <p className="mt-6 max-w-[34em] text-[15px] leading-[1.7] text-slate-300 sm:text-[17px]">
-                {hubHero.subtitle}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link
-                  href={`/${lang}/resources/blog`}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-[#FF5500] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_40px_-14px_rgba(255,85,0,0.8)] transition-all hover:bg-white hover:text-[#0A0A0B] hover:shadow-[0_14px_40px_-14px_rgba(255,255,255,0.45)]"
+            <h1 className="mt-6 font-heading text-[clamp(42px,7vw,74px)] font-extrabold leading-[0.98] tracking-[-0.035em] text-white">
+              {headlineLead && <>{headlineLead} </>}
+              <span className="relative inline-block">
+                {headlineLastWord}
+                <svg
+                  aria-hidden="true"
+                  className="absolute -bottom-2 start-0 h-[7px] w-full text-[#FF5500]"
+                  viewBox="0 0 200 8"
+                  preserveAspectRatio="none"
+                  fill="none"
                 >
-                  <span>{hubHero.primaryCtaLabel}</span>
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
-                  >
-                    {isAr ? '←' : '→'}
-                  </span>
-                </Link>
-              </div>
+                  <path
+                    d="M2 6 C 40 2, 90 2, 128 4 C 156 5.5, 178 5, 198 3"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+              {headlineTrailing && <span className="text-[#FF5500]">{headlineTrailing}</span>}
+            </h1>
 
-              {hubHero.stats.length > 0 && (
-                <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/10 pt-5 text-xs text-slate-400 sm:gap-8">
-                  {hubHero.stats.map((stat, index) => (
-                    <div key={`${stat.label}-${index}`} className="flex items-center gap-6 sm:gap-8">
-                      {index > 0 && <div className="h-8 w-px bg-white/10" />}
-                      <div>
-                        <span className="block font-heading text-xl font-bold tracking-tight text-white">
-                          {stat.value}
-                        </span>
-                        <span className="text-[11px]">{stat.label}</span>
-                      </div>
+            <p className="mt-6 max-w-[34em] text-[15px] leading-[1.7] text-slate-300 sm:text-[17px]">
+              {hubHero.subtitle}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href={`/${lang}/resources/blog`}
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#FF5500] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_40px_-14px_rgba(255,85,0,0.8)] transition-all hover:bg-white hover:text-[#0A0A0B] hover:shadow-[0_14px_40px_-14px_rgba(255,255,255,0.45)]"
+              >
+                <span>{hubHero.primaryCtaLabel}</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+                >
+                  {isAr ? '←' : '→'}
+                </span>
+              </Link>
+            </div>
+
+            {hubHero.stats.length > 0 && (
+              <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/10 pt-5 text-xs text-slate-400 sm:gap-8">
+                {hubHero.stats.map((stat, index) => (
+                  <div key={`${stat.label}-${index}`} className="flex items-center gap-6 sm:gap-8">
+                    {index > 0 && <div className="h-8 w-px bg-white/10" />}
+                    <div>
+                      <span className="block font-heading text-xl font-bold tracking-tight text-white">
+                        {stat.value}
+                      </span>
+                      <span className="text-[11px]">{stat.label}</span>
                     </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Right: interactive stacked deck (client island) */}
-            <div className="lg:col-span-6">
-              <HeroFeaturedDeck cards={hubHero.deck} lang={lang} />
-            </div>
-          </div>
-        </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
+        </HeroFeaturedDeck>
       </section>
 
       {/* ======================================================== */}
