@@ -177,7 +177,7 @@ export default function HeroFeaturedDeck({ cards, lang, children }: HeroFeatured
                   </div>
 
                   <div className="mt-6 flex min-h-0 flex-1 items-start gap-4">
-                    <span className="font-heading text-[52px] font-extrabold leading-[0.9] tracking-[-0.05em] tabular-nums text-[#FF5500] sm:text-[64px]">
+                    <span className="font-heading text-[52px] font-extrabold leading-[0.9] tracking-[-0.05em] tabular-nums text-[#FF5500] ltr:-translate-x-2 rtl:translate-x-2 sm:text-[64px]">
                       {active.indexLabel}
                     </span>
                     <div className="min-w-0 pt-1">

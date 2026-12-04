@@ -1349,7 +1349,7 @@ function buildHeroDeckCard(
 async function getFallbackPublishedDeck(
   payload: any,
   locale: Locale,
-  limit = 3,
+  limit = 4,
   startIndex = 0,
   excludeIds?: Set<string>
 ): Promise<HeroDeckCard[]> {
@@ -1394,7 +1394,7 @@ async function getFallbackPublishedDeck(
         collection: 'events',
         where: { status: published },
         sort: '-date',
-        limit: 3,
+        limit,
         depth: 0,
         locale: toPayloadLocale(locale),
         overrideAccess: false,
@@ -1464,6 +1464,15 @@ function getStaticFallbackDeck(locale: Locale): HeroDeckCard[] {
           readingTimeLabel: '١٢ دقيقة',
           sourceType: 'podcast' as const,
         },
+        {
+          title: 'فعاليات التعلم في الخليج',
+          excerpt:
+            'تصفح الفعاليات واللقاءات القادمة في مجال التدريب والتطوير المؤسسي.',
+          footerTag: 'فعاليات',
+          href: `${base}/events`,
+          readingTimeLabel: 'فعاليات قادمة',
+          sourceType: 'event' as const,
+        },
       ]
     : [
         {
@@ -1492,6 +1501,15 @@ function getStaticFallbackDeck(locale: Locale): HeroDeckCard[] {
           href: `${base}/podcasts`,
           readingTimeLabel: '12 mins',
           sourceType: 'podcast' as const,
+        },
+        {
+          title: 'GCC Learning Events',
+          excerpt:
+            'Browse upcoming events and gatherings across corporate learning and development.',
+          footerTag: 'EVENTS',
+          href: `${base}/events`,
+          readingTimeLabel: 'Upcoming',
+          sourceType: 'event' as const,
         },
       ]
 
