@@ -177,14 +177,14 @@ export function WhoWeAreAudiences({ lang }: SectionProps) {
 
           <Link
             href={`/${lang}/for-providers`}
-            className="rv group flex flex-col rounded-[24px] border border-black/[0.12] bg-[#0A0A0B] p-8 text-white transition-colors hover:border-[#FF6A1A]"
+            className="rv group flex flex-col rounded-[24px] border border-black/[0.12] bg-[#F7F7F4] p-8 transition-colors hover:border-[#FF6A1A]"
           >
             <span className="text-sm font-medium text-[#FF6A1A]">{t.provider.label}</span>
             <h3 className="mt-4 font-heading text-2xl font-semibold leading-[1.15] tracking-[-0.02em]">
               {t.provider.title}
             </h3>
-            <p className="mt-3 text-[15px] leading-[1.7] text-white/65">{t.provider.body}</p>
-            <span className="mt-7 text-sm font-semibold text-white transition-colors group-hover:text-[#FF6A1A]">
+            <p className="mt-3 text-[15px] leading-[1.7] text-[#5B5B66]">{t.provider.body}</p>
+            <span className="mt-7 text-sm font-semibold text-[#0A0A0B] transition-colors group-hover:text-[#FF6A1A]">
               {t.provider.cta} <span aria-hidden="true">{isAr ? '←' : '→'}</span>
             </span>
           </Link>
