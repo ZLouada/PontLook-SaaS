@@ -214,8 +214,8 @@ export default function HeroFeaturedDeck({ cards, lang, children }: HeroFeatured
         </div>
       </div>
 
-      <div className="mt-12 flex flex-col gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-4">
+      <div className="mt-12 grid grid-cols-1 gap-5 border-t border-white/10 pt-6 lg:grid-cols-12">
+        <div className="flex items-center gap-4 lg:col-start-7 lg:col-span-6">
           <div className="flex items-center gap-2 font-mono text-sm tracking-widest text-slate-500">
             <span className="font-bold text-white tabular-nums">{active.indexLabel}</span>
             <span>/</span>
