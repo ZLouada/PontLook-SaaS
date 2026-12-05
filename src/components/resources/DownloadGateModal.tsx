@@ -258,19 +258,19 @@ export default function DownloadGateModal({
         className="fixed inset-0 h-full w-full cursor-default"
       />
 
-      <div className="relative flex min-h-full items-center justify-center p-4 sm:p-6">
+      <div className="relative flex min-h-full items-center justify-center p-3 sm:p-6">
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="download-gate-title"
-          className={`relative z-10 w-full max-w-[460px] rounded-2xl border border-slate-200/90 bg-white p-6 text-slate-950 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] sm:p-7 ${fontClass}`}
+          className={`relative z-10 w-full max-w-[460px] rounded-2xl border border-slate-200/90 bg-white p-5 text-slate-950 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] sm:p-7 ${fontClass}`}
         >
           <div className="flex items-center justify-between">
             <Link
               href={`/${lang}`}
               onClick={onClose}
               aria-label="PontLook home"
-              className="inline-flex items-center gap-2 transition-opacity hover:opacity-80"
+              className="inline-flex min-w-0 items-center gap-1.5 transition-opacity hover:opacity-80 sm:gap-2"
             >
               <Image
                 src="/images/brand/pontlook-icon-orange.png"
@@ -278,9 +278,9 @@ export default function DownloadGateModal({
                 width={28}
                 height={27}
                 priority
-                className="h-7 w-7 object-contain"
+                className="h-6 w-6 shrink-0 object-contain sm:h-7 sm:w-7"
               />
-              <span className="font-heading text-lg font-extrabold tracking-tight text-slate-950">
+              <span className="truncate font-heading text-base font-extrabold tracking-tight text-slate-950 sm:text-lg">
                 PontLook
               </span>
             </Link>
@@ -288,7 +288,7 @@ export default function DownloadGateModal({
               type="button"
               onClick={onClose}
               aria-label={copy.close}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-900"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-900"
             >
               <X size={18} />
             </button>
@@ -303,7 +303,7 @@ export default function DownloadGateModal({
                   </p>
                   <h2
                     id="download-gate-title"
-                    className="mt-1.5 flex items-center gap-2 text-[22px] font-semibold leading-[1.25] tracking-tight text-slate-950"
+                    className="mt-1.5 flex items-center gap-2 text-xl sm:text-[22px] font-semibold leading-[1.25] tracking-tight text-slate-950"
                   >
                     <CheckCircle2 size={19} className="text-[#FF5500]" />
                     {copy.successTitle}
@@ -353,7 +353,7 @@ export default function DownloadGateModal({
                   </p>
                   <h2
                     id="download-gate-title"
-                    className="mt-1.5 text-[22px] font-semibold leading-[1.25] tracking-tight text-slate-950"
+                    className="mt-1.5 text-xl sm:text-[22px] font-semibold leading-[1.25] tracking-tight text-slate-950"
                   >
                     {copy.title}
                   </h2>
@@ -375,7 +375,7 @@ export default function DownloadGateModal({
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                     <div>
                       <label htmlFor="gate-first-name" className={LABEL_CLASS}>
                         {copy.firstNameLabel}
