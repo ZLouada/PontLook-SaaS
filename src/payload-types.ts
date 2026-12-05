@@ -74,6 +74,7 @@ export interface Config {
     media: Media;
     users: User;
     leads: Lead;
+    'data-collector': DataCollector;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -88,6 +89,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
+    'data-collector': DataCollectorSelect<false> | DataCollectorSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -406,6 +408,24 @@ export interface Download {
       }[]
     | null;
   file?: (number | null) | Media;
+  /**
+   * When enabled, the download button is gated by the professional email pop-up on the Resources Hub and article detail pages.
+   */
+  isDownloadable?: boolean | null;
+  /**
+   * Upload the gated file in the Media Library. PDF, DOCX, XLSX and ZIP are permitted.
+   */
+  downloadFile?: (number | null) | Media;
+  /**
+   * Used only when no media file is attached. The server validates this URL before returning it.
+   */
+  externalDownloadUrl?: string | null;
+  /**
+   * Rejects free inboxes such as gmail.com, yahoo.com and outlook.com before releasing the file.
+   */
+  requireProEmail?: boolean | null;
+  downloadButtonLabelEn?: string | null;
+  downloadButtonLabelAr?: string | null;
   status: 'draft' | 'published' | 'archived';
   updatedAt: string;
   createdAt: string;
@@ -596,6 +616,32 @@ export interface Lead {
   createdAt: string;
 }
 /**
+ * Professional work emails captured at gated resource downloads. Newest entries appear first.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "data-collector".
+ */
+export interface DataCollector {
+  id: number;
+  workEmail: string;
+  fullName?: string | null;
+  /**
+   * Auto-filled from the work email domain when the visitor leaves it blank (for example acme.sa).
+   */
+  companyName?: string | null;
+  whatsappPhone?: string | null;
+  resource?: (number | null) | Download;
+  resourceTitle: string;
+  resourceSlug?: string | null;
+  downloadedFileUrl?: string | null;
+  locale?: ('en' | 'ar' | 'en-sa' | 'ar-sa' | 'en-ae' | 'ar-ae') | null;
+  sourcePage?: string | null;
+  status?: ('new' | 'qualified' | 'contacted' | 'archived') | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -742,6 +788,12 @@ export interface DownloadsSelect<T extends boolean = true> {
         id?: T;
       };
   file?: T;
+  isDownloadable?: T;
+  downloadFile?: T;
+  externalDownloadUrl?: T;
+  requireProEmail?: T;
+  downloadButtonLabelEn?: T;
+  downloadButtonLabelAr?: T;
   status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -895,6 +947,26 @@ export interface LeadsSelect<T extends boolean = true> {
       };
   checklist?: T;
   sourceIp?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "data-collector_select".
+ */
+export interface DataCollectorSelect<T extends boolean = true> {
+  workEmail?: T;
+  fullName?: T;
+  companyName?: T;
+  whatsappPhone?: T;
+  resource?: T;
+  resourceTitle?: T;
+  resourceSlug?: T;
+  downloadedFileUrl?: T;
+  locale?: T;
+  sourcePage?: T;
+  status?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

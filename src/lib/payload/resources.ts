@@ -221,6 +221,10 @@ export interface AdaptedDownload {
   features: string[]
   fileUrl: string
   image: string | null
+  isDownloadable: boolean
+  requireProEmail: boolean
+  downloadButtonLabel: string
+  downloadFileName: string | null
 }
 
 export interface AdaptedEvent {
@@ -389,6 +393,17 @@ export function adaptDownloadDoc(dl: any, locale: Locale = 'en'): AdaptedDownloa
   }
   const contentType = contentTypeLabels[contentTypeRaw]?.[isAr ? 'ar' : 'en'] || contentTypeRaw
 
+  const isDownloadable = Boolean(dl.isDownloadable)
+  const customLabel = isAr ? dl.downloadButtonLabelAr : dl.downloadButtonLabelEn
+  const downloadButtonLabel =
+    (typeof customLabel === 'string' && customLabel.trim()) ||
+    (isAr ? 'تحميل الملف مجاناً' : 'Download Free Resource')
+
+  const downloadFileName =
+    dl.downloadFile && typeof dl.downloadFile === 'object'
+      ? dl.downloadFile.filename || null
+      : null
+
   return {
     id: String(dl.id),
     slug: dl.slug || '',
@@ -403,6 +418,10 @@ export function adaptDownloadDoc(dl: any, locale: Locale = 'en'): AdaptedDownloa
     features,
     fileUrl,
     image: imageUrl,
+    isDownloadable,
+    requireProEmail: dl.requireProEmail !== false,
+    downloadButtonLabel,
+    downloadFileName,
   }
 }
 

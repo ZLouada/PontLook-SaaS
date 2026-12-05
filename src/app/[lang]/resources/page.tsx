@@ -130,6 +130,16 @@ export default async function ResourcesPage({
       image: null,
       href: `/${lang}/resources/downloads`,
       ctaText: isAr ? 'تحميل الأداة' : 'Download Toolkit',
+      isDownloadable: dl.isDownloadable,
+      downloadResource: dl.isDownloadable
+        ? {
+            id: dl.id,
+            slug: dl.slug,
+            title: dl.title,
+            requireProEmail: dl.requireProEmail,
+            downloadButtonLabel: dl.downloadButtonLabel,
+          }
+        : null,
     })),
   ];
 

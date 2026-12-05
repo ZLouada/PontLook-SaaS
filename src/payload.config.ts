@@ -7,6 +7,7 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { Articles } from './payload/collections/Articles'
+import { DataCollector } from './payload/collections/DataCollector'
 import { Downloads } from './payload/collections/Downloads'
 import { Events } from './payload/collections/Events'
 import { Leads } from './payload/collections/Leads'
@@ -41,6 +42,7 @@ export default buildConfig({
     Media,
     Users,
     Leads,
+    DataCollector,
   ],
   plugins: [
     s3Storage({

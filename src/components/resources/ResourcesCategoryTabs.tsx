@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useRef, Suspense } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useSearchParams, usePathname } from 'next/navigation';
 import { Locale, isArabicLocale } from '@/i18n/config';
 import {
@@ -10,7 +11,13 @@ import {
   isValidCategorySlug,
 } from '@/constants/categories';
 import { ResourceImage } from '@/components/resources/ResourceImage';
+import type { GateResource } from '@/components/resources/DownloadGateModal';
 import { ArrowRight, ChevronDown, Check } from '@/components/icons';
+
+const DownloadGateModal = dynamic(
+  () => import('@/components/resources/DownloadGateModal'),
+  { ssr: false }
+);
 
 export interface ResourceTabItem {
   id: string;
@@ -28,6 +35,8 @@ export interface ResourceTabItem {
   imageAlt?: string | null;
   href: string;
   ctaText?: string;
+  isDownloadable?: boolean;
+  downloadResource?: GateResource | null;
 }
 
 export interface ResourcesCategoryTabsProps {
@@ -68,6 +77,7 @@ function ResourcesCategoryTabsInner({
   }, [categoryParam]);
 
   const [activeCategory, setActiveCategory] = useState<string>(resolvedInitialCategory);
+  const [gateResource, setGateResource] = useState<GateResource | null>(null);
 
   // Synchronize when URL search parameters change externally
   useEffect(() => {
@@ -226,6 +236,13 @@ function ResourcesCategoryTabsInner({
               <Link
                 key={item.id || idx}
                 href={item.href}
+                aria-haspopup={item.isDownloadable ? 'dialog' : undefined}
+                onClick={(event) => {
+                  if (item.isDownloadable && item.downloadResource) {
+                    event.preventDefault();
+                    setGateResource(item.downloadResource);
+                  }
+                }}
                 className="group flex flex-col justify-between rounded-3xl bg-white border border-neutral-200 hover:border-neutral-400 hover:shadow-lg transition-all duration-300 overflow-hidden shadow-xs"
               >
                 {/* Optional Cover Image or Top Accent Line */}
@@ -329,6 +346,13 @@ function ResourcesCategoryTabsInner({
           </div>
         )}
       </div>
+
+      <DownloadGateModal
+        open={Boolean(gateResource)}
+        onClose={() => setGateResource(null)}
+        lang={lang}
+        resource={gateResource}
+      />
     </section>
   );
 }

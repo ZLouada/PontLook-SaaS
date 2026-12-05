@@ -178,6 +178,68 @@ export const Downloads: CollectionConfig = {
       },
     },
     {
+      name: 'isDownloadable',
+      label: 'Enable Gated Download',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description:
+          'When enabled, the download button is gated by the professional email pop-up on the Resources Hub and article detail pages.',
+      },
+    },
+    {
+      name: 'downloadFile',
+      label: 'Downloadable File (PDF, DOCX, XLSX, ZIP)',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        condition: (_, siblingData) => Boolean(siblingData?.isDownloadable),
+        description:
+          'Upload the gated file in the Media Library. PDF, DOCX, XLSX and ZIP are permitted.',
+      },
+    },
+    {
+      name: 'externalDownloadUrl',
+      label: 'Fallback External File URL (Optional)',
+      type: 'text',
+      admin: {
+        condition: (_, siblingData) => Boolean(siblingData?.isDownloadable),
+        description:
+          'Used only when no media file is attached. The server validates this URL before returning it.',
+      },
+    },
+    {
+      name: 'requireProEmail',
+      label: 'Require Professional Work Email',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: {
+        position: 'sidebar',
+        condition: (_, siblingData) => Boolean(siblingData?.isDownloadable),
+        description:
+          'Rejects free inboxes such as gmail.com, yahoo.com and outlook.com before releasing the file.',
+      },
+    },
+    {
+      name: 'downloadButtonLabelEn',
+      label: 'Download Button Label (English)',
+      type: 'text',
+      defaultValue: 'Download Free Resource',
+      admin: {
+        condition: (_, siblingData) => Boolean(siblingData?.isDownloadable),
+      },
+    },
+    {
+      name: 'downloadButtonLabelAr',
+      label: 'Download Button Label (Arabic)',
+      type: 'text',
+      defaultValue: 'تحميل الملف مجاناً',
+      admin: {
+        condition: (_, siblingData) => Boolean(siblingData?.isDownloadable),
+      },
+    },
+    {
       name: 'status',
       type: 'select',
       required: true,

@@ -101,6 +101,20 @@ export const enum_leads_status = pgEnum("enum_leads_status", [
   "lost",
   "disqualified",
 ]);
+export const enum_data_collector_locale = pgEnum("enum_data_collector_locale", [
+  "en",
+  "ar",
+  "en-sa",
+  "ar-sa",
+  "en-ae",
+  "ar-ae",
+]);
+export const enum_data_collector_status = pgEnum("enum_data_collector_status", [
+  "new",
+  "qualified",
+  "contacted",
+  "archived",
+]);
 export const enum_navbar_resources_card_post_type = pgEnum(
   "enum_navbar_resources_card_post_type",
   ["article", "event"],
@@ -307,6 +321,18 @@ export const downloads = pgTable(
     file: integer("file_id").references(() => media.id, {
       onDelete: "set null",
     }),
+    isDownloadable: boolean("is_downloadable").default(false),
+    downloadFile: integer("download_file_id").references(() => media.id, {
+      onDelete: "set null",
+    }),
+    externalDownloadUrl: varchar("external_download_url"),
+    requireProEmail: boolean("require_pro_email").default(true),
+    downloadButtonLabelEn: varchar("download_button_label_en").default(
+      "Download Free Resource",
+    ),
+    downloadButtonLabelAr: varchar("download_button_label_ar").default(
+      "تحميل الملف مجاناً",
+    ),
     status: enum_downloads_status("status").notNull().default("draft"),
     updatedAt: timestamp("updated_at", {
       mode: "string",
@@ -330,6 +356,7 @@ export const downloads = pgTable(
     index("downloads_format_idx").on(columns.format),
     index("downloads_image_idx").on(columns.image),
     index("downloads_file_idx").on(columns.file),
+    index("downloads_download_file_idx").on(columns.downloadFile),
     index("downloads_status_idx").on(columns.status),
     index("downloads_updated_at_idx").on(columns.updatedAt),
     index("downloads_created_at_idx").on(columns.createdAt),
@@ -706,6 +733,48 @@ export const leads = pgTable(
     index("leads_status_idx").on(columns.status),
     index("leads_updated_at_idx").on(columns.updatedAt),
     index("leads_created_at_idx").on(columns.createdAt),
+  ],
+);
+
+export const data_collector = pgTable(
+  "data_collector",
+  {
+    id: serial("id").primaryKey(),
+    workEmail: varchar("work_email").notNull(),
+    fullName: varchar("full_name"),
+    companyName: varchar("company_name"),
+    whatsappPhone: varchar("whatsapp_phone"),
+    resource: integer("resource_id").references(() => downloads.id, {
+      onDelete: "set null",
+    }),
+    resourceTitle: varchar("resource_title").notNull(),
+    resourceSlug: varchar("resource_slug"),
+    downloadedFileUrl: varchar("downloaded_file_url"),
+    locale: enum_data_collector_locale("locale").default("en"),
+    sourcePage: varchar("source_page"),
+    status: enum_data_collector_status("status").default("new"),
+    notes: varchar("notes"),
+    updatedAt: timestamp("updated_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    })
+      .defaultNow()
+      .notNull(),
+    createdAt: timestamp("created_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    })
+      .defaultNow()
+      .notNull(),
+  },
+  (columns) => [
+    index("data_collector_work_email_idx").on(columns.workEmail),
+    index("data_collector_resource_idx").on(columns.resource),
+    index("data_collector_resource_slug_idx").on(columns.resourceSlug),
+    index("data_collector_updated_at_idx").on(columns.updatedAt),
+    index("data_collector_created_at_idx").on(columns.createdAt),
   ],
 );
 
@@ -1293,6 +1362,11 @@ export const relations_downloads = relations(downloads, ({ one, many }) => ({
     references: [media.id],
     relationName: "file",
   }),
+  downloadFile: one(media, {
+    fields: [downloads.downloadFile],
+    references: [media.id],
+    relationName: "downloadFile",
+  }),
   _locales: many(downloads_locales, {
     relationName: "_locales",
   }),
@@ -1355,6 +1429,16 @@ export const relations_users = relations(users, ({ many }) => ({
   }),
 }));
 export const relations_leads = relations(leads, () => ({}));
+export const relations_data_collector = relations(
+  data_collector,
+  ({ one }) => ({
+    resource: one(downloads, {
+      fields: [data_collector.resource],
+      references: [downloads.id],
+      relationName: "resource",
+    }),
+  }),
+);
 export const relations_payload_kv = relations(payload_kv, () => ({}));
 export const relations_payload_locked_documents_rels = relations(
   payload_locked_documents_rels,
@@ -1618,6 +1702,8 @@ type DatabaseSchema = {
   enum_leads_role: typeof enum_leads_role;
   enum_leads_tier: typeof enum_leads_tier;
   enum_leads_status: typeof enum_leads_status;
+  enum_data_collector_locale: typeof enum_data_collector_locale;
+  enum_data_collector_status: typeof enum_data_collector_status;
   enum_navbar_resources_card_post_type: typeof enum_navbar_resources_card_post_type;
   articles: typeof articles;
   articles_locales: typeof articles_locales;
@@ -1634,6 +1720,7 @@ type DatabaseSchema = {
   users_sessions: typeof users_sessions;
   users: typeof users;
   leads: typeof leads;
+  data_collector: typeof data_collector;
   payload_kv: typeof payload_kv;
   payload_locked_documents: typeof payload_locked_documents;
   payload_locked_documents_rels: typeof payload_locked_documents_rels;
@@ -1667,6 +1754,7 @@ type DatabaseSchema = {
   relations_users_sessions: typeof relations_users_sessions;
   relations_users: typeof relations_users;
   relations_leads: typeof relations_leads;
+  relations_data_collector: typeof relations_data_collector;
   relations_payload_kv: typeof relations_payload_kv;
   relations_payload_locked_documents_rels: typeof relations_payload_locked_documents_rels;
   relations_payload_locked_documents: typeof relations_payload_locked_documents;

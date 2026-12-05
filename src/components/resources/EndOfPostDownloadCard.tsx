@@ -1,10 +1,14 @@
 'use client';
 
 import React, { useState, useCallback, useMemo } from 'react';
+import dynamic from 'next/dynamic';
 import type { AdaptedDownload, AdaptedMediaAttachment } from '@/lib/payload/resources';
+import type { GateResource } from './DownloadGateModal';
 import { formatFileBadge } from '@/utils/formatBytes';
 import { trackFileDownload } from '@/lib/analytics';
 import { ResourceImage } from './ResourceImage';
+
+const DownloadGateModal = dynamic(() => import('./DownloadGateModal'), { ssr: false });
 
 export interface EndOfPostDownloadCardProps {
   download?: AdaptedDownload | null;
@@ -28,6 +32,7 @@ export function EndOfPostDownloadCard({
   variant = 'sidebar',
 }: EndOfPostDownloadCardProps) {
   const [downloadState, setDownloadState] = useState<DownloadState>('idle');
+  const [gateResource, setGateResource] = useState<GateResource | null>(null);
 
   // Derive target file properties
   const fileUrl = download?.fileUrl || attachment?.url || '';
@@ -74,7 +79,20 @@ export function EndOfPostDownloadCard({
   const handleDownload = useCallback(
     (e: React.MouseEvent) => {
       e.preventDefault();
-      if (!fileUrl || downloadState !== 'idle') return;
+      if (downloadState !== 'idle') return;
+
+      if (download?.isDownloadable) {
+        setGateResource({
+          id: download.id,
+          slug: download.slug,
+          title: download.title,
+          requireProEmail: download.requireProEmail,
+          downloadButtonLabel: download.downloadButtonLabel,
+        });
+        return;
+      }
+
+      if (!fileUrl) return;
 
       setDownloadState('downloading');
 
@@ -153,7 +171,7 @@ export function EndOfPostDownloadCard({
             <button
               type="button"
               onClick={handleDownload}
-              disabled={downloadState === 'downloading' || !fileUrl}
+              disabled={downloadState === 'downloading' || (!fileUrl && !download?.isDownloadable)}
               className={`w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-heading font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer ${
                 downloadState === 'completed'
                   ? 'bg-emerald-600 text-white shadow-sm'
@@ -177,6 +195,13 @@ export function EndOfPostDownloadCard({
             </button>
           </div>
         </div>
+
+        <DownloadGateModal
+          open={Boolean(gateResource)}
+          onClose={() => setGateResource(null)}
+          lang={lang}
+          resource={gateResource}
+        />
       </div>
     );
   }
@@ -227,7 +252,7 @@ export function EndOfPostDownloadCard({
       <button
         type="button"
         onClick={handleDownload}
-        disabled={downloadState === 'downloading' || !fileUrl}
+        disabled={downloadState === 'downloading' || (!fileUrl && !download?.isDownloadable)}
         className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full font-heading font-semibold text-xs transition-all duration-150 cursor-pointer shadow-xs ${
           downloadState === 'completed'
             ? 'bg-emerald-600 text-white'
@@ -280,6 +305,13 @@ export function EndOfPostDownloadCard({
         <span className="text-[#10B981] font-bold">✓</span>
         <span>{isAr ? 'ملف رسمي معتمد · تحميل فوري' : 'Verified PontLook Framework · Instant Download'}</span>
       </div>
+
+      <DownloadGateModal
+        open={Boolean(gateResource)}
+        onClose={() => setGateResource(null)}
+        lang={lang}
+        resource={gateResource}
+      />
     </div>
   );
 }

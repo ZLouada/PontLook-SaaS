@@ -3,9 +3,13 @@
 import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Search, Download, FileText, SlidersHorizontal, ArrowRight, CheckCircle2 } from '@/components/icons';
+import dynamic from 'next/dynamic';
+import { Search, Download, FileText, SlidersHorizontal, ArrowRight, CheckCircle2, Lock } from '@/components/icons';
 import type { AdaptedDownload } from '@/lib/payload/resources';
+import type { GateResource } from './DownloadGateModal';
 import { trackFileDownload } from '@/lib/analytics';
+
+const DownloadGateModal = dynamic(() => import('./DownloadGateModal'), { ssr: false });
 
 interface DownloadsLibraryClientProps {
   initialToolkits: AdaptedDownload[];
@@ -57,6 +61,7 @@ export function DownloadsLibraryClient({
   const [selectedType, setSelectedType] = useState('all');
   const [selectedFormat, setSelectedFormat] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [gateResource, setGateResource] = useState<GateResource | null>(null);
 
   // Filter logic
   const filteredToolkits = useMemo(() => {
@@ -282,27 +287,49 @@ export function DownloadsLibraryClient({
 
                 {/* Footer Action */}
                 <div className="px-6 pb-6 pt-0">
-                  <Link
-                    href={downloadUrl}
-                    onClick={() => {
-                      if (!tool.fileUrl) return;
-                      trackFileDownload({
-                        file_name: `${tool.slug || 'pontlook-toolkit'}.${tool.format.toLowerCase()}`,
-                        file_extension: tool.format,
-                        link_url: downloadUrl,
-                        download_category: tool.category,
-                        locale: lang,
-                        resource_category: tool.category,
-                        resource_slug: tool.slug,
-                        funnel_side: 'side_a_buyer',
-                      });
-                    }}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-neutral-950 hover:bg-[#FF5C00] text-white hover:text-black font-bold text-xs transition-all active:scale-95 shadow-sm"
-                    {...(tool.fileUrl ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  >
-                    <Download size={14} />
-                    <span>{isAr ? 'تحميل مجاني' : 'Access for Free'}</span>
-                  </Link>
+                  {tool.isDownloadable ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setGateResource({
+                          id: tool.id,
+                          slug: tool.slug,
+                          title: tool.title,
+                          requireProEmail: tool.requireProEmail,
+                          downloadButtonLabel: tool.downloadButtonLabel,
+                        })
+                      }
+                      className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-neutral-950 hover:bg-[#FF5C00] text-white hover:text-black font-bold text-xs transition-all active:scale-95 shadow-sm"
+                    >
+                      <Lock size={14} />
+                      <span>
+                        {tool.downloadButtonLabel ||
+                          (isAr ? 'تحميل الملف مجاناً' : 'Download Free Resource')}
+                      </span>
+                    </button>
+                  ) : (
+                    <Link
+                      href={downloadUrl}
+                      onClick={() => {
+                        if (!tool.fileUrl) return;
+                        trackFileDownload({
+                          file_name: `${tool.slug || 'pontlook-toolkit'}.${tool.format.toLowerCase()}`,
+                          file_extension: tool.format,
+                          link_url: downloadUrl,
+                          download_category: tool.category,
+                          locale: lang,
+                          resource_category: tool.category,
+                          resource_slug: tool.slug,
+                          funnel_side: 'side_a_buyer',
+                        });
+                      }}
+                      className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-neutral-950 hover:bg-[#FF5C00] text-white hover:text-black font-bold text-xs transition-all active:scale-95 shadow-sm"
+                      {...(tool.fileUrl ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      <Download size={14} />
+                      <span>{isAr ? 'تحميل مجاني' : 'Access for Free'}</span>
+                    </Link>
+                  )}
                 </div>
               </div>
             );
@@ -324,6 +351,13 @@ export function DownloadsLibraryClient({
           </button>
         </div>
       )}
+
+      <DownloadGateModal
+        open={Boolean(gateResource)}
+        onClose={() => setGateResource(null)}
+        lang={lang}
+        resource={gateResource}
+      />
     </div>
   );
 }
