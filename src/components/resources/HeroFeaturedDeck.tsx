@@ -125,10 +125,19 @@ export default function HeroFeaturedDeck({ cards, lang, children }: HeroFeatured
         <div className="flex flex-col lg:col-span-6">{children}</div>
 
         <div className="lg:col-span-6">
-          <div className="relative mx-auto w-full max-w-[440px]">
+          <div className="relative mx-auto w-full max-w-[440px] lg:mx-0">
+            {/* Index watermark: behind the deck on smaller screens */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -top-12 end-0 z-0 select-none font-heading text-[clamp(130px,18vw,220px)] font-extrabold leading-none tracking-[-0.06em] text-white/[0.05]"
+              className="pointer-events-none absolute -top-12 end-0 z-0 select-none font-heading text-[clamp(130px,18vw,220px)] font-extrabold leading-none tracking-[-0.06em] text-white/[0.08] xl:hidden"
+            >
+              {active.indexLabel}
+            </span>
+
+            {/* Index watermark: fully visible beside the deck on wide screens */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute start-full top-1/2 z-0 hidden -translate-y-1/2 select-none ps-3 font-heading text-[clamp(96px,8vw,112px)] font-extrabold leading-none tracking-[-0.06em] text-white/[0.14] xl:block"
             >
               {active.indexLabel}
             </span>
