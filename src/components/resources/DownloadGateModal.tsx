@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { getBaseLanguage } from '@/i18n/config';
 import {
@@ -8,7 +9,7 @@ import {
   isValidEmailSyntax,
   normalizeEmail,
 } from '@/lib/pro-email';
-import { ArrowRight, CheckCircle2, Download, Loader2, X } from '@/components/icons';
+import { ArrowLeft, ArrowRight, CheckCircle2, Download, Loader2, X } from '@/components/icons';
 
 export const PRO_EMAIL_STORAGE_KEY = 'pontlook_verified_pro_email';
 
@@ -28,15 +29,13 @@ interface DownloadGateModalProps {
 }
 
 type Copy = {
-  title: string;
   eyebrow: string;
+  title: string;
   subtitle: string;
   emailLabel: string;
   emailPlaceholder: string;
   nameLabel: string;
   namePlaceholder: string;
-  phoneLabel: string;
-  phonePlaceholder: string;
   freeWarning: string;
   invalidEmail: string;
   submit: string;
@@ -46,62 +45,68 @@ type Copy = {
   successBody: string;
   successCta: string;
   successDownload: string;
-  privacy: string;
+  trust: string;
+  resourceLabel: string;
+  fileBadge: string;
 };
 
 const COPY: Record<'en' | 'ar', Copy> = {
   en: {
     eyebrow: 'Pro Mail Access',
-    title: 'Enter your professional work email to unlock instant access',
-    subtitle: 'Your file is released immediately after verification. No payment required.',
+    title: 'Unlock instant playbook access',
+    subtitle: 'Enter your full name and work email for immediate PDF delivery.',
     emailLabel: 'Professional work email',
     emailPlaceholder: 'you@company.com',
     nameLabel: 'Full name',
     namePlaceholder: 'Your full name',
-    phoneLabel: 'WhatsApp number',
-    phonePlaceholder: '+966 5X XXX XXXX',
     freeWarning:
-      'Free inboxes such as gmail.com, yahoo.com and outlook.com cannot unlock this resource.',
+      'Please use your company work email. Free inboxes such as gmail.com, yahoo.com and outlook.com are not accepted.',
     invalidEmail: 'Enter a valid email address.',
     submit: 'Unlock and Download',
     submitting: 'Verifying your email',
     close: 'Close dialog',
     successTitle: 'Access unlocked',
-    successBody: 'Your download should start automatically. Keep this window open if it does not.',
+    successBody: 'Your download should start automatically. If it does not, use the link below.',
     successCta: 'Start your training matchmaking intake',
     successDownload: 'Download again',
-    privacy: 'We only use your details to send the resource and follow up on relevant L&D requests.',
+    trust: 'Corporate email required. Instant download, zero spam.',
+    resourceLabel: 'Resource',
+    fileBadge: 'PDF',
   },
   ar: {
     eyebrow: 'وصول بالبريد المهني',
-    title: 'أدخل بريدك الإلكتروني المهني للتحميل الفوري',
-    subtitle: 'يتم إتاحة الملف فور التحقق من بريدك المهني. لا حاجة لأي دفع.',
+    title: 'افتح الوصول الفوري للدليل',
+    subtitle: 'أدخل اسمك الكامل وبريدك المهني لتحميل ملف PDF فوراً.',
     emailLabel: 'البريد الإلكتروني المهني',
     emailPlaceholder: 'you@company.com',
     nameLabel: 'الاسم الكامل',
     namePlaceholder: 'اسمك الكامل',
-    phoneLabel: 'رقم الواتساب',
-    phonePlaceholder: '+966 5X XXX XXXX',
     freeWarning:
-      'لا يمكن تحميل هذا المورد باستخدام الحسابات المجانية مثل gmail.com أو yahoo.com أو outlook.com.',
+      'يرجى استخدام بريد العمل الرسمي. لا نقبل الحسابات المجانية مثل gmail.com أو yahoo.com أو outlook.com.',
     invalidEmail: 'أدخل بريداً إلكترونياً صالحاً.',
     submit: 'افتح الوصول وحمّل الملف',
     submitting: 'جارٍ التحقق من بريدك',
     close: 'إغلاق النافذة',
     successTitle: 'تم فتح الوصول',
-    successBody: 'سيبدأ التحميل تلقائياً. أبقِ هذه النافذة مفتوحة إذا لم يبدأ.',
+    successBody: 'سيبدأ التحميل تلقائياً. إذا لم يبدأ، استخدم الرابط أدناه.',
     successCta: 'ابدأ طلب مطابقة التدريب',
     successDownload: 'إعادة التحميل',
-    privacy: 'نستخدم بياناتك فقط لإرسال المورد ومتابعة احتياجات التدريب والتطوير ذات الصلة.',
+    trust: 'مطلوب بريد عمل رسمي. تحميل فوري بدون رسائل مزعجة.',
+    resourceLabel: 'المورد',
+    fileBadge: 'PDF',
   },
 };
+
+const INPUT_CLASS =
+  'h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-[#FF5500] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FF5500]/15';
+const LABEL_CLASS = 'block text-xs font-medium text-slate-700';
 
 function NineNodeIcon() {
   return (
     <span
       aria-hidden="true"
-      className="grid grid-cols-3 gap-[3px] w-9 h-9 p-[3px] rounded-xl"
-      style={{ backgroundColor: '#020617' }}
+      className="grid h-9 w-9 shrink-0 grid-cols-3 gap-[3px] rounded-[10px] p-[3px]"
+      style={{ backgroundColor: '#0B1221' }}
     >
       {Array.from({ length: 9 }).map((_, index) => (
         <span
@@ -125,7 +130,6 @@ export default function DownloadGateModal({
 
   const [email, setEmail] = useState('');
   const [fullName, setFullName] = useState('');
-  const [phone, setPhone] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -211,7 +215,6 @@ export default function DownloadGateModal({
         body: JSON.stringify({
           workEmail: normalizedEmail,
           fullName,
-          whatsappPhone: phone,
           resourceId: resource.id,
           resourceSlug: resource.slug,
           locale: lang,
@@ -249,10 +252,11 @@ export default function DownloadGateModal({
 
   const dir = isAr ? 'rtl' : 'ltr';
   const fontClass = isAr ? 'font-arabic' : 'font-sans';
+  const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-6"
+      className="fixed inset-0 z-[120] overflow-y-auto bg-slate-950/55 backdrop-blur-sm"
       dir={dir}
       role="presentation"
     >
@@ -260,134 +264,111 @@ export default function DownloadGateModal({
         type="button"
         aria-label={copy.close}
         onClick={onClose}
-        className="absolute inset-0 bg-[#020617]/70 backdrop-blur-sm cursor-default"
+        className="fixed inset-0 h-full w-full cursor-default"
       />
 
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="download-gate-title"
-        className={`relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white text-[#020617] shadow-2xl ${fontClass}`}
-        style={{ border: '1px solid #E2E8F0' }}
-      >
-        <div className="flex items-start justify-between gap-4 px-6 pt-6 sm:px-8 sm:pt-8">
-          <NineNodeIcon />
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={copy.close}
-            className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full text-[#0F172A] hover:bg-[#E2E8F0] transition-colors"
-          >
-            <X size={18} />
-          </button>
-        </div>
+      <div className="relative flex min-h-full items-center justify-center p-4 sm:p-6">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="download-gate-title"
+          className={`relative z-10 w-full max-w-[460px] rounded-2xl border border-slate-200/90 bg-white p-6 text-slate-950 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] sm:p-7 ${fontClass}`}
+        >
+          <div className="flex items-start justify-between">
+            <NineNodeIcon />
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={copy.close}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            >
+              <X size={18} />
+            </button>
+          </div>
 
-        <div className="px-6 pt-5 pb-7 sm:px-8 sm:pb-8">
-          {result ? (
-            <div>
-              <div className="flex items-center gap-2 mb-3">
-                <CheckCircle2 size={20} style={{ color: '#FF5500' }} />
-                <span
-                  className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em]"
-                  style={{ color: '#2451BF' }}
-                >
-                  {copy.eyebrow}
-                </span>
-              </div>
-              <h2
-                id="download-gate-title"
-                className={`text-2xl sm:text-[28px] font-bold leading-tight tracking-tight ${isAr ? 'font-arabic' : 'font-heading'}`}
-              >
-                {copy.successTitle}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#0F172A]/75">
-                {copy.successBody}
-              </p>
-
-              <button
-                type="button"
-                onClick={() => triggerDownload(result.downloadUrl, result.fileName)}
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold"
-                style={{ color: '#2451BF' }}
-              >
-                <Download size={15} />
-                {copy.successDownload}
-              </button>
-
-              <Link
-                href={`/${lang}/intake`}
-                onClick={onClose}
-                className="mt-6 flex items-center justify-between gap-3 w-full rounded-2xl px-5 py-4 text-white font-semibold text-sm transition-transform active:scale-[0.99]"
-                style={{ backgroundColor: '#FF5500' }}
-              >
-                <span>{copy.successCta}</span>
-                <ArrowRight size={18} className={isAr ? 'rotate-180' : ''} />
-              </Link>
-            </div>
-          ) : (
-            <>
-              <span
-                className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em]"
-                style={{ color: '#2451BF' }}
-              >
-                {copy.eyebrow}
-              </span>
-              <h2
-                id="download-gate-title"
-                className={`mt-2 text-2xl sm:text-[28px] font-bold leading-tight tracking-tight ${isAr ? 'font-arabic' : 'font-heading'}`}
-              >
-                {copy.title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#0F172A]/70">{copy.subtitle}</p>
-
-              <div
-                className="mt-5 rounded-2xl px-4 py-3"
-                style={{ backgroundColor: '#0F172A' }}
-              >
-                <p className="text-[11px] font-mono uppercase tracking-wider text-white/60">
-                  {isAr ? 'المورد' : 'Resource'}
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white line-clamp-2">
-                  {resource.title}
-                </p>
-              </div>
-
-              <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
+          <div className="mt-4 space-y-4">
+            {result ? (
+              <>
                 <div>
-                  <label htmlFor="gate-email" className="block text-xs font-semibold mb-1.5">
-                    {copy.emailLabel}
-                  </label>
-                  <input
-                    ref={emailInputRef}
-                    id="gate-email"
-                    name="workEmail"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    value={email}
-                    onChange={(event) => {
-                      setEmail(event.target.value);
-                      if (error) setError(null);
-                    }}
-                    placeholder={copy.emailPlaceholder}
-                    required
-                    className="w-full rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-[#FF5500]/30 transition-shadow"
-                    style={{
-                      border: `1px solid ${showFreeWarning ? '#FF5500' : '#E2E8F0'}`,
-                      color: '#020617',
-                      boxShadow: 'none',
-                    }}
-                  />
-                  {showFreeWarning && (
-                    <p className="mt-2 text-xs leading-relaxed" style={{ color: '#FF5500' }}>
-                      {copy.freeWarning}
-                    </p>
-                  )}
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FF5500]">
+                    {copy.eyebrow}
+                  </p>
+                  <h2
+                    id="download-gate-title"
+                    className="mt-1.5 flex items-center gap-2 text-[22px] font-semibold leading-[1.25] tracking-tight text-slate-950"
+                  >
+                    <CheckCircle2 size={19} className="text-[#FF5500]" />
+                    {copy.successTitle}
+                  </h2>
+                  <p className="mt-1.5 text-sm text-slate-500">{copy.successBody}</p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-[#0B1221] px-4 py-3 text-white">
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                      {copy.resourceLabel}
+                    </p>
+                    <p className="mt-0.5 line-clamp-1 text-sm font-medium text-white">
+                      {resource.title}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-md border border-white/15 bg-white/10 px-2 py-0.5 text-[11px] font-medium text-slate-200">
+                    {copy.fileBadge}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => triggerDownload(result.downloadUrl, result.fileName)}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#FF5500] hover:text-[#E04B00]"
+                >
+                  <Download size={15} />
+                  {copy.successDownload}
+                </button>
+
+                <Link
+                  href={`/${lang}/intake`}
+                  onClick={onClose}
+                  className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#FF5500] text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#E04B00] active:scale-[0.99]"
+                >
+                  <span>{copy.successCta}</span>
+                  <ArrowIcon size={16} />
+                </Link>
+
+                <p className="text-center text-xs text-slate-400">{copy.trust}</p>
+              </>
+            ) : (
+              <>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FF5500]">
+                    {copy.eyebrow}
+                  </p>
+                  <h2
+                    id="download-gate-title"
+                    className="mt-1.5 text-[22px] font-semibold leading-[1.25] tracking-tight text-slate-950"
+                  >
+                    {copy.title}
+                  </h2>
+                  <p className="mt-1.5 text-sm text-slate-500">{copy.subtitle}</p>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-[#0B1221] px-4 py-3 text-white">
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                      {copy.resourceLabel}
+                    </p>
+                    <p className="mt-0.5 line-clamp-1 text-sm font-medium text-white">
+                      {resource.title}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-md border border-white/15 bg-white/10 px-2 py-0.5 text-[11px] font-medium text-slate-200">
+                    {copy.fileBadge}
+                  </span>
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
                   <div>
-                    <label htmlFor="gate-name" className="block text-xs font-semibold mb-1.5">
+                    <label htmlFor="gate-name" className={LABEL_CLASS}>
                       {copy.nameLabel}
                     </label>
                     <input
@@ -398,74 +379,83 @@ export default function DownloadGateModal({
                       value={fullName}
                       onChange={(event) => setFullName(event.target.value)}
                       placeholder={copy.namePlaceholder}
-                      className="w-full rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-[#FF5500]/30 transition-shadow"
-                      style={{ border: '1px solid #E2E8F0', color: '#020617' }}
+                      className={`mt-1.5 ${INPUT_CLASS}`}
                     />
                   </div>
+
                   <div>
-                    <label htmlFor="gate-phone" className="block text-xs font-semibold mb-1.5">
-                      {copy.phoneLabel}
+                    <label htmlFor="gate-email" className={LABEL_CLASS}>
+                      {copy.emailLabel}
                     </label>
                     <input
-                      id="gate-phone"
-                      name="whatsappPhone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      value={phone}
-                      onChange={(event) => setPhone(event.target.value)}
-                      placeholder={copy.phonePlaceholder}
-                      className="w-full rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-[#FF5500]/30 transition-shadow"
-                      style={{ border: '1px solid #E2E8F0', color: '#020617' }}
+                      ref={emailInputRef}
+                      id="gate-email"
+                      name="workEmail"
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      dir="ltr"
+                      value={email}
+                      onChange={(event) => {
+                        setEmail(event.target.value);
+                        if (error) setError(null);
+                      }}
+                      placeholder={copy.emailPlaceholder}
+                      required
+                      className={`mt-1.5 text-start ${INPUT_CLASS}`}
+                    />
+                    {showFreeWarning && (
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#FF5500]">
+                        {copy.freeWarning}
+                      </p>
+                    )}
+                    {error && (
+                      <p className="mt-1.5 text-xs leading-relaxed text-red-600" role="alert">
+                        {error}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Honeypot */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="gate-company-website">Company website</label>
+                    <input
+                      id="gate-company-website"
+                      name="companyWebsite"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(event) => setHoneypot(event.target.value)}
                     />
                   </div>
-                </div>
 
-                {/* Honeypot */}
-                <div className="hidden" aria-hidden="true">
-                  <label htmlFor="gate-company-website">Company website</label>
-                  <input
-                    id="gate-company-website"
-                    name="companyWebsite"
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={honeypot}
-                    onChange={(event) => setHoneypot(event.target.value)}
-                  />
-                </div>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#FF5500] text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#E04B00] active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 size={16} className="animate-spin" />
+                        <span>{copy.submitting}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>{copy.submit}</span>
+                        <ArrowIcon size={16} />
+                      </>
+                    )}
+                  </button>
+                </form>
 
-                {error && (
-                  <p className="text-xs leading-relaxed" style={{ color: '#FF5500' }} role="alert">
-                    {error}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="flex items-center justify-center gap-2 w-full rounded-full px-5 py-3.5 text-sm font-bold text-[#020617] transition-transform active:scale-[0.99] disabled:opacity-70 disabled:cursor-wait"
-                  style={{ backgroundColor: '#FF5500' }}
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 size={16} className="animate-spin" />
-                      <span>{copy.submitting}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Download size={16} />
-                      <span>{copy.submit}</span>
-                    </>
-                  )}
-                </button>
-
-                <p className="text-[11px] leading-relaxed text-[#0F172A]/55">{copy.privacy}</p>
-              </form>
-            </>
-          )}
+                <p className="text-center text-xs text-slate-400">{copy.trust}</p>
+              </>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
