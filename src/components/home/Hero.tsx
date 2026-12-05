@@ -41,7 +41,6 @@ const HERO_COPY = {
       ha: 'for-providers',
       hb: 'find-training',
     },
-    note: 'Free for companies · Accreditation reviewed · Curated introductions',
   },
   ar: {
     tabLabel: 'أنا',
@@ -62,7 +61,6 @@ const HERO_COPY = {
       ha: 'for-providers',
       hb: 'find-training',
     },
-    note: 'مجاني للشركات · مراجعة الاعتماد · تقديمات مركزة',
   },
 } as const;
 
@@ -440,7 +438,6 @@ export default function Hero() {
           </Link>
         </div>
 
-        <p className="mt-5 text-[13px] text-[#8C8C96]">{copy.note}</p>
       </div>
 
       {/* Edge-to-edge PontLook brand typography */}
