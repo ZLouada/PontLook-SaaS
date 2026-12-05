@@ -137,7 +137,7 @@ export default function HeroFeaturedDeck({ cards, lang, children }: HeroFeatured
             {/* Index watermark: fully visible beside the deck on wide screens */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute start-full top-1/2 z-0 hidden -translate-y-1/2 select-none ps-3 font-heading text-[clamp(96px,8vw,112px)] font-extrabold leading-none tracking-[-0.06em] text-white/[0.14] xl:block"
+              className="pointer-events-none absolute start-full top-16 z-0 hidden select-none ps-3 font-heading text-[clamp(96px,8vw,112px)] font-extrabold leading-none tracking-[-0.06em] text-white/[0.14] xl:block"
             >
               {active.indexLabel}
             </span>
@@ -224,7 +224,7 @@ export default function HeroFeaturedDeck({ cards, lang, children }: HeroFeatured
       </div>
 
       <div className="mt-12 grid grid-cols-1 gap-5 border-t border-white/10 pt-6 lg:grid-cols-12">
-        <div className="flex items-center gap-4 lg:col-start-7 lg:col-span-6">
+        <div className="flex items-center gap-4 lg:col-span-6 lg:col-start-1">
           <div className="flex items-center gap-2 font-mono text-sm tracking-widest text-slate-500">
             <span className="font-bold text-white tabular-nums">{active.indexLabel}</span>
             <span>/</span>
