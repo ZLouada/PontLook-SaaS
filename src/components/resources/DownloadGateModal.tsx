@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import Image from 'next/image';
 import { getBaseLanguage } from '@/i18n/config';
 import {
   isFreeEmailDomain,
@@ -34,8 +35,10 @@ type Copy = {
   subtitle: string;
   emailLabel: string;
   emailPlaceholder: string;
-  nameLabel: string;
-  namePlaceholder: string;
+  firstNameLabel: string;
+  firstNamePlaceholder: string;
+  lastNameLabel: string;
+  lastNamePlaceholder: string;
   freeWarning: string;
   invalidEmail: string;
   submit: string;
@@ -54,11 +57,13 @@ const COPY: Record<'en' | 'ar', Copy> = {
   en: {
     eyebrow: 'Pro Mail Access',
     title: 'Unlock instant playbook access',
-    subtitle: 'Enter your full name and work email for immediate PDF delivery.',
+    subtitle: 'Enter your name and work email for immediate PDF delivery.',
     emailLabel: 'Professional work email',
     emailPlaceholder: 'you@company.com',
-    nameLabel: 'Full name',
-    namePlaceholder: 'Your full name',
+    firstNameLabel: 'First name',
+    firstNamePlaceholder: 'First name',
+    lastNameLabel: 'Last name',
+    lastNamePlaceholder: 'Last name',
     freeWarning:
       'Please use your company work email. Free inboxes such as gmail.com, yahoo.com and outlook.com are not accepted.',
     invalidEmail: 'Enter a valid email address.',
@@ -76,11 +81,13 @@ const COPY: Record<'en' | 'ar', Copy> = {
   ar: {
     eyebrow: 'وصول بالبريد المهني',
     title: 'افتح الوصول الفوري للدليل',
-    subtitle: 'أدخل اسمك الكامل وبريدك المهني لتحميل ملف PDF فوراً.',
+    subtitle: 'أدخل اسمك وبريدك المهني لتحميل ملف PDF فوراً.',
     emailLabel: 'البريد الإلكتروني المهني',
     emailPlaceholder: 'you@company.com',
-    nameLabel: 'الاسم الكامل',
-    namePlaceholder: 'اسمك الكامل',
+    firstNameLabel: 'الاسم الأول',
+    firstNamePlaceholder: 'اسمك الأول',
+    lastNameLabel: 'اسم العائلة',
+    lastNamePlaceholder: 'اسم العائلة',
     freeWarning:
       'يرجى استخدام بريد العمل الرسمي. لا نقبل الحسابات المجانية مثل gmail.com أو yahoo.com أو outlook.com.',
     invalidEmail: 'أدخل بريداً إلكترونياً صالحاً.',
@@ -101,24 +108,6 @@ const INPUT_CLASS =
   'h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 text-sm text-slate-950 placeholder:text-slate-400 focus:border-[#FF5500] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FF5500]/15';
 const LABEL_CLASS = 'block text-xs font-medium text-slate-700';
 
-function NineNodeIcon() {
-  return (
-    <span
-      aria-hidden="true"
-      className="grid h-9 w-9 shrink-0 grid-cols-3 gap-[3px] rounded-[10px] p-[3px]"
-      style={{ backgroundColor: '#0B1221' }}
-    >
-      {Array.from({ length: 9 }).map((_, index) => (
-        <span
-          key={index}
-          className="block rounded-full"
-          style={{ backgroundColor: '#FF5500' }}
-        />
-      ))}
-    </span>
-  );
-}
-
 export default function DownloadGateModal({
   open,
   onClose,
@@ -129,7 +118,8 @@ export default function DownloadGateModal({
   const copy = COPY[isAr ? 'ar' : 'en'];
 
   const [email, setEmail] = useState('');
-  const [fullName, setFullName] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -214,7 +204,8 @@ export default function DownloadGateModal({
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           workEmail: normalizedEmail,
-          fullName,
+          fullName:
+            [firstName.trim(), lastName.trim()].filter(Boolean).join(' ') || undefined,
           resourceId: resource.id,
           resourceSlug: resource.slug,
           locale: lang,
@@ -274,8 +265,25 @@ export default function DownloadGateModal({
           aria-labelledby="download-gate-title"
           className={`relative z-10 w-full max-w-[460px] rounded-2xl border border-slate-200/90 bg-white p-6 text-slate-950 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] sm:p-7 ${fontClass}`}
         >
-          <div className="flex items-start justify-between">
-            <NineNodeIcon />
+          <div className="flex items-center justify-between">
+            <Link
+              href={`/${lang}`}
+              onClick={onClose}
+              aria-label="PontLook home"
+              className="inline-flex items-center gap-2 transition-opacity hover:opacity-80"
+            >
+              <Image
+                src="/images/brand/pontlook-icon-orange.png"
+                alt=""
+                width={28}
+                height={27}
+                priority
+                className="h-7 w-7 object-contain"
+              />
+              <span className="font-heading text-lg font-extrabold tracking-tight text-slate-950">
+                PontLook
+              </span>
+            </Link>
             <button
               type="button"
               onClick={onClose}
@@ -367,20 +375,37 @@ export default function DownloadGateModal({
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
-                  <div>
-                    <label htmlFor="gate-name" className={LABEL_CLASS}>
-                      {copy.nameLabel}
-                    </label>
-                    <input
-                      id="gate-name"
-                      name="fullName"
-                      type="text"
-                      autoComplete="name"
-                      value={fullName}
-                      onChange={(event) => setFullName(event.target.value)}
-                      placeholder={copy.namePlaceholder}
-                      className={`mt-1.5 ${INPUT_CLASS}`}
-                    />
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="gate-first-name" className={LABEL_CLASS}>
+                        {copy.firstNameLabel}
+                      </label>
+                      <input
+                        id="gate-first-name"
+                        name="firstName"
+                        type="text"
+                        autoComplete="given-name"
+                        value={firstName}
+                        onChange={(event) => setFirstName(event.target.value)}
+                        placeholder={copy.firstNamePlaceholder}
+                        className={`mt-1.5 ${INPUT_CLASS}`}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="gate-last-name" className={LABEL_CLASS}>
+                        {copy.lastNameLabel}
+                      </label>
+                      <input
+                        id="gate-last-name"
+                        name="lastName"
+                        type="text"
+                        autoComplete="family-name"
+                        value={lastName}
+                        onChange={(event) => setLastName(event.target.value)}
+                        placeholder={copy.lastNamePlaceholder}
+                        className={`mt-1.5 ${INPUT_CLASS}`}
+                      />
+                    </div>
                   </div>
 
                   <div>
