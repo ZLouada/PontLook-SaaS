@@ -63,6 +63,8 @@ export const Media: CollectionConfig = {
       'audio/ogg',
       'audio/opus',
       'application/pdf',
+      'application/xml',
+      'text/xml',
       'application/zip',
       'application/x-zip-compressed',
       'application/vnd.ms-excel',

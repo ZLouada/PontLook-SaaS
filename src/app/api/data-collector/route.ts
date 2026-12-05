@@ -25,6 +25,9 @@ const bodySchema = z.object({
   whatsappPhone: z.string().trim().max(40).optional().or(z.literal('')),
   resourceId: z.union([z.string(), z.number()]).optional(),
   resourceSlug: z.string().trim().max(200).optional().or(z.literal('')),
+  articleSlug: z.string().trim().max(200).optional().or(z.literal('')),
+  mediaId: z.union([z.string(), z.number()]).optional(),
+  fileUrl: z.string().trim().max(2048).optional(),
   locale: z.string().trim().optional(),
   sourcePage: z.string().trim().max(300).optional().or(z.literal('')),
   honeypot: z.string().optional().or(z.literal('')),
@@ -100,6 +103,19 @@ function mediaUrl(ref: any): string | null {
     return trimmed || null
   }
   return null
+}
+
+import { appendGatedToken } from '@/lib/gated-media';
+
+// Internal media routes require a signed token for gated PDF files; external
+// and non-media URLs are returned untouched.
+function gatedMediaUrl(url: string, media: any): string {
+  if (!url || !/\/payload-api\/media\/file\//.test(url)) return url;
+  const fileName =
+    media && typeof media === 'object' && typeof media.filename === 'string' && media.filename
+      ? media.filename
+      : decodeURIComponent(url.split('/').filter(Boolean).pop() || '');
+  return appendGatedToken(url, fileName);
 }
 
 function safeFileName(url: string, media: any, slug: string, format: string): string {
@@ -190,12 +206,119 @@ export async function POST(request: NextRequest) {
 
     const resourceSlug = (body.resourceSlug || '').trim()
     const resourceId = body.resourceId !== undefined ? String(body.resourceId) : ''
+    const articleSlug = (body.articleSlug || '').trim()
+    const mediaId = body.mediaId !== undefined ? String(body.mediaId) : ''
+    const requestedFileUrl = (body.fileUrl || '').trim()
 
-    if (!resourceSlug && !resourceId) {
+    if (!resourceSlug && !resourceId && !mediaId && !requestedFileUrl) {
       return NextResponse.json({ success: false, error: messages.missingResource }, { status: 400 })
     }
 
     const payload = await getPayload({ config: configPromise })
+
+    let article: any = null
+    if (articleSlug) {
+      const articleResult = await payload.find({
+        collection: 'articles',
+        where: {
+          and: [
+            { slug: { equals: articleSlug } },
+            { status: { equals: 'published' } },
+          ],
+        },
+        locale: getBaseLanguage(requestedLocale),
+        depth: 1,
+        limit: 1,
+        overrideAccess: true,
+      })
+      article = articleResult.docs?.[0] || null
+      if (!article) {
+        return NextResponse.json({ success: false, error: messages.missingResource }, { status: 404 })
+      }
+    }
+
+    // Blog attachment and inline PDF downloads are resolved from a published
+    // article and a Media record, never from an arbitrary browser URL.
+    if (article && (mediaId || requestedFileUrl)) {
+      let verifiedMediaId = mediaId
+
+      if (mediaId) {
+        const attachedMedia = article.mediaAttachments?.downloadableAttachment
+        const attachedMediaId =
+          typeof attachedMedia === 'object' && attachedMedia
+            ? String(attachedMedia.id)
+            : String(attachedMedia || '')
+
+        if (!attachedMediaId || attachedMediaId !== mediaId) {
+          return NextResponse.json({ success: false, error: messages.unavailable }, { status: 400 })
+        }
+      } else {
+        const mediaResult = await payload.find({
+          collection: 'media',
+          where: {
+            or: [
+              { url: { equals: requestedFileUrl } },
+              { url: { equals: requestedFileUrl.split('?')[0] } },
+            ],
+          },
+          depth: 0,
+          limit: 1,
+          overrideAccess: true,
+        })
+        const mediaDoc: any = mediaResult.docs?.[0]
+        if (!mediaDoc) {
+          return NextResponse.json({ success: false, error: messages.unavailable }, { status: 400 })
+        }
+
+        const isPdf =
+          mediaDoc.mimeType === 'application/pdf' ||
+          String(mediaDoc.filename || '').toLowerCase().endsWith('.pdf')
+        const contentSnapshot = JSON.stringify(article.content || {})
+        const isReferencedByArticle =
+          contentSnapshot.includes(requestedFileUrl) || contentSnapshot.includes(String(mediaDoc.id))
+
+        if (!isPdf || !isReferencedByArticle) {
+          return NextResponse.json({ success: false, error: messages.unavailable }, { status: 400 })
+        }
+        verifiedMediaId = String(mediaDoc.id)
+      }
+
+      const resolved = await resolveMedia(payload, verifiedMediaId)
+      if (!resolved.url) {
+        return NextResponse.json({ success: false, error: messages.unavailable }, { status: 400 })
+      }
+
+      if (isFreeEmailDomain(workEmail)) {
+        return NextResponse.json({ success: false, error: messages.freeEmail }, { status: 400 })
+      }
+
+      const articleTitle =
+        typeof article.title === 'string' && article.title.trim() ? article.title.trim() : 'PontLook Article'
+      const fileName = safeFileName(resolved.url, resolved.media, articleSlug, 'PDF')
+      const sourcePage = (body.sourcePage || '').trim() || `/${requestedLocale}/resources/blog/${articleSlug}`
+
+      try {
+        await payload.create({
+          collection: 'data-collector',
+          overrideAccess: true,
+          data: {
+            workEmail,
+            fullName: (body.fullName || '').trim() || undefined,
+            companyName: (body.companyName || '').trim() || extractCompanyRoot(workEmail),
+            resourceTitle: `${articleTitle} - ${fileName}`,
+            resourceSlug: articleSlug,
+            downloadedFileUrl: resolved.url,
+            locale: requestedLocale,
+            sourcePage,
+            status: 'new',
+          },
+        })
+      } catch (error) {
+        console.error('[Data Collector] Failed to persist blog attachment lead:', error)
+      }
+
+      return NextResponse.json({ success: true, downloadUrl: gatedMediaUrl(resolved.url, resolved.media), fileName })
+    }
 
     let resource: any = null
     if (resourceId) {
@@ -225,11 +348,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: messages.missingResource }, { status: 404 })
     }
 
-    if (resource.status !== 'published' || resource.isDownloadable === false) {
+    if (resource.status !== 'published' || (!article && resource.isDownloadable === false)) {
       return NextResponse.json({ success: false, error: messages.unavailable }, { status: 400 })
     }
 
-    const requireProEmail = resource.requireProEmail !== false
+    const requireProEmail = article ? true : resource.requireProEmail !== false
     if (requireProEmail && isFreeEmailDomain(workEmail)) {
       return NextResponse.json({ success: false, error: messages.freeEmail }, { status: 400 })
     }
@@ -264,7 +387,11 @@ export async function POST(request: NextRequest) {
     const companyNameFromEmail = extractCompanyRoot(workEmail)
     const companyName = (body.companyName || '').trim() || companyNameFromEmail
 
-    const sourcePage = (body.sourcePage || '').trim() || `/${requestedLocale}/resources`
+    const sourcePage =
+      (body.sourcePage || '').trim() ||
+      (articleSlug
+        ? `/${requestedLocale}/resources/blog/${articleSlug}`
+        : `/${requestedLocale}/resources`)
 
     try {
       await payload.create({
@@ -312,7 +439,7 @@ export async function POST(request: NextRequest) {
       })
     }
 
-    return NextResponse.json({ success: true, downloadUrl, fileName })
+    return NextResponse.json({ success: true, downloadUrl: gatedMediaUrl(downloadUrl, primary.media), fileName })
   } catch (error) {
     console.error('[Data Collector] Unhandled download gate error:', error)
     return NextResponse.json(

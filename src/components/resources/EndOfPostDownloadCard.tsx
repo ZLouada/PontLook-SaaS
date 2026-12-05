@@ -17,6 +17,7 @@ export interface EndOfPostDownloadCardProps {
   postTitle?: string;
   isAr?: boolean;
   lang?: string;
+  articleSlug?: string;
   variant?: 'sidebar' | 'banner';
 }
 
@@ -29,6 +30,7 @@ export function EndOfPostDownloadCard({
   postTitle,
   isAr = false,
   lang = 'en',
+  articleSlug,
   variant = 'sidebar',
 }: EndOfPostDownloadCardProps) {
   const [downloadState, setDownloadState] = useState<DownloadState>('idle');
@@ -81,13 +83,25 @@ export function EndOfPostDownloadCard({
       e.preventDefault();
       if (downloadState !== 'idle') return;
 
-      if (download?.isDownloadable) {
+      if (download && (download.isDownloadable || articleSlug)) {
         setGateResource({
           id: download.id,
           slug: download.slug,
           title: download.title,
           requireProEmail: download.requireProEmail,
           downloadButtonLabel: download.downloadButtonLabel,
+          articleSlug,
+        });
+        return;
+      }
+
+      if (attachment && articleSlug) {
+        setGateResource({
+          slug: articleSlug,
+          title,
+          requireProEmail: true,
+          articleSlug,
+          mediaId: attachment.id,
         });
         return;
       }
@@ -128,7 +142,7 @@ export function EndOfPostDownloadCard({
         }, 2500);
       }, 900);
     },
-    [fileUrl, filename, downloadState, lang, download, attachment]
+    [fileUrl, filename, downloadState, lang, download, attachment, articleSlug, title]
   );
 
   // If neither is present, render nothing
@@ -171,7 +185,7 @@ export function EndOfPostDownloadCard({
             <button
               type="button"
               onClick={handleDownload}
-              disabled={downloadState === 'downloading' || (!fileUrl && !download?.isDownloadable)}
+              disabled={downloadState === 'downloading' || (!fileUrl && !download?.isDownloadable && !articleSlug)}
               className={`w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-heading font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer ${
                 downloadState === 'completed'
                   ? 'bg-emerald-600 text-white shadow-sm'
@@ -252,7 +266,7 @@ export function EndOfPostDownloadCard({
       <button
         type="button"
         onClick={handleDownload}
-        disabled={downloadState === 'downloading' || (!fileUrl && !download?.isDownloadable)}
+        disabled={downloadState === 'downloading' || (!fileUrl && !download?.isDownloadable && !articleSlug)}
         className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full font-heading font-semibold text-xs transition-all duration-150 cursor-pointer shadow-xs ${
           downloadState === 'completed'
             ? 'bg-emerald-600 text-white'

@@ -145,6 +145,7 @@ export const getPayloadClient = cache(async () => {
 })
 
 export interface AdaptedMediaAttachment {
+  id: string
   url: string
   filename: string
   filesize: number | null
@@ -363,6 +364,7 @@ export async function adaptMediaAttachment(
       : null
 
   return {
+    id: String(resolved.id),
     url,
     filename,
     filesize,

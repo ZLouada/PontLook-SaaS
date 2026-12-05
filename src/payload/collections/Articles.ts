@@ -1,5 +1,11 @@
 import type { CollectionConfig } from 'payload'
+import {
+  BlocksFeature,
+  EXPERIMENTAL_TableFeature,
+  lexicalEditor,
+} from '@payloadcms/richtext-lexical'
 import { isAdmin, isEditorOrAdmin, isPublishedOrAuthenticated } from '../access'
+import { TableauEmbed } from '../blocks/TableauEmbed'
 import { revalidateArticleChange, revalidateArticleDelete } from '../hooks/revalidate'
 import { formatSlug } from '../utilities/formatSlug'
 
@@ -201,6 +207,17 @@ export const Articles: CollectionConfig = {
       type: 'richText',
       localized: true,
       required: false,
+      editor: lexicalEditor({
+        features: ({ defaultFeatures }) => [
+          ...defaultFeatures,
+          EXPERIMENTAL_TableFeature(),
+          BlocksFeature({ blocks: [TableauEmbed] }),
+        ],
+      }),
+      admin: {
+        description:
+          'Write and format the article, paste tables from spreadsheets or documents, insert a Tableau Visualization block from the toolbar, paste a Tableau Public/Cloud view URL, and optionally attach a .twb or .twbx workbook.',
+      },
     },
     {
       name: 'featuredImage',

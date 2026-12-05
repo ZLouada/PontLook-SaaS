@@ -1,11 +1,13 @@
 import React from 'react';
 import { RichText as LexicalRichText } from '@payloadcms/richtext-lexical/react';
 import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react';
+import { TableauEmbedBlock } from './TableauEmbedBlock';
 
 interface RichTextProps {
   data: any;
   className?: string;
   isAr?: boolean;
+  articleSlug?: string;
 }
 
 export function slugifyHeading(text: string): string {
@@ -71,12 +73,33 @@ export function extractHeadingsFromContent(data: any): ArticleHeading[] {
   return headings;
 }
 
-const customConverters: JSXConvertersFunction = ({ defaultConverters }) => ({
+const createCustomConverters = (isAr = false): JSXConvertersFunction => {
+  const seenHeadingIds = new Set<string>();
+  let headingCount = 0;
+
+  return ({ defaultConverters }) => ({
   ...defaultConverters,
+  blocks: {
+    ...defaultConverters.blocks,
+    tableauEmbed: ({ node }: { node: any }) => {
+      const fields = (node as any).fields || {};
+      return (
+        <TableauEmbedBlock
+          viewUrl={fields.viewUrl}
+          caption={fields.caption}
+          workbook={fields.workbook}
+          isAr={isAr}
+        />
+      );
+    },
+  },
   heading: ({ node, nodesToJSX }) => {
     const Tag = (node.tag as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') || 'h2';
     const text = extractTextFromNode(node).trim();
-    const id = slugifyHeading(text);
+    const baseId = slugifyHeading(text);
+    headingCount += 1;
+    const id = seenHeadingIds.has(baseId) ? `${baseId}-${headingCount}` : baseId;
+    seenHeadingIds.add(baseId);
 
     if (Tag === 'h2') {
       return React.createElement(
@@ -211,7 +234,8 @@ const customConverters: JSXConvertersFunction = ({ defaultConverters }) => ({
       nodesToJSX({ nodes: node.children })
     );
   },
-});
+  });
+};
 
 export function RichText({ data, className = '', isAr = false }: RichTextProps) {
   if (!data) return null;
@@ -222,7 +246,7 @@ export function RichText({ data, className = '', isAr = false }: RichTextProps) 
       <div className={`prose-pontlook max-w-none ${className}`}>
         <LexicalRichText
           data={data}
-          converters={customConverters}
+          converters={createCustomConverters(isAr)}
           disableContainer={true}
         />
       </div>
@@ -240,7 +264,7 @@ export function RichText({ data, className = '', isAr = false }: RichTextProps) 
             <div className={`prose-pontlook max-w-none ${className}`}>
               <LexicalRichText
                 data={parsed}
-                converters={customConverters}
+                converters={createCustomConverters(isAr)}
                 disableContainer={true}
               />
             </div>

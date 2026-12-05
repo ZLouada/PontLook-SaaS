@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
+import { verifyGatedMediaToken } from '@/lib/gated-media';
 
 export const dynamic = 'force-dynamic';
 
@@ -190,6 +191,15 @@ async function handleFileRequest(
     }
 
     const contentType = detectMimeType(fileBuffer, foundPath);
+
+    // Gated content: PDF files require a valid, signed, time-limited token
+    // issued by the data collector API after a pro-email submission.
+    if (path.extname(foundPath).toLowerCase() === '.pdf') {
+      const token = req.nextUrl.searchParams.get('gated');
+      if (!verifyGatedMediaToken(decodedBaseName, token)) {
+        return new NextResponse('File not found', { status: 404 });
+      }
+    }
 
     // If HEAD request, return headers without body
     if (req.method === 'HEAD') {

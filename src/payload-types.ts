@@ -197,6 +197,9 @@ export interface Article {
    * Summary of the article displayed in cards and previews
    */
   excerpt?: string | null;
+  /**
+   * Write and format the article, paste tables from spreadsheets or documents, insert a Tableau Visualization block from the toolbar, paste a Tableau Public/Cloud view URL, and optionally attach a .twb or .twbx workbook.
+   */
   content?: {
     root: {
       type: string;
@@ -1289,6 +1292,24 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TableauEmbedBlock".
+ */
+export interface TableauEmbedBlock {
+  /**
+   * Paste a public Tableau view URL, for example https://public.tableau.com/views/Workbook/Sheet. Use an embeddable, publicly accessible view.
+   */
+  viewUrl: string;
+  caption?: string | null;
+  /**
+   * Upload a .twb or .twbx workbook to show a download link below the visualization.
+   */
+  workbook?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'tableauEmbed';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

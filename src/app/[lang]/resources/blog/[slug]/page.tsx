@@ -8,8 +8,9 @@ import { ChevronRight } from '@/components/icons';
 import { getArticleBySlug, getAllArticleSlugs, getArticles, getDownloads } from '@/lib/payload/resources';
 import { RichText, extractHeadingsFromContent } from '@/components/resources/RichText';
 import { BlogHeroArch } from '@/components/resources/BlogHeroArch';
-import { BlogChapterNav } from '@/components/resources/BlogChapterNav';
+import { BlogTableOfContents } from '@/components/resources/BlogTableOfContents';
 import { BlogShareButtons } from '@/components/resources/BlogShareButtons';
+import { BlogPdfGate } from '@/components/resources/BlogPdfGate';
 import { BlogMediaActionCard } from '@/components/resources/BlogMediaActionCard';
 import { EndOfPostDownloadCard } from '@/components/resources/EndOfPostDownloadCard';
 import { BlogAuthorBioCard } from '@/components/resources/BlogAuthorBioCard';
@@ -129,6 +130,7 @@ export default async function BlogPostDetailPage({
     imageAlt,
     updatedAt,
     publishedAt,
+    sidebarDownloads,
     endOfPostDownload,
   } = article;
 
@@ -155,6 +157,8 @@ export default async function BlogPostDetailPage({
   }
 
   const hasDownload = Boolean(targetDownload || article.mediaAttachments?.downloadableAttachment);
+  const sidebarDownloadsToShow =
+    sidebarDownloads?.length ? sidebarDownloads : targetDownload ? [targetDownload] : [];
 
   const canonicalUrl = article.seo?.canonicalUrl || `${SITE_URL}/${lang}/resources/blog/${article.slug || slug}`;
   const absoluteImageUrl = imageUrl
@@ -211,7 +215,7 @@ export default async function BlogPostDetailPage({
         dangerouslySetInnerHTML={{ __html: jsonLdString }}
       />
 
-      <div className="pt-28 pb-12 px-4 sm:px-6 max-w-[1160px] mx-auto">
+      <div className="mx-auto max-w-[1440px] px-4 pb-10 pt-28 sm:px-6 sm:pb-12">
         {/* Breadcrumb Navigation */}
         <Reveal>
           <nav
@@ -238,69 +242,55 @@ export default async function BlogPostDetailPage({
           </nav>
         </Reveal>
 
-        {/* Hero Section: 2 Columns Matching Reference Template */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-10 lg:gap-14 items-center pb-12 sm:pb-16">
-          {/* Left Hero Details */}
-          <div>
-            <Reveal delay={0.05}>
-              {category && (
-                <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF1E6] text-[#C93D07] text-xs sm:text-[13px] font-semibold tracking-wide mb-5">
-                  {category}
-                </span>
-              )}
-            </Reveal>
-
-            {/* Display Title in Bold Poppins */}
-            <Reveal delay={0.1}>
-              <h1 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] text-[#0B0B10] tracking-tight leading-[1.04] mb-6">
-                {title}
-              </h1>
-            </Reveal>
-
-            {/* Dek (Excerpt lead with signature highlight) */}
-            {excerpt && (
-              <Reveal delay={0.15}>
-                <p className="font-sans text-base sm:text-lg md:text-xl text-[#3B3B44] leading-relaxed mb-7 max-w-xl">
-                  <span className="bg-gradient-to-b from-transparent from-60% to-[#FFD2B0] to-60% [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
-                    {excerpt.slice(0, 50)}
-                  </span>
-                  {excerpt.slice(50)}
-                </p>
-              </Reveal>
+        {/* Full-format article cover with the title and byline above it */}
+        <div className="pb-10 sm:pb-14">
+          <Reveal delay={0.05}>
+            {category && (
+              <span className="mb-4 inline-block rounded-full bg-[#FFF1E6] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#C93D07] sm:text-[13px]">
+                {category}
+              </span>
             )}
+          </Reveal>
 
-            {/* Author, Date & Reading Facts */}
-            <Reveal delay={0.2}>
-              <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2">
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-full bg-[#0B0B10] text-white flex items-center justify-center font-heading font-semibold text-sm shrink-0">
-                    {authorInitials}
-                  </div>
-                  <div>
-                    <b className="block font-heading text-sm sm:text-[15px] text-[#0B0B10] leading-snug">
-                      {article.author?.name || 'PontLook Research'}
-                    </b>
-                    <small className="block text-xs sm:text-[13px] text-[#585865]">
-                      {article.author?.role || (isAr ? 'فريق التحرير والبحوث' : 'Editorial & Intelligence Team')}
-                    </small>
-                  </div>
+          <Reveal delay={0.1}>
+            <h1 className="mb-5 font-heading text-3xl font-extrabold leading-[1.04] tracking-tight text-[#0B0B10] sm:text-5xl lg:text-6xl">
+              {title}
+            </h1>
+          </Reveal>
+
+          {excerpt && (
+            <Reveal delay={0.15}>
+              <p className="mb-6 max-w-4xl font-sans text-base leading-relaxed text-[#3B3B44] sm:text-lg md:text-xl">
+                {excerpt}
+              </p>
+            </Reveal>
+          )}
+
+          <Reveal delay={0.2}>
+            <div className="mb-7 flex flex-wrap items-center gap-4 sm:gap-6">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0B0B10] font-heading text-sm font-semibold text-white">
+                  {authorInitials}
                 </div>
-
-                <div className="flex items-center gap-3 text-xs sm:text-sm text-[#585865] font-sans border-l rtl:border-r rtl:border-l-0 border-[#ECE7E2] pl-4 rtl:pr-4">
-                  {date && <span>{date}</span>}
-                  {date && readTime && <span>·</span>}
-                  {readTime && <span>{readTime}</span>}
+                <div>
+                  <b className="block font-heading text-sm leading-snug text-[#0B0B10] sm:text-[15px]">
+                    {article.author?.name || 'PontLook Research'}
+                  </b>
+                  <small className="block text-xs text-[#585865] sm:text-[13px]">
+                    {article.author?.role || (isAr ? 'فريق التحرير والبحوث' : 'Editorial & Intelligence Team')}
+                  </small>
                 </div>
               </div>
-            </Reveal>
 
-            {/* Share Buttons: Copy Link & LinkedIn */}
-            <Reveal delay={0.25}>
+              <div className="flex items-center gap-3 border-s border-[#ECE7E2] ps-4 font-sans text-xs text-[#585865] sm:text-sm">
+                {date && <span>{date}</span>}
+                {date && readTime && <span>·</span>}
+                {readTime && <span>{readTime}</span>}
+              </div>
               <BlogShareButtons title={title} isAr={isAr} />
-            </Reveal>
-          </div>
+            </div>
+          </Reveal>
 
-          {/* Right Hero Arch Graphic */}
           <Reveal delay={0.2}>
             <BlogHeroArch
               imageUrl={imageUrl}
@@ -313,22 +303,32 @@ export default async function BlogPostDetailPage({
         </div>
       </div>
 
-      {/* Sticky Chapters Navigation Bar (matching .chap from reference HTML) */}
-      {headings.length > 0 && (
-        <BlogChapterNav headings={headings} isAr={isAr} />
-      )}
-
-      {/* Article Content & Top-Right Download Section */}
-      <main className="max-w-[1160px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16" id="article-content">
+      {/* Article chapters, body, and gated downloads in a three-column reading layout */}
+      <main className="mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-6 sm:pt-12" id="article-content">
         <div
-          className={`grid grid-cols-1 ${
-            hasDownload
-              ? 'lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_330px] gap-8 lg:gap-12 items-start'
-              : 'max-w-[760px] mx-auto'
+          className={`grid grid-cols-1 items-start gap-8 xl:gap-10 ${
+            headings.length && hasDownload
+              ? 'lg:grid-cols-[190px_minmax(0,1fr)_300px]'
+              : headings.length
+                ? 'lg:grid-cols-[190px_minmax(0,1fr)]'
+                : hasDownload
+                  ? 'lg:grid-cols-[minmax(0,1fr)_300px]'
+                  : 'mx-auto max-w-[820px]'
           }`}
         >
-          {/* Left Column: Article Content */}
-          <div className="min-w-0">
+          {headings.length > 0 && (
+            <aside className="order-1 min-w-0 lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto">
+              <BlogTableOfContents
+                headings={headings}
+                isAr={isAr}
+                readTime={readTime}
+                className="rounded-xl border-[#E2E8F0] shadow-none"
+              />
+            </aside>
+          )}
+
+          {/* Center Column: Article Content */}
+          <div className="order-2 min-w-0">
             {/* Executive Audio Briefing (if podcast audio attached) */}
             {article.mediaAttachments?.podcastAudio && (
               <Reveal delay={0.1}>
@@ -347,7 +347,9 @@ export default async function BlogPostDetailPage({
             {/* RichText Article Body */}
             {content ? (
               <article className="prose-editorial">
-                <RichText data={content} isAr={isAr} />
+                <BlogPdfGate articleSlug={article.slug || slug} lang={lang}>
+                  <RichText data={content} isAr={isAr} />
+                </BlogPdfGate>
               </article>
             ) : (
               <p className="font-sans text-[#3B3B44] text-base leading-relaxed">
@@ -384,20 +386,41 @@ export default async function BlogPostDetailPage({
             </div>
           </div>
 
-          {/* Top-Right Column: Download Toolkit Section (Sticky on desktop) */}
+          {/* Right Column: Downloadable resources, sticky while reading */}
           {hasDownload && (
-            <aside className="w-full max-w-[340px] mx-auto lg:max-w-none lg:sticky lg:top-32 order-first lg:order-none mb-8 lg:mb-0">
-              <Reveal delay={0.15}>
-                <EndOfPostDownloadCard
-                  download={targetDownload}
-                  attachment={article.mediaAttachments?.downloadableAttachment}
-                  buttonLabel={article.mediaAttachments?.downloadButtonLabel}
-                  postTitle={title}
-                  isAr={isAr}
-                  lang={lang}
-                  variant="sidebar"
-                />
-              </Reveal>
+            <aside className="order-3 mx-auto w-full max-w-[420px] min-w-0 lg:sticky lg:top-32 lg:mx-0 lg:max-w-none">
+              <div className="mb-4">
+                <h2 className="font-heading text-sm font-bold tracking-tight text-[#0B0B10]">
+                  {isAr ? 'موارد قابلة للتحميل' : 'Downloadable Resources'}
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-[#585865]">
+                  {isAr ? 'أدخل بريدك المهني لفتح التحميل الفوري.' : 'Enter your work email to unlock instant downloads.'}
+                </p>
+              </div>
+              <div className="space-y-5">
+                {sidebarDownloadsToShow.map((downloadItem) => (
+                  <EndOfPostDownloadCard
+                    key={downloadItem.id}
+                    download={downloadItem}
+                    postTitle={title}
+                    isAr={isAr}
+                    lang={lang}
+                    articleSlug={article.slug || slug}
+                    variant="sidebar"
+                  />
+                ))}
+                {article.mediaAttachments?.downloadableAttachment && (
+                  <EndOfPostDownloadCard
+                    attachment={article.mediaAttachments.downloadableAttachment}
+                    buttonLabel={article.mediaAttachments.downloadButtonLabel}
+                    postTitle={title}
+                    isAr={isAr}
+                    lang={lang}
+                    articleSlug={article.slug || slug}
+                    variant="sidebar"
+                  />
+                )}
+              </div>
             </aside>
           )}
         </div>

@@ -15,11 +15,14 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Download, Loader2, X } from '@/com
 export const PRO_EMAIL_STORAGE_KEY = 'pontlook_verified_pro_email';
 
 export interface GateResource {
-  id: string;
+  id?: string;
   slug: string;
   title: string;
   requireProEmail: boolean;
   downloadButtonLabel?: string;
+  articleSlug?: string;
+  mediaId?: string;
+  fileUrl?: string;
 }
 
 interface DownloadGateModalProps {
@@ -208,6 +211,9 @@ export default function DownloadGateModal({
             [firstName.trim(), lastName.trim()].filter(Boolean).join(' ') || undefined,
           resourceId: resource.id,
           resourceSlug: resource.slug,
+          articleSlug: resource.articleSlug,
+          mediaId: resource.mediaId,
+          fileUrl: resource.fileUrl,
           locale: lang,
           sourcePage:
             typeof window !== 'undefined' ? window.location.pathname : `/${lang}/resources`,
