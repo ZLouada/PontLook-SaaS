@@ -531,8 +531,6 @@ export interface User {
   collection: 'users';
 }
 /**
- * Enterprise corporate training intake leads submitted via the PontLook matching wizard.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
  */

@@ -11,7 +11,6 @@ export const Leads: CollectionConfig = {
     useAsTitle: 'organizationName',
     defaultColumns: ['organizationName', 'fullName', 'workEmail', 'tier', 'score', 'status', 'createdAt'],
     group: 'Inquiries & CRM',
-    description: 'Enterprise corporate training intake leads submitted via the PontLook matching wizard.',
   },
   lockDocuments: false,
   access: {
