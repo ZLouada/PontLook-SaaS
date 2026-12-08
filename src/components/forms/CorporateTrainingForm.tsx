@@ -175,44 +175,93 @@ export default function CorporateTrainingForm({ lang }: CorporateTrainingFormPro
       return;
     }
 
+    if (gotcha) {
+      setIsSubmitted(true);
+      return;
+    }
+
     setIsSubmitting(true);
+    const reference = `PL-${Date.now().toString(36).toUpperCase()}`;
+
+    const accreditationLabels = ACCREDITATIONS.filter((option) => accreditations.includes(option.id)).map(
+      (option) => (isAr ? option.ar : option.en)
+    );
+    const cohortOption = COHORT_OPTIONS.find((option) => option.id === cohortSize);
+    const cohortLabel = cohortOption ? (isAr ? cohortOption.ar : cohortOption.en) : cohortSize;
+    const timelineOption = TIMELINE_OPTIONS.find((option) => option.id === timeline);
+    const timelineLabel = timelineOption ? (isAr ? timelineOption.ar : timelineOption.en) : timeline;
+    const budgetOption = BUDGET_OPTIONS.find((option) => option.id === budgetBand);
+    const budgetLabel = budgetOption ? (isAr ? budgetOption.ar : budgetOption.en) : budgetBand;
+    const phone = `${country.dial} ${phoneNumber}`.trim();
+
+    const messageLines = [
+      'New corporate training request',
+      '',
+      `Reference: ${reference}`,
+      `Submitted: ${new Date().toISOString()}`,
+      '',
+      `Name: ${fullName}`,
+      `Job title: ${jobTitle}`,
+      `Work email: ${workEmail}`,
+      `Organization: ${organizationName}`,
+      `Country: ${country.market}`,
+      `City: ${city}`,
+      `Phone / WhatsApp: ${phone}`,
+      '',
+      `Required accreditations: ${accreditationLabels.join(', ') || 'None specified'}`,
+      `Cohort size: ${cohortLabel}`,
+      `Timeline: ${timelineLabel}`,
+      `Budget band (USD): ${budgetLabel}`,
+      '',
+      'Specific requirements:',
+      requirements || 'None provided',
+    ];
 
     try {
-      const response = await fetch('/api/intake', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          fullName,
-          jobTitle,
-          workEmail,
-          organizationName,
+          access_key:
+            process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '8b61988b-d8e3-414b-a843-5ea273292bb5',
+          from_name: 'PontLook Corporate Training Desk',
+          subject: `New Corporate Training Request: ${organizationName} (${country.market})`,
+          form_type: 'Corporate Training Request',
+          reference_code: reference,
+          full_name: fullName,
+          name: fullName,
+          job_title: jobTitle,
+          work_email: workEmail,
+          email: workEmail,
+          organization_name: organizationName,
+          company: organizationName,
           country: country.market,
           city,
-          phoneCountryCode: country.dial,
-          phoneNumber,
-          cohortSize,
-          timeline,
-          budgetBand,
-          currency: 'USD',
-          role: 'buyer',
-          regulators: accreditations,
-          additionalContext: requirements,
+          phone,
+          required_accreditations: accreditationLabels.join(', ') || 'None specified',
+          cohort_size: cohortLabel,
+          timeline: timelineLabel,
+          budget_band: `${budgetLabel} (USD)`,
+          specific_requirements: requirements || 'None provided',
+          submitted_at: new Date().toISOString(),
+          botcheck: gotcha,
           _gotcha: gotcha,
+          message: messageLines.join('\n'),
         }),
       });
 
       const data = await response.json().catch(() => null);
 
-      if (!response.ok || !data?.success) {
+      if (!response.ok || data?.success !== true) {
         throw new Error(
-          data?.error ||
+          data?.message ||
             (isAr
               ? 'تعذر إرسال الطلب. يرجى التحقق من البيانات والمحاولة مرة أخرى.'
               : 'Failed to submit your request. Please verify your details and try again.')
         );
       }
 
-      setLeadId(data.leadId || `PL-${Date.now().toString(36).toUpperCase()}`);
+      setLeadId(reference);
       setIsSubmitted(true);
 
       const market = country.market;
@@ -225,7 +274,7 @@ export default function CorporateTrainingForm({ lang }: CorporateTrainingFormPro
         locale: lang,
         market: inferMarket(market),
         funnel_side: 'side_a_buyer',
-        dedupe_key: `intake:${data.leadId || Date.now()}`,
+        dedupe_key: `intake:${reference}`,
       });
       identifyPontLookLead({
         email: workEmail,
@@ -238,7 +287,7 @@ export default function CorporateTrainingForm({ lang }: CorporateTrainingFormPro
         action: 'company_request_submitted',
         locale: lang,
         market,
-        training_domain: accreditations.length > 0 ? accreditations.join(', ') : undefined,
+        training_domain: accreditationLabels.length > 0 ? accreditationLabels.join(', ') : undefined,
       });
     } catch (error) {
       const message =

@@ -33,27 +33,47 @@ export function SidebarLeadForm({
 
     setIsSubmitting(true);
     setErrorMsg(null);
+    const reference = `PL-${Date.now().toString(36).toUpperCase()}`;
+    const source = sourceArticleTitle
+      ? `Blog article: "${sourceArticleTitle}"`
+      : 'Knowledge Hub Sidebar';
 
     try {
-      const response = await fetch('/api/intake', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          fullName,
-          workEmail,
-          organizationName: organizationName || undefined,
+          access_key:
+            process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '8b61988b-d8e3-414b-a843-5ea273292bb5',
+          from_name: 'PontLook Knowledge Hub',
+          subject: `New Resource Request: ${organizationName || fullName}`,
+          form_type: 'Corporate Training Request (Resource Sidebar)',
+          reference_code: reference,
+          full_name: fullName,
+          name: fullName,
+          work_email: workEmail,
+          email: workEmail,
+          organization_name: organizationName || 'N/A',
           country: 'Saudi Arabia',
-          domains: [domain],
-          role: 'buyer',
-          additionalContext: sourceArticleTitle
-            ? `Inquiry initiated from blog article: "${sourceArticleTitle}"`
-            : 'Inquiry from Knowledge Hub Sidebar',
+          training_domain: domain,
+          source,
+          submitted_at: new Date().toISOString(),
+          message: [
+            'New corporate training request from the Knowledge Hub',
+            '',
+            `Reference: ${reference}`,
+            `Name: ${fullName}`,
+            `Work email: ${workEmail}`,
+            `Organization: ${organizationName || 'N/A'}`,
+            `Training domain: ${domain}`,
+            `Source: ${source}`,
+          ].join('\n'),
         }),
       });
 
       const result = await response.json().catch(() => null);
-      if (!response.ok || !result?.success) {
-        throw new Error(result?.error || 'Failed to submit form');
+      if (!response.ok || result?.success !== true) {
+        throw new Error(result?.message || 'Failed to submit form');
       }
 
       setIsSuccess(true);
@@ -73,7 +93,7 @@ export function SidebarLeadForm({
         market: inferMarket('sa'),
         funnel_side: 'side_a_buyer',
         service_name: domain,
-        dedupe_key: `sidebar:${result.leadId || Date.now()}`,
+        dedupe_key: `sidebar:${reference}`,
       });
     } catch (err: any) {
       setErrorMsg(err.message || (isAr ? 'حدث خطأ، يرجى المحاولة لاحقاً.' : 'Something went wrong. Please try again.'));

@@ -307,6 +307,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
       cohort_scale: formData.cohortScale,
       differentiators: formData.differentiators || 'None specified',
       business_email: formData.businessEmail,
+      email: formData.businessEmail,
       phone: formData.phone,
       referral_source: formData.referralSource,
       reference_code: ref,
