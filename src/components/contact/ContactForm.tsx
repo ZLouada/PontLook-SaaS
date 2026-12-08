@@ -17,7 +17,7 @@ const schema = z.object({
   topic: z.enum(['provider', 'company', 'partnership', 'media', 'other'], {
     message: 'Select a topic',
   }),
-  message: z.string().trim().min(20, 'Give us at least a couple of sentences (20+ characters)').max(5000, 'Message is too long'),
+  message: z.string().trim().min(5, 'Please enter at least 5 characters').max(5000, 'Message is too long'),
   _gotcha: z.string().optional(),
 });
 
