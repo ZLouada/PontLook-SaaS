@@ -40,13 +40,13 @@ export default function WhoWeAreHero({ isAr = false, lang }: WhoWeAreHeroProps) 
 
         <div className="mt-9 flex flex-wrap gap-3">
           <Link
-            href={`/${lang}/find-training`}
+            href={`/${lang}/find-training#request-form`}
             className="inline-flex items-center justify-center rounded-full border border-[#0A0A0B] bg-[#0A0A0B] px-7 py-[16px] text-base font-semibold text-white transition-colors hover:border-[#FF6A1A] hover:bg-[#FF6A1A]"
           >
             {isAr ? 'ابحث عن شريك تدريب' : 'Find a training partner'}
           </Link>
           <Link
-            href={`/${lang}/for-providers`}
+            href={`/${lang}/for-providers#provider-application-form`}
             className="inline-flex items-center justify-center rounded-full border border-black/[0.22] px-7 py-[16px] text-base font-semibold text-[#0A0A0B] transition-colors hover:border-[#FF6A1A] hover:text-[#FF6A1A]"
           >
             {isAr ? 'قدّم للانضمام إلى الشبكة' : 'Apply to join the network'}

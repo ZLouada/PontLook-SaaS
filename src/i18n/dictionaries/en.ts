@@ -177,7 +177,7 @@ export const en = {
           "Direct commercial relationship: contract and invoice the company directly"
         ],
         cta: "Join the Provider Network",
-        href: "/for-providers"
+        href: "/for-providers#provider-application-form"
       },
       enterprise: {
         badgePersona: "For Companies",
@@ -195,7 +195,7 @@ export const en = {
           "Curated introductions and direct proposals"
         ],
         cta: "Find a Training Partner",
-        href: "/find-training"
+        href: "/find-training#request-form"
       },
       hub: {
         badgePersona: "Knowledge & Research",
@@ -271,7 +271,7 @@ export const en = {
     badge: "For training providers",
     headline: "Spend Less Time Prospecting. Meet Companies With Real Training Needs.",
     subtitle:
-      "PontLook helps training firms reach companies seeking training without cold prospecting or low-yield tender portals. No upfront fees, no monthly retainers, and no charges for introductions — you pay only after a deal is closed.",
+      "PontLook helps training firms reach companies seeking training without cold prospecting or low-yield tender portals. No upfront fees, no monthly retainers, and no charges for introductions - you pay only after a deal is closed.",
     applyBtn: "Apply to the Provider Network",
     form: {
       title: "Provider network application",
@@ -514,7 +514,7 @@ export const en = {
         provider: {
           eyebrow: "For training providers",
           title: "Join the Provider Network",
-          desc: "Receive qualified corporate opportunities, build direct buyer relationships, and pay no monthly retainers — only after a deal is closed.",
+          desc: "Receive qualified corporate opportunities, build direct buyer relationships, and pay no monthly retainers - only after a deal is closed.",
           cta: "Apply to the network"
         }
       },
@@ -619,7 +619,7 @@ export const en = {
         label: "How PontLook works",
         title: "A matchmaking agency, not a training provider.",
         body:
-          "PontLook identifies your organisation's training needs, searches for suitable training providers, evaluates relevant options and facilitates introductions. Training is delivered — and contracted — directly with the provider you choose.",
+          "PontLook identifies your organisation's training needs, searches for suitable training providers, evaluates relevant options and facilitates introductions. Training is delivered - and contracted - directly with the provider you choose.",
         items: [
           {
             title: "We diagnose",
@@ -647,7 +647,7 @@ export const en = {
         provider: {
           label: "For training providers",
           title: "Meet companies with defined training needs",
-          desc: "Reach organisations with a defined requirement. No upfront fees — providers pay only after a deal is closed.",
+          desc: "Reach organisations with a defined requirement. No upfront fees - providers pay only after a deal is closed.",
           cta: "Join as a provider"
         }
       },
@@ -708,7 +708,7 @@ export const en = {
       eyebrow: "For training providers",
       h1: "Spend Less Time Prospecting. Meet Companies With Real Training Needs.",
       intro:
-        "PontLook helps training firms reach companies seeking training without cold prospecting or low-yield tender portals. No upfront fees, no monthly retainers, and no charges for introductions — you pay only after a deal is closed.",
+        "PontLook helps training firms reach companies seeking training without cold prospecting or low-yield tender portals. No upfront fees, no monthly retainers, and no charges for introductions - you pay only after a deal is closed.",
       why: {
         title: "Reach companies seeking training without cold prospecting",
         body:
@@ -764,7 +764,7 @@ export const en = {
       intro:
         "PontLook is a corporate training matchmaking agency operated by Firstnestcare, LLC. We diagnose training requirements, search for suitable providers, evaluate fit, and facilitate introductions.",
       isNot: {
-        title: "What PontLook is — and what we are not",
+        title: "What PontLook is - and what we are not",
         rows: [
           {
             label: "A matchmaking agency",
@@ -786,7 +786,7 @@ export const en = {
       footprint: {
         title: "Regional footprint & operating standards",
         body:
-          "PontLook focuses primarily on Saudi Arabia and the United Arab Emirates, while reviewing and supporting requests across the wider GCC — Qatar, Kuwait, Bahrain, and Oman — based on verified provider availability.",
+          "PontLook focuses primarily on Saudi Arabia and the United Arab Emirates, while reviewing and supporting requests across the wider GCC - Qatar, Kuwait, Bahrain, and Oman - based on verified provider availability.",
         points: [
           "Primary focus: Saudi Arabia (KSA) and the United Arab Emirates (UAE)",
           "Wider GCC requests reviewed based on verified provider availability",
@@ -816,7 +816,7 @@ export const en = {
             },
             {
               q: "Which countries does PontLook cover?",
-              a: "PontLook focuses primarily on Saudi Arabia (KSA) and the United Arab Emirates (UAE). We also review and support requests across the wider GCC — Qatar, Kuwait, Bahrain, and Oman — based on verified provider availability."
+              a: "PontLook focuses primarily on Saudi Arabia (KSA) and the United Arab Emirates (UAE). We also review and support requests across the wider GCC - Qatar, Kuwait, Bahrain, and Oman - based on verified provider availability."
             }
           ]
         },
@@ -859,31 +859,6 @@ export const en = {
       stillBody:
         "Reach out to our team to discuss your specific requirement or how PontLook works for your organisation.",
       contactCta: "Contact Us"
-    },
-    intake: {
-      title: "Request corporate training matches",
-      intro:
-        "Tell us what your workforce needs. The form takes about two minutes, and our team reviews each submission before following up by email or WhatsApp.",
-      buyerReassurance: {
-        title: "For companies seeking training",
-        body:
-          "Share your training objective, audience, format, location, timeline, and contact details. Our team reviews the requirement and follows up by email or WhatsApp. The matching service is free for companies.",
-        points: [
-          "About two minutes to complete",
-          "No obligation to purchase training",
-          "You contract and pay the chosen provider directly"
-        ]
-      },
-      providerReassurance: {
-        title: "For training providers",
-        body:
-          "Share your firm's specialties, accreditation, markets, and delivery capacity. Our team reviews your profile and follows up by email or WhatsApp. There is no upfront fee, no monthly retainer, and no charge for introductions.",
-        points: [
-          "About two minutes to complete",
-          "Relevant introductions, not mass blasts",
-          "Pay only after a deal is closed"
-        ]
-      }
     }
   }
 };

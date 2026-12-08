@@ -378,7 +378,7 @@ export default async function BlogPostDetailPage({
               </Link>
 
               <Link
-                href={`/${lang}/find-training`}
+                href={`/${lang}/find-training#request-form`}
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0B0B10] hover:bg-black text-white text-xs sm:text-[13px] font-semibold transition-transform duration-150 hover:-translate-y-0.5 shadow-sm"
               >
                 <span>{isAr ? 'ابحث عن مزود تدريب معتمد' : 'Find a verified training provider'}</span>

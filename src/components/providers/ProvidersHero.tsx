@@ -42,7 +42,7 @@ export default function ProvidersHero({ isAr = false, lang }: ProvidersHeroProps
 
         <div className="flex w-[min(100%,280px)] flex-col gap-3.5 justify-self-end self-center max-[900px]:w-full max-[900px]:max-w-[340px] max-[900px]:justify-self-start">
           <Link
-            href={`/${lang}/for-providers/apply`}
+            href={`/${lang}/for-providers#provider-application-form`}
             className="inline-flex w-full items-center justify-center rounded-full border border-[#0A0A0B] bg-[#0A0A0B] px-7 py-[18px] text-base font-semibold text-white transition-colors hover:border-[#FF6A1A] hover:bg-[#FF6A1A]"
           >
             {isAr ? 'قدّم كمزود →' : 'Apply as provider →'}

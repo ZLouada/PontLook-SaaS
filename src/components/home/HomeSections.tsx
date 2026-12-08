@@ -72,13 +72,13 @@ const COPY = {
         title: 'For companies seeking training',
         desc: 'Share your requirement once and receive curated introductions to suitable providers at zero cost to your organisation.',
         cta: 'Find a Training Partner',
-        path: 'find-training',
+        path: 'find-training#request-form',
       },
       provider: {
         title: 'For training providers',
         desc: 'Meet companies with real training needs. No upfront or monthly fees: you pay only after a deal is closed.',
         cta: 'Join the Provider Network',
-        path: 'for-providers',
+        path: 'for-providers#provider-application-form',
       },
     },
     explore: {
@@ -160,13 +160,13 @@ const COPY = {
         title: 'للشركات الباحثة عن تدريب',
         desc: 'شارك احتياجك مرة واحدة واحصل على تقديمات مركزة لمزودين مناسبين دون أي تكلفة على منشأتك.',
         cta: 'ابحث عن شريك تدريب',
-        path: 'find-training',
+        path: 'find-training#request-form',
       },
       provider: {
         title: 'لمزودي التدريب',
         desc: 'التقِ بشركات لديها احتياجات تدريب حقيقية. بدون رسوم مسبقة أو شهرية: تدفع فقط بعد إغلاق الصفقة.',
         cta: 'انضم إلى شبكة المزودين',
-        path: 'for-providers',
+        path: 'for-providers#provider-application-form',
       },
     },
     explore: {

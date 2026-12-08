@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
 import { constructAlternates } from '@/lib/seo';
+import CorporateTrainingForm from '@/components/forms/CorporateTrainingForm';
 import {
   ArrowRight,
   Building2,
@@ -98,7 +99,7 @@ export default async function FindTrainingPage({
     {
       ...copy.journeys.company,
       icon: JOURNEY_ICONS[0],
-      href: `/${lang}/find-training/request`,
+      href: '#request-form',
       image: '/images/find-training/company-tower-hq.webp',
       imageAlt: isAr
         ? 'برج مكتبي زجاجي بشريط برتقالي مميز'
@@ -107,7 +108,7 @@ export default async function FindTrainingPage({
     {
       ...copy.journeys.provider,
       icon: JOURNEY_ICONS[1],
-      href: `/${lang}/for-providers`,
+      href: `/${lang}/for-providers#provider-application-form`,
       image: '/images/find-training/provider-architecture-hq.webp',
       imageAlt: isAr
         ? 'واجهة زجاجية مموجة بتصميم معماري حديث'
@@ -185,7 +186,7 @@ export default async function FindTrainingPage({
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
-                href={`/${lang}/find-training/request`}
+                href="#request-form"
                 className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FF5C00] px-7 py-3.5 text-sm font-semibold tracking-tight text-white shadow-lg shadow-orange-500/25 transition-colors duration-200 hover:bg-[#E65200]"
               >
                 <span>{copy.cta}</span>
@@ -385,7 +386,28 @@ export default async function FindTrainingPage({
         </div>
       </section>
 
-      {/* 6. GCC BANNER */}
+      {/* 6. REQUEST FORM */}
+      <section
+        id="request-form"
+        className="scroll-mt-28 border-y border-neutral-200 bg-[#F8FAFC] py-20 sm:py-24"
+      >
+        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <SectionLabel>{isAr ? 'طلب التدريب' : 'Request training'}</SectionLabel>
+            <h2 className="mt-4 font-heading text-3xl font-bold tracking-[-0.03em] text-[#0B0B0C] sm:text-4xl">
+              {isAr ? 'أخبرنا باحتياج منشأتك التدريبي' : 'Tell us what your organisation needs'}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+              {isAr
+                ? 'شارك التفاصيل مرة واحدة، وسيتولى فريقنا تشخيص الاحتياج والتحقق من الاعتمادات وترتيب التقديمات المناسبة.'
+                : 'Share the details once, and our team will diagnose the requirement, verify accreditations, and arrange suitable introductions.'}
+            </p>
+          </div>
+          <CorporateTrainingForm lang={lang} />
+        </div>
+      </section>
+
+      {/* 7. GCC BANNER */}
       <section className="mx-auto max-w-5xl px-5 pb-20 sm:px-8 sm:pb-24">
         <div className="relative overflow-hidden rounded-3xl bg-[#0B0B0C] text-white">
           <Image
@@ -434,7 +456,7 @@ export default async function FindTrainingPage({
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
             <Link
-              href={`/${lang}/find-training/request`}
+              href="#request-form"
               className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#FF5C00] px-7 py-3.5 text-sm font-semibold tracking-tight text-white shadow-lg shadow-orange-500/25 transition-colors duration-200 hover:bg-[#E65200] sm:w-auto"
             >
               <span>{copy.cta}</span>

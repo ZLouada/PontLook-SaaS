@@ -476,8 +476,8 @@ export function calculateSEOScore(data: SEOData, locale: string = 'en'): SEOAnal
       category: 'content',
       status: 'warning',
       message: isArabic
-        ? 'توجد فقرات تزيد عن 150 كلمة — فككها لتسهيل قراءتها'
-        : 'Some paragraphs exceed 150 words — consider breaking them up',
+        ? 'توجد فقرات تزيد عن 150 كلمة - فككها لتسهيل قراءتها'
+        : 'Some paragraphs exceed 150 words - consider breaking them up',
       pointsAwarded: 3,
       maxPoints: 5,
     })
@@ -805,7 +805,7 @@ export function calculateSEOScore(data: SEOData, locale: string = 'en'): SEOAnal
         status: 'warning',
         message: isArabic
           ? 'النص البديل قصير أو عام جداً، يُفضل كتابة وصف دقيق'
-          : 'Alt text appears brief or generic — describe the image accurately',
+          : 'Alt text appears brief or generic - describe the image accurately',
         pointsAwarded: 2,
         maxPoints: 4,
       })
@@ -909,7 +909,7 @@ export function calculateSEOScore(data: SEOData, locale: string = 'en'): SEOAnal
       status: 'warning',
       message: isArabic
         ? 'لا توجد صورة مخصصة لبطاقات التواصل الاجتماعي (ستظهر البطاقة بنص فقط)'
-        : 'Missing social share image — cards will appear text-only on LinkedIn / X',
+        : 'Missing social share image - cards will appear text-only on LinkedIn / X',
       pointsAwarded: 0,
       maxPoints: 5,
     })

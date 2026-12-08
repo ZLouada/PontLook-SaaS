@@ -419,7 +419,7 @@ export default function ProviderConnectionFlow({ lang }: ProviderConnectionFlowP
                 : 'Complete our short application form. Our team will review your profile and follow up to discuss next steps.'}
             </p>
             <div className="acts">
-              <Link href={`/${lang}/for-providers/apply`} className="pri">
+              <Link href={`/${lang}/for-providers#provider-application-form`} className="pri">
                 <span>{isAr ? 'تقديم طلب الانضمام كشريك معتمد' : 'Apply as Verified Provider'}</span>
                 <span aria-hidden="true" className={isAr ? 'inline-block -scale-x-100' : ''}>
                   →

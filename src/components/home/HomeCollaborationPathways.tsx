@@ -54,7 +54,7 @@ export default function HomeCollaborationPathways({
       ],
       protocol: 'PROTOCOL · PROVIDER NETWORK',
       ctaText: exp?.cards?.provider?.cta || 'Join as a Training Provider',
-      ctaHref: `/${lang}/for-providers`,
+      ctaHref: `/${lang}/for-providers#provider-application-form`,
     },
     {
       id: 'enterprise',
@@ -76,7 +76,7 @@ export default function HomeCollaborationPathways({
       ],
       protocol: 'PROTOCOL · ENTERPRISE MATCH',
       ctaText: exp?.cards?.enterprise?.cta || 'Find a Training Specialist',
-      ctaHref: `/${lang}/find-training`,
+      ctaHref: `/${lang}/find-training#request-form`,
     },
     {
       id: 'knowledge',
@@ -145,7 +145,7 @@ export default function HomeCollaborationPathways({
       ],
       protocol: 'بروتوكول · شبكة المزودين',
       ctaText: exp?.cards?.provider?.cta || 'قدم للانضمام إلى الشبكة',
-      ctaHref: `/${lang}/for-providers`,
+      ctaHref: `/${lang}/for-providers#provider-application-form`,
     },
     {
       id: 'enterprise',
@@ -167,7 +167,7 @@ export default function HomeCollaborationPathways({
       ],
       protocol: 'بروتوكول · مطابقة المنشآت',
       ctaText: exp?.cards?.enterprise?.cta || 'اطلب مطابقة تدريبية',
-      ctaHref: `/${lang}/find-training`,
+      ctaHref: `/${lang}/find-training#request-form`,
     },
     {
       id: 'knowledge',
@@ -178,7 +178,7 @@ export default function HomeCollaborationPathways({
         'حمّل أدلة ونماذج التطوير المؤسسي العملية',
       desc:
         exp?.cards?.hub?.subtitle ||
-        'معايير فجوات المهارات الخليجية، وبيانات التوطين، ونماذج قياس أثر التدريب وعائده — مجاناً بالكامل.',
+        'معايير فجوات المهارات الخليجية، وبيانات التوطين، ونماذج قياس أثر التدريب وعائده - مجاناً بالكامل.',
       previewHeader:
         exp?.cards?.hub?.previewHeader ||
         'مركز المعرفة · أدلة مفتوحة الوصول',

@@ -35,7 +35,7 @@ const SHUTTERS_EN: ShutterItem[] = [
     index: 'SPEC // 03 · DIRECT',
     title: 'Direct Access to Budget Owners',
     sub: 'SKIP GATEKEEPERS. DIRECT CONNECTION.',
-    desc: 'Training providers connect directly with CHROs and L&D leaders who have active, funded requirements—not gatekeepers or interns.',
+    desc: 'Training providers connect directly with CHROs and L&D leaders who have active, funded requirements - not gatekeepers or interns.',
     footer: 'PROTOCOL // DIRECT ACCESS',
   },
   {
@@ -49,7 +49,7 @@ const SHUTTERS_EN: ShutterItem[] = [
     index: 'SPEC // 05 · TOOLKITS',
     title: 'Free Regional L&D Toolkits',
     sub: 'FREE FRAMEWORKS & BENCHMARKS',
-    desc: 'Practical guides, Saudization/Emiratization workforce benchmarks, and corporate training ROI templates—completely free on our blog.',
+    desc: 'Practical guides, Saudization/Emiratization workforce benchmarks, and corporate training ROI templates - completely free on our blog.',
     footer: 'PROTOCOL // OPEN ACCESS',
   },
 ];
@@ -87,7 +87,7 @@ const SHUTTERS_AR: ShutterItem[] = [
     index: 'مواصفة // 05 · أدلة مجانية',
     title: 'حقائب وأدلة تطويرية مجانية',
     sub: 'أطر عمل ومؤشرات مجانية',
-    desc: 'أدلة عملية، ومؤشرات فجوات التوطين الخليجية، ونماذج قياس عائد الاستثمار على التدريب — مجاناً بالكامل على مدونتنا.',
+    desc: 'أدلة عملية، ومؤشرات فجوات التوطين الخليجية، ونماذج قياس عائد الاستثمار على التدريب - مجاناً بالكامل على مدونتنا.',
     footer: 'بروتوكول // وصول مفتوح',
   },
 ];

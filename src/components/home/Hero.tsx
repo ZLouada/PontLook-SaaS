@@ -30,16 +30,16 @@ const HERO_COPY = {
       s: 'Share your corporate training requirement once. We diagnose the need, evaluate suitable providers, and arrange curated introductions at no cost to your organisation.',
       a: 'Find a Training Partner',
       b: 'Join the Provider Network',
-      ha: 'find-training',
-      hb: 'for-providers',
+      ha: 'find-training#request-form',
+      hb: 'for-providers#provider-application-form',
     },
     pr: {
       h: 'Meet companies with a real corporate training need.',
       s: 'Skip cold outreach. We introduce you to organisations with a verified training requirement. No upfront or monthly fees: you pay only after a deal is closed.',
       a: 'Join the Provider Network',
       b: 'Find a Training Partner',
-      ha: 'for-providers',
-      hb: 'find-training',
+      ha: 'for-providers#provider-application-form',
+      hb: 'find-training#request-form',
     },
   },
   ar: {
@@ -50,16 +50,16 @@ const HERO_COPY = {
       s: 'تشارك احتياجك التدريبي مرة واحدة. نشخّص الاحتياج، ونقيّم المزودين المناسبين، ونرتّب تقديمات مركزة دون أي تكلفة على منشأتك.',
       a: 'ابحث عن شريك تدريب',
       b: 'انضم إلى شبكة المزودين',
-      ha: 'find-training',
-      hb: 'for-providers',
+      ha: 'find-training#request-form',
+      hb: 'for-providers#provider-application-form',
     },
     pr: {
       h: 'التقِ بشركات لديها احتياج تدريب مؤسسي حقيقي.',
       s: 'تجاوز التواصل البارد. نعرّفك بمنشآت لديها احتياج تدريبي موثّق. بدون رسوم مسبقة أو شهرية: تدفع فقط بعد إغلاق الصفقة.',
       a: 'تقدّم إلى شبكة المزودين',
       b: 'ابحث عن شريك تدريب',
-      ha: 'for-providers',
-      hb: 'find-training',
+      ha: 'for-providers#provider-application-form',
+      hb: 'find-training#request-form',
     },
   },
 } as const;
@@ -71,8 +71,8 @@ export default function Hero() {
   const [audience, setAudience] = useState<'co' | 'pr'>('co');
   const copy = HERO_COPY[isAr ? 'ar' : 'en'];
   const active = copy[audience];
-  const primaryIsProvider = active.ha === 'for-providers';
-  const secondaryIsProvider = active.hb === 'for-providers';
+  const primaryIsProvider = active.ha.startsWith('for-providers');
+  const secondaryIsProvider = active.hb.startsWith('for-providers');
 
   const providerCtaClass =
     'border border-[#FF5C00] bg-[#FF5C00] text-white shadow-lg shadow-orange-500/25 hover:border-[#FF6A1A] hover:bg-[#FF6A1A]';

@@ -88,7 +88,7 @@ export default function WhyDifferentStatic({ lang, dict }: WhyDifferentStaticPro
           ? 'لا نعتمد على العروض التسويقية البراقة. كل مزود تدريب يتم فحص سجل إنجازاته، واعتماداته الرسمية، وملاءمته لبيئة العمل الخليجية.'
           : 'No marketing fluff. Every training partner is rigorously screened for proven track record, enterprise references, and cultural alignment.'),
       cta: c?.vetted?.cta || (isAr ? 'استكشف معايير الاعتماد' : 'See our vetting standards'),
-      href: `/${lang}/find-training`,
+      href: `/${lang}/find-training#request-form`,
       takeaways: [
         isAr ? 'فحص دقيق لتراخيص واعتمادات المؤسسات' : 'Official institutional credential verification',
         isAr ? 'تقييم مراجع حقيقية وتوصيات من شركات سابقة' : 'Verified past enterprise client reviews',
@@ -176,7 +176,7 @@ export default function WhyDifferentStatic({ lang, dict }: WhyDifferentStaticPro
           ? 'يتم التحقق من ميزانية وجدية كل طلب مؤسسي وموافقة صاحب القرار قبل ربطه بأي شريك تدريبي.'
           : 'Every corporate request is verified for budget, timeline, and decision-maker buy-in before reaching a training partner.'),
       cta: c?.ready?.cta || (isAr ? 'استعرض الفرص النشطة' : 'View active demand'),
-      href: `/${lang}/for-providers`,
+      href: `/${lang}/for-providers#provider-application-form`,
       takeaways: [
         isAr ? 'فرص تدريبية مؤكدة وجاهزة للبدء' : 'Verified immediate enterprise opportunities',
         isAr ? 'تقديمات ذات صلة بدلاً من الرسائل الجماعية' : 'Relevant introductions, not mass blasts',
@@ -219,8 +219,8 @@ export default function WhyDifferentStatic({ lang, dict }: WhyDifferentStaticPro
       text:
         c?.hub?.text ||
         (isAr
-          ? 'أدلة عملية، ومؤشرات فجوات التوطين الخليجية، ونماذج قياس عائد الاستثمار على التدريب — مجاناً بالكامل على مدونتنا.'
-          : 'Practical guides, Saudization/Emiratization workforce benchmarks, and corporate training ROI templates—completely free on our blog.'),
+          ? 'أدلة عملية، ومؤشرات فجوات التوطين الخليجية، ونماذج قياس عائد الاستثمار على التدريب - مجاناً بالكامل على مدونتنا.'
+          : 'Practical guides, Saudization/Emiratization workforce benchmarks, and corporate training ROI templates - completely free on our blog.'),
       cta: c?.hub?.cta || (isAr ? 'تصفح الأدلة والموارد المجانية' : 'Browse free resources'),
       href: `/${lang}/resources`,
       takeaways: [

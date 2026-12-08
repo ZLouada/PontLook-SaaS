@@ -144,7 +144,7 @@ export default function WhyDifferent() {
           ? 'تجاوز البحث العشوائي وعروض المبيعات المزعجة. نطابقك مع جهات تدريب معتمدة تمتلك سجلاً حافلاً بالنتائج المثبتة في قطاعك.'
           : 'Skip Google searches and cold sales pitches. We match you with pre-vetted corporate training firms with proven track records in your industry.'),
       cta: c?.match?.cta || (isAr ? 'اعثر على شريك تدريب' : 'Find a training partner'),
-      href: `/${lang}/find-training`,
+      href: `/${lang}/find-training#request-form`,
       isExternal: false,
       takeaways: [
         isAr ? 'مطابقة قائمة على سجل الإنجاز وسابقة الأعمال' : 'Vetted track record and proven case studies',
@@ -197,9 +197,9 @@ export default function WhyDifferent() {
         c?.access?.text ||
         (isAr
           ? 'يتواصل مزودو التدريب مباشرة مع رؤساء قطاع الموارد البشرية والتدريب أصحاب الميزانيات المعتمدة، وليس مع وسطاء.'
-          : 'Training providers connect directly with CHROs and L&D leaders who have active, funded requirements—not gatekeepers or interns.'),
+          : 'Training providers connect directly with CHROs and L&D leaders who have active, funded requirements - not gatekeepers or interns.'),
       cta: c?.access?.cta || (isAr ? 'انضم كمزود تدريب' : 'Join as a provider'),
-      href: `/${lang}/for-providers`,
+      href: `/${lang}/for-providers#provider-application-form`,
       isExternal: false,
       takeaways: [
         isAr ? 'وصول مباشر إلى صناع القرار التنفيذيين' : 'Direct connection to CHROs and CLOs',
@@ -255,7 +255,7 @@ export default function WhyDifferent() {
           ? 'يتم التحقق من ميزانية وجدية كل طلب مؤسسي وموافقة صاحب القرار قبل ربطه بأي شريك تدريبي.'
           : 'Every corporate request is verified for budget, timeline, and decision-maker buy-in before reaching a training partner.'),
       cta: c?.ready?.cta || (isAr ? 'استعرض الفرص النشطة' : 'View active demand'),
-      href: `/${lang}/for-providers`,
+      href: `/${lang}/for-providers#provider-application-form`,
       isExternal: false,
       takeaways: [
         isAr ? 'فرص تدريبية مؤكدة وجاهزة للبدء' : 'Verified immediate enterprise opportunities',
@@ -307,8 +307,8 @@ export default function WhyDifferent() {
       text:
         c?.hub?.text ||
         (isAr
-          ? 'أدلة عملية، ومؤشرات فجوات التوطين الخليجية، ونماذج قياس عائد الاستثمار على التدريب — مجاناً بالكامل على مدونتنا.'
-          : 'Practical guides, Saudization/Emiratization workforce benchmarks, and corporate training ROI templates—completely free on our blog.'),
+          ? 'أدلة عملية، ومؤشرات فجوات التوطين الخليجية، ونماذج قياس عائد الاستثمار على التدريب - مجاناً بالكامل على مدونتنا.'
+          : 'Practical guides, Saudization/Emiratization workforce benchmarks, and corporate training ROI templates - completely free on our blog.'),
       cta: c?.hub?.cta || (isAr ? 'تصفح الأدلة والموارد المجانية' : 'Browse free resources'),
       href: `/${lang}/resources`,
       isExternal: false,

@@ -26,7 +26,7 @@ const STAGES_EN: StageItem[] = [
   {
     eyebrow: 'STAGE 01 · SCOPING & DIAGNOSTIC',
     headline: 'Define Your Training Brief',
-    copy: 'Submit your team size, skill gaps, timeline, and budget parameters in under three minutes—structured for enterprise clarity.',
+    copy: 'Submit your team size, skill gaps, timeline, and budget parameters in under three minutes - structured for enterprise clarity.',
     deliverables: [
       { prefix: '01 /', text: 'Role & skill gap matrix' },
       { prefix: '02 /', text: 'Verified budget & timeline scope' },
@@ -74,7 +74,7 @@ const STAGES_AR: StageItem[] = [
   {
     eyebrow: 'المرحلة 01 · دقيقتان · تشخيص الفجوات المهارية',
     headline: 'حدد احتياجك ومستهدفات التدريب',
-    copy: 'حدد تحدي فريقك، الجدول الزمني، وعدد الموظفين في أقل من ثلاث دقائق—بشكل منظم ومصمم لمتطلبات المؤسسات.',
+    copy: 'حدد تحدي فريقك، الجدول الزمني، وعدد الموظفين في أقل من ثلاث دقائق - بشكل منظم ومصمم لمتطلبات المؤسسات.',
     deliverables: [
       { prefix: '01 /', text: 'مصفوفة الأدوار والفجوات المهارية' },
       { prefix: '02 /', text: 'نطاق موثق للميزانية والجدول الزمني' },

@@ -217,7 +217,7 @@ const EXPERIENCE_CARDS_EN: ExperienceCardData[] = [
       'Zero Risk: No monthly retainers or speculative bids',
     ],
     cta: 'Apply to Join Network',
-    href: '/for-providers',
+    href: '/for-providers#provider-application-form',
     isExternal: false,
     clayTheme: {
       bgClass: 'bg-white text-neutral-900',
@@ -247,7 +247,7 @@ const EXPERIENCE_CARDS_EN: ExperienceCardData[] = [
       'Zero Sales Spam: No cold calls or unwanted vendor outreach',
     ],
     cta: 'Request Training Matches',
-    href: '/find-training',
+    href: '/find-training#request-form',
     isExternal: false,
     clayTheme: {
       bgClass: 'bg-white text-neutral-900',
@@ -266,7 +266,7 @@ const EXPERIENCE_CARDS_EN: ExperienceCardData[] = [
     badgePersona: 'Free Resources',
     badgeOption: 'Option 3',
     title: 'Download Practical L&D Guides & Templates',
-    subtitle: 'Practical workforce benchmarks, Saudization/Emiratization data, and training ROI templates—completely free.',
+    subtitle: 'Practical workforce benchmarks, Saudization/Emiratization data, and training ROI templates - completely free.',
     previewHeader: 'KNOWLEDGE HUB · FREE TOOLKITS',
     metricLabel: 'Practical Value',
     metricValue: 'Free Access',
@@ -340,7 +340,7 @@ const EXPERIENCE_CARDS_AR: ExperienceCardData[] = [
       'صفر اشتراكات شهرية أو عمولات غير مبررة',
     ],
     cta: 'قدم للانضمام إلى الشبكة',
-    href: '/for-providers',
+    href: '/for-providers#provider-application-form',
     isExternal: false,
     clayTheme: {
       bgClass: 'bg-white text-neutral-900',
@@ -370,7 +370,7 @@ const EXPERIENCE_CARDS_AR: ExperienceCardData[] = [
       'انعدام عروض المبيعات المزعجة والاتصالات العشوائية',
     ],
     cta: 'اطلب مطابقة تدريبية',
-    href: '/find-training',
+    href: '/find-training#request-form',
     isExternal: false,
     clayTheme: {
       bgClass: 'bg-white text-neutral-900',
@@ -389,7 +389,7 @@ const EXPERIENCE_CARDS_AR: ExperienceCardData[] = [
     badgePersona: 'موارد مجانية',
     badgeOption: 'الخيار 3',
     title: 'حمّل أدلة ونماذج التطوير المؤسسي العملية',
-    subtitle: 'معايير فجوات المهارات الخليجية، وبيانات التوطين، ونماذج قياس أثر التدريب وعائده — مجاناً بالكامل.',
+    subtitle: 'معايير فجوات المهارات الخليجية، وبيانات التوطين، ونماذج قياس أثر التدريب وعائده - مجاناً بالكامل.',
     previewHeader: 'مركز المعرفة · حقائب تدريبية مجانية',
     metricLabel: 'القيمة العملية',
     metricValue: 'وصول مجاني بالكامل',
@@ -523,7 +523,7 @@ export default function LeadTiers(_props?: {
                             {tier.isCtaCard && (
                               <div className="pt-2">
                                 <Link
-                                  href={`/${lang}/for-providers/apply`}
+                                  href={`/${lang}/for-providers#provider-application-form`}
                                   className="w-full xs:w-auto inline-flex items-center justify-center px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-[#FF5C00] hover:bg-[#FF6A1A] text-white font-sans font-semibold text-xs xs:text-sm shadow-lg shadow-orange-500/25 active:scale-95 transition-all"
                                 >
                                   <span>{isAr ? 'قدم كشريك تدريب معتمد' : 'Apply as Verified Provider'}</span>
@@ -614,7 +614,7 @@ export default function LeadTiers(_props?: {
             </Link>
 
             <Link
-              href={`/${lang}/find-training`}
+              href={`/${lang}/find-training#request-form`}
               className="w-full sm:w-auto inline-flex items-center justify-center px-5 xs:px-7 py-2.5 xs:py-3.5 rounded-2xl bg-neutral-950 hover:bg-black text-white font-sans font-semibold tracking-tight text-xs xs:text-sm shadow-lg shadow-neutral-900/10 active:scale-[0.98] transition-all"
             >
               <span>{exp?.btn_match || (isAr ? 'ابدأ الربط للتدريب' : 'Get Matched for Training')}</span>

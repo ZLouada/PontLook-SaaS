@@ -335,7 +335,7 @@ export default function NavbarMobileDrawer({
         {/* Floating Menu Footer Actions */}
         <div className="mt-5 pt-4 border-t border-white/10 space-y-3">
           <Link
-            href={isForProviders ? `/${lang}/for-providers/apply` : `/${lang}/contact`}
+            href={isForProviders ? `/${lang}/for-providers#provider-application-form` : `/${lang}/contact`}
             prefetch={false}
             onClick={() => setOpen(false)}
             className="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-white hover:bg-neutral-200 text-black font-sans font-semibold tracking-tight text-sm w-full shadow-lg active:scale-95 transition-all min-h-[48px] touch-manipulation"

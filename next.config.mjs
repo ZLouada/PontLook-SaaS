@@ -114,6 +114,32 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion'],
   },
+  async redirects() {
+    const legacyLocales = 'en|ar|en-sa|ar-sa|en-ae|ar-ae';
+
+    return [
+      {
+        source: `/:lang(${legacyLocales})/intake`,
+        destination: '/:lang/find-training#request-form',
+        permanent: true,
+      },
+      {
+        source: `/:lang(${legacyLocales})/find-training/request`,
+        destination: '/:lang/find-training#request-form',
+        permanent: true,
+      },
+      {
+        source: `/:lang(${legacyLocales})/find-training/apply`,
+        destination: '/:lang/find-training#request-form',
+        permanent: true,
+      },
+      {
+        source: `/:lang(${legacyLocales})/for-providers/apply`,
+        destination: '/:lang/for-providers#provider-application-form',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
