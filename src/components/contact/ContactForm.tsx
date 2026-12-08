@@ -154,7 +154,11 @@ export default function ContactForm() {
           {errorMsg}
         </p>
       )}
-      <button type="submit" disabled={isLoading} className="btn-primary mt-7 w-full sm:w-auto min-h-[48px] py-3.5 sm:py-3 font-sans text-sm font-semibold tracking-tight disabled:opacity-60 inline-flex items-center justify-center gap-2.5 active:scale-[0.98] touch-manipulation">
+      <button
+        type="submit"
+        disabled={isLoading}
+        className="btn-primary mt-7 inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 py-3.5 font-sans text-sm font-semibold tracking-tight touch-manipulation active:scale-[0.98] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-[#FF5C00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F1013] sm:w-auto sm:py-3"
+      >
         {isLoading ? (
           <>
             <Signal />
