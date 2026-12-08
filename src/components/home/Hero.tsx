@@ -30,7 +30,7 @@ const HERO_COPY = {
       s: 'Share your corporate training requirement once. We diagnose the need, evaluate suitable providers, and arrange curated introductions at no cost to your organisation.',
       a: 'Find a Training Partner',
       b: 'Join the Provider Network',
-      ha: 'find-training#request-form',
+      ha: 'find-training/request',
       hb: 'for-providers',
     },
     pr: {
@@ -39,7 +39,7 @@ const HERO_COPY = {
       a: 'Join the Provider Network',
       b: 'Find a Training Partner',
       ha: 'for-providers',
-      hb: 'find-training#request-form',
+      hb: 'find-training/request',
     },
   },
   ar: {
@@ -50,7 +50,7 @@ const HERO_COPY = {
       s: 'تشارك احتياجك التدريبي مرة واحدة. نشخّص الاحتياج، ونقيّم المزودين المناسبين، ونرتّب تقديمات مركزة دون أي تكلفة على منشأتك.',
       a: 'ابحث عن شريك تدريب',
       b: 'انضم إلى شبكة المزودين',
-      ha: 'find-training#request-form',
+      ha: 'find-training/request',
       hb: 'for-providers',
     },
     pr: {
@@ -59,7 +59,7 @@ const HERO_COPY = {
       a: 'تقدّم إلى شبكة المزودين',
       b: 'ابحث عن شريك تدريب',
       ha: 'for-providers',
-      hb: 'find-training#request-form',
+      hb: 'find-training/request',
     },
   },
 } as const;

@@ -70,7 +70,7 @@ export default function HeroBentoDeck({ isAr, lang, dict }: HeroBentoDeckProps) 
 
             <div>
               <Link
-                href={`/${lang}/find-training#request-form`}
+                href={`/${lang}/find-training/request`}
                 prefetch={false}
                 className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#2451BF] hover:bg-[#3D7BFF] text-white font-sans font-semibold text-sm tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D7CFF]"
               >

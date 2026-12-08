@@ -195,7 +195,7 @@ export const en = {
           "Curated introductions and direct proposals"
         ],
         cta: "Find a Training Partner",
-        href: "/find-training#request-form"
+        href: "/find-training/request"
       },
       hub: {
         badgePersona: "Knowledge & Research",

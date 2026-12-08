@@ -341,7 +341,7 @@ export default function DownloadGateModal({
                 </button>
 
                 <Link
-                  href={`/${lang}/find-training#request-form`}
+                  href={`/${lang}/find-training/request`}
                   onClick={onClose}
                   className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#FF5500] text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#E04B00] active:scale-[0.99]"
                 >

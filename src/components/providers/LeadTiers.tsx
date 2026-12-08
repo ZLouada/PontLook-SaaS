@@ -247,7 +247,7 @@ const EXPERIENCE_CARDS_EN: ExperienceCardData[] = [
       'Zero Sales Spam: No cold calls or unwanted vendor outreach',
     ],
     cta: 'Request Training Matches',
-    href: '/find-training#request-form',
+    href: '/find-training/request',
     isExternal: false,
     clayTheme: {
       bgClass: 'bg-white text-neutral-900',
@@ -370,7 +370,7 @@ const EXPERIENCE_CARDS_AR: ExperienceCardData[] = [
       'انعدام عروض المبيعات المزعجة والاتصالات العشوائية',
     ],
     cta: 'اطلب مطابقة تدريبية',
-    href: '/find-training#request-form',
+    href: '/find-training/request',
     isExternal: false,
     clayTheme: {
       bgClass: 'bg-white text-neutral-900',
@@ -614,7 +614,7 @@ export default function LeadTiers(_props?: {
             </Link>
 
             <Link
-              href={`/${lang}/find-training#request-form`}
+              href={`/${lang}/find-training/request`}
               className="w-full sm:w-auto inline-flex items-center justify-center px-5 xs:px-7 py-2.5 xs:py-3.5 rounded-2xl bg-neutral-950 hover:bg-black text-white font-sans font-semibold tracking-tight text-xs xs:text-sm shadow-lg shadow-neutral-900/10 active:scale-[0.98] transition-all"
             >
               <span>{exp?.btn_match || (isAr ? 'ابدأ الربط للتدريب' : 'Get Matched for Training')}</span>

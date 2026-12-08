@@ -195,7 +195,7 @@ export const ar = {
           "تقديمات مركزة وعروض مباشرة"
         ],
         cta: "ابحث عن شريك تدريب",
-        href: "/find-training#request-form"
+        href: "/find-training/request"
       },
       hub: {
         badgePersona: "المعرفة والأبحاث",

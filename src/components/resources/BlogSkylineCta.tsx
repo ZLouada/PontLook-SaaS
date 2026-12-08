@@ -37,7 +37,7 @@ export function BlogSkylineCta({ lang, isAr = false }: BlogSkylineCtaProps) {
         </p>
 
         <Link
-          href={`/${lang}/find-training#request-form`}
+          href={`/${lang}/find-training/request`}
           className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#0B0B10] hover:bg-black text-white font-semibold text-sm transition-transform duration-200 hover:-translate-y-0.5 shadow-lg active:scale-95"
         >
           <span>{isAr ? 'احجز استشارة مجانية' : 'Book a consultation'}</span>

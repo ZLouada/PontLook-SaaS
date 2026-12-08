@@ -72,7 +72,7 @@ const COPY = {
         title: 'For companies seeking training',
         desc: 'Share your requirement once and receive curated introductions to suitable providers at zero cost to your organisation.',
         cta: 'Find a Training Partner',
-        path: 'find-training#request-form',
+        path: 'find-training/request',
       },
       provider: {
         title: 'For training providers',
@@ -160,7 +160,7 @@ const COPY = {
         title: 'للشركات الباحثة عن تدريب',
         desc: 'شارك احتياجك مرة واحدة واحصل على تقديمات مركزة لمزودين مناسبين دون أي تكلفة على منشأتك.',
         cta: 'ابحث عن شريك تدريب',
-        path: 'find-training#request-form',
+        path: 'find-training/request',
       },
       provider: {
         title: 'لمزودي التدريب',

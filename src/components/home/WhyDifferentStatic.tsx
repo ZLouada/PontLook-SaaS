@@ -88,7 +88,7 @@ export default function WhyDifferentStatic({ lang, dict }: WhyDifferentStaticPro
           ? 'لا نعتمد على العروض التسويقية البراقة. كل مزود تدريب يتم فحص سجل إنجازاته، واعتماداته الرسمية، وملاءمته لبيئة العمل الخليجية.'
           : 'No marketing fluff. Every training partner is rigorously screened for proven track record, enterprise references, and cultural alignment.'),
       cta: c?.vetted?.cta || (isAr ? 'استكشف معايير الاعتماد' : 'See our vetting standards'),
-      href: `/${lang}/find-training#request-form`,
+      href: `/${lang}/find-training/request`,
       takeaways: [
         isAr ? 'فحص دقيق لتراخيص واعتمادات المؤسسات' : 'Official institutional credential verification',
         isAr ? 'تقييم مراجع حقيقية وتوصيات من شركات سابقة' : 'Verified past enterprise client reviews',

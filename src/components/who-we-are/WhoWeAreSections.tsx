@@ -164,7 +164,7 @@ export function WhoWeAreAudiences({ lang }: SectionProps) {
 
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           <Link
-            href={`/${lang}/find-training#request-form`}
+            href={`/${lang}/find-training/request`}
             className="rv group flex flex-col rounded-[24px] border border-black/[0.12] bg-[#F7F7F4] p-8 transition-colors hover:border-[#FF6A1A]"
           >
             <span className="text-sm font-medium text-[#FF6A1A]">{t.company.label}</span>
@@ -283,7 +283,7 @@ export function WhoWeAreCta({ lang }: SectionProps) {
         <p className="mx-auto mt-4 max-w-[32em] text-[16px] leading-[1.7] text-[#5B5B66]">{t.body}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
-            href={`/${lang}/find-training#request-form`}
+            href={`/${lang}/find-training/request`}
             className="inline-flex items-center justify-center rounded-full border border-[#0A0A0B] bg-[#0A0A0B] px-7 py-[15px] text-base font-semibold text-white transition-colors hover:border-[#FF6A1A] hover:bg-[#FF6A1A]"
           >
             {t.primary} <span aria-hidden="true" className="ms-2">{isAr ? '←' : '→'}</span>

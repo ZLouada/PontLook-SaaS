@@ -76,7 +76,7 @@ export default function HomeCollaborationPathways({
       ],
       protocol: 'PROTOCOL · ENTERPRISE MATCH',
       ctaText: exp?.cards?.enterprise?.cta || 'Find a Training Specialist',
-      ctaHref: `/${lang}/find-training#request-form`,
+      ctaHref: `/${lang}/find-training/request`,
     },
     {
       id: 'knowledge',
@@ -167,7 +167,7 @@ export default function HomeCollaborationPathways({
       ],
       protocol: 'بروتوكول · مطابقة المنشآت',
       ctaText: exp?.cards?.enterprise?.cta || 'اطلب مطابقة تدريبية',
-      ctaHref: `/${lang}/find-training#request-form`,
+      ctaHref: `/${lang}/find-training/request`,
     },
     {
       id: 'knowledge',

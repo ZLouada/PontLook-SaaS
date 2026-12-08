@@ -70,7 +70,7 @@ export default function CommandMenu({ open, onOpenChange, lang = 'en' }: Command
         descAr: 'اطرح احتياجك التدريبي واحصل على قائمة مزودين مركزة',
         badgeEn: 'Free for Companies',
         badgeAr: 'مجاني للشركات',
-        href: `/${lang}/find-training#request-form`,
+        href: `/${lang}/find-training/request`,
         icon: Building2,
         keywords: ['rfp', 'proposal', 'quote', 'طلب', 'عروض', 'تدريب', 'أسعار'],
       },

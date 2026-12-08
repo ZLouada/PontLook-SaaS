@@ -48,7 +48,7 @@ export function EndOfPostCtaBanner({ isAr = false, lang, locationContext }: EndO
         {/* Action Button */}
         <div>
           <Link
-            href={`/${lang}/find-training#request-form`}
+            href={`/${lang}/find-training/request`}
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#c6f03d] hover:bg-[#b2dc2b] text-neutral-950 font-bold text-xs sm:text-sm transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-[#c6f03d]/20"
           >
             <span>

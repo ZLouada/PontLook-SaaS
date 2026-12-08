@@ -144,7 +144,7 @@ export default function WhyDifferent() {
           ? 'تجاوز البحث العشوائي وعروض المبيعات المزعجة. نطابقك مع جهات تدريب معتمدة تمتلك سجلاً حافلاً بالنتائج المثبتة في قطاعك.'
           : 'Skip Google searches and cold sales pitches. We match you with pre-vetted corporate training firms with proven track records in your industry.'),
       cta: c?.match?.cta || (isAr ? 'اعثر على شريك تدريب' : 'Find a training partner'),
-      href: `/${lang}/find-training#request-form`,
+      href: `/${lang}/find-training/request`,
       isExternal: false,
       takeaways: [
         isAr ? 'مطابقة قائمة على سجل الإنجاز وسابقة الأعمال' : 'Vetted track record and proven case studies',
