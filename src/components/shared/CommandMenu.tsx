@@ -83,7 +83,7 @@ export default function CommandMenu({ open, onOpenChange, lang = 'en' }: Command
         descAr: 'استقبل طلبات تدريب مؤهلة من كبرى الشركات بنموذج دفع عند النتائج',
         badgeEn: '$0 Retainer',
         badgeAr: 'بدون رسوم شهرية',
-        href: `/${lang}/for-providers#provider-application-form`,
+        href: `/${lang}/for-providers/apply`,
         icon: BadgeCheck,
         keywords: ['partner', 'academy', 'provider', 'مركز', 'أكاديمية', 'مزود', 'شراكة'],
       },

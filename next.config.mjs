@@ -133,11 +133,6 @@ const nextConfig = {
         destination: '/:lang/find-training#request-form',
         permanent: true,
       },
-      {
-        source: `/:lang(${legacyLocales})/for-providers/apply`,
-        destination: '/:lang/for-providers#provider-application-form',
-        permanent: true,
-      },
     ];
   },
   async headers() {

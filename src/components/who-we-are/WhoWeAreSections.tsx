@@ -178,7 +178,7 @@ export function WhoWeAreAudiences({ lang }: SectionProps) {
           </Link>
 
           <Link
-            href={`/${lang}/for-providers#provider-application-form`}
+            href={`/${lang}/for-providers`}
             className="rv group flex flex-col rounded-[24px] border border-black/[0.12] bg-[#F7F7F4] p-8 transition-colors hover:border-[#FF6A1A]"
           >
             <span className="text-sm font-medium text-[#FF6A1A]">{t.provider.label}</span>
@@ -289,7 +289,7 @@ export function WhoWeAreCta({ lang }: SectionProps) {
             {t.primary} <span aria-hidden="true" className="ms-2">{isAr ? '←' : '→'}</span>
           </Link>
           <Link
-            href={`/${lang}/for-providers#provider-application-form`}
+            href={`/${lang}/for-providers`}
             className="inline-flex items-center justify-center rounded-full border border-black/[0.22] px-7 py-[15px] text-base font-semibold text-[#0A0A0B] transition-colors hover:border-[#FF6A1A] hover:text-[#FF6A1A]"
           >
             {t.secondary}

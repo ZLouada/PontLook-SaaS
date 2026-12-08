@@ -177,7 +177,7 @@ export const en = {
           "Direct commercial relationship: contract and invoice the company directly"
         ],
         cta: "Join the Provider Network",
-        href: "/for-providers#provider-application-form"
+        href: "/for-providers"
       },
       enterprise: {
         badgePersona: "For Companies",

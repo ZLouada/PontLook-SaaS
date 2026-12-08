@@ -199,7 +199,7 @@ export default function WhyDifferent() {
           ? 'يتواصل مزودو التدريب مباشرة مع رؤساء قطاع الموارد البشرية والتدريب أصحاب الميزانيات المعتمدة، وليس مع وسطاء.'
           : 'Training providers connect directly with CHROs and L&D leaders who have active, funded requirements - not gatekeepers or interns.'),
       cta: c?.access?.cta || (isAr ? 'انضم كمزود تدريب' : 'Join as a provider'),
-      href: `/${lang}/for-providers#provider-application-form`,
+      href: `/${lang}/for-providers`,
       isExternal: false,
       takeaways: [
         isAr ? 'وصول مباشر إلى صناع القرار التنفيذيين' : 'Direct connection to CHROs and CLOs',
@@ -255,7 +255,7 @@ export default function WhyDifferent() {
           ? 'يتم التحقق من ميزانية وجدية كل طلب مؤسسي وموافقة صاحب القرار قبل ربطه بأي شريك تدريبي.'
           : 'Every corporate request is verified for budget, timeline, and decision-maker buy-in before reaching a training partner.'),
       cta: c?.ready?.cta || (isAr ? 'استعرض الفرص النشطة' : 'View active demand'),
-      href: `/${lang}/for-providers#provider-application-form`,
+      href: `/${lang}/for-providers`,
       isExternal: false,
       takeaways: [
         isAr ? 'فرص تدريبية مؤكدة وجاهزة للبدء' : 'Verified immediate enterprise opportunities',

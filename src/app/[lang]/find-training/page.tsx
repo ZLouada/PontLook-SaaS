@@ -108,7 +108,7 @@ export default async function FindTrainingPage({
     {
       ...copy.journeys.provider,
       icon: JOURNEY_ICONS[1],
-      href: `/${lang}/for-providers#provider-application-form`,
+      href: `/${lang}/for-providers`,
       image: '/images/find-training/provider-architecture-hq.webp',
       imageAlt: isAr
         ? 'واجهة زجاجية مموجة بتصميم معماري حديث'

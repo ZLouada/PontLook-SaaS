@@ -54,7 +54,7 @@ export default function HomeCollaborationPathways({
       ],
       protocol: 'PROTOCOL · PROVIDER NETWORK',
       ctaText: exp?.cards?.provider?.cta || 'Join as a Training Provider',
-      ctaHref: `/${lang}/for-providers#provider-application-form`,
+      ctaHref: `/${lang}/for-providers`,
     },
     {
       id: 'enterprise',
@@ -145,7 +145,7 @@ export default function HomeCollaborationPathways({
       ],
       protocol: 'بروتوكول · شبكة المزودين',
       ctaText: exp?.cards?.provider?.cta || 'قدم للانضمام إلى الشبكة',
-      ctaHref: `/${lang}/for-providers#provider-application-form`,
+      ctaHref: `/${lang}/for-providers`,
     },
     {
       id: 'enterprise',

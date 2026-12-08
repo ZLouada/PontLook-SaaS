@@ -176,7 +176,7 @@ export default function WhyDifferentStatic({ lang, dict }: WhyDifferentStaticPro
           ? 'يتم التحقق من ميزانية وجدية كل طلب مؤسسي وموافقة صاحب القرار قبل ربطه بأي شريك تدريبي.'
           : 'Every corporate request is verified for budget, timeline, and decision-maker buy-in before reaching a training partner.'),
       cta: c?.ready?.cta || (isAr ? 'استعرض الفرص النشطة' : 'View active demand'),
-      href: `/${lang}/for-providers#provider-application-form`,
+      href: `/${lang}/for-providers`,
       takeaways: [
         isAr ? 'فرص تدريبية مؤكدة وجاهزة للبدء' : 'Verified immediate enterprise opportunities',
         isAr ? 'تقديمات ذات صلة بدلاً من الرسائل الجماعية' : 'Relevant introductions, not mass blasts',

@@ -31,14 +31,14 @@ const HERO_COPY = {
       a: 'Find a Training Partner',
       b: 'Join the Provider Network',
       ha: 'find-training#request-form',
-      hb: 'for-providers#provider-application-form',
+      hb: 'for-providers',
     },
     pr: {
       h: 'Meet companies with a real corporate training need.',
       s: 'Skip cold outreach. We introduce you to organisations with a verified training requirement. No upfront or monthly fees: you pay only after a deal is closed.',
       a: 'Join the Provider Network',
       b: 'Find a Training Partner',
-      ha: 'for-providers#provider-application-form',
+      ha: 'for-providers',
       hb: 'find-training#request-form',
     },
   },
@@ -51,14 +51,14 @@ const HERO_COPY = {
       a: 'ابحث عن شريك تدريب',
       b: 'انضم إلى شبكة المزودين',
       ha: 'find-training#request-form',
-      hb: 'for-providers#provider-application-form',
+      hb: 'for-providers',
     },
     pr: {
       h: 'التقِ بشركات لديها احتياج تدريب مؤسسي حقيقي.',
       s: 'تجاوز التواصل البارد. نعرّفك بمنشآت لديها احتياج تدريبي موثّق. بدون رسوم مسبقة أو شهرية: تدفع فقط بعد إغلاق الصفقة.',
       a: 'تقدّم إلى شبكة المزودين',
       b: 'ابحث عن شريك تدريب',
-      ha: 'for-providers#provider-application-form',
+      ha: 'for-providers',
       hb: 'find-training#request-form',
     },
   },
@@ -71,8 +71,8 @@ export default function Hero() {
   const [audience, setAudience] = useState<'co' | 'pr'>('co');
   const copy = HERO_COPY[isAr ? 'ar' : 'en'];
   const active = copy[audience];
-  const primaryIsProvider = active.ha.startsWith('for-providers');
-  const secondaryIsProvider = active.hb.startsWith('for-providers');
+  const primaryIsProvider = active.ha === 'for-providers';
+  const secondaryIsProvider = active.hb === 'for-providers';
 
   const providerCtaClass =
     'border border-[#FF5C00] bg-[#FF5C00] text-white shadow-lg shadow-orange-500/25 hover:border-[#FF6A1A] hover:bg-[#FF6A1A]';

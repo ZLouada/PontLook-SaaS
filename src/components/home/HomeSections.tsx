@@ -78,7 +78,7 @@ const COPY = {
         title: 'For training providers',
         desc: 'Meet companies with real training needs. No upfront or monthly fees: you pay only after a deal is closed.',
         cta: 'Join the Provider Network',
-        path: 'for-providers#provider-application-form',
+        path: 'for-providers',
       },
     },
     explore: {
@@ -166,7 +166,7 @@ const COPY = {
         title: 'لمزودي التدريب',
         desc: 'التقِ بشركات لديها احتياجات تدريب حقيقية. بدون رسوم مسبقة أو شهرية: تدفع فقط بعد إغلاق الصفقة.',
         cta: 'انضم إلى شبكة المزودين',
-        path: 'for-providers#provider-application-form',
+        path: 'for-providers',
       },
     },
     explore: {

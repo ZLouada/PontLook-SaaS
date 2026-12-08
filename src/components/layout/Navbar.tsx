@@ -902,7 +902,7 @@ export default function Navbar({ lang, resourcesCard }: Readonly<NavbarProps>) {
             {/* Sleek CTA Button */}
             <Magnetic strength={0.18} activeDistance={30} className="hidden sm:inline-flex shrink-0">
               <Link
-                href={isForProviders ? `/${lang}/for-providers#provider-application-form` : `/${lang}/contact`}
+                href={isForProviders ? `/${lang}/for-providers/apply` : `/${lang}/contact`}
                 prefetch={false}
                 onClick={() =>
                   trackPontLookEvent({
@@ -910,7 +910,7 @@ export default function Navbar({ lang, resourcesCard }: Readonly<NavbarProps>) {
                     locale: String(lang),
                     cta_label: dict.nav.lets_talk,
                     destination: isForProviders
-                      ? `/${lang}/for-providers#provider-application-form`
+                      ? `/${lang}/for-providers/apply`
                       : `/${lang}/contact`,
                     source_section: 'navbar',
                   })

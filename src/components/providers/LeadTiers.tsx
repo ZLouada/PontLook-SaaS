@@ -217,7 +217,7 @@ const EXPERIENCE_CARDS_EN: ExperienceCardData[] = [
       'Zero Risk: No monthly retainers or speculative bids',
     ],
     cta: 'Apply to Join Network',
-    href: '/for-providers#provider-application-form',
+    href: '/for-providers',
     isExternal: false,
     clayTheme: {
       bgClass: 'bg-white text-neutral-900',
@@ -340,7 +340,7 @@ const EXPERIENCE_CARDS_AR: ExperienceCardData[] = [
       'صفر اشتراكات شهرية أو عمولات غير مبررة',
     ],
     cta: 'قدم للانضمام إلى الشبكة',
-    href: '/for-providers#provider-application-form',
+    href: '/for-providers',
     isExternal: false,
     clayTheme: {
       bgClass: 'bg-white text-neutral-900',
@@ -523,7 +523,7 @@ export default function LeadTiers(_props?: {
                             {tier.isCtaCard && (
                               <div className="pt-2">
                                 <Link
-                                  href={`/${lang}/for-providers#provider-application-form`}
+                                  href={`/${lang}/for-providers/apply`}
                                   className="w-full xs:w-auto inline-flex items-center justify-center px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-[#FF5C00] hover:bg-[#FF6A1A] text-white font-sans font-semibold text-xs xs:text-sm shadow-lg shadow-orange-500/25 active:scale-95 transition-all"
                                 >
                                   <span>{isAr ? 'قدم كشريك تدريب معتمد' : 'Apply as Verified Provider'}</span>

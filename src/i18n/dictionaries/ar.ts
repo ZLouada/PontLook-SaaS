@@ -177,7 +177,7 @@ export const ar = {
           "علاقة تجارية مباشرة: تعاقد وفاتورة مع الشركة مباشرة"
         ],
         cta: "انضم إلى شبكة المزودين",
-        href: "/for-providers#provider-application-form"
+        href: "/for-providers"
       },
       enterprise: {
         badgePersona: "للشركات",

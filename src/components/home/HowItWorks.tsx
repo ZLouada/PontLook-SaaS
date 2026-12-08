@@ -212,7 +212,7 @@ export default function HowItWorks() {
                 <Magnetic strength={0.2} activeDistance={35} className="w-full sm:w-auto">
                   <Press className="w-full sm:w-auto" strength={0.7} vibrate>
                     <Link
-                      href={`/${lang}/for-providers#provider-application-form`}
+                      href={`/${lang}/for-providers/apply`}
                       className="group inline-flex items-center justify-between gap-3 sm:gap-4 p-3 sm:p-3.5 xl:p-4 rounded-2xl bg-white hover:bg-neutral-50 border border-neutral-200/90 hover:border-neutral-300 transition-all duration-200 shadow-[0_8px_24px_-4px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.1)] w-full sm:min-w-[240px] xl:min-w-[280px]"
                     >
                       <div className="flex flex-col text-start">
