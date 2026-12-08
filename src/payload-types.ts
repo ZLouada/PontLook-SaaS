@@ -617,7 +617,7 @@ export interface Lead {
   createdAt: string;
 }
 /**
- * Professional work emails captured at gated resource downloads. Newest entries appear first.
+ * Professional work emails captured at gated resource downloads and newsletter subscriptions. Newest entries appear first.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "data-collector".

@@ -12,6 +12,7 @@ import {
 import Signal, { Seal } from '@/components/shared/Signal';
 import CountryFlag from '@/components/shared/CountryFlag';
 import { identifyPontLookLead, inferMarket, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
+import { submitWeb3Form } from '@/lib/web3forms';
 
 interface ProviderApplicationWizardProps {
   lang: string;
@@ -316,18 +317,9 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
     };
 
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(payload),
-      });
+      const result = await submitWeb3Form(payload);
 
-      const data = await res.json().catch(() => null);
-
-      if (res.ok && data?.success === true) {
+      if (result.success) {
         setIsSubmitted(true);
         identifyPontLookLead({
           email: formData.businessEmail,
@@ -354,7 +346,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
         });
         window.scrollTo({ top: 100, behavior: 'smooth' });
       } else {
-        const msg = data?.message || 'Submission failed. Please verify your details and try again.';
+        const msg = result.message || 'Submission failed. Please verify your details and try again.';
         setErrorMessage(msg);
       }
     } catch (err) {

@@ -25,6 +25,7 @@ import { formatSelectedDomains } from '@/components/wizard/trainingDomains';
 import { useFunnelAnalytics } from '@/hooks/useFunnelAnalytics';
 import { identifyPontLookLead, inferMarket, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
 import { getFunnelDictionary, type FunnelLocale } from '@/lib/i18n';
+import { submitWeb3Form } from '@/lib/web3forms';
 import TrustBadges from './TrustBadges';
 
 const STEP_TITLES = [
@@ -295,19 +296,10 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
     };
 
     try {
-      // 1. Direct browser dispatch to Web3Forms (guarantees instant email to PontLook admin)
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(web3formsPayload),
-      });
+      // Direct browser dispatch to Web3Forms (guarantees instant email to PontLook admin)
+      const result = await submitWeb3Form(web3formsPayload);
 
-      const resData = await res.json().catch(() => null);
-
-      if (res.ok && resData?.success === true) {
+      if (result.success) {
         try {
           sessionStorage.removeItem(STORAGE_KEY);
         } catch {
@@ -344,7 +336,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
           cohort_size_band: finalData.cohortSize || undefined,
         });
       } else {
-        const errMessage = resData?.message || 'Submission failed. Please verify your details and try again.';
+        const errMessage = result.message || 'Submission failed. Please verify your details and try again.';
         console.error('Submission failed:', errMessage);
         setSubmissionError(errMessage);
       }
@@ -352,13 +344,8 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
       console.error('Submission network error:', err);
       // Fallback: retry Web3Forms directly
       try {
-        const retryRes = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(web3formsPayload),
-        });
-        const retryData = await retryRes.json().catch(() => null);
-        if (retryRes.ok && retryData?.success === true) {
+        const retryResult = await submitWeb3Form(web3formsPayload);
+        if (retryResult.success) {
           sessionStorage.removeItem(STORAGE_KEY);
           markLeadCaptured();
           trackLeadSuccess({

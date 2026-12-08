@@ -14,6 +14,7 @@ import {
   AdaptedFeaturedItem,
 } from '@/lib/payload/resources';
 import ResourcesCategoryTabs, { ResourceTabItem } from '@/components/resources/ResourcesCategoryTabs';
+import NewsletterSubscribeForm from '@/components/resources/NewsletterSubscribeForm';
 import HeroFeaturedDeck from '@/components/resources/HeroFeaturedDeck';
 import {
   BookOpen,
@@ -511,23 +512,7 @@ export default async function ResourcesPage({
                 : 'Join 5,000+ GCC HR directors receiving our curated quarterly benchmarks, TVTC compliance guides, and free operational templates.'}
             </p>
 
-            <form
-              action="#"
-              className="flex flex-col sm:flex-row items-center gap-3 max-w-md mx-auto"
-            >
-              <input
-                type="email"
-                placeholder={isAr ? 'أدخل بريدك الإلكتروني المؤسسي' : 'Enter your corporate email'}
-                className="w-full px-5 py-3.5 rounded-full bg-white border border-neutral-300 text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:border-neutral-950 transition-colors shadow-2xs"
-                required
-              />
-              <button
-                type="submit"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-neutral-950 text-white font-semibold text-xs sm:text-sm hover:bg-black transition-all shrink-0 cursor-pointer shadow-sm"
-              >
-                {isAr ? 'اشترك مجاناً' : 'Subscribe Free'}
-              </button>
-            </form>
+            <NewsletterSubscribeForm locale={lang} isAr={isAr} />
 
             <p className="text-[11px] text-neutral-500 mt-4">
               {isAr

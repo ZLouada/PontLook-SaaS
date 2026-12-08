@@ -2,11 +2,12 @@ import type { CollectionConfig } from 'payload'
 import { isAdmin } from '../access'
 
 /**
- * Records every gated resource download.
+ * Records collected emails from gated resource downloads and newsletter
+ * subscriptions.
  *
  * The repository models downloadable resources as the `downloads` collection
  * (there is no separate `resources` collection), so the relationship points at
- * `downloads`. Writes happen through the server route with `overrideAccess: true`
+ * `downloads`. Writes happen through server routes with `overrideAccess: true`
  * while direct unauthenticated REST/GraphQL creates stay blocked.
  */
 export const DataCollector: CollectionConfig = {
@@ -28,7 +29,7 @@ export const DataCollector: CollectionConfig = {
     ],
     group: 'Lead Capture',
     description:
-      'Professional work emails captured at gated resource downloads. Newest entries appear first.',
+      'Professional work emails captured at gated resource downloads and newsletter subscriptions. Newest entries appear first.',
   },
   lockDocuments: false,
   access: {

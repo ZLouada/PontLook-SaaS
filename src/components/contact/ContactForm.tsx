@@ -8,6 +8,7 @@ import { Check, Send, Loader2 } from '@/components/icons';
 import { useDictionary } from '@/components/providers/DictionaryProvider';
 import Signal, { Seal } from '@/components/shared/Signal';
 import { inferMarket, markLeadCaptured, trackLeadSuccess } from '@/lib/analytics';
+import { submitWeb3Form } from '@/lib/web3forms';
 
 const schema = z.object({
   name: z.string().trim().min(2, 'Your name is required').max(100, 'Name is too long'),
@@ -40,45 +41,34 @@ export default function ContactForm() {
     setIsLoading(true);
     setErrorMsg('');
 
-    const payload = {
-      access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '8b61988b-d8e3-414b-a843-5ea273292bb5',
-      from_name: 'PontLook Lead Engine',
-      subject: `New Lead Request from PontLook: Contact Form Inquiry (${data.company || data.name})`,
-      form_type: 'General Contact Request',
-      company_name: data.company,
-      company: data.company,
-      website: 'N/A',
-      full_name: data.name,
-      name: data.name,
-      business_email: data.email,
-      email: data.email,
-      phone_number: 'N/A',
-      topic: data.topic,
-      specialties: data.topic,
-      challenges: data.message,
-      challenge_notes: data.message,
-      headcount_tier: 'N/A',
-      budget: 'N/A',
-      timeline: 'N/A',
-      description: data.message,
-      message: data.message,
-      _gotcha: data._gotcha || '',
-      submitted_at: new Date().toISOString(),
-    };
-
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(payload),
+      const result = await submitWeb3Form({
+        from_name: 'PontLook Lead Engine',
+        subject: `New Lead Request from PontLook: Contact Form Inquiry (${data.company || data.name})`,
+        form_type: 'General Contact Request',
+        company_name: data.company,
+        company: data.company,
+        website: 'N/A',
+        full_name: data.name,
+        name: data.name,
+        business_email: data.email,
+        email: data.email,
+        replyto: data.email,
+        phone_number: 'N/A',
+        topic: data.topic,
+        specialties: data.topic,
+        challenges: data.message,
+        challenge_notes: data.message,
+        headcount_tier: 'N/A',
+        budget: 'N/A',
+        timeline: 'N/A',
+        description: data.message,
+        message: data.message,
+        _gotcha: data._gotcha || '',
+        submitted_at: new Date().toISOString(),
       });
 
-      const result = await response.json().catch(() => null);
-
-      if (response.ok && result?.success === true) {
+      if (result.success) {
         markLeadCaptured();
         const locale = document.documentElement.lang || 'en';
         trackLeadSuccess({
@@ -89,12 +79,13 @@ export default function ContactForm() {
           locale,
           market: inferMarket(locale),
           funnel_side: 'general_contact',
-          dedupe_key: `contact:${result?.submission_id || result?.transaction_id || Date.now()}`,
+          dedupe_key: `contact:${Date.now()}`,
         });
         setSubmitted(true);
       } else {
-        const msg = result?.message || 'Message submission failed. Please check your details and try again.';
-        console.error('Web3Forms contact submission error:', msg);
+        const msg =
+          result.message || 'Message submission failed. Please check your details and try again.';
+        console.error('Contact submission error:', msg);
         setErrorMsg('Message submission failed. Please check your details and try again.');
       }
     } catch (err) {

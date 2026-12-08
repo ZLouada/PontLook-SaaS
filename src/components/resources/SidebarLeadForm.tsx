@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Send, CheckCircle2, Loader2, Sparkles } from '@/components/icons';
 import { PONTLOOK_CATEGORIES } from '@/constants/categories';
 import { inferMarket, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
+import { submitWeb3Form } from '@/lib/web3forms';
 
 interface SidebarLeadFormProps {
   isAr?: boolean;
@@ -39,41 +40,34 @@ export function SidebarLeadForm({
       : 'Knowledge Hub Sidebar';
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key:
-            process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '8b61988b-d8e3-414b-a843-5ea273292bb5',
-          from_name: 'PontLook Knowledge Hub',
-          subject: `New Resource Request: ${organizationName || fullName}`,
-          form_type: 'Corporate Training Request (Resource Sidebar)',
-          reference_code: reference,
-          full_name: fullName,
-          name: fullName,
-          work_email: workEmail,
-          email: workEmail,
-          organization_name: organizationName || 'N/A',
-          country: 'Saudi Arabia',
-          training_domain: domain,
-          source,
-          submitted_at: new Date().toISOString(),
-          message: [
-            'New corporate training request from the Knowledge Hub',
-            '',
-            `Reference: ${reference}`,
-            `Name: ${fullName}`,
-            `Work email: ${workEmail}`,
-            `Organization: ${organizationName || 'N/A'}`,
-            `Training domain: ${domain}`,
-            `Source: ${source}`,
-          ].join('\n'),
-        }),
+      const result = await submitWeb3Form({
+        from_name: 'PontLook Knowledge Hub',
+        subject: `New Resource Request: ${organizationName || fullName}`,
+        form_type: 'Corporate Training Request (Resource Sidebar)',
+        reference_code: reference,
+        full_name: fullName,
+        name: fullName,
+        work_email: workEmail,
+        email: workEmail,
+        organization_name: organizationName || 'N/A',
+        country: 'Saudi Arabia',
+        training_domain: domain,
+        source,
+        submitted_at: new Date().toISOString(),
+        message: [
+          'New corporate training request from the Knowledge Hub',
+          '',
+          `Reference: ${reference}`,
+          `Name: ${fullName}`,
+          `Work email: ${workEmail}`,
+          `Organization: ${organizationName || 'N/A'}`,
+          `Training domain: ${domain}`,
+          `Source: ${source}`,
+        ].join('\n'),
       });
 
-      const result = await response.json().catch(() => null);
-      if (!response.ok || result?.success !== true) {
-        throw new Error(result?.message || 'Failed to submit form');
+      if (!result.success) {
+        throw new Error(result.message || 'Failed to submit form');
       }
 
       setIsSuccess(true);
