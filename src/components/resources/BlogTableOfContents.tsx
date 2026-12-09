@@ -8,6 +8,7 @@ interface BlogTableOfContentsProps {
   headings: ArticleHeading[];
   isAr?: boolean;
   readTime?: string;
+  summary?: string;
   className?: string;
 }
 
@@ -15,6 +16,7 @@ export function BlogTableOfContents({
   headings,
   isAr = false,
   readTime,
+  summary,
   className = '',
 }: BlogTableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>('');
@@ -64,7 +66,7 @@ export function BlogTableOfContents({
     return () => window.removeEventListener('scroll', handleScroll);
   }, [headings]);
 
-  if (!headings || headings.length === 0) {
+  if ((!headings || headings.length === 0) && !summary) {
     return null;
   }
 
@@ -100,63 +102,84 @@ export function BlogTableOfContents({
         )}
       </div>
 
-      {/* Reading Scroll Progress Bar */}
-      <div className="mb-4">
-        <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-neutral-500 mb-1.5">
-          <span>{isAr ? 'تقدم القراءة' : 'Reading Progress'}</span>
-          <span className="font-semibold text-neutral-800">{scrollProgress}%</span>
-        </div>
-        <div className="w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-[#FF5C00] to-amber-500 rounded-full transition-all duration-150"
-            style={{ width: `${scrollProgress}%` }}
-          />
-        </div>
-      </div>
+      {summary && (
+        <section className="mb-4 rounded-xl bg-[#F7F8FA] p-3.5" aria-label={isAr ? 'ملخص سريع' : 'Quick overview'}>
+          <h2 className="mb-1.5 font-heading text-xs font-bold text-[#172B3F]">
+            {isAr ? 'ملخص سريع' : 'Quick Overview'}
+          </h2>
+          <p className="text-[11px] leading-relaxed text-[#596675]">{summary}</p>
+        </section>
+      )}
 
-      {/* Mobile Accordion Toggle */}
-      <div className="lg:hidden mb-2">
-        <button
-          type="button"
-          onClick={() => setIsOpenMobile(!isOpenMobile)}
-          className="w-full flex items-center justify-between py-2 text-xs font-semibold text-neutral-700 hover:text-black"
-        >
-          <span>{isOpenMobile ? (isAr ? 'إخفاء الأقسام' : 'Hide Sections') : (isAr ? 'عرض كل الأقسام' : 'Show All Sections')}</span>
-          <ChevronDown size={14} className={`transition-transform duration-200 ${isOpenMobile ? 'rotate-180' : ''}`} />
-        </button>
-      </div>
+      {headings.length > 0 && (
+        <>
+          {/* Reading Scroll Progress Bar */}
+          <div className="mb-4">
+            <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+              <span>{isAr ? 'تقدم القراءة' : 'Reading Progress'}</span>
+              <span className="font-semibold text-neutral-800">{scrollProgress}%</span>
+            </div>
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-100">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#FF5C00] to-amber-500 transition-all duration-150"
+                style={{ width: `${scrollProgress}%` }}
+              />
+            </div>
+          </div>
 
-      {/* List of Headings */}
-      <ul className={`space-y-1.5 ${isOpenMobile ? 'block' : 'hidden lg:block'}`}>
-        {headings.map((heading) => {
-          const isActive = activeId === heading.id;
-          const isH3 = heading.level === 3;
-
-          return (
-            <li
-              key={heading.id}
-              className={`${isH3 ? (isAr ? 'pr-4' : 'pl-4') : ''}`}
+          {/* Mobile Accordion Toggle */}
+          <div className="mb-2 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setIsOpenMobile(!isOpenMobile)}
+              className="flex w-full items-center justify-between py-2 text-xs font-semibold text-neutral-700 hover:text-black"
             >
-              <a
-                href={`#${heading.id}`}
-                onClick={(e) => handleHeadingClick(e, heading.id)}
-                className={`group flex items-start gap-2 py-1.5 px-2.5 rounded-lg text-xs leading-snug transition-all duration-150 ${
-                  isActive
-                    ? 'bg-[#FF5C00]/10 text-neutral-950 font-semibold border-l-2 rtl:border-l-0 rtl:border-r-2 border-[#FF5C00]'
-                    : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50'
-                }`}
-              >
-                <span
-                  className={`inline-block w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 transition-colors ${
-                    isActive ? 'bg-[#FF5C00]' : 'bg-neutral-300 group-hover:bg-neutral-400'
-                  }`}
-                />
-                <span className="line-clamp-2">{heading.text}</span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+              <span>
+                {isOpenMobile
+                  ? isAr
+                    ? 'إخفاء الأقسام'
+                    : 'Hide Sections'
+                  : isAr
+                    ? 'عرض كل الأقسام'
+                    : 'Show All Sections'}
+              </span>
+              <ChevronDown
+                size={14}
+                className={`transition-transform duration-200 ${isOpenMobile ? 'rotate-180' : ''}`}
+              />
+            </button>
+          </div>
+
+          {/* List of Headings */}
+          <ul className={`space-y-1.5 ${isOpenMobile ? 'block' : 'hidden lg:block'}`}>
+            {headings.map((heading) => {
+              const isActive = activeId === heading.id;
+              const isH3 = heading.level === 3;
+
+              return (
+                <li key={heading.id} className={isH3 ? (isAr ? 'pr-4' : 'pl-4') : ''}>
+                  <a
+                    href={`#${heading.id}`}
+                    onClick={(e) => handleHeadingClick(e, heading.id)}
+                    className={`group flex items-start gap-2 rounded-lg px-2.5 py-1.5 text-xs leading-snug transition-all duration-150 ${
+                      isActive
+                        ? 'border-l-2 border-[#FF5C00] bg-[#FF5C00]/10 font-semibold text-neutral-950 rtl:border-l-0 rtl:border-r-2'
+                        : 'text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900'
+                    }`}
+                  >
+                    <span
+                      className={`mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full transition-colors ${
+                        isActive ? 'bg-[#FF5C00]' : 'bg-neutral-300 group-hover:bg-neutral-400'
+                      }`}
+                    />
+                    <span className="line-clamp-2">{heading.text}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
     </nav>
   );
 }

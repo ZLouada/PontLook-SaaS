@@ -6,7 +6,11 @@ import { constructAlternates, SITE_URL, buildBlogPostingSchema, buildBreadcrumbS
 import Reveal from '@/components/shared/Reveal';
 import { ChevronRight } from '@/components/icons';
 import { getArticleBySlug, getAllArticleSlugs, getArticles, getDownloads } from '@/lib/payload/resources';
-import { RichText, extractHeadingsFromContent } from '@/components/resources/RichText';
+import {
+  RichText,
+  extractHeadingsFromContent,
+  extractSummaryFromContent,
+} from '@/components/resources/RichText';
 import { BlogHeroArch } from '@/components/resources/BlogHeroArch';
 import { BlogTableOfContents } from '@/components/resources/BlogTableOfContents';
 import { BlogShareButtons } from '@/components/resources/BlogShareButtons';
@@ -135,6 +139,7 @@ export default async function BlogPostDetailPage({
   } = article;
 
   const headings = extractHeadingsFromContent(content);
+  const articleSummary = excerpt?.trim() || extractSummaryFromContent(content);
 
   let allArticles: any[] = [];
   try {
@@ -303,29 +308,24 @@ export default async function BlogPostDetailPage({
         </div>
       </div>
 
-      {/* Article chapters, body, and gated downloads in a three-column reading layout */}
-      <main className="mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-6 sm:pt-12" id="article-content">
+      {/* Article summary, centered reading column, and optional resource sidebar */}
+      <main className="mx-auto max-w-[1600px] px-4 pb-16 pt-8 sm:px-6 sm:pt-12" id="article-content">
         <div
-          className={`grid grid-cols-1 items-start gap-8 xl:gap-10 ${
-            headings.length && hasDownload
-              ? 'lg:grid-cols-[190px_minmax(0,1fr)_300px]'
-              : headings.length
-                ? 'lg:grid-cols-[190px_minmax(0,1fr)]'
-                : hasDownload
-                  ? 'lg:grid-cols-[minmax(0,1fr)_300px]'
-                  : 'mx-auto max-w-[820px]'
+          className={`grid grid-cols-1 items-start justify-center gap-8 xl:gap-10 ${
+            hasDownload
+              ? 'lg:grid-cols-[minmax(190px,220px)_minmax(0,760px)_minmax(260px,300px)]'
+              : 'lg:grid-cols-[minmax(190px,220px)_minmax(0,760px)]'
           }`}
         >
-          {headings.length > 0 && (
-            <aside className="order-1 min-w-0 lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto">
-              <BlogTableOfContents
-                headings={headings}
-                isAr={isAr}
-                readTime={readTime}
-                className="rounded-xl border-[#E2E8F0] shadow-none"
-              />
-            </aside>
-          )}
+          <aside className="order-1 min-w-0 lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto">
+            <BlogTableOfContents
+              headings={headings}
+              summary={articleSummary}
+              isAr={isAr}
+              readTime={readTime}
+              className="rounded-xl border-[#E2E8F0] shadow-none"
+            />
+          </aside>
 
           {/* Center Column: Article Content */}
           <div className="order-2 min-w-0">

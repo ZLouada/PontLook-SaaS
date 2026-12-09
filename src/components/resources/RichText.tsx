@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type CSSProperties } from 'react';
 import { RichText as LexicalRichText } from '@payloadcms/richtext-lexical/react';
 import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react';
 import { TableauEmbedBlock } from './TableauEmbedBlock';
@@ -35,6 +35,99 @@ export interface ArticleHeading {
   level: number;
 }
 
+function inferredParagraphHeading(node: any, nextNode?: any): { text: string; level: number } | null {
+  if (node?.type !== 'paragraph') return null;
+
+  const text = extractTextFromNode(node).replace(/\s+/g, ' ').trim();
+  if (text.length < 5 || text.length > 110 || text.includes('|')) return null;
+
+  const numbered = text.match(/^(\d+(?:\.\d+)*)(?:\.)?\s+(.+)$/);
+  if (numbered) {
+    if (/^[—–-]/.test(numbered[2])) return null;
+    return {
+      text,
+      level: numbered[1].includes('.') ? 3 : 2,
+    };
+  }
+
+  if (/^(pages reviewed|review date|scope|website\s+https?:|&)/i.test(text)) return null;
+  if (/(dimension\s+score\s+comment|current wording|clearer alternative|page url|priority action output|layer core message purpose|audience recommended primary cta)/i.test(text)) {
+    return null;
+  }
+  if (/[.!?;:]/.test(text) || text.split(/\s+/).length > 6) return null;
+  if (/^[A-Z\d\s&-]+$/.test(text) && text.split(/\s+/).length < 3) return null;
+  if (text.split(/\s+/).length < 2 || text.length > 72) return null;
+
+  const nextText = extractTextFromNode(nextNode).replace(/\s+/g, ' ').trim();
+  const followsBody =
+    nextNode?.type === 'list' ||
+    nextText.startsWith('•') ||
+    (nextNode?.type === 'paragraph' && nextText.length >= 60);
+  if (!followsBody) return null;
+
+  return { text, level: 2 };
+}
+
+function uniqueHeadingId(text: string, seenIds: Set<string>, index: number): string {
+  const baseId = slugifyHeading(text);
+  if (!seenIds.has(baseId)) return baseId;
+  return `${baseId}-${index + 1}`;
+}
+
+export function extractSummaryFromContent(data: any): string {
+  if (!data) return '';
+
+  if (typeof data === 'string') {
+    const trimmed = data.trim();
+    if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (parsed.root && Array.isArray(parsed.root.children)) {
+          return extractSummaryFromContent(parsed);
+        }
+      } catch {
+        // Treat invalid JSON as regular article text.
+      }
+    }
+
+    return trimmed
+      .split(/\n\s*\n/)
+      .map((paragraph) => paragraph.trim())
+      .find(Boolean)
+      ?.replace(/\s+/g, ' ')
+      .slice(0, 360) || '';
+  }
+
+  const children = data?.root?.children;
+  if (!Array.isArray(children)) return '';
+
+  const summaryParts: string[] = [];
+  let summaryLength = 0;
+
+  for (const child of children) {
+    if (!['paragraph', 'heading', 'quote'].includes(child?.type)) continue;
+    const text = extractTextFromNode(child).replace(/\s+/g, ' ').trim();
+    if (!text || /^(pages reviewed|review date|scope|website\s+https?:)/i.test(text)) {
+      if (summaryParts.length) break;
+      continue;
+    }
+    if (inferredParagraphHeading(child)) {
+      if (summaryParts.length) break;
+      continue;
+    }
+    if (text.length < 30) {
+      if (summaryParts.length) break;
+      continue;
+    }
+
+    summaryParts.push(text);
+    summaryLength += text.length;
+    if (summaryLength >= 180) break;
+  }
+
+  return summaryParts.join(' ').slice(0, 360);
+}
+
 export function extractHeadingsFromContent(data: any): ArticleHeading[] {
   const headings: ArticleHeading[] = [];
   if (!data) return headings;
@@ -55,30 +148,142 @@ export function extractHeadingsFromContent(data: any): ArticleHeading[] {
 
   const seenIds = new Set<string>();
 
-  for (const child of rootChildren) {
-    if (child.type === 'heading') {
-      const tag = child.tag || 'h2';
-      const level = parseInt(tag.replace('h', ''), 10) || 2;
-      const text = extractTextFromNode(child).trim();
-      if (text) {
-        let id = slugifyHeading(text);
-        if (seenIds.has(id)) {
-          id = `${id}-${headings.length + 1}`;
-        }
-        seenIds.add(id);
-        headings.push({ id, text, level });
-      }
-    }
+  for (const [index, child] of rootChildren.entries()) {
+    const inferred = inferredParagraphHeading(child, rootChildren[index + 1]);
+    if (child.type !== 'heading' && !inferred) continue;
+
+    const text = inferred?.text || extractTextFromNode(child).trim();
+    const tag = child.tag || 'h2';
+    const level = inferred?.level || parseInt(tag.replace('h', ''), 10) || 2;
+    if (!text) continue;
+
+    const id = uniqueHeadingId(text, seenIds, headings.length);
+    seenIds.add(id);
+    headings.push({ id, text, level });
   }
   return headings;
 }
 
-const createCustomConverters = (isAr = false): JSXConvertersFunction => {
+function safeTextStyles(styleText: unknown): CSSProperties | undefined {
+  if (typeof styleText !== 'string' || styleText.length > 500) return undefined;
+
+  const allowedProperties: Record<string, keyof CSSProperties> = {
+    'font-family': 'fontFamily',
+    'font-size': 'fontSize',
+    'font-weight': 'fontWeight',
+    'font-style': 'fontStyle',
+    'text-decoration': 'textDecoration',
+    color: 'color',
+    'background-color': 'backgroundColor',
+  };
+  const styles: Record<string, string | number> = {};
+
+  for (const declaration of styleText.split(';')) {
+    const separator = declaration.indexOf(':');
+    if (separator < 1) continue;
+
+    const property = declaration.slice(0, separator).trim().toLowerCase();
+    const cssProperty = allowedProperties[property];
+    const value = declaration.slice(separator + 1).trim();
+    if (!cssProperty || !value || value.length > 120) continue;
+    if (/url\s*\(|expression\s*\(|javascript:|[<>]/i.test(value)) continue;
+    if (!/^[#(),.%\w\s"'/-]+$/.test(value)) continue;
+
+    if (property === 'font-size') {
+      const size = value.match(/^(\d+(?:\.\d+)?)(px|pt|em|rem|%)$/i);
+      if (!size) continue;
+      const amount = Number(size[1]);
+      const unit = size[2].toLowerCase();
+      const limits: Record<string, [number, number]> = {
+        px: [8, 48],
+        pt: [6, 36],
+        em: [0.65, 3],
+        rem: [0.65, 3],
+        '%': [65, 300],
+      };
+      const [min, max] = limits[unit];
+      styles[cssProperty] = `${Math.min(max, Math.max(min, amount))}${unit}`;
+      continue;
+    }
+
+    if (property === 'font-weight' && !/^(normal|bold|[1-9]00)$/i.test(value)) continue;
+    if (property === 'font-style' && !/^(normal|italic|oblique)$/i.test(value)) continue;
+    styles[cssProperty] = value;
+  }
+
+  return Object.keys(styles).length > 0 ? (styles as CSSProperties) : undefined;
+}
+
+const createCustomConverters = (isAr = false, content?: any): JSXConvertersFunction => {
   const seenHeadingIds = new Set<string>();
+  const inferredHeadingLevels = new Map(
+    extractHeadingsFromContent(content).map((heading) => [heading.text, heading.level])
+  );
   let headingCount = 0;
+  let tableRowIndex = 0;
+
+  const nextHeadingId = (text: string) => {
+    const id = uniqueHeadingId(text, seenHeadingIds, headingCount);
+    headingCount += 1;
+    seenHeadingIds.add(id);
+    return id;
+  };
 
   return ({ defaultConverters }) => ({
   ...defaultConverters,
+  text: ({ node }: { node: any }) => {
+    const defaultText = defaultConverters.text;
+    const text =
+      typeof defaultText === 'function'
+        ? (defaultText as (args: any) => React.ReactNode)({ node })
+        : node.text;
+    const style = safeTextStyles(node.style);
+    return style ? React.createElement('span', { style }, text) : text;
+  },
+  table: ({ node, nodesToJSX }: { node: any; nodesToJSX: any }) =>
+    React.createElement(
+      'div',
+      { className: 'my-10 w-full overflow-x-auto rounded-xl border border-[#CBD5E1] shadow-sm' },
+      React.createElement(
+        'table',
+        {
+          className: 'w-full min-w-[560px] border-collapse text-start font-sans text-sm leading-relaxed text-[#183047]',
+          role: 'table',
+        },
+        React.createElement('tbody', null, nodesToJSX({ nodes: node.children }))
+      )
+    ),
+  tablecell: ({ node, nodesToJSX }: { node: any; nodesToJSX: any }) => {
+    const isHeader = node.headerState > 0;
+    const Tag = isHeader ? 'th' : 'td';
+    const className = isHeader
+      ? 'border border-[#36536C] bg-[#19354F] px-3 py-2.5 text-start text-xs font-semibold tracking-wide text-white sm:px-4 sm:text-sm'
+      : 'border border-[#D7E0E9] bg-transparent px-3 py-2.5 text-start align-top text-xs text-[#24374A] sm:px-4 sm:text-sm';
+    const style: CSSProperties = {};
+    if (typeof node.backgroundColor === 'string' && /^#[0-9a-f]{3,8}$/i.test(node.backgroundColor)) {
+      style.backgroundColor = node.backgroundColor;
+    }
+
+    return React.createElement(
+      Tag,
+      {
+        className,
+        colSpan: node.colSpan > 1 ? node.colSpan : undefined,
+        rowSpan: node.rowSpan > 1 ? node.rowSpan : undefined,
+        scope: isHeader ? 'col' : undefined,
+        style: Object.keys(style).length ? style : undefined,
+      },
+      nodesToJSX({ nodes: node.children })
+    );
+  },
+  tablerow: ({ node, nodesToJSX }: { node: any; nodesToJSX: any }) => {
+    const isStriped = tableRowIndex++ % 2 === 1;
+    return React.createElement(
+      'tr',
+      { className: isStriped ? 'bg-[#EAF0F5]' : 'bg-white' },
+      nodesToJSX({ nodes: node.children })
+    );
+  },
   blocks: {
     ...defaultConverters.blocks,
     tableauEmbed: ({ node }: { node: any }) => {
@@ -96,10 +301,7 @@ const createCustomConverters = (isAr = false): JSXConvertersFunction => {
   heading: ({ node, nodesToJSX }) => {
     const Tag = (node.tag as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') || 'h2';
     const text = extractTextFromNode(node).trim();
-    const baseId = slugifyHeading(text);
-    headingCount += 1;
-    const id = seenHeadingIds.has(baseId) ? `${baseId}-${headingCount}` : baseId;
-    seenHeadingIds.add(baseId);
+    const id = nextHeadingId(text);
 
     if (Tag === 'h2') {
       return React.createElement(
@@ -164,12 +366,25 @@ const createCustomConverters = (isAr = false): JSXConvertersFunction => {
   },
   paragraph: ({ node, nodesToJSX }) => {
     const children = nodesToJSX({ nodes: node.children });
+    const inferredText = extractTextFromNode(node).replace(/\s+/g, ' ').trim();
+    const inferredLevel =
+      node.type === 'paragraph' ? inferredHeadingLevels.get(inferredText) : undefined;
+    if (inferredLevel) {
+      const id = nextHeadingId(inferredText);
+      const Tag = inferredLevel === 3 ? 'h3' : 'h2';
+      const headingClasses =
+        Tag === 'h3'
+          ? 'mt-10 mb-4 scroll-mt-36 font-heading text-xl font-bold tracking-tight text-[#0B0B10] sm:text-2xl'
+          : 'mt-14 mb-6 scroll-mt-36 font-heading text-2xl font-bold leading-[1.14] tracking-tight text-[#0B0B10] sm:text-3xl';
+      return React.createElement(Tag, { id, className: headingClasses }, children);
+    }
+
     if (!children || (Array.isArray(children) && children.length === 0)) {
       return React.createElement('p', { className: 'mb-4' }, React.createElement('br'));
     }
     return React.createElement(
       'p',
-      { className: 'font-sans text-[1.125rem] text-[#3B3B44] leading-[1.8] font-normal mb-6' },
+      { className: 'mb-6 font-sans text-[1.125rem] font-normal leading-[1.8] text-[#3B3B44]' },
       children
     );
   },
@@ -246,7 +461,7 @@ export function RichText({ data, className = '', isAr = false }: RichTextProps) 
       <div className={`prose-pontlook max-w-none ${className}`}>
         <LexicalRichText
           data={data}
-          converters={createCustomConverters(isAr)}
+          converters={createCustomConverters(isAr, data)}
           disableContainer={true}
         />
       </div>
@@ -264,7 +479,7 @@ export function RichText({ data, className = '', isAr = false }: RichTextProps) 
             <div className={`prose-pontlook max-w-none ${className}`}>
               <LexicalRichText
                 data={parsed}
-                converters={createCustomConverters(isAr)}
+                converters={createCustomConverters(isAr, data)}
                 disableContainer={true}
               />
             </div>

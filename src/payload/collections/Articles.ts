@@ -216,7 +216,7 @@ export const Articles: CollectionConfig = {
       }),
       admin: {
         description:
-          'Write and format the article, paste tables from spreadsheets or documents, insert a Tableau Visualization block from the toolbar, paste a Tableau Public/Cloud view URL, and optionally attach a .twb or .twbx workbook.',
+          'Write article sections with Heading 2 and Heading 3 for the public contents menu. Paste formatted text from documents or PDFs, insert and style comparison tables from the toolbar, or add a Tableau Visualization block with a public Tableau view URL and optional .twb/.twbx workbook.',
       },
     },
     {
