@@ -74,6 +74,78 @@ function uniqueHeadingId(text: string, seenIds: Set<string>, index: number): str
   return `${baseId}-${index + 1}`;
 }
 
+export function normalizePdfWrappedContent(data: any): any {
+  if (!data?.root || !Array.isArray(data.root.children)) return data;
+
+  const source = data.root.children;
+  const normalized: any[] = [];
+  let currentParagraph: any = null;
+  let currentText = '';
+
+  const flushParagraph = () => {
+    if (currentParagraph) normalized.push(currentParagraph);
+    currentParagraph = null;
+    currentText = '';
+  };
+
+  for (let index = 0; index < source.length; index += 1) {
+    const node = source[index];
+    const text = extractTextFromNode(node).replace(/\s+/g, ' ').trim();
+    const nextNode = source[index + 1];
+    const isOutlineHeading = Boolean(inferredParagraphHeading(node, nextNode));
+    const isPdfMetadata =
+      /^(pages reviewed|review date|scope|website\s+https?:|dimension\s+score\s+comment|page url|layer core message purpose|audience recommended primary cta|priority action output)/i.test(
+        text
+      ) || text.includes('|');
+    const startsNewListItem = /^(?:[•▪◦‣]|\d+[.)])\s/.test(text);
+
+    if (node.type !== 'paragraph' || isOutlineHeading || !text || isPdfMetadata) {
+      flushParagraph();
+      normalized.push(node);
+      continue;
+    }
+
+    if (!currentParagraph) {
+      currentParagraph = node;
+      currentText = text;
+      continue;
+    }
+
+    const previousEndsSentence = /[.!?]["')\]]?$/.test(currentText);
+    if (previousEndsSentence || startsNewListItem) {
+      flushParagraph();
+      currentParagraph = node;
+      currentText = text;
+      continue;
+    }
+
+    const lastChild = currentParagraph.children?.[currentParagraph.children.length - 1];
+    const spaceNode = {
+      type: 'text',
+      detail: 0,
+      format: typeof lastChild?.format === 'number' ? lastChild.format : 0,
+      mode: 'normal',
+      style: typeof lastChild?.style === 'string' ? lastChild.style : '',
+      text: ' ',
+      version: 1,
+    };
+    currentParagraph = {
+      ...currentParagraph,
+      children: [...(currentParagraph.children || []), spaceNode, ...(node.children || [])],
+    };
+    currentText = `${currentText} ${text}`;
+  }
+
+  flushParagraph();
+  return {
+    ...data,
+    root: {
+      ...data.root,
+      children: normalized,
+    },
+  };
+}
+
 export function extractSummaryFromContent(data: any): string {
   if (!data) return '';
 
@@ -457,11 +529,12 @@ export function RichText({ data, className = '', isAr = false }: RichTextProps) 
 
   // Case 1: Lexical object
   if (typeof data === 'object' && data.root && Array.isArray(data.root.children)) {
+    const normalizedData = normalizePdfWrappedContent(data);
     return (
       <div className={`prose-pontlook max-w-none ${className}`}>
         <LexicalRichText
-          data={data}
-          converters={createCustomConverters(isAr, data)}
+          data={normalizedData}
+          converters={createCustomConverters(isAr, normalizedData)}
           disableContainer={true}
         />
       </div>
@@ -475,11 +548,12 @@ export function RichText({ data, className = '', isAr = false }: RichTextProps) 
       try {
         const parsed = JSON.parse(trimmed);
         if (parsed.root && Array.isArray(parsed.root.children)) {
+          const normalizedData = normalizePdfWrappedContent(parsed);
           return (
             <div className={`prose-pontlook max-w-none ${className}`}>
               <LexicalRichText
-                data={parsed}
-                converters={createCustomConverters(isAr, data)}
+                data={normalizedData}
+                converters={createCustomConverters(isAr, normalizedData)}
                 disableContainer={true}
               />
             </div>
