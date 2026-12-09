@@ -20,30 +20,22 @@ export function BlogTableOfContents({
   className = '',
 }: BlogTableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>('');
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [isOpenMobile, setIsOpenMobile] = useState<boolean>(false);
   const [, startTransition] = useTransition();
 
-  // Scroll progress and active heading detection
+  // Keep the current article section highlighted as the reader moves through the page.
   useEffect(() => {
     if (headings.length === 0) return;
 
     const handleScroll = () => {
-      // 1. Calculate reading scroll progress
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const currentProgress = Math.min(100, Math.max(0, (window.scrollY / totalHeight) * 100));
-        setScrollProgress(Math.round(currentProgress));
-      }
-
-      // 2. Determine current active heading
       const headingElements = headings
         .map((h) => document.getElementById(h.id))
         .filter((el): el is HTMLElement => el !== null);
 
       if (headingElements.length === 0) return;
 
-      const scrollPosition = window.scrollY + 140; // Offset for header navbar
+      // Determine the active section beneath the fixed navigation.
+      const scrollPosition = window.scrollY + 140;
 
       let currentActive = headingElements[0].id;
       for (let i = 0; i < headingElements.length; i++) {
@@ -88,16 +80,16 @@ export function BlogTableOfContents({
       className={`rounded-2xl border border-neutral-200/90 bg-white shadow-xs p-5 transition-all duration-200 ${className}`}
     >
       {/* Top Header */}
-      <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-neutral-100">
-        <div className="flex items-center gap-2 text-neutral-900 font-heading text-sm font-bold tracking-tight">
-          <Layers size={16} className="text-[#FF5C00]" />
-          <span>{isAr ? 'محتويات هذا المقال' : 'Table of Contents'}</span>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 font-heading text-sm font-bold tracking-tight text-neutral-900">
+          <Layers size={16} className="shrink-0 text-[#FF5C00]" />
+          <span>{isAr ? 'المحتوى' : 'Contents'}</span>
         </div>
 
         {readTime && (
-          <div className="flex items-center gap-1.5 text-[11px] font-mono text-neutral-500">
-            <Clock size={12} />
-            <span>{readTime}</span>
+          <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-neutral-50 px-2.5 py-1 font-mono text-[10px] text-neutral-500">
+            <Clock size={11} />
+            <span className="whitespace-nowrap">{readTime}</span>
           </div>
         )}
       </div>
@@ -113,19 +105,9 @@ export function BlogTableOfContents({
 
       {headings.length > 0 && (
         <>
-          {/* Reading Scroll Progress Bar */}
-          <div className="mb-4">
-            <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-neutral-500">
-              <span>{isAr ? 'تقدم القراءة' : 'Reading Progress'}</span>
-              <span className="font-semibold text-neutral-800">{scrollProgress}%</span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-100">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#FF5C00] to-amber-500 transition-all duration-150"
-                style={{ width: `${scrollProgress}%` }}
-              />
-            </div>
-          </div>
+          <h3 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
+            {isAr ? 'أقسام المقال' : 'Article sections'}
+          </h3>
 
           {/* Mobile Accordion Toggle */}
           <div className="mb-2 lg:hidden">

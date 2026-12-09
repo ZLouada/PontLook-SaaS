@@ -317,7 +317,7 @@ export default async function BlogPostDetailPage({
               : 'lg:grid-cols-[minmax(190px,220px)_minmax(0,760px)]'
           }`}
         >
-          <aside className="order-1 min-w-0 lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto">
+          <aside className="order-1 min-w-0">
             <BlogTableOfContents
               headings={headings}
               summary={articleSummary}

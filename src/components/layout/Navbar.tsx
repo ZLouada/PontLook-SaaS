@@ -243,10 +243,11 @@ export default function Navbar({ lang, resourcesCard }: Readonly<NavbarProps>) {
   const isResourcesActive =
     pathname.includes('/resources') ||
     pathname.includes('/blog');
+  const isBlogArticle = pathname.includes('/resources/blog/');
 
   return (
     <>
-      <ScrollProgress />
+      {!isBlogArticle && <ScrollProgress />}
       <header
         ref={headerRef}
         className={`fixed inset-x-0 mx-auto z-50 liquid-glass-morph-header transition-all duration-300 ${
