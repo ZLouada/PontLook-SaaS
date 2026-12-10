@@ -67,6 +67,124 @@ export const en = {
       desc: "Primary coverage in KSA and the UAE, with wider GCC requests reviewed based on verified provider availability."
     }
   },
+  trustBar: {
+    buyerEyebrow: "Why Companies Trust the Matching Process",
+    buyerItems: [
+      {
+        title: "Provider screening.",
+        desc: "Providers are reviewed before they are introduced."
+      },
+      {
+        title: "Accreditation checks.",
+        desc: "Claimed accreditations are checked."
+      },
+      {
+        title: "Trainer credentials.",
+        desc: "Trainer qualifications and experience are reviewed."
+      },
+      {
+        title: "Direct engagement.",
+        desc: "You speak directly with providers, who propose and deliver the training."
+      }
+    ],
+    providerEyebrow: "Why Accredited Providers Partner With PontLook",
+    providerItems: [
+      {
+        title: "Verified Needs:",
+        desc: "Pre-qualified enterprise demand"
+      },
+      {
+        title: "Direct Access:",
+        desc: "CHRO & L&D decision-makers"
+      },
+      {
+        title: "Zero Retainers:",
+        desc: "Pay per qualified opportunity"
+      },
+      {
+        title: "GCC Focused:",
+        desc: "Saudi Arabia, UAE & Gulf"
+      }
+    ]
+  },
+  problem: {
+    heading: "Finding the Right Training Provider Shouldn’t Be Complicated",
+    subheading:
+      "Too many options. Proposals that look alike. Credentials that are hard to check. Choosing a provider takes time.",
+    items: [
+      {
+        title: "Too many options.",
+        desc: "Hard to know who is relevant."
+      },
+      {
+        title: "Proposals that are hard to compare.",
+        desc: "Formats, claims and pricing differ."
+      },
+      {
+        title: "Credentials that are hard to check.",
+        desc: "Verification takes time."
+      }
+    ]
+  },
+  solution: {
+    heading: "How PontLook Helps Your Organisation",
+    subheading:
+      "PontLook is a matchmaking agency. We clarify your training need, then find, evaluate and introduce suitable providers.",
+    items: [
+      { title: "A clearer brief." },
+      { title: "Less time searching." },
+      { title: "Relevant introductions." },
+      { title: "No cost to you." }
+    ]
+  },
+  process: {
+    heading: "Four Steps to the Right Training Partner",
+    steps: [
+      {
+        title: "Understand.",
+        desc: "We clarify your training need."
+      },
+      {
+        title: "Search.",
+        desc: "We identify providers that may suit your requirement."
+      },
+      {
+        title: "Evaluate.",
+        desc: "We assess those providers against your brief."
+      },
+      {
+        title: "Connect.",
+        desc: "We introduce you to suitable providers."
+      }
+    ]
+  },
+  verification: {
+    heading: "Quality and Credibility Matter",
+    subheading: "Before introducing a provider, PontLook reviews its:",
+    items: [
+      { title: "Background and offering." },
+      { title: "Accreditations." },
+      { title: "Trainer credentials." },
+      { title: "Fit with your brief." }
+    ],
+    closingNote: "The final decision is yours."
+  },
+  twoSided: {
+    buyerHeading: "For Companies Looking for Training",
+    buyerBody:
+      "Share your requirement and get matched with suitable providers. Free for your organisation. Submit a Training Request.",
+    buyerCta: "Find a Training Partner",
+    providerHeading: "For Training Providers",
+    providerBody:
+      "Meet potential corporate clients whose training needs align with your expertise.",
+    providerCta: "Join as a Provider"
+  },
+  finalResourcesCta: {
+    heading: "Explore GCC Workforce Playbooks & Briefings",
+    description:
+      "Read practical guides, listen to 4-minute executive audio summaries, and download training frameworks built for Saudi Arabia and the UAE.",
+    cta: "Explore Resources"
+  },
   how_it_works: {
     eyebrow: "HOW MATCHING WORKS",
     title: "From training need to the right provider in four clear steps",

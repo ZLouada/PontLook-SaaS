@@ -1,358 +1,309 @@
-'use client';
-
-import Link from 'next/link';
+import { ArrowRight, Check } from '@/components/icons';
 import type { Locale } from '@/i18n/config';
-import { trackPontLookEvent } from '@/lib/analytics';
+import type { Dictionary } from '@/i18n/dictionaries/en';
+import TrackedLink from './TrackedLink';
 
 interface HomeSectionsProps {
   isAr: boolean;
   lang: Locale | string;
+  problem: Dictionary['problem'];
+  solution: Dictionary['solution'];
+  process: Dictionary['process'];
+  verification: Dictionary['verification'];
+  twoSided: Dictionary['twoSided'];
+  finalResourcesCta: Dictionary['finalResourcesCta'];
 }
 
-const COPY = {
+const EXPLORE_COPY = {
   en: {
-    stepsHead: {
-      title: 'Four steps from training need to the right provider',
-      sub: 'A structured process designed to reduce guesswork for companies and wasted prospecting for providers.',
-    },
-    steps: [
+    title: 'Explore PontLook',
+    items: [
       {
-        num: '1',
-        title: 'Understand the Need',
-        desc: 'We clarify the training objective, audience, format, location, timeline, and decision-makers involved.',
-        items: ['Objective and audience', 'Format and location', 'Timeline and decision-makers'],
+        label: 'Find corporate training providers in the GCC',
+        path: 'find-training',
       },
       {
-        num: '2',
-        title: 'Search & Shortlist',
-        desc: 'We search our provider network and shortlist firms with relevant accreditation and delivery experience.',
-        items: ['Relevant accreditation', 'Sector experience', 'Delivery capacity'],
-      },
-      {
-        num: '3',
-        title: 'Evaluate Fit',
-        desc: 'We assess trainer credentials, capacity, and alignment with your requirement before introducing anyone.',
-        items: ['Trainer credentials', 'Scope alignment', 'Timeline fit'],
-      },
-      {
-        num: '4',
-        title: 'Connect & Contract Directly',
-        desc: 'We arrange warm introductions. You contract and pay the chosen provider directly for training delivery.',
-        items: ['Email or WhatsApp introduction', 'Direct proposals', 'Direct contract'],
-      },
-    ],
-    verificationHead: {
-      title: 'What “verified provider” means at PontLook',
-      sub: 'We review providers against clear operating standards before including them in a shortlist. Verification is a screening process, not an endorsement or a guarantee of outcomes.',
-    },
-    verification: [
-      {
-        title: 'Verification standards',
-        desc: 'We review commercial registration, relevant local accreditation, trainer credentials, and corporate delivery capacity.',
-      },
-      {
-        title: 'Local accreditation',
-        desc: 'TVTC or HRDF in KSA and KHDA or ACTVET in the UAE where applicable.',
-      },
-      {
-        title: 'Trainer credentials',
-        desc: 'Subject expertise, recognised certifications, and relevant delivery history.',
-      },
-      {
-        title: 'Corporate capacity',
-        desc: 'Ability to deliver at the required scale, format, and location.',
-      },
-    ],
-    dont: {
-      label: 'What we do not do.',
-      text: 'PontLook does not deliver courses, employ trainers, or add a markup to provider pricing.',
-    },
-    paths: {
-      company: {
-        title: 'For companies seeking training',
-        desc: 'Share your requirement once and receive curated introductions to suitable providers at zero cost to your organisation.',
-        cta: 'Find a Training Partner',
-        path: 'find-training/request',
-      },
-      provider: {
-        title: 'For training providers',
-        desc: 'Meet companies with real training needs. No upfront or monthly fees: you pay only after a deal is closed.',
-        cta: 'Join the Provider Network',
+        label: 'Join the corporate training provider network',
         path: 'for-providers',
       },
-    },
-    explore: {
-      title: 'Explore PontLook',
-      items: [
-        {
-          label: 'Find corporate training providers in the GCC',
-          path: 'find-training',
-        },
-        {
-          label: 'Join the corporate training provider network',
-          path: 'for-providers',
-        },
-        { label: 'Learn who we are and how we operate', path: 'who-we-are' },
-        { label: 'Read frequently asked questions', path: 'faq' },
-        { label: 'Browse corporate training resources', path: 'resources' },
-      ],
-    },
+      { label: 'Learn who we are and how we operate', path: 'who-we-are' },
+      { label: 'Read frequently asked questions', path: 'faq' },
+      { label: 'Browse corporate training resources', path: 'resources' },
+    ],
   },
   ar: {
-    stepsHead: {
-      title: 'أربع خطوات من احتياج التدريب إلى المزود المناسب',
-      sub: 'عملية منظمة تقلل التخمين على الشركات والتنقيب المهدر على المزودين.',
-    },
-    steps: [
+    title: 'استكشف PontLook',
+    items: [
       {
-        num: '1',
-        title: 'فهم الاحتياج',
-        desc: 'نوضح هدف التدريب والجمهور والأسلوب والموقع والجدول الزمني وصناع القرار المعنيين.',
-        items: ['هدف التدريب والجمهور', 'أسلوب التنفيذ والموقع', 'الجدول الزمني وصناع القرار'],
+        label: 'ابحث عن مزودي تدريب مؤسسي في الخليج',
+        path: 'find-training',
       },
       {
-        num: '2',
-        title: 'البحث والاختيار المبدئي',
-        desc: 'نبحث في شبكة المزودين لدينا ونختار شركات لديها الاعتماد والخبرة المناسبة في التنفيذ.',
-        items: ['الاعتماد المناسب', 'الخبرة القطاعية', 'القدرة على التنفيذ'],
-      },
-      {
-        num: '3',
-        title: 'تقييم التوافق',
-        desc: 'نقيّم مؤهلات المدربين والقدرة والتوافق مع احتياجك قبل تقديم أي مزود.',
-        items: ['مؤهلات المدربين', 'توافق النطاق', 'ملاءمة الجدول الزمني'],
-      },
-      {
-        num: '4',
-        title: 'التواصل والتعاقد المباشر',
-        desc: 'نرتّب تقديمات دافئة. تتعاقد مع المزود المختار وتدفع له مباشرة مقابل تنفيذ التدريب.',
-        items: ['تقديم عبر البريد أو واتساب', 'عروض مباشرة', 'تعاقد مباشر'],
-      },
-    ],
-    verificationHead: {
-      title: 'ماذا يعني “مزود موثّق” في PontLook',
-      sub: 'نراجع المزودين وفق معايير تشغيل واضحة قبل إدراجهم في القائمة المختصرة. التحقق عملية فرز وليس تزكية أو ضماناً للنتائج.',
-    },
-    verification: [
-      {
-        title: 'معايير التحقق',
-        desc: 'نراجع السجل التجاري والاعتماد المحلي المرتبط ومؤهلات المدربين والقدرة على التنفيذ المؤسسي.',
-      },
-      {
-        title: 'الاعتماد المحلي',
-        desc: 'TVTC أو HRDF في السعودية وKHDA أو ACTVET في الإمارات حيث ينطبق.',
-      },
-      {
-        title: 'مؤهلات المدربين',
-        desc: 'الخبرة الموضوعية والاعتمادات المعترف بها وسجل التنفيذ ذي الصلة.',
-      },
-      {
-        title: 'القدرة المؤسسية',
-        desc: 'القدرة على التنفيذ بالحجم والأسلوب والموقع المطلوب.',
-      },
-    ],
-    dont: {
-      label: 'ما لا نقوم به.',
-      text: 'لا تقدم PontLook الدورات التدريبية، ولا توظف المدربين، ولا تضيف هامش ربح على أسعار المزودين.',
-    },
-    paths: {
-      company: {
-        title: 'للشركات الباحثة عن تدريب',
-        desc: 'شارك احتياجك مرة واحدة واحصل على تقديمات مركزة لمزودين مناسبين دون أي تكلفة على منشأتك.',
-        cta: 'ابحث عن شريك تدريب',
-        path: 'find-training/request',
-      },
-      provider: {
-        title: 'لمزودي التدريب',
-        desc: 'التقِ بشركات لديها احتياجات تدريب حقيقية. بدون رسوم مسبقة أو شهرية: تدفع فقط بعد إغلاق الصفقة.',
-        cta: 'انضم إلى شبكة المزودين',
+        label: 'انضم إلى شبكة مزودي التدريب المؤسسي',
         path: 'for-providers',
       },
-    },
-    explore: {
-      title: 'استكشف PontLook',
-      items: [
-        {
-          label: 'ابحث عن مزودي تدريب مؤسسي في الخليج',
-          path: 'find-training',
-        },
-        {
-          label: 'انضم إلى شبكة مزودي التدريب المؤسسي',
-          path: 'for-providers',
-        },
-        { label: 'تعرف من نحن وكيف نعمل', path: 'who-we-are' },
-        { label: 'اقرأ الأسئلة الشائعة', path: 'faq' },
-        { label: 'تصفح موارد التدريب المؤسسي', path: 'resources' },
-      ],
-    },
+      { label: 'تعرف من نحن وكيف نعمل', path: 'who-we-are' },
+      { label: 'اقرأ الأسئلة الشائعة', path: 'faq' },
+      { label: 'تصفح موارد التدريب المؤسسي', path: 'resources' },
+    ],
   },
 } as const;
 
-export default function HomeSections({ isAr, lang }: HomeSectionsProps) {
-  const content = COPY[isAr ? 'ar' : 'en'];
+const STEP_NUMBERS = ['01', '02', '03', '04'];
+
+export default function HomeSections({
+  isAr,
+  lang,
+  problem,
+  solution,
+  process,
+  verification,
+  twoSided,
+  finalResourcesCta,
+}: HomeSectionsProps) {
+  const explore = EXPLORE_COPY[isAr ? 'ar' : 'en'];
   const locale = String(lang);
   const href = (path: string) => `/${lang}/${path}`;
-
-  const trackCta = (label: string, destination: string, section: string) => {
-    trackPontLookEvent({
-      action: 'cta_clicked',
-      locale,
-      cta_label: label,
-      destination,
-      source_section: section,
-    });
-  };
+  const findTrainingHref = `/${lang}/find-training#request-form`;
+  const providerHref = `/${lang}/for-providers#provider-application-form`;
 
   return (
-    <div
-      data-nav-light="true"
-      data-nav-theme="light"
-      className="relative bg-white text-neutral-600"
-    >
-      {/* Four-step process */}
-      <section className="py-24 md:py-28">
-        <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-9 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 className="max-w-[14em] font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-neutral-950 md:text-5xl">
-              {content.stepsHead.title}
-            </h2>
-            <p className="mt-4 max-w-[34em]">{content.stepsHead.sub}</p>
-          </div>
+    <>
+      <div data-nav-light="true" data-nav-theme="light" className="bg-white text-slate-600">
+        {/* 03. The problem */}
+        <section className="py-20 md:py-28">
+          <div className="mx-auto max-w-[1120px] px-6">
+            <div className="max-w-3xl">
+              <h2 className="font-heading text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-[#020617] md:text-5xl">
+                {problem.heading}
+              </h2>
+              <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                {problem.subheading}
+              </p>
+            </div>
 
-          <div>
-            {content.steps.map((step, index) => (
-              <div
-                key={step.num}
-                className={`grid grid-cols-[48px_1fr] gap-4 border-t border-neutral-200 py-8 sm:grid-cols-[72px_1fr] ${
-                  index === content.steps.length - 1 ? 'border-b' : ''
-                }`}
-              >
-                <span className="font-heading text-sm font-medium text-neutral-400">
-                  {step.num}
-                </span>
-                <div>
-                  <h3 className="mb-2 font-heading text-xl font-semibold tracking-tight text-neutral-950 md:text-2xl">
-                    {step.title}
+            <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#E2E8F0] md:grid-cols-3">
+              {problem.items.map((item, index) => (
+                <div key={item.title} className="bg-white p-7 md:p-8">
+                  <span className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#FF5500]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="mt-5 font-heading text-xl font-semibold tracking-tight text-[#020617]">
+                    {item.title}
                   </h3>
-                  <p>{step.desc}</p>
-                  <small className="mt-3.5 block text-[13px] text-neutral-500">
-                    {step.items.join(' · ')}
-                  </small>
+                  <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
+                    {item.desc}
+                  </p>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Verification standards */}
-      <section className="pb-24 md:pb-28">
-        <div className="mx-auto max-w-[1120px] px-6">
-          <h2 className="max-w-[14em] font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-neutral-950 md:text-5xl">
-            {content.verificationHead.title}
-          </h2>
-          <p className="mt-4 max-w-[34em]">{content.verificationHead.sub}</p>
+        {/* 04. The solution */}
+        <section className="border-y border-[#E2E8F0] bg-[#F8FAFC] py-20 md:py-28">
+          <div className="mx-auto max-w-[1120px] px-6">
+            <div className="max-w-3xl">
+              <h2 className="font-heading text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-[#020617] md:text-5xl">
+                {solution.heading}
+              </h2>
+              <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                {solution.subheading}
+              </p>
+            </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-200 sm:grid-cols-2">
-            {content.verification.map((item) => (
-              <div
-                key={item.title}
-                className="bg-white p-8 transition-colors duration-300 hover:bg-neutral-50"
-              >
-                <h3 className="mb-2 font-heading text-lg font-semibold tracking-tight text-neutral-950 md:text-xl">
-                  {item.title}
+            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {solution.items.map((item) => (
+                <div key={item.title} className="border-t border-[#E2E8F0] pt-5">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FF5500]/10 text-[#FF5500]">
+                    <Check size={15} />
+                  </span>
+                  <h3 className="mt-4 font-heading text-lg font-semibold tracking-tight text-[#020617]">
+                    {item.title}
+                  </h3>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 05. The process */}
+        <section className="py-20 md:py-28">
+          <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-10 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <h2 className="max-w-[14em] font-heading text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-[#020617] md:text-5xl">
+                {process.heading}
+              </h2>
+            </div>
+
+            <div>
+              {process.steps.map((step, index) => (
+                <div
+                  key={step.title}
+                  className={`grid grid-cols-[48px_1fr] gap-4 border-t border-[#E2E8F0] py-8 sm:grid-cols-[72px_1fr] ${
+                    index === process.steps.length - 1 ? 'border-b' : ''
+                  }`}
+                >
+                  <span className="font-mono text-xs font-semibold tracking-[0.06em] text-[#FF5500]">
+                    {STEP_NUMBERS[index] ?? String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 className="font-heading text-xl font-semibold tracking-tight text-[#020617] md:text-2xl">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
+                      {step.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 06. Provider verification */}
+        <section className="pb-20 md:pb-28">
+          <div className="mx-auto max-w-[1120px] px-6">
+            <div className="max-w-3xl">
+              <h2 className="font-heading text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-[#020617] md:text-5xl">
+                {verification.heading}
+              </h2>
+              <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                {verification.subheading}
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#E2E8F0] sm:grid-cols-2">
+              {verification.items.map((item) => (
+                <div key={item.title} className="bg-white p-7 md:p-8">
+                  <h3 className="font-heading text-lg font-semibold tracking-tight text-[#020617] md:text-xl">
+                    {item.title}
+                  </h3>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-6 py-5 text-center">
+              <p className="font-heading text-base font-semibold tracking-tight text-[#020617]">
+                {verification.closingNote}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 07. Two-sided model */}
+        <section className="pb-20 md:pb-28">
+          <div className="mx-auto max-w-[1120px] px-6">
+            <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[#E2E8F0] md:grid-cols-2">
+              <div className="flex flex-col items-start p-8 md:p-12">
+                <h3 className="font-heading text-2xl font-semibold tracking-tight text-[#020617] md:text-3xl">
+                  {twoSided.buyerHeading}
                 </h3>
-                <p>{item.desc}</p>
+                <p className="mb-8 mt-3 text-[15px] leading-relaxed text-slate-600">
+                  {twoSided.buyerBody}
+                </p>
+                <TrackedLink
+                  href={findTrainingHref}
+                  locale={locale}
+                  label={twoSided.buyerCta}
+                  section="two_sided_buyer"
+                  className="mt-auto inline-flex items-center justify-center rounded-full bg-[#020617] px-6 py-3.5 text-sm font-semibold tracking-tight text-white transition-colors hover:bg-black"
+                >
+                  {twoSided.buyerCta}
+                </TrackedLink>
               </div>
-            ))}
-          </div>
 
-          <div className="mt-6 rounded-2xl border border-dashed border-neutral-300 p-5 text-[15px] md:px-7 md:py-6">
-            <b className="font-semibold text-neutral-950">{content.dont.label}</b>{' '}
-            {content.dont.text}
-          </div>
-        </div>
-      </section>
-
-      {/* Dual paths */}
-      <section className="pb-24 md:pb-28">
-        <div className="mx-auto max-w-[1120px] px-6">
-          <div className="grid grid-cols-1 overflow-hidden rounded-[32px] border border-neutral-200 md:grid-cols-2">
-            <div className="flex min-h-[300px] flex-col items-start gap-3.5 p-9 md:p-12">
-              <h3 className="font-heading text-2xl font-semibold tracking-tight text-neutral-950 md:text-3xl">
-                {content.paths.company.title}
-              </h3>
-              <p className="mb-6">{content.paths.company.desc}</p>
-              <Link
-                href={href(content.paths.company.path)}
-                prefetch={false}
-                onClick={() =>
-                  trackCta(
-                    content.paths.company.cta,
-                    href(content.paths.company.path),
-                    'dual_paths'
-                  )
-                }
-                className="mt-auto inline-flex items-center justify-center rounded-full border border-neutral-950 bg-neutral-950 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-black"
-              >
-                {content.paths.company.cta}
-              </Link>
-            </div>
-
-            <div className="flex min-h-[300px] flex-col items-start gap-3.5 border-t border-neutral-200 bg-neutral-50 p-9 md:border-l md:border-t-0 md:p-12">
-              <h3 className="font-heading text-2xl font-semibold tracking-tight text-neutral-950 md:text-3xl">
-                {content.paths.provider.title}
-              </h3>
-              <p className="mb-6">{content.paths.provider.desc}</p>
-              <Link
-                href={href(content.paths.provider.path)}
-                prefetch={false}
-                onClick={() =>
-                  trackCta(
-                    content.paths.provider.cta,
-                    href(content.paths.provider.path),
-                    'dual_paths'
-                  )
-                }
-                className="mt-auto inline-flex items-center justify-center rounded-full border border-[#FF5C00] bg-[#FF5C00] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition-colors hover:border-[#FF6A1A] hover:bg-[#FF6A1A]"
-              >
-                {content.paths.provider.cta}
-              </Link>
+              <div className="flex flex-col items-start border-t border-[#E2E8F0] bg-[#F8FAFC] p-8 md:border-s md:border-t-0 md:p-12">
+                <h3 className="font-heading text-2xl font-semibold tracking-tight text-[#020617] md:text-3xl">
+                  {twoSided.providerHeading}
+                </h3>
+                <p className="mb-8 mt-3 text-[15px] leading-relaxed text-slate-600">
+                  {twoSided.providerBody}
+                </p>
+                <TrackedLink
+                  href={providerHref}
+                  locale={locale}
+                  label={twoSided.providerCta}
+                  section="two_sided_provider"
+                  className="mt-auto inline-flex items-center justify-center rounded-full bg-[#FF5500] px-6 py-3.5 text-sm font-semibold tracking-tight text-white shadow-lg shadow-orange-500/20 transition-colors hover:bg-[#E64D00]"
+                >
+                  {twoSided.providerCta}
+                </TrackedLink>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Explore */}
-      <section className="pb-24 md:pb-28">
-        <div className="mx-auto max-w-[1120px] px-6">
-          <h2 className="mb-9 font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-neutral-950 md:text-5xl">
-            {content.explore.title}
-          </h2>
+        {/* 08. Explore */}
+        <section className="pb-20 md:pb-28">
+          <div className="mx-auto max-w-[1120px] px-6">
+            <h2 className="mb-9 font-heading text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-[#020617] md:text-5xl">
+              {explore.title}
+            </h2>
 
-          <div>
-            {content.explore.items.map((item, index) => {
-              const destination = href(item.path);
-              return (
-                <Link
+            <div>
+              {explore.items.map((item, index) => (
+                <TrackedLink
                   key={item.path}
-                  href={destination}
-                  prefetch={false}
-                  onClick={() => trackCta(item.label, destination, 'explore')}
-                  className={`flex min-h-[44px] items-center justify-between gap-5 border-t border-neutral-200 py-5 font-heading text-base font-medium text-neutral-950 transition-[padding] duration-300 hover:pl-3.5 md:text-lg ${
-                    index === content.explore.items.length - 1 ? 'border-b' : ''
+                  href={href(item.path)}
+                  locale={locale}
+                  label={item.label}
+                  section="explore"
+                  className={`group flex min-h-[44px] items-center justify-between gap-5 border-t border-[#E2E8F0] py-5 font-heading text-base font-medium text-[#020617] transition-[padding] duration-300 hover:ps-3.5 md:text-lg ${
+                    index === explore.items.length - 1 ? 'border-b' : ''
                   }`}
                 >
                   <span>{item.label}</span>
-                  <span aria-hidden="true" className="text-neutral-400">
-                    →
-                  </span>
-                </Link>
-              );
-            })}
+                  <ArrowRight
+                    size={16}
+                    className="shrink-0 text-slate-400 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                  />
+                </TrackedLink>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* 10. Final Resources CTA */}
+      <section
+        data-nav-dark="true"
+        className="relative overflow-hidden bg-[#020617] py-24 md:py-32"
+      >
+        <div
+          dir="ltr"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-[-0.48em] select-none"
+        >
+          <p className="w-full whitespace-nowrap bg-gradient-to-b from-white/[0.06] via-white/[0.02] to-transparent bg-clip-text text-center font-heading text-[clamp(80px,18vw,240px)] font-extrabold leading-[0.9] tracking-[-0.05em] text-transparent">
+            PontLook
+          </p>
+        </div>
+
+        <div className="relative mx-auto max-w-[1120px] px-6">
+          <div className="mx-auto max-w-3xl rounded-3xl border border-[#1E293B] bg-[#0F172A] p-8 text-center md:p-14">
+            <h2 className="font-heading text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-white md:text-5xl">
+              {finalResourcesCta.heading}
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-400 sm:text-base">
+              {finalResourcesCta.description}
+            </p>
+            <TrackedLink
+              href={`/${lang}/resources`}
+              locale={locale}
+              label={finalResourcesCta.cta}
+              section="final_resources"
+              className="group mt-8 inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FF5500] px-7 py-3.5 text-sm font-semibold tracking-tight text-white shadow-lg shadow-orange-500/20 transition-colors hover:bg-[#E64D00]"
+            >
+              <span>{finalResourcesCta.cta}</span>
+              <ArrowRight
+                size={16}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+              />
+            </TrackedLink>
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

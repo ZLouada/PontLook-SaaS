@@ -96,7 +96,10 @@ export default async function ForProvidersPage({
       <ProvidersModel isAr={isAr} />
 
       {/* 4. PROVIDER APPLICATION CTA */}
-      <section className="border-t border-white/[0.12] pb-[70px] pt-[110px] text-center">
+      <section
+        id="provider-application-form"
+        className="border-t border-white/[0.12] pb-[70px] pt-[110px] text-center"
+      >
         <div className="rv mx-auto w-full max-w-[1120px] px-6">
           <p className="mb-[22px] text-sm font-medium text-[#FF6A1A]">
             {isAr ? 'الخطوة التالية' : 'The next step'}

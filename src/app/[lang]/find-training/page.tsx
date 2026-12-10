@@ -422,7 +422,10 @@ export default async function FindTrainingPage({
       </section>
 
       {/* 7. FINAL ACTION */}
-      <section className="border-t border-neutral-200 bg-white py-20 sm:py-24">
+      <section
+        id="request-form"
+        className="border-t border-neutral-200 bg-white py-20 sm:py-24"
+      >
         <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
           <SectionLabel>{isAr ? 'ابدأ الآن' : 'Start here'}</SectionLabel>
           <h2 className="mx-auto mt-4 max-w-[18em] text-balance font-heading text-3xl font-bold tracking-[-0.03em] text-[#0B0B0C] sm:text-4xl">

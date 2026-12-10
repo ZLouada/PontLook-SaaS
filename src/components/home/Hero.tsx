@@ -6,6 +6,8 @@ import { useParams } from 'next/navigation';
 import { isArabicLocale } from '@/i18n/config';
 import { trackPontLookEvent } from '@/lib/analytics';
 import { EARTH_LAND_DATA } from './earthLandData';
+import TrustBar from './TrustBar';
+import type { Dictionary } from '@/i18n/dictionaries/en';
 
 const DEG = Math.PI / 180;
 const LAND_WIDTH = 720;
@@ -23,56 +25,60 @@ const CITIES: ReadonlyArray<readonly [string, number, number, number]> = [
 
 const HERO_COPY = {
   en: {
-    tabLabel: 'I am',
-    tabs: { co: 'I need training', pr: 'I’m a provider' },
+    tabLabel: 'Audience',
+    tabs: { co: 'Find Training', pr: 'For Providers' },
     co: {
       h: 'Find corporate training providers suited to your organisation.',
       s: 'Share your corporate training requirement once. We diagnose the need, evaluate suitable providers, and arrange curated introductions at no cost to your organisation.',
       a: 'Find a Training Partner',
-      b: 'Join the Provider Network',
-      ha: 'find-training/request',
-      hb: 'for-providers',
+      b: 'Join as a Provider',
+      ha: 'find-training#request-form',
+      hb: 'for-providers#provider-application-form',
     },
     pr: {
       h: 'Meet companies with a real corporate training need.',
       s: 'Skip cold outreach. We introduce you to organisations with a verified training requirement. No upfront or monthly fees: you pay only after a deal is closed.',
-      a: 'Join the Provider Network',
+      a: 'Join as a Provider',
       b: 'Find a Training Partner',
-      ha: 'for-providers',
-      hb: 'find-training/request',
+      ha: 'for-providers#provider-application-form',
+      hb: 'find-training#request-form',
     },
   },
   ar: {
-    tabLabel: 'أنا',
-    tabs: { co: 'أحتاج إلى تدريب', pr: 'أنا مزود تدريب' },
+    tabLabel: 'الجمهور المستهدف',
+    tabs: { co: 'ابحث عن تدريب', pr: 'لمزودي التدريب' },
     co: {
       h: 'اعثر على مزودي تدريب مؤسسي مناسبين لمنشأتك.',
       s: 'تشارك احتياجك التدريبي مرة واحدة. نشخّص الاحتياج، ونقيّم المزودين المناسبين، ونرتّب تقديمات مركزة دون أي تكلفة على منشأتك.',
       a: 'ابحث عن شريك تدريب',
-      b: 'انضم إلى شبكة المزودين',
-      ha: 'find-training/request',
-      hb: 'for-providers',
+      b: 'انضم كمزود تدريب',
+      ha: 'find-training#request-form',
+      hb: 'for-providers#provider-application-form',
     },
     pr: {
       h: 'التقِ بشركات لديها احتياج تدريب مؤسسي حقيقي.',
       s: 'تجاوز التواصل البارد. نعرّفك بمنشآت لديها احتياج تدريبي موثّق. بدون رسوم مسبقة أو شهرية: تدفع فقط بعد إغلاق الصفقة.',
-      a: 'تقدّم إلى شبكة المزودين',
+      a: 'انضم كمزود تدريب',
       b: 'ابحث عن شريك تدريب',
-      ha: 'for-providers',
-      hb: 'find-training/request',
+      ha: 'for-providers#provider-application-form',
+      hb: 'find-training#request-form',
     },
   },
 } as const;
 
-export default function Hero() {
+interface HeroProps {
+  trustBar: Dictionary['trustBar'];
+}
+
+export default function Hero({ trustBar }: HeroProps) {
   const params = useParams();
   const lang = (params?.lang as string) || 'en';
   const isAr = isArabicLocale(lang);
   const [audience, setAudience] = useState<'co' | 'pr'>('co');
   const copy = HERO_COPY[isAr ? 'ar' : 'en'];
   const active = copy[audience];
-  const primaryIsProvider = active.ha === 'for-providers';
-  const secondaryIsProvider = active.hb === 'for-providers';
+  const primaryIsProvider = active.ha.startsWith('for-providers');
+  const secondaryIsProvider = active.hb.startsWith('for-providers');
 
   const providerCtaClass =
     'border border-[#FF5C00] bg-[#FF5C00] text-white shadow-lg shadow-orange-500/25 hover:border-[#FF6A1A] hover:bg-[#FF6A1A]';
@@ -333,13 +339,14 @@ export default function Hero() {
   }, []);
 
   return (
-    <section
-      ref={heroRef}
-      id="hero"
-      data-nav-dark="true"
-      className="relative flex select-none flex-col items-center overflow-hidden bg-black text-center"
-      style={{ minHeight: 'max(900px, 108svh)' }}
-    >
+    <>
+      <section
+        ref={heroRef}
+        id="hero"
+        data-nav-dark="true"
+        className="relative flex select-none flex-col items-center overflow-hidden bg-black text-center"
+        style={{ minHeight: 'max(900px, 108svh)' }}
+      >
       {/* Earth globe */}
       <canvas
         ref={canvasRef}
@@ -456,6 +463,14 @@ export default function Hero() {
           PontLook
         </h1>
       </div>
-    </section>
+      </section>
+
+      <TrustBar
+        copy={trustBar}
+        audience={audience}
+        onAudienceChange={setAudience}
+        isAr={isAr}
+      />
+    </>
   );
 }

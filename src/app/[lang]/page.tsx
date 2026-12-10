@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Hero from '@/components/home/Hero';
 import HomeSections from '@/components/home/HomeSections';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
+import { getDictionary } from '@/i18n';
 import { constructAlternates } from '@/lib/seo';
 
 export async function generateStaticParams() {
@@ -66,11 +67,21 @@ export default async function HomePage({
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
+  const dict = await getDictionary(lang);
 
   return (
     <>
-      <Hero />
-      <HomeSections isAr={isAr} lang={lang} />
+      <Hero trustBar={dict.trustBar} />
+      <HomeSections
+        lang={lang}
+        isAr={isAr}
+        problem={dict.problem}
+        solution={dict.solution}
+        process={dict.process}
+        verification={dict.verification}
+        twoSided={dict.twoSided}
+        finalResourcesCta={dict.finalResourcesCta}
+      />
     </>
   );
 }
