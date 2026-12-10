@@ -179,12 +179,6 @@ export const en = {
       "Meet potential corporate clients whose training needs align with your expertise.",
     providerCta: "Join as a Provider"
   },
-  finalResourcesCta: {
-    heading: "Explore GCC Workforce Playbooks & Briefings",
-    description:
-      "Read practical guides, listen to 4-minute executive audio summaries, and download training frameworks built for Saudi Arabia and the UAE.",
-    cta: "Explore Resources"
-  },
   how_it_works: {
     eyebrow: "HOW MATCHING WORKS",
     title: "From training need to the right provider in four clear steps",

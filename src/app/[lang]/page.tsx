@@ -80,7 +80,6 @@ export default async function HomePage({
         process={dict.process}
         verification={dict.verification}
         twoSided={dict.twoSided}
-        finalResourcesCta={dict.finalResourcesCta}
       />
     </>
   );

@@ -11,7 +11,6 @@ interface HomeSectionsProps {
   process: Dictionary['process'];
   verification: Dictionary['verification'];
   twoSided: Dictionary['twoSided'];
-  finalResourcesCta: Dictionary['finalResourcesCta'];
 }
 
 const EXPLORE_COPY = {
@@ -59,7 +58,6 @@ export default function HomeSections({
   process,
   verification,
   twoSided,
-  finalResourcesCta,
 }: HomeSectionsProps) {
   const explore = EXPLORE_COPY[isAr ? 'ar' : 'en'];
   const locale = String(lang);
@@ -264,46 +262,6 @@ export default function HomeSections({
           </div>
         </section>
       </div>
-
-      {/* 10. Final Resources CTA */}
-      <section
-        data-nav-dark="true"
-        className="relative overflow-hidden bg-[#020617] py-24 md:py-32"
-      >
-        <div
-          dir="ltr"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-[-0.48em] select-none"
-        >
-          <p className="w-full whitespace-nowrap bg-gradient-to-b from-white/[0.06] via-white/[0.02] to-transparent bg-clip-text text-center font-heading text-[clamp(80px,18vw,240px)] font-extrabold leading-[0.9] tracking-[-0.05em] text-transparent">
-            PontLook
-          </p>
-        </div>
-
-        <div className="relative mx-auto max-w-[1120px] px-6">
-          <div className="mx-auto max-w-3xl rounded-3xl border border-[#1E293B] bg-[#0F172A] p-8 text-center md:p-14">
-            <h2 className="font-heading text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-white md:text-5xl">
-              {finalResourcesCta.heading}
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-400 sm:text-base">
-              {finalResourcesCta.description}
-            </p>
-            <TrackedLink
-              href={`/${lang}/resources`}
-              locale={locale}
-              label={finalResourcesCta.cta}
-              section="final_resources"
-              className="group mt-8 inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FF5500] px-7 py-3.5 text-sm font-semibold tracking-tight text-white shadow-lg shadow-orange-500/20 transition-colors hover:bg-[#E64D00]"
-            >
-              <span>{finalResourcesCta.cta}</span>
-              <ArrowRight
-                size={16}
-                className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
-              />
-            </TrackedLink>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
