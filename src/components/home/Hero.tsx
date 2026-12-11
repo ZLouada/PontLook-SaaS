@@ -470,6 +470,7 @@ export default function Hero({ trustBar }: HeroProps) {
         audience={audience}
         onAudienceChange={setAudience}
         isAr={isAr}
+        lang={lang}
       />
     </>
   );

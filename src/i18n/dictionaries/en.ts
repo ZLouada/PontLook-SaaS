@@ -1,3 +1,32 @@
+export type TrustBarVisual =
+  | { type: 'rows'; items: string[] }
+  | { type: 'chips'; items: string[]; from: string; to: string }
+  | { type: 'doc'; tags: string[] }
+  | { type: 'chat'; labels: [string, string] }
+  | { type: 'flow'; steps: string[]; note: string };
+
+export type TrustBarPanel = {
+  title: string;
+  desc: string;
+  visual: TrustBarVisual;
+};
+
+export type TrustBarAudienceCopy = {
+  eyebrow: string;
+  headingLead: string;
+  headingAccent: string;
+  intro: string;
+  panels: TrustBarPanel[];
+  footerLead: string;
+  footerText: string;
+  cta: string;
+};
+
+export type TrustBarCopy = {
+  buyer: TrustBarAudienceCopy;
+  provider: TrustBarAudienceCopy;
+};
+
 export const en = {
   nav: {
     home: "Home",
@@ -68,45 +97,95 @@ export const en = {
     }
   },
   trustBar: {
-    buyerEyebrow: "Why Companies Trust the Matching Process",
-    buyerItems: [
-      {
-        title: "Provider screening.",
-        desc: "Providers are reviewed before they are introduced."
-      },
-      {
-        title: "Accreditation checks.",
-        desc: "Claimed accreditations are checked."
-      },
-      {
-        title: "Trainer credentials.",
-        desc: "Trainer qualifications and experience are reviewed."
-      },
-      {
-        title: "Direct engagement.",
-        desc: "You speak directly with providers, who propose and deliver the training."
-      }
-    ],
-    providerEyebrow: "Why Accredited Providers Partner With PontLook",
-    providerItems: [
-      {
-        title: "Verified Needs:",
-        desc: "Pre-qualified enterprise demand"
-      },
-      {
-        title: "Direct Access:",
-        desc: "CHRO & L&D decision-makers"
-      },
-      {
-        title: "Zero Retainers:",
-        desc: "Pay per qualified opportunity"
-      },
-      {
-        title: "GCC Focused:",
-        desc: "Saudi Arabia, UAE & Gulf"
-      }
-    ]
-  },
+    buyer: {
+      eyebrow: "Why Companies Trust the Matching Process",
+      headingLead: "Reviewed before you ever speak to",
+      headingAccent: "a provider.",
+      intro:
+        "A structured process, so your first conversation starts with providers that fit your brief.",
+      panels: [
+        {
+          title: "Provider screening.",
+          desc: "Providers are reviewed before they are introduced.",
+          visual: {
+            type: "rows",
+            items: [
+              "Commercial registration",
+              "Local accreditation",
+              "Trainer credentials",
+              "Delivery capacity"
+            ]
+          }
+        },
+        {
+          title: "Accreditation checks.",
+          desc: "Claimed accreditations are checked.",
+          visual: {
+            type: "chips",
+            items: ["TVTC", "HRDF", "KHDA", "ACTVET"],
+            from: "Claimed",
+            to: "Checked"
+          }
+        },
+        {
+          title: "Trainer credentials.",
+          desc: "Trainer qualifications and experience are reviewed.",
+          visual: { type: "doc", tags: ["Qualifications", "Experience"] }
+        },
+        {
+          title: "Direct engagement.",
+          desc: "You speak directly with providers, who propose and deliver the training.",
+          visual: { type: "chat", labels: ["Your brief", "Provider proposal"] }
+        }
+      ],
+      footerLead: "Reviewed, not endorsed.",
+      footerText: "The final decision is always yours.",
+      cta: "Find a Training Partner"
+    },
+    provider: {
+      eyebrow: "Why Providers Trust the Matching Process",
+      headingLead: "A clear need before you ever",
+      headingAccent: "take a call.",
+      intro: "Introductions start from a defined requirement, not a cold enquiry.",
+      panels: [
+        {
+          title: "Defined requirements.",
+          desc: "Companies share the objective, audience, format, location and timeline.",
+          visual: {
+            type: "rows",
+            items: ["Objective", "Audience", "Format", "Location and timeline"]
+          }
+        },
+        {
+          title: "Relevant matching.",
+          desc: "You are introduced to needs that align with your expertise.",
+          visual: {
+            type: "chips",
+            items: ["Leadership", "Compliance", "Onboarding", "Digital skills"],
+            from: "Open",
+            to: "Fits"
+          }
+        },
+        {
+          title: "Direct conversations.",
+          desc: "You speak directly with the company and present your own proposal.",
+          visual: { type: "chat", labels: ["Company brief", "Your proposal"] }
+        },
+        {
+          title: "Pay after close.",
+          desc: "The fee applies only after a deal is closed.",
+          visual: {
+            type: "flow",
+            steps: ["Introduction", "Proposal", "Deal closed", "Fee"],
+            note: "No upfront or monthly fees"
+          }
+        }
+      ],
+      footerLead: "Defined needs, direct access.",
+      footerText: "You pay only after a deal is closed.",
+      cta: "Join as a Provider"
+    }
+  } satisfies TrustBarCopy,
   problem: {
     heading: "Finding the Right Training Provider Shouldn’t Be Complicated",
     subheading:
