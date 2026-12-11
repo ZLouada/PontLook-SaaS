@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Locale, i18n, isArabicLocale } from '@/i18n/config';
+import { Locale, i18n } from '@/i18n/config';
+import { getDictionary } from '@/i18n';
 import { constructAlternates } from '@/lib/seo';
 import RevealObserver from '@/components/who-we-are/RevealObserver';
 import WhoWeAreHero from '@/components/who-we-are/WhoWeAreHero';
@@ -18,14 +19,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
-  const isAr = isArabicLocale(lang);
+  const dictionary = await getDictionary(lang);
+  const copy = dictionary.pages.whoWeAre;
+  const isAr = lang.startsWith('ar');
 
-  const title = isAr
-    ? 'من نحن | PontLook وكالة مطابقة التدريب المؤسسي'
-    : 'Who We Are | PontLook Corporate Training Matchmaking Agency';
-  const description = isAr
-    ? 'PontLook وكالة متخصصة في مطابقة التدريب المؤسسي. نربط الشركات التي تحتاج إلى تدريب بمزودين قادرين على تقديمه. الخدمة مجانية للشركات، ويدفع المزودون فقط بعد إغلاق الصفقة.'
-    : 'PontLook is a corporate training matchmaking agency. We connect companies that need training with providers able to deliver it. Free for companies; providers pay only after a deal is closed.';
+  const title = copy.meta.title;
+  const description = copy.meta.description;
 
   return {
     title: { absolute: title },
@@ -63,28 +62,30 @@ export default async function WhoWeArePage({
 }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
+  const dictionary = await getDictionary(lang);
+  const copy = dictionary.pages.whoWeAre;
 
   return (
     <div className="who-we-are-page min-h-screen touch-pan-y bg-white font-sans text-[#0A0A0B] selection:bg-[#FF6A1A] selection:text-white">
       <RevealObserver rootSelector=".who-we-are-page" />
 
       {/* 01. HERO */}
-      <WhoWeAreHero isAr={isArabicLocale(lang)} lang={lang} />
+      <WhoWeAreHero lang={lang} copy={copy.hero} />
 
-      {/* 02. WHAT IS PONTLOOK */}
-      <WhoWeAreAbout lang={lang} />
+      {/* 02. WHY PONTLOOK EXISTS */}
+      <WhoWeAreAbout lang={lang} copy={copy} />
 
-      {/* 03. WHAT WE DO */}
-      <WhoWeAreAudiences lang={lang} />
+      {/* 03. OUR ROLE AND BOUNDARIES */}
+      <WhoWeAreAudiences lang={lang} copy={copy} />
 
-      {/* 04. HOW IT WORKS */}
-      <WhoWeAreProcess lang={lang} />
+      {/* 04. HOW WE WORK */}
+      <WhoWeAreProcess lang={lang} copy={copy} />
 
-      {/* 05. MODEL + REGIONS */}
-      <WhoWeAreModel lang={lang} />
+      {/* 05. TWO AUDIENCES, CLEAR COMMITMENTS */}
+      <WhoWeAreModel lang={lang} copy={copy} />
 
-      {/* 06. NEXT STEP */}
-      <WhoWeAreCta lang={lang} />
+      {/* 06. STANDARDS AND NEXT STEPS */}
+      <WhoWeAreCta lang={lang} copy={copy} />
     </div>
   );
 }

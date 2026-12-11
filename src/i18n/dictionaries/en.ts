@@ -871,43 +871,121 @@ export const en = {
       resourcesLink: "Explore corporate training resources"
     },
     whoWeAre: {
-      eyebrow: "Who we are",
-      h1: "Structured Matchmaking for Corporate Training Across the GCC",
-      intro:
-        "PontLook is a corporate training matchmaking agency operated by Firstnestcare, LLC. We diagnose training requirements, search for suitable providers, evaluate fit, and facilitate introductions.",
-      isNot: {
-        title: "What PontLook is - and what we are not",
-        rows: [
-          {
-            label: "A matchmaking agency",
-            is: "We diagnose requirements, search for suitable providers, evaluate fit, and facilitate introductions.",
-            isNot: "We are not a self-serve software platform or a training delivery company."
-          },
-          {
-            label: "A curated network",
-            is: "Providers are reviewed against commercial registration, relevant accreditation, trainer credentials, and corporate delivery capacity.",
-            isNot: "We are not an open directory or a vendor that sells raw contact lists."
-          },
-          {
-            label: "A direct commercial relationship",
-            is: "Companies contract and pay the chosen provider directly for training delivery.",
-            isNot: "We do not deliver courses, employ trainers, or add a markup to provider pricing."
-          }
-        ]
+      meta: {
+        title: "Who We Are | PontLook Corporate Training Matchmaking Agency",
+        description:
+          "PontLook is a corporate training matchmaking agency built on alignment. We connect companies that need workforce training with suitable providers across the GCC. Free for companies; providers pay only after a deal is closed."
       },
-      footprint: {
-        title: "Regional footprint & operating standards",
+      hero: {
+        eyebrow: "Who we are",
+        h1Lead: "A Corporate Training Matchmaking Agency",
+        h1Accent: "Built on Alignment",
+        intro:
+          "PontLook connects companies that need workforce training with suitable training providers across the GCC. Companies use our diagnosis, search, evaluation, and matching service free of charge, while training providers pay only after a deal is closed.",
+        primaryCta: "Request training matches",
+        secondaryCta: "Apply to join the network",
+        note: "Free for companies · Provider fees after a closed deal"
+      },
+      why: {
+        eyebrow: "Why we exist",
+        heading: "Why Corporate Training Selection Often Breaks Down",
         body:
-          "PontLook focuses primarily on Saudi Arabia and the United Arab Emirates, while reviewing and supporting requests across the wider GCC - Qatar, Kuwait, Bahrain, and Oman - based on verified provider availability.",
-        points: [
-          "Primary focus: Saudi Arabia (KSA) and the United Arab Emirates (UAE)",
-          "Wider GCC requests reviewed based on verified provider availability",
-          "Evidence over hype: no unverified performance statistics or guaranteed outcomes",
-          "Clear commercial terms: free for companies; providers pay only after a deal is closed"
-        ]
+          "Finding the right training partner takes significant internal effort. HR and operations teams often spend weeks sorting through broad vendor lists, comparing inconsistent proposals, and verifying provider credentials without knowing who truly fits their cohort.",
+        note:
+          "At the same time, capable training firms spend valuable resources chasing cold prospects and responding to poorly defined requests. PontLook exists to remove that friction on both sides."
       },
-      operatedBy: "PontLook is operated by Firstnestcare, LLC.",
-      cta: "See how matching works"
+      role: {
+        eyebrow: "Our role and boundaries",
+        heading: "What PontLook Is and Is Not",
+        intro:
+          "PontLook manages the qualification and introduction process between corporate buyers and training firms so both sides engage with clarity.",
+        is: {
+          label: "What PontLook is",
+          title: "A matchmaking agency and commercial partner.",
+          body:
+            "A corporate training matchmaking agency that diagnoses requirements, searches for suitable providers, evaluates fit, and facilitates introductions. A commercial partner for training firms that earns its fee only when a matched opportunity results in a closed deal. A free matching service for organisations seeking workforce training.",
+          cta: "Request training matches"
+        },
+        isNot: {
+          label: "What PontLook is not",
+          title: "Not a training firm, directory, or lead broker.",
+          body:
+            "Not a training firm: accredited training providers design and deliver all training programmes. Not a passive directory: we do not list hundreds of unvetted vendors or leave companies to filter unsolicited outreach. Not a pay-per-lead broker or consultancy: our focus is accurate matchmaking, not selling raw contact lists or delivering advisory engagements.",
+          cta: "Apply to join the network"
+        }
+      },
+      process: {
+        eyebrow: "How we work",
+        heading: "Diagnose, Search, Evaluate, Match",
+        intro: "Every engagement follows a structured four-step agency process managed by our team.",
+        steps: [
+          {
+            title: "Diagnose the Requirement",
+            body:
+              "We review the organisation's training objectives, target audience, delivery preferences, and regulatory or accreditation requirements so the brief is clear before outreach begins."
+          },
+          {
+            title: "Search for Relevant Providers",
+            body:
+              "We identify training firms with demonstrated subject-matter capability and operational readiness for the specific market and cohort."
+          },
+          {
+            title: "Evaluate Provider Fit",
+            body:
+              "We assess potential providers against the company's scope, credentials, and delivery requirements to narrow the field to relevant options."
+          },
+          {
+            title: "Match and Introduce",
+            body:
+              "We facilitate a direct introduction between the company seeking training and suitable provider options so both sides can review proposals and move forward directly."
+          }
+        ],
+        note: "Our role ends at the introduction."
+      },
+      audiences: {
+        eyebrow: "Two audiences, clear commitments",
+        headingLead: "Built to serve ",
+        headingAccent: "both sides fairly.",
+        company: {
+          label: "For companies looking for training",
+          body:
+            "What you receive: structured support diagnosing your requirement, evaluating suitable providers, and receiving relevant introductions. What it costs: free of charge. Companies pay nothing to PontLook for our diagnosis, search, evaluation, and matching service. Why it works: you save procurement time and review only providers aligned with your specific training scope."
+        },
+        provider: {
+          label: "For training providers",
+          heading: "Relevant opportunities, not cold prospecting.",
+          body:
+            "What you receive: access to companies with defined workforce training needs that match your expertise and delivery capabilities. What it costs: no upfront fees and no monthly retainer. Providers pay PontLook an agreed fee only after a deal is closed. Why it works: your business development effort stays focused on relevant corporate opportunities rather than cold prospecting.",
+          tags: ["No upfront fees", "No monthly retainer", "Pay only after a closed deal"]
+        }
+      },
+      standards: {
+        eyebrow: "Standards and next steps",
+        heading: "Our Standards Before Every Introduction",
+        body:
+          "We do not publish inflated network counts or make guarantees outside our control. Instead, every match is guided by clear operational standards:",
+        points: [
+          {
+            title: "Defined Corporate Needs",
+            body: "We clarify training scope, audience profile, and target market before engaging providers."
+          },
+          {
+            title: "Credential and Fit Review",
+            body: "We check provider capabilities, relevant delivery experience, and required local accreditations against each brief."
+          },
+          {
+            title: "Transparent Terms",
+            body: "Both sides know how matching works, what information is shared, and when provider fees apply before any introduction takes place."
+          }
+        ],
+        ctaHeading: "Ready to Take the Next Step?",
+        companyCta: "Request training matches",
+        providerCta: "Apply to join the network",
+        companyBody:
+          "For companies looking for training: share your training requirement through our request form so our team can review your brief and begin matching.",
+        providerBody:
+          "For training providers: submit your provider profile and areas of expertise to be considered for relevant corporate opportunities."
+      }
     },
     faq: {
       eyebrow: "Help & information",
