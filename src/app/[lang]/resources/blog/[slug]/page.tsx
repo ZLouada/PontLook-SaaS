@@ -19,6 +19,8 @@ import { BlogMediaActionCard } from '@/components/resources/BlogMediaActionCard'
 import { EndOfPostDownloadCard } from '@/components/resources/EndOfPostDownloadCard';
 import { BlogAuthorBioCard } from '@/components/resources/BlogAuthorBioCard';
 import { BlogKeepReading } from '@/components/resources/BlogKeepReading';
+import { BlogArticleFaq } from '@/components/resources/BlogArticleFaq';
+import { buildFAQSchema } from '@/lib/seo/schema';
 
 export const revalidate = 60;
 export const dynamicParams = true;
@@ -180,6 +182,8 @@ export default async function BlogPostDetailPage({
     { name: title, url: canonicalUrl },
   ];
 
+  const faqItems = article.faq || [];
+
   const jsonLdGraph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -194,6 +198,9 @@ export default async function BlogPostDetailPage({
         authorName: article.author?.name || 'PontLook Research',
         lang,
       }),
+      ...(faqItems.length > 0
+        ? [buildFAQSchema(faqItems.map((item) => ({ q: item.question, a: item.answer })))]
+        : []),
     ],
   };
 
@@ -358,6 +365,8 @@ export default async function BlogPostDetailPage({
                   : 'Article content is being documented by the PontLook research team.'}
               </p>
             )}
+
+            <BlogArticleFaq items={faqItems} isAr={isAr} />
 
             {/* Author Bio Box */}
             <Reveal delay={0.2}>

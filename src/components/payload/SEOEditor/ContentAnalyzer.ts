@@ -30,6 +30,8 @@ export interface ExtractedContent {
   firstParagraph: string
   headings: ExtractedHeading[]
   h2Count: number
+  h2QuestionCount: number
+  h2AnswerFirstCount: number
   hasH1InBody: boolean
   links: ExtractedLink[]
   internalLinksCount: number
@@ -64,6 +66,53 @@ function isInternalUrl(url: string): boolean {
   return false
 }
 
+const EN_QUESTION_STARTERS = [
+  'how', 'what', 'why', 'when', 'where', 'who', 'whom', 'whose', 'which',
+  'can', 'could', 'do', 'does', 'did', 'is', 'are', 'was', 'were', 'should',
+  'will', 'would', 'may', 'might', 'must', 'shall',
+]
+
+const AR_QUESTION_STARTERS = [
+  'كيف', 'ما', 'ماذا', 'لماذا', 'متى', 'أين', 'اين', 'من', 'هل', 'أي', 'اي', 'كم',
+]
+
+/**
+ * Detects headings written as a real question - the format AI answer engines
+ * and search snippets favour. Arabic uses both "؟" and "?".
+ */
+export function isQuestionHeading(text: string): boolean {
+  const trimmed = (text || '').trim()
+  if (!trimmed) return false
+  if (/[?؟]\s*$/.test(trimmed)) return true
+
+  const firstWord = trimmed
+    .replace(/^[\s"'“”‘’(\[]+/, '')
+    .split(/[\s:،,–—-]+/)[0]
+    ?.toLowerCase()
+
+  if (!firstWord) return false
+  return (
+    EN_QUESTION_STARTERS.includes(firstWord) ||
+    AR_QUESTION_STARTERS.includes(firstWord)
+  )
+}
+
+/**
+ * An answer-first paragraph is a short, direct reply placed immediately below a
+ * heading: at most two sentences and roughly 70 words.
+ */
+export function isAnswerFirstParagraph(text: string, isArabic: boolean): boolean {
+  const trimmed = (text || '').trim()
+  if (!trimmed) return false
+
+  const sentenceCount = trimmed
+    .split(/[.!?؟]+/)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean).length
+
+  return sentenceCount <= 2 && countWords(trimmed, isArabic) <= 70
+}
+
 /**
  * Analyzes Lexical editor state client-side.
  */
@@ -76,6 +125,8 @@ export function analyzeLexicalContent(lexicalData: any, isArabic: boolean): Extr
     firstParagraph: '',
     headings: [],
     h2Count: 0,
+    h2QuestionCount: 0,
+    h2AnswerFirstCount: 0,
     hasH1InBody: false,
     links: [],
     internalLinksCount: 0,
@@ -196,7 +247,22 @@ export function analyzeLexicalContent(lexicalData: any, isArabic: boolean): Extr
     const readingTimeMinutes = Math.max(1, Math.ceil(wordCount / 200))
     const firstParagraph = paragraphs[0] || ''
 
-    const h2Count = headings.filter((h) => h.tag === 'h2').length
+    const h2Headings = headings.filter((h) => h.tag === 'h2')
+    const h2Count = h2Headings.length
+    const h2QuestionCount = h2Headings.filter((heading) => isQuestionHeading(heading.text)).length
+
+    let h2AnswerFirstCount = 0
+    for (let index = 0; index < parsedData.root.children.length; index += 1) {
+      const node = parsedData.root.children[index]
+      if (node?.type === 'heading' && String(node.tag || 'h2').toLowerCase() === 'h2') {
+        const nextNode = parsedData.root.children[index + 1]
+        if (nextNode?.type === 'paragraph') {
+          const nextText = extractNodeText(nextNode).trim()
+          if (isAnswerFirstParagraph(nextText, isArabic)) h2AnswerFirstCount += 1
+        }
+      }
+    }
+
     const hasH1InBody = headings.some((h) => h.tag === 'h1')
 
     const internalLinksCount = links.filter((l) => l.isInternal).length
@@ -212,6 +278,8 @@ export function analyzeLexicalContent(lexicalData: any, isArabic: boolean): Extr
       firstParagraph,
       headings,
       h2Count,
+      h2QuestionCount,
+      h2AnswerFirstCount,
       hasH1InBody,
       links,
       internalLinksCount,

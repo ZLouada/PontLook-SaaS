@@ -35,6 +35,9 @@ export function getEmptySEOMetrics(isArabic: boolean = false): SEOMetrics {
     paragraphCount: 0,
     headingCount: 0,
     h2Count: 0,
+    h2QuestionCount: 0,
+    h2AnswerFirstCount: 0,
+    faqCount: 0,
     hasH1InBody: false,
     internalLinkCount: 0,
     externalLinkCount: 0,
@@ -318,14 +321,20 @@ export function calculateSEOScore(data: SEOData, locale: string = 'en'): SEOAnal
       maxPoints: 4,
     })
   } else if (isSlugValid) {
-    techPoints += 4
+    const slugWords = rawSlug.split('-').filter(Boolean)
+    const isShortSlug = slugWords.length <= 6 && rawSlug.length <= 60
+    techPoints += isShortSlug ? 4 : 2
     checks.push({
       id: 'tech_slug_format',
-      name: 'URL Slug Format',
+      name: isShortSlug ? 'URL Slug Format' : 'Short Descriptive URL',
       category: 'technical',
-      status: 'pass',
-      message: isArabic ? `الرابط متوافق وصحيح (${rawSlug})` : `Clean URL slug (${rawSlug})`,
-      pointsAwarded: 4,
+      status: isShortSlug ? 'pass' : 'warning',
+      message: isShortSlug
+        ? (isArabic ? `الرابط قصير وواضح (${rawSlug})` : `Short, descriptive URL slug (${rawSlug})`)
+        : (isArabic
+            ? `الرابط طويل (${slugWords.length} كلمات). استخدم 6 كلمات أو أقل ويركز على الكلمة المفتاحية`
+            : `Slug is too long (${slugWords.length} words). Use 6 words or fewer and keep the main keyword`),
+      pointsAwarded: isShortSlug ? 4 : 2,
       maxPoints: 4,
     })
   } else {
@@ -401,20 +410,45 @@ export function calculateSEOScore(data: SEOData, locale: string = 'en'): SEOAnal
     })
   }
 
-  // Headings hierarchy (6 pts)
+  // Headings hierarchy + AI answer-first structure (6 pts)
   if (contentAnalysis.h2Count >= 1 && !contentAnalysis.hasH1InBody) {
-    contentPoints += 6
-    checks.push({
-      id: 'content_headings',
-      name: 'Heading Structure',
-      category: 'content',
-      status: 'pass',
-      message: isArabic
-        ? `هيكلية عناوين سليمة (تتضمن ${contentAnalysis.h2Count} أقسام H2)`
-        : `Well-structured headings (contains ${contentAnalysis.h2Count} H2 sections)`,
-      pointsAwarded: 6,
-      maxPoints: 6,
-    })
+    const questionRatio = contentAnalysis.h2Count
+      ? contentAnalysis.h2QuestionCount / contentAnalysis.h2Count
+      : 0
+    const answerRatio = contentAnalysis.h2Count
+      ? contentAnalysis.h2AnswerFirstCount / contentAnalysis.h2Count
+      : 0
+
+    if (questionRatio === 1 && answerRatio === 1) {
+      contentPoints += 6
+      checks.push({
+        id: 'content_headings',
+        name: 'Question H2s + Direct Answers',
+        category: 'content',
+        status: 'pass',
+        message: isArabic
+          ? `جميع عناوين H2 عبارة عن أسئلة، ويتبعها إجابة مباشرة (1-2 جملة)`
+          : `All H2 headings are questions, each followed by a direct 1-2 sentence answer`,
+        pointsAwarded: 6,
+        maxPoints: 6,
+      })
+    } else {
+      contentPoints += 4
+      checks.push({
+        id: 'content_headings',
+        name: 'Question H2s + Direct Answers',
+        category: 'content',
+        status: 'warning',
+        message: isArabic
+          ? `العناوين الأسئلة: ${contentAnalysis.h2QuestionCount}/${contentAnalysis.h2Count}، والإجابات المباشرة: ${contentAnalysis.h2AnswerFirstCount}/${contentAnalysis.h2Count}`
+          : `Question-style H2s: ${contentAnalysis.h2QuestionCount}/${contentAnalysis.h2Count}; direct first answers: ${contentAnalysis.h2AnswerFirstCount}/${contentAnalysis.h2Count}`,
+        detail: isArabic
+          ? 'صيّغ عناوين H2 كأسئلة حقيقية وضع إجابة مباشرة من جملة إلى جملتين أسفل كل عنوان.'
+          : 'Phrase H2 headings as real questions and place a direct 1-2 sentence answer immediately below each heading.',
+        pointsAwarded: 4,
+        maxPoints: 6,
+      })
+    }
   } else if (contentAnalysis.hasH1InBody) {
     contentPoints += 3
     checks.push({
@@ -491,6 +525,38 @@ export function calculateSEOScore(data: SEOData, locale: string = 'en'): SEOAnal
       message: isArabic ? 'تنسيق الفقرات مقبول' : 'Paragraph layout acceptable',
       pointsAwarded: 3,
       maxPoints: 5,
+    })
+  }
+
+  // End-of-article FAQ (answer engine completeness)
+  const faqCount = Array.isArray(safeData.faq)
+    ? safeData.faq.filter((item: any) => item?.question?.trim() && item?.answer?.trim()).length
+    : 0
+
+  if (faqCount >= 3) {
+    contentPoints += 3
+    checks.push({
+      id: 'content_article_faq',
+      name: 'End-of-Article FAQ',
+      category: 'content',
+      status: 'pass',
+      message: isArabic
+        ? `يتضمن المقال ${faqCount} أسئلة شائعة بإجابات مباشرة`
+        : `Article includes ${faqCount} FAQ questions with direct answers`,
+      pointsAwarded: 3,
+      maxPoints: 3,
+    })
+  } else {
+    checks.push({
+      id: 'content_article_faq',
+      name: 'End-of-Article FAQ',
+      category: 'content',
+      status: faqCount > 0 ? 'warning' : 'error',
+      message: isArabic
+        ? `أضف 3 إلى 6 أسئلة شائعة في نهاية المقال (${faqCount} مضاف)`
+        : `Add 3-6 follow-up questions at the end of the article (${faqCount} present)`,
+      pointsAwarded: faqCount > 0 ? 1 : 0,
+      maxPoints: 3,
     })
   }
 
@@ -1008,6 +1074,11 @@ export function calculateSEOScore(data: SEOData, locale: string = 'en'): SEOAnal
     paragraphCount: contentAnalysis.paragraphs.length,
     headingCount: contentAnalysis.headings.length,
     h2Count: contentAnalysis.h2Count,
+    h2QuestionCount: contentAnalysis.h2QuestionCount,
+    h2AnswerFirstCount: contentAnalysis.h2AnswerFirstCount,
+    faqCount: Array.isArray(safeData.faq)
+      ? safeData.faq.filter((item) => item?.question?.trim() && item?.answer?.trim()).length
+      : 0,
     hasH1InBody: contentAnalysis.hasH1InBody,
     internalLinkCount: contentAnalysis.internalLinksCount,
     externalLinkCount: contentAnalysis.externalLinksCount,

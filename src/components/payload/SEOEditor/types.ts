@@ -36,6 +36,9 @@ export interface SEOMetrics {
   paragraphCount: number
   headingCount: number
   h2Count: number
+  h2QuestionCount: number
+  h2AnswerFirstCount: number
+  faqCount: number
   hasH1InBody: boolean
   internalLinkCount: number
   externalLinkCount: number
@@ -71,6 +74,7 @@ export interface SEOData {
   slug?: string | null
   excerpt?: string | null
   content?: any
+  faq?: Array<{ question?: string | null; answer?: string | null }> | null
   featuredImage?: any
   metaTitle?: string | null
   metaDescription?: string | null

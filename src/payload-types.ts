@@ -198,7 +198,7 @@ export interface Article {
    */
   excerpt?: string | null;
   /**
-   * Write and format the article, paste tables from spreadsheets or documents, insert a Tableau Visualization block from the toolbar, paste a Tableau Public/Cloud view URL, and optionally attach a .twb or .twbx workbook.
+   * Write article sections with Heading 2 and Heading 3 for the public contents menu. Paste formatted text from documents or PDFs, insert and style comparison tables from the toolbar, or add a Tableau Visualization block with a public Tableau view URL and optional .twb/.twbx workbook.
    */
   content?: {
     root: {
@@ -215,6 +215,16 @@ export interface Article {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Add 3-6 concise follow-up questions and direct answers. This section is rendered at the end of the article and included in FAQPage structured data.
+   */
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
   featuredImage?: (number | null) | Media;
   status: 'draft' | 'published' | 'archived';
   /**
@@ -732,6 +742,13 @@ export interface ArticlesSelect<T extends boolean = true> {
   publishedAt?: T;
   excerpt?: T;
   content?: T;
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   featuredImage?: T;
   status?: T;
   mediaAttachments?:

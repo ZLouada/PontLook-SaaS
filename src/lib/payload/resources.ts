@@ -175,6 +175,7 @@ export interface AdaptedArticle {
   excerpt: string
   content: any
   plainContent?: string
+  faq?: Array<{ question: string; answer: string }>
   image: string | null
   imageAlt?: string | null
   status: string
@@ -693,6 +694,15 @@ export const getArticleBySlug = cache(async (slug: string, locale: Locale = 'en'
       ) || (locale === 'ar' ? 'فريق التحرير والبحوث' : 'Editorial & Intelligence Team')
     const authorBio = getLocalizedValue<string>(art.author?.bio, locale, null)
     const locationContext = getLocalizedValue<string>(art.locationContext, locale, null)
+    const faq = Array.isArray(art.faq)
+      ? art.faq
+          .map((item: any) => {
+            const question = getLocalizedValue<string>(item.question, locale, null)
+            const answer = getLocalizedValue<string>(item.answer, locale, null)
+            return question && answer ? { question, answer } : null
+          })
+          .filter((item: { question: string; answer: string } | null): item is { question: string; answer: string } => Boolean(item))
+      : []
 
     return {
       id: String(art.id),
@@ -708,6 +718,7 @@ export const getArticleBySlug = cache(async (slug: string, locale: Locale = 'en'
       excerpt: art.excerpt || '',
       content: art.content || contentText,
       plainContent: contentText,
+      faq,
       image: imageUrl,
       imageAlt: imageAlt || null,
       status: art.status || 'published',

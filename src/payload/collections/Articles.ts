@@ -220,6 +220,35 @@ export const Articles: CollectionConfig = {
       },
     },
     {
+      name: 'faq',
+      label: 'End-of-Article FAQ',
+      type: 'array',
+      localized: true,
+      required: false,
+      maxRows: 8,
+      admin: {
+        description:
+          'Add 3-6 concise follow-up questions and direct answers. This section is rendered at the end of the article and included in FAQPage structured data.',
+        initCollapsed: false,
+      },
+      labels: {
+        singular: 'FAQ Item',
+        plural: 'FAQ Items',
+      },
+      fields: [
+        {
+          name: 'question',
+          type: 'text',
+          required: true,
+        },
+        {
+          name: 'answer',
+          type: 'textarea',
+          required: true,
+        },
+      ],
+    },
+    {
       name: 'featuredImage',
       type: 'upload',
       relationTo: 'media',
