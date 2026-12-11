@@ -156,11 +156,10 @@ export function WhoWeAreModel({ copy }: SectionProps) {
   );
 }
 
-/* 6. STANDARDS AND NEXT STEPS */
+/* 6. NEXT STEP */
 export function WhoWeAreCta({ lang, copy }: SectionProps) {
-  const t = copy.standards;
+  const t = copy.cta;
   const isAr = lang.startsWith('ar');
-  const standards = t.points.map((point) => `${point.title}: ${point.body}`).join(' ');
 
   return (
     <section
@@ -172,12 +171,6 @@ export function WhoWeAreCta({ lang, copy }: SectionProps) {
         <h2 className="mx-auto max-w-[16em] font-heading text-[clamp(34px,5vw,60px)] font-bold leading-[1.05] tracking-[-0.03em]">
           {t.ctaHeading}
         </h2>
-        <p className="mx-auto mt-4 max-w-[32em] text-[16px] leading-[1.7] text-[#5B5B66]">
-          {t.heading}. {t.body} {standards}
-        </p>
-        <p className="mx-auto mt-4 max-w-[32em] text-[16px] leading-[1.7] text-[#5B5B66]">
-          {t.companyBody} {t.providerBody}
-        </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href={`/${lang}/find-training#request-form`}

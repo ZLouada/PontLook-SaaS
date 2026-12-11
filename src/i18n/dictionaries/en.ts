@@ -959,32 +959,10 @@ export const en = {
           tags: ["No upfront fees", "No monthly retainer", "Pay only after a closed deal"]
         }
       },
-      standards: {
-        eyebrow: "Standards and next steps",
-        heading: "Our Standards Before Every Introduction",
-        body:
-          "We do not publish inflated network counts or make guarantees outside our control. Instead, every match is guided by clear operational standards:",
-        points: [
-          {
-            title: "Defined Corporate Needs",
-            body: "We clarify training scope, audience profile, and target market before engaging providers."
-          },
-          {
-            title: "Credential and Fit Review",
-            body: "We check provider capabilities, relevant delivery experience, and required local accreditations against each brief."
-          },
-          {
-            title: "Transparent Terms",
-            body: "Both sides know how matching works, what information is shared, and when provider fees apply before any introduction takes place."
-          }
-        ],
+      cta: {
         ctaHeading: "Ready to Take the Next Step?",
         companyCta: "Request training matches",
-        providerCta: "Apply to join the network",
-        companyBody:
-          "For companies looking for training: share your training requirement through our request form so our team can review your brief and begin matching.",
-        providerBody:
-          "For training providers: submit your provider profile and areas of expertise to be considered for relevant corporate opportunities."
+        providerCta: "Apply to join the network"
       }
     },
     faq: {
