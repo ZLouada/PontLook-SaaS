@@ -70,13 +70,13 @@ export default function WhoWeAreHero({ lang, copy }: WhoWeAreHeroProps) {
           </p>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[520px]" role="img" aria-label={isAr ? 'تموضُع احتياج الشركة مقابل قدرات مزود التدريب المناسب' : 'Alignment of a company training need with a suitable provider capability'}>
+        <div className="relative mx-auto w-full min-w-0 max-w-[520px] xl:justify-self-end" role="img" aria-label={isAr ? 'تموضُع احتياج الشركة مقابل قدرات مزود التدريب المناسب' : 'Alignment of a company training need with a suitable provider capability'}>
           <div className="absolute -end-2 -top-5 z-10 hidden rounded-full border border-black/[0.08] bg-white px-4 py-2.5 text-xs font-medium text-[#5B5B66] shadow-[0_18px_40px_-24px_rgba(10,10,11,.5)] sm:flex sm:items-center sm:gap-2">
             <span className="h-2 w-2 rounded-full bg-[#FF6A1A]" aria-hidden="true" />
             {isAr ? 'مراجعة حسب الموجز' : 'Reviewed against the brief'}
           </div>
 
-          <div className="rounded-[32px] border border-black/[0.10] bg-white p-5 shadow-[0_60px_100px_-68px_rgba(10,10,11,.6)] sm:p-7">
+          <div className="w-full rounded-[24px] border border-black/[0.10] bg-white p-3 shadow-[0_60px_100px_-68px_rgba(10,10,11,.6)] sm:rounded-[32px] sm:p-7">
             <div className="mb-5 flex items-center justify-between gap-3 text-[10px] font-medium uppercase tracking-[0.10em] text-[#8A8A96] sm:text-[11px]">
               <span>{isAr ? 'احتياج الشركة' : 'Company need'}</span>
               <span className="rounded-full border border-[#FF6A1A]/30 bg-[#FFF8F4] px-3 py-1.5 text-[#0A0A0B]">
@@ -85,10 +85,10 @@ export default function WhoWeAreHero({ lang, copy }: WhoWeAreHeroProps) {
               <span>{isAr ? 'ملاءمة المزود' : 'Provider fit'}</span>
             </div>
 
-            <div className="grid grid-cols-[1fr_52px_1fr] sm:grid-cols-[1fr_64px_1fr]">
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_36px_minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_64px_minmax(0,1fr)]">
               <div className="grid gap-3">
                 {NEEDS.map((item) => (
-                  <div key={item} className="flex h-[48px] items-center gap-2.5 rounded-xl border border-[#FF6A1A]/45 bg-[#FFF9F5] px-3 text-[12px] font-medium text-[#0A0A0B] sm:h-[54px] sm:px-4 sm:text-[13.5px]">
+                  <div key={item} className="flex h-[48px] min-w-0 items-center gap-1.5 rounded-lg border border-[#FF6A1A]/45 bg-[#FFF9F5] px-2 text-[11px] font-medium text-[#0A0A0B] sm:h-[54px] sm:gap-2.5 sm:rounded-xl sm:px-4 sm:text-[13.5px]">
                     <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF6A1A] shadow-[0_0_0_4px_rgba(255,106,26,.10)]" aria-hidden="true" />
                     {isAr ? ['الهدف', 'الجمهور', 'التنفيذ', 'الموقع', 'الجدول'][NEEDS.indexOf(item)] : item}
                   </div>
@@ -109,7 +109,7 @@ export default function WhoWeAreHero({ lang, copy }: WhoWeAreHeroProps) {
 
               <div className="grid gap-3">
                 {CAPABILITIES.map((item) => (
-                  <div key={item} className="flex h-[48px] items-center gap-2.5 rounded-xl border border-[#FF6A1A]/45 bg-[#FFF9F5] px-3 text-[12px] font-medium text-[#0A0A0B] sm:h-[54px] sm:px-4 sm:text-[13.5px]">
+                  <div key={item} className="flex h-[48px] min-w-0 items-center gap-1.5 rounded-lg border border-[#FF6A1A]/45 bg-[#FFF9F5] px-2 text-[11px] font-medium text-[#0A0A0B] sm:h-[54px] sm:gap-2.5 sm:rounded-xl sm:px-4 sm:text-[13.5px]">
                     <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF6A1A] shadow-[0_0_0_4px_rgba(255,106,26,.10)]" aria-hidden="true" />
                     {isAr ? ['الخبرة', 'التجربة', 'التنفيذ', 'التغطية', 'الجاهزية'][CAPABILITIES.indexOf(item)] : item}
                   </div>
