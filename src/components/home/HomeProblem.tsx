@@ -131,7 +131,7 @@ export default function HomeProblem({ copy, isAr, lang }: HomeProblemProps) {
     };
   }, []);
 
-  const buttonHref = `/${lang}/find-training#request-form`;
+  const buttonHref = `/${lang}/for-providers#provider-application-form`;
   const howItWorksHref = `/${lang}/who-we-are`;
   const activeStageLabel = copy.pontlook.stages[stageIndex] ?? copy.pontlook.stages[0];
 

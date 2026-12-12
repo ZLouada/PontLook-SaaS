@@ -197,7 +197,7 @@ export const en = {
       eyebrow: "WITH PONTLOOK",
       title: "A short list, reviewed against your brief.",
       desc: "We clarify your need, check what can be checked, and introduce suitable providers. Free for companies.",
-      cta: "Find a Training Partner",
+      cta: "I'm a training provider",
       howItWorks: "How it works",
       stages: ["Open search", "Side-by-side comparison", "Checking credentials", "PontLook shortlist"],
       visualLabel:
@@ -255,7 +255,7 @@ export const en = {
       }
     ],
     footerNote: "Reviewed, not endorsed. The final decision is always yours.",
-    cta: "Find a Training Partner"
+    cta: "I'm looking for training"
   },
   process: {
     heading: "Four Steps to the Right Training Partner",
