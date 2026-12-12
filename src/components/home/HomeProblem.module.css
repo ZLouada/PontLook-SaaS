@@ -352,6 +352,10 @@
     order: 2;
   }
 
+  .track {
+    bottom: -30px;
+  }
+
   .state h3 {
     margin: 10px 0;
   }
