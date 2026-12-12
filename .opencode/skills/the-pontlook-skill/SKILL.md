@@ -1,5 +1,5 @@
 ---
-name: the-pontlook-skill
+name: The PontLook Skill
 description: End-to-end PontLook operating skill for design, content, and strategy. Use whenever working on PontLook pages, sections, components, copy, SEO, bilingual EN/AR or GCC locale variants, brand visuals, CTA and funnel work, analytics, or when reviewing PontLook work for consistency. Covers corporate training matchmaking positioning, the orange editorial design system, six-locale RTL rules, conversion paths, and the ship checklist.
 ---
 
