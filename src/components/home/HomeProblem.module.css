@@ -83,6 +83,7 @@
 }
 
 .stateActive {
+  position: relative;
   transform: none;
   opacity: 1;
   pointer-events: auto;
@@ -151,11 +152,11 @@
 }
 
 .track {
-  position: absolute;
+  position: relative;
   inset-inline-start: var(--page-gutter);
-  bottom: 0;
   display: flex;
   gap: 8px;
+  margin-top: 26px;
 }
 
 .track i {
@@ -350,17 +351,6 @@
   .textColumn {
     min-height: 0;
     order: 2;
-  }
-
-  .stateActive {
-    position: relative;
-  }
-
-  .track {
-    position: relative;
-    inset-inline-start: var(--page-gutter);
-    bottom: auto;
-    margin-top: 26px;
   }
 
   .state h3 {
