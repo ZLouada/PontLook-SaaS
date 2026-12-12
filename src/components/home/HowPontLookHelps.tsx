@@ -150,6 +150,7 @@ export default function HowPontLookHelps({ copy, isAr, lang }: HowPontLookHelpsP
     <section
       ref={sectionRef}
       className={styles.section}
+      data-nav-theme="dark"
       dir={isAr ? 'rtl' : 'ltr'}
       aria-labelledby="how-pontlook-helps-heading"
     >

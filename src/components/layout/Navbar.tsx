@@ -94,74 +94,70 @@ export default function Navbar({ lang, resourcesCard }: Readonly<NavbarProps>) {
     setIsLightSection(false);
   }, [pathname]);
 
-  // Window scroll & light section intersection detection (zero forced reflow)
+  // Track the active theme directly under the fixed navbar.
   useEffect(() => {
-    let observer: IntersectionObserver | null = null;
     let mutationObserver: MutationObserver | null = null;
-    const activeLightElements = new Set<Element>();
-    const observedElements = new WeakSet<Element>();
+    let scrollRaf: number | null = null;
+    let themeElements: Element[] = [];
+    let prevScrolled = false;
 
-    const updateLightObserver = () => {
-      const lightElements = document.querySelectorAll(
-        '[data-nav-light="true"], [data-nav-theme="light"]'
-      );
-      if (lightElements.length === 0) {
-        if (activeLightElements.size > 0) {
-          activeLightElements.clear();
-        }
-        setIsLightSection(false);
-        return;
+    const getDepth = (element: Element) => {
+      let depth = 0;
+      for (let node: Element | null = element; node; node = node.parentElement) {
+        depth += 1;
       }
-
-      if (!observer) {
-        observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                activeLightElements.add(entry.target);
-              } else {
-                activeLightElements.delete(entry.target);
-              }
-            });
-            // Clean up any unmounted elements that were deleted from DOM
-            for (const el of activeLightElements) {
-              if (!document.body.contains(el)) {
-                activeLightElements.delete(el);
-              }
-            }
-            setIsLightSection(activeLightElements.size > 0);
-          },
-          {
-            rootMargin: '-50px 0px -75% 0px',
-            threshold: 0,
-          }
-        );
-      }
-
-      lightElements.forEach((el) => {
-        if (!observedElements.has(el)) {
-          observedElements.add(el);
-          observer?.observe(el);
-        }
-      });
+      return depth;
     };
 
-    // Watch for dynamic DOM insertions (e.g. deferred client components replacing SSR fallbacks)
-    if (typeof MutationObserver !== 'undefined') {
-      mutationObserver = new MutationObserver(() => {
-        updateLightObserver();
+    const updateTheme = () => {
+      const themeProbeY = Math.min(100, Math.max(50, window.innerHeight * 0.12));
+      const elementsUnderNavbar = themeElements.filter((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.top <= themeProbeY && rect.bottom > themeProbeY;
       });
+
+      const activeThemeElement = elementsUnderNavbar.reduce<Element | null>(
+        (deepest, current) => {
+          if (!deepest) return current;
+          if (deepest.contains(current)) return current;
+          if (current.contains(deepest)) return deepest;
+
+          const depthDifference = getDepth(current) - getDepth(deepest);
+          if (depthDifference !== 0) return depthDifference > 0 ? current : deepest;
+
+          return deepest.compareDocumentPosition(current) & Node.DOCUMENT_POSITION_FOLLOWING
+            ? current
+            : deepest;
+        },
+        null,
+      );
+
+      setIsLightSection(
+        Boolean(activeThemeElement && activeThemeElement.getAttribute('data-nav-theme') !== 'dark'),
+      );
+    };
+
+    const refreshThemeElements = () => {
+      themeElements = Array.from(
+        document.querySelectorAll(
+          '[data-nav-light="true"], [data-nav-theme="light"], [data-nav-theme="dark"]',
+        ),
+      );
+      updateTheme();
+    };
+
+    // Watch for dynamic DOM insertions (e.g. deferred client components replacing SSR fallbacks).
+    if (typeof MutationObserver !== 'undefined') {
+      mutationObserver = new MutationObserver(refreshThemeElements);
       mutationObserver.observe(document.body, { childList: true, subtree: true });
     }
 
-    let prevScrolled = false;
-    let scrollRaf: number | null = null;
-
     const onScroll = () => {
-      updateLightObserver();
       if (scrollRaf !== null) return;
       scrollRaf = requestAnimationFrame(() => {
         scrollRaf = null;
+        updateTheme();
+
         const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
         const nextScrolled = scrollY > 20;
         if (nextScrolled !== prevScrolled) {
@@ -172,12 +168,9 @@ export default function Navbar({ lang, resourcesCard }: Readonly<NavbarProps>) {
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-
-    // Initial setup on mount
-    updateLightObserver();
+    refreshThemeElements();
 
     return () => {
-      if (observer) observer.disconnect();
       if (mutationObserver) mutationObserver.disconnect();
       if (scrollRaf !== null) cancelAnimationFrame(scrollRaf);
       window.removeEventListener('scroll', onScroll);
