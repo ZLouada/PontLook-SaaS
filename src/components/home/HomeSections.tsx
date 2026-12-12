@@ -2,6 +2,7 @@ import { ArrowRight } from '@/components/icons';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries/en';
 import TrackedLink from './TrackedLink';
+import HomeProblem from './HomeProblem';
 import HowPontLookHelps from './HowPontLookHelps';
 
 interface HomeSectionsProps {
@@ -70,34 +71,7 @@ export default function HomeSections({
     <>
       <div data-nav-light="true" data-nav-theme="light" className="bg-white text-slate-600">
         {/* 03. The problem */}
-        <section className="py-20 md:py-28">
-          <div className="mx-auto max-w-[1120px] px-6">
-            <div className="max-w-3xl">
-              <h2 className="font-heading text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-[#020617] md:text-5xl">
-                {problem.heading}
-              </h2>
-              <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base">
-                {problem.subheading}
-              </p>
-            </div>
-
-            <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#E2E8F0] md:grid-cols-3">
-              {problem.items.map((item, index) => (
-                <div key={item.title} className="bg-white p-7 md:p-8">
-                  <span className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#FF5500]">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="mt-5 font-heading text-xl font-semibold tracking-tight text-[#020617]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <HomeProblem copy={problem} isAr={isAr} lang={locale} />
 
         {/* 04. The solution */}
         <HowPontLookHelps copy={solution} isAr={isAr} lang={locale} />

@@ -187,9 +187,22 @@ export const en = {
     }
   } satisfies TrustBarCopy,
   problem: {
+    eyebrow: "The problem",
+    headingLead: "Finding the Right Training Provider Shouldn’t Be",
+    headingAccent: "Complicated",
     heading: "Finding the Right Training Provider Shouldn’t Be Complicated",
     subheading:
       "Too many options. Proposals that look alike. Credentials that are hard to check. Choosing a provider takes time.",
+    pontlook: {
+      eyebrow: "WITH PONTLOOK",
+      title: "A short list, reviewed against your brief.",
+      desc: "We clarify your need, check what can be checked, and introduce suitable providers. Free for companies.",
+      cta: "Find a Training Partner",
+      howItWorks: "How it works",
+      stages: ["Open search", "Side-by-side comparison", "Checking credentials", "PontLook shortlist"],
+      visualLabel:
+        "A field of many similar training provider cards that scatter, become hard to compare, show unchecked credentials, and finally narrow to a short reviewed list."
+    },
     items: [
       {
         title: "Too many options.",
