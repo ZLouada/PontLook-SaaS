@@ -254,8 +254,7 @@ export const en = {
         desc: "The matching service is free for companies. You contract and pay the provider directly."
       }
     ],
-    footerNote: "Reviewed, not endorsed. The final decision is always yours.",
-    cta: "Looking for Training"
+    footerNote: "Reviewed, not endorsed. The final decision is always yours."
   },
   process: {
     heading: "Four Steps to the Right Training Partner",

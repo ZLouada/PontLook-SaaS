@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Dictionary } from '@/i18n/dictionaries/en';
-import TrackedLink from './TrackedLink';
 import styles from './HowPontLookHelps.module.css';
 
 type SolutionCopy = Dictionary['solution'];
@@ -10,7 +9,6 @@ type SolutionCopy = Dictionary['solution'];
 interface HowPontLookHelpsProps {
   copy: SolutionCopy;
   isAr: boolean;
-  lang: string;
 }
 
 const TAB_WIDTHS = [38, 62, 44, 70, 36, 58, 48];
@@ -63,7 +61,7 @@ function opacity(value: number, start: number, end: number) {
   return Math.max(0, Math.min(1, (value - start) / (end - start)));
 }
 
-export default function HowPontLookHelps({ copy, isAr, lang }: HowPontLookHelpsProps) {
+export default function HowPontLookHelps({ copy, isAr }: HowPontLookHelpsProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const comparisonRef = useRef<HTMLDivElement>(null);
   const playedRef = useRef(false);
@@ -263,15 +261,6 @@ export default function HowPontLookHelps({ copy, isAr, lang }: HowPontLookHelpsP
 
         <div className={`${styles.footer} ${styles.reveal}`}>
           <span>{copy.footerNote}</span>
-          <TrackedLink
-            href={`/${lang}/find-training#request-form`}
-            locale={lang}
-            label={copy.cta}
-            section="how_pontlook_helps"
-            className={styles.cta}
-          >
-            {copy.cta}<span aria-hidden="true">→</span>
-          </TrackedLink>
         </div>
       </div>
     </section>

@@ -74,7 +74,7 @@ export default function HomeSections({
         <HomeProblem copy={problem} isAr={isAr} lang={locale} />
 
         {/* 04. The solution */}
-        <HowPontLookHelps copy={solution} isAr={isAr} lang={locale} />
+        <HowPontLookHelps copy={solution} isAr={isAr} />
 
         {/* 05. The process */}
         <section className="py-20 md:py-28">
