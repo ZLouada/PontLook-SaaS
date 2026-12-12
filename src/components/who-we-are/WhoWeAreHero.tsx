@@ -19,14 +19,14 @@ export default function WhoWeAreHero({ lang, copy }: WhoWeAreHeroProps) {
       id="hero"
       data-nav-light="true"
       data-nav-theme="light"
-      className="relative flex min-h-[max(620px,82svh)] items-center overflow-hidden bg-white pb-16 pt-[132px] text-[#0A0A0B] sm:pb-20"
+      className="relative flex min-h-[max(620px,82svh)] items-center overflow-hidden bg-white pb-16 pt-[132px] text-[#0A0A0B] sm:pb-20 xl:min-h-[max(620px,82svh)]"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute end-[-180px] top-[-260px] h-[580px] w-[580px] rounded-full bg-[#FF6A1A]/[0.09] blur-[90px]" />
         <div className="absolute -bottom-48 start-[-220px] h-[420px] w-[420px] rounded-full bg-[#FFB07A]/[0.10] blur-[80px]" />
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-[1120px] items-center gap-12 px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
+      <div className="relative mx-auto grid w-full max-w-[1120px] items-center gap-12 px-6 lg:gap-14 xl:grid-cols-[1.02fr_0.98fr]">
         <div>
           <p className="mb-5 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.14em] text-[#FF6A1A]">
             <span className="h-px w-7 bg-[#FF6A1A]" aria-hidden="true" />
