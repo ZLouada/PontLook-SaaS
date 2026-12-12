@@ -348,16 +348,29 @@
   }
 
   .textColumn {
-    min-height: 270px;
+    min-height: 0;
     order: 2;
   }
 
+  .stateActive {
+    position: relative;
+  }
+
   .track {
-    bottom: -30px;
+    position: relative;
+    inset-inline-start: var(--page-gutter);
+    bottom: auto;
+    margin-top: 26px;
   }
 
   .state h3 {
     margin: 10px 0;
+    font-size: clamp(24px, 5vw, 36px);
+  }
+
+  .state p,
+  .state .lead {
+    font-size: clamp(15px, 3.2vw, 17px);
   }
 
   .stage {
