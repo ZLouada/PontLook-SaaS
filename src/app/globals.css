@@ -1838,12 +1838,43 @@
   transform: none;
 }
 
+@keyframes alignment-arrow {
+  0%, 18% {
+    transform: scaleX(0.08);
+    opacity: 0.35;
+  }
+  58%, 82% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.08);
+    opacity: 0.35;
+  }
+}
+
+.alignment-arrow {
+  background: linear-gradient(90deg, rgba(255, 139, 85, 0.25), #FF6A1A);
+  transform-origin: left center;
+  animation: alignment-arrow 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+[dir="rtl"] .alignment-arrow {
+  background: linear-gradient(-90deg, rgba(255, 139, 85, 0.25), #FF6A1A);
+  transform-origin: right center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-ready .rv,
   .reveal-ready .rv.on {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .alignment-arrow {
+    animation: none;
+    transform: scaleX(1);
   }
 }
 
