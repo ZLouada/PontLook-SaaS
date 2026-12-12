@@ -1,7 +1,8 @@
-import { ArrowRight, Check } from '@/components/icons';
+import { ArrowRight } from '@/components/icons';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries/en';
 import TrackedLink from './TrackedLink';
+import HowPontLookHelps from './HowPontLookHelps';
 
 interface HomeSectionsProps {
   isAr: boolean;
@@ -99,31 +100,7 @@ export default function HomeSections({
         </section>
 
         {/* 04. The solution */}
-        <section className="border-y border-[#E2E8F0] bg-[#F8FAFC] py-20 md:py-28">
-          <div className="mx-auto max-w-[1120px] px-6">
-            <div className="max-w-3xl">
-              <h2 className="font-heading text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-[#020617] md:text-5xl">
-                {solution.heading}
-              </h2>
-              <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base">
-                {solution.subheading}
-              </p>
-            </div>
-
-            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {solution.items.map((item) => (
-                <div key={item.title} className="border-t border-[#E2E8F0] pt-5">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FF5500]/10 text-[#FF5500]">
-                    <Check size={15} />
-                  </span>
-                  <h3 className="mt-4 font-heading text-lg font-semibold tracking-tight text-[#020617]">
-                    {item.title}
-                  </h3>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <HowPontLookHelps copy={solution} isAr={isAr} lang={locale} />
 
         {/* 05. The process */}
         <section className="py-20 md:py-28">

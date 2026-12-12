@@ -206,15 +206,43 @@ export const en = {
     ]
   },
   solution: {
-    heading: "How PontLook Helps Your Organisation",
+    eyebrow: "How PontLook helps",
+    headingLead: "How PontLook Helps",
+    headingAccent: "Your Organisation",
     subheading:
       "PontLook is a matchmaking agency. We clarify your training need, then find, evaluate and introduce suitable providers.",
+    comparison: {
+      searchingAlone: "Searching alone",
+      withPontLook: "With PontLook",
+      searchingCaption: "Many tabs. Unclear fit.",
+      pontlookCaption: "One brief. Relevant introductions.",
+      briefTitle: "Your brief",
+      briefFields: ["Objective", "Audience", "Format", "Location", "Timeline"],
+      defined: "Defined",
+      curated: "Curated introductions",
+      reviewed: "Reviewed",
+      sliderLabel: "Drag to compare searching alone with using PontLook"
+    },
     items: [
-      { title: "A clearer brief." },
-      { title: "Less time searching." },
-      { title: "Relevant introductions." },
-      { title: "No cost to you." }
-    ]
+      {
+        title: "A clearer brief.",
+        desc: "We clarify the objective, audience, format, location and timeline before any search begins."
+      },
+      {
+        title: "Less time searching.",
+        desc: "We run the provider search and review the options, so your team does not have to."
+      },
+      {
+        title: "Relevant introductions.",
+        desc: "Providers are introduced only after their fit has been reviewed against your brief."
+      },
+      {
+        title: "No cost to you.",
+        desc: "The matching service is free for companies. You contract and pay the provider directly."
+      }
+    ],
+    footerNote: "Reviewed, not endorsed. The final decision is always yours.",
+    cta: "Find a Training Partner"
   },
   process: {
     heading: "Four Steps to the Right Training Partner",
