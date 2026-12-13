@@ -2,7 +2,8 @@ import { ArrowRight } from '@/components/icons';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries/en';
 import TrackedLink from './TrackedLink';
-import HomeProblem from './HomeProblem';
+import DeferredHomeProblem from './DeferredHomeProblem';
+import HomeProblemFallback from './HomeProblemFallback';
 import HowPontLookHelps from './HowPontLookHelps';
 
 interface HomeSectionsProps {
@@ -71,7 +72,12 @@ export default function HomeSections({
     <>
       <div data-nav-light="true" data-nav-theme="light" className="bg-white text-slate-600">
         {/* 03. The problem */}
-        <HomeProblem copy={problem} isAr={isAr} lang={locale} />
+        <DeferredHomeProblem
+          copy={problem}
+          isAr={isAr}
+          lang={locale}
+          fallback={<HomeProblemFallback copy={problem} />}
+        />
 
         {/* 04. The solution */}
         <HowPontLookHelps copy={solution} isAr={isAr} lang={locale} />

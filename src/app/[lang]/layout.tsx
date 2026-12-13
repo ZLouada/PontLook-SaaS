@@ -16,7 +16,7 @@ import {
 import { constructAlternates } from '@/lib/seo';
 import { getNavbarResourcesCard } from '@/lib/payload/resources';
 import { DictionaryProvider } from '@/components/providers/DictionaryProvider';
-import FramerMotionProvider from '@/components/shared/FramerMotionProvider';
+
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -238,8 +238,7 @@ export default async function RootLayout({
   return (
     <html lang={htmlLang} dir={dir} style={htmlStyle}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -249,11 +248,9 @@ export default async function RootLayout({
       </head>
       <body className="bg-black text-neutral-300 font-sans antialiased selection:bg-[#FF5500]/20 selection:text-[#FF5500]">
         <DictionaryProvider dictionary={dictionary}>
-          <FramerMotionProvider>
-            <Navbar lang={lang} resourcesCard={resourcesCard} />
-            <main className="min-h-screen">{children}</main>
-            <Footer lang={lang} />
-          </FramerMotionProvider>
+          <Navbar lang={lang} resourcesCard={resourcesCard} />
+          <main className="min-h-screen">{children}</main>
+          <Footer lang={lang} />
         </DictionaryProvider>
         {process.env.NODE_ENV === 'production' ? (
           <MixpanelProvider locale={lang} />

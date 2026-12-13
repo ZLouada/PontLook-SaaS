@@ -14,7 +14,8 @@ type MixpanelProviderProps = {
  */
 export function MixpanelProvider({ locale }: MixpanelProviderProps) {
   useEffect(() => {
-    initMixpanelClient(locale);
+    const timer = window.setTimeout(() => initMixpanelClient(locale), 3000);
+    return () => window.clearTimeout(timer);
   }, [locale]);
 
   return null;

@@ -7,7 +7,7 @@ import { GoogleTagManager } from '@next/third-parties/google';
 import { useEffect, useRef } from 'react';
 import { inferMarket, trackContactClick, trackServiceView, trackStaticPdfDownload } from '@/lib/analytics';
 
-const gtmId = 'GTM-MSR2K7B3';
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || '';
 const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
 const consentEnabled = process.env.NEXT_PUBLIC_ANALYTICS_CONSENT_MODE === 'on';

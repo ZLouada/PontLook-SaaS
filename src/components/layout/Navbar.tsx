@@ -30,7 +30,7 @@ import {
   getOppositeLanguageLocale,
 } from '@/i18n/config';
 import ScrollProgress from '@/components/shared/ScrollProgress';
-import Magnetic from '@/components/shared/Magnetic';
+
 
 const CommandMenu = dynamic(() => import('@/components/shared/CommandMenu'), {
   ssr: false,
@@ -871,7 +871,7 @@ export default function Navbar({ lang, resourcesCard }: Readonly<NavbarProps>) {
           {/* Right Action Controls */}
           <div className="flex items-center gap-1.5 xs:gap-2 sm:gap-2.5 shrink-0">
             {/* Language Switcher */}
-            <Magnetic strength={0.16} activeDistance={25} className="hidden lg:inline-flex shrink-0">
+
               <Link
                 href={switchHref}
                 prefetch={false}
@@ -891,10 +891,9 @@ export default function Navbar({ lang, resourcesCard }: Readonly<NavbarProps>) {
                   {isRtl ? 'English' : 'العربية'}
                 </span>
               </Link>
-            </Magnetic>
 
             {/* Sleek CTA Button */}
-            <Magnetic strength={0.18} activeDistance={30} className="hidden sm:inline-flex shrink-0">
+
               <Link
                 href={isForProviders ? `/${lang}/for-providers/apply` : `/${lang}/contact`}
                 prefetch={false}
@@ -918,7 +917,6 @@ export default function Navbar({ lang, resourcesCard }: Readonly<NavbarProps>) {
                 <span className="shrink-0 whitespace-nowrap">{dict.nav.lets_talk}</span>
                 <ArrowUpRight size={13} className="rtl:-scale-x-100 shrink-0" />
               </Link>
-            </Magnetic>
 
             {/* Mobile Controls */}
             <div className="flex items-center gap-1.5 xs:gap-2 lg:hidden">
