@@ -144,15 +144,18 @@ export default async function HomePage({
         buyerCta={dict.hero.btn_buyer}
         providerCta={dict.hero.btn_provider}
       />
-      <RedesignTrust copy={trustBar} lang={lang} isAr={isAr} />
-      <RedesignProblem copy={dict.problem} lang={lang} />
-      <RedesignSolution copy={dict.solution} lang={lang} isAr={isAr} />
-      <RedesignProcess copy={dict.process} isAr={isAr} />
-      <RedesignQuality copy={dict.verification} />
-      <MarketProof content={market} />
-      <RedesignAudiences twoSided={dict.twoSided} lang={lang} isAr={isAr} />
-      <div className="bg-white">
-        <MarketFaq content={market} lang={lang} />
+      {/* Everything below the dark hero is light, so the navbar switches theme. */}
+      <div data-nav-light="true" data-nav-theme="light">
+        <RedesignTrust copy={trustBar} lang={lang} isAr={isAr} />
+        <RedesignProblem copy={dict.problem} lang={lang} />
+        <RedesignSolution copy={dict.solution} lang={lang} isAr={isAr} />
+        <RedesignProcess copy={dict.process} isAr={isAr} />
+        <RedesignQuality copy={dict.verification} />
+        <MarketProof content={market} />
+        <RedesignAudiences twoSided={dict.twoSided} lang={lang} isAr={isAr} />
+        <div className="bg-white">
+          <MarketFaq content={market} lang={lang} />
+        </div>
       </div>
     </div>
   );
