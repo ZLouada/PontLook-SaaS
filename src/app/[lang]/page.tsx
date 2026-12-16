@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
-import Hero from '@/components/home/Hero';
-import HomeSections from '@/components/home/HomeSections';
-import { MarketFaq } from '@/components/home/MarketSections';
+import RedesignHero from '@/components/home/redesign/Hero';
+import RedesignTrust from '@/components/home/redesign/Trust';
+import RedesignProblem from '@/components/home/redesign/Problem';
+import RedesignSolution from '@/components/home/redesign/Solution';
+import RedesignProcess from '@/components/home/redesign/Process';
+import RedesignQuality from '@/components/home/redesign/Quality';
+import RedesignAudiences from '@/components/home/redesign/Audiences';
+import { MarketProof, MarketFaq } from '@/components/home/MarketSections';
+import s from '@/components/home/redesign/HomeRedesign.module.css';
 import { Locale, i18n, getHtmlLang, isArabicLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
 import { getMarketContent } from '@/i18n/markets';
@@ -120,7 +126,7 @@ export default async function HomePage({
   };
 
   return (
-    <>
+    <div className={s.page}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
@@ -129,20 +135,25 @@ export default async function HomePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <Hero trustBar={trustBar} market={market.hero} />
-      <HomeSections
+
+      <RedesignHero
         lang={lang}
-        isAr={isAr}
-        problem={dict.problem}
-        solution={dict.solution}
-        process={dict.process}
-        verification={dict.verification}
-        twoSided={dict.twoSided}
-        market={market}
+        lead={market.hero.headlineLead}
+        accent={market.hero.headlineAccent}
+        subtitle={market.hero.subtitle}
+        buyerCta={dict.hero.btn_buyer}
+        providerCta={dict.hero.btn_provider}
       />
-      <div data-nav-light="true" data-nav-theme="light" className="bg-white">
+      <RedesignTrust copy={trustBar} lang={lang} isAr={isAr} />
+      <RedesignProblem copy={dict.problem} lang={lang} />
+      <RedesignSolution copy={dict.solution} lang={lang} isAr={isAr} />
+      <RedesignProcess copy={dict.process} isAr={isAr} />
+      <RedesignQuality copy={dict.verification} />
+      <MarketProof content={market} />
+      <RedesignAudiences twoSided={dict.twoSided} lang={lang} isAr={isAr} />
+      <div className="bg-white">
         <MarketFaq content={market} lang={lang} />
       </div>
-    </>
+    </div>
   );
 }

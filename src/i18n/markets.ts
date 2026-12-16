@@ -20,10 +20,9 @@ export type MarketContent = {
   title: string;
   description: string;
   hero: {
-    headline: string;
+    headlineLead: string;
+    headlineAccent: string;
     subtitle: string;
-    providerHeadline: string;
-    providerSubtitle: string;
   };
   proof: {
     eyebrow: string;
@@ -63,12 +62,10 @@ export const markets = {
     description:
       'Connect with verified corporate training providers across the GCC. PontLook helps companies find suitable training partners free of charge and helps providers reach companies actively seeking training.',
     hero: {
-      headline: 'Find corporate training providers suited to your organisation.',
+      headlineLead: 'Find corporate training providers',
+      headlineAccent: 'suited to your organisation.',
       subtitle:
         'Share your corporate training requirement once. We diagnose the need, evaluate suitable providers, and arrange curated introductions at no cost to your organisation.',
-      providerHeadline: 'Meet companies with a real corporate training need.',
-      providerSubtitle:
-        'Skip cold outreach. We introduce you to organisations with a verified training requirement. No upfront or monthly fees: you pay only after a deal is closed.',
     },
     proof: {
       eyebrow: 'GCC market context',
@@ -125,12 +122,10 @@ export const markets = {
     description:
       'تواصل مع مزودي تدريب مؤسسي موثوقين في دول الخليج. تساعد PontLook الشركات على إيجاد شركاء تدريب مناسبين مجاناً وتساعد المزودين على الوصول إلى شركات تبحث فعلاً عن التدريب.',
     hero: {
-      headline: 'اعثر على مزودي تدريب مؤسسي مناسبين لمنشأتك.',
+      headlineLead: 'اعثر على مزودي تدريب مؤسسي',
+      headlineAccent: 'مناسبين لمنشأتك.',
       subtitle:
         'تشارك احتياجك التدريبي مرة واحدة. نشخّص الاحتياج، ونقيّم المزودين المناسبين، ونرتّب تقديمات مركزة دون أي تكلفة على منشأتك.',
-      providerHeadline: 'التقِ بشركات لديها احتياج تدريب مؤسسي حقيقي.',
-      providerSubtitle:
-        'تجاوز التواصل البارد. نعرّفك بمنشآت لديها احتياج تدريبي موثّق. بدون رسوم مسبقة أو شهرية: تدفع فقط بعد إغلاق الصفقة.',
     },
     proof: {
       eyebrow: 'سياق السوق الخليجي',
@@ -187,12 +182,10 @@ export const markets = {
     description:
       'Find verified corporate training providers in Saudi Arabia. PontLook matches 50 to 500 staff EPC and engineering firms in Riyadh, Jeddah and Dammam. Free for companies; providers pay only after a deal is closed.',
     hero: {
-      headline: 'Find corporate training providers in Saudi Arabia, from Riyadh to Jeddah and Dammam.',
+      headlineLead: 'Corporate training providers in Saudi Arabia',
+      headlineAccent: 'for Riyadh, Jeddah and Dammam.',
       subtitle:
         'Share your training requirement once. We review providers against TVTC and HRDF accreditation, Saudization and Nitaqat targets, and your delivery timeline. Free for your organisation.',
-      providerHeadline: 'Meet companies in Saudi Arabia with a real corporate training need.',
-      providerSubtitle:
-        'We introduce you to 50 to 500 staff EPC and engineering firms in Riyadh, Jeddah and Dammam with a verified training requirement. No upfront or monthly fees: you pay only after a deal is closed.',
     },
     proof: {
       eyebrow: 'Saudi market context',
@@ -249,12 +242,10 @@ export const markets = {
     description:
       'اعثر على مزودي تدريب مؤسسي موثوقين في المملكة العربية السعودية. تطابق PontLook شركات المقاولات والهندسة بمقر يضم 50 إلى 500 موظف في الرياض وجدة والدمام. مجانية للشركات، ويدفع المزودون فقط بعد إغلاق الصفقة.',
     hero: {
-      headline: 'اعثر على مزودي تدريب مؤسسي في المملكة العربية السعودية، من الرياض إلى جدة والدمام.',
+      headlineLead: 'مزودو تدريب مؤسسي في المملكة العربية السعودية',
+      headlineAccent: 'للرياض وجدة والدمام.',
       subtitle:
         'شارك احتياجك التدريبي مرة واحدة. نراجع المزودين وفق اعتماد TVTC وHRDF وأهداف التوطين ونطاقات والجدول الزمني للتنفيذ. مجانية لمنشأتك.',
-      providerHeadline: 'التقِ بشركات في المملكة العربية السعودية لديها احتياج تدريب مؤسسي حقيقي.',
-      providerSubtitle:
-        'نعرّفك بشركات مقاولات وهندسة بمقر يضم 50 إلى 500 موظف في الرياض وجدة والدمام ولديها احتياج تدريبي موثّق. بدون رسوم مسبقة أو شهرية: تدفع فقط بعد إغلاق الصفقة.',
     },
     proof: {
       eyebrow: 'سياق السوق السعودي',
@@ -311,12 +302,10 @@ export const markets = {
     description:
       'Find verified corporate training providers in the UAE. PontLook matches 50 to 500 staff EPC and engineering firms in Dubai, Abu Dhabi and Sharjah. Free for companies; providers pay only after a deal is closed.',
     hero: {
-      headline: 'Find corporate training providers in the UAE, from Dubai to Abu Dhabi and Sharjah.',
+      headlineLead: 'Corporate training providers in the UAE',
+      headlineAccent: 'for Dubai, Abu Dhabi and Sharjah.',
       subtitle:
         'Share your training requirement once. We review providers against KHDA and ACTVET accreditation, Emiratization targets, and your delivery timeline. Free for your organisation.',
-      providerHeadline: 'Meet companies in the UAE with a real corporate training need.',
-      providerSubtitle:
-        'We introduce you to 50 to 500 staff EPC and engineering firms in Dubai, Abu Dhabi and Sharjah with a verified training requirement. No upfront or monthly fees: you pay only after a deal is closed.',
     },
     proof: {
       eyebrow: 'UAE market context',
@@ -373,12 +362,10 @@ export const markets = {
     description:
       'اعثر على مزودي تدريب مؤسسي موثوقين في الإمارات. تطابق PontLook شركات المقاولات والهندسة بمقر يضم 50 إلى 500 موظف في دبي وأبوظبي والشارقة. مجانية للشركات، ويدفع المزودون فقط بعد إغلاق الصفقة.',
     hero: {
-      headline: 'اعثر على مزودي تدريب مؤسسي في الإمارات، من دبي إلى أبوظبي والشارقة.',
+      headlineLead: 'مزودو تدريب مؤسسي في الإمارات',
+      headlineAccent: 'لدبي وأبوظبي والشارقة.',
       subtitle:
         'شارك احتياجك التدريبي مرة واحدة. نراجع المزودين وفق اعتماد KHDA وACTVET وأهداف التوطين الإماراتي والجدول الزمني للتنفيذ. مجانية لمنشأتك.',
-      providerHeadline: 'التقِ بشركات في الإمارات لديها احتياج تدريب مؤسسي حقيقي.',
-      providerSubtitle:
-        'نعرّفك بشركات مقاولات وهندسة بمقر يضم 50 إلى 500 موظف في دبي وأبوظبي والشارقة ولديها احتياج تدريبي موثّق. بدون رسوم مسبقة أو شهرية: تدفع فقط بعد إغلاق الصفقة.',
     },
     proof: {
       eyebrow: 'سياق السوق الإماراتي',
