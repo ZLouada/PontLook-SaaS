@@ -57,11 +57,19 @@ export async function generateStaticParams() {
 
 function FunnelLoadingFallback() {
   return (
-    <div className="w-full rounded-2xl border border-[#26282D] bg-[#0F1013] p-8 shadow-sm sm:p-12">
-      <div className="flex animate-pulse flex-col items-center space-y-4">
-        <div className="h-6 w-48 rounded-full bg-[#16171B]" />
-        <div className="h-4 w-72 rounded-full bg-[#16171B]" />
-        <div className="mt-8 h-64 w-full rounded-2xl bg-[#16171B]" />
+    <div className="w-full space-y-4">
+      <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm">
+        <div className="flex animate-pulse flex-col space-y-3">
+          <div className="h-4 w-40 rounded-full bg-neutral-200" />
+          <div className="h-5 w-64 rounded-full bg-neutral-100" />
+        </div>
+      </div>
+      <div className="rounded-3xl border border-neutral-200 bg-white p-8 shadow-sm sm:p-12">
+        <div className="flex animate-pulse flex-col space-y-4">
+          <div className="h-6 w-48 rounded-full bg-neutral-200" />
+          <div className="h-4 w-72 rounded-full bg-neutral-100" />
+          <div className="mt-4 h-40 w-full rounded-2xl bg-neutral-100" />
+        </div>
       </div>
     </div>
   );
@@ -77,31 +85,37 @@ export default async function FindTrainingRequestPage({
   const isAr = isArabicLocale(lang);
 
   return (
-    <div className="min-h-screen bg-black pt-24 sm:pt-28 pb-16 relative overflow-hidden">
-      {/* Ambient background glows */}
-      <div className="pointer-events-none absolute top-1/4 start-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-white/[0.02] blur-3xl -z-10 rounded-full" />
-      <div className="pointer-events-none absolute top-10 start-1/4 w-[350px] h-[350px] bg-white/[0.01] blur-3xl -z-10 rounded-full" />
+    <div
+      data-nav-light="true"
+      data-nav-theme="light"
+      className="relative min-h-screen overflow-x-clip bg-[#F8F7F4] pb-16 pt-24 text-[#0B0B0C] sm:pt-28"
+    >
+      {/* Soft warm ambient accents */}
+      <div
+        className="pointer-events-none absolute -top-24 start-1/2 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#FF5C00]/[0.06] blur-3xl"
+        aria-hidden="true"
+      />
 
-      <div className="container-site max-w-4xl mx-auto px-4 sm:px-6">
+      <div className="container-site mx-auto max-w-4xl px-4 sm:px-6">
         {/* Top Navigation Bar */}
-        <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
+        <div className="mb-6 flex items-center justify-between gap-4 sm:mb-8">
           <Link
             href={`/${lang}/find-training`}
-            className="inline-flex items-center gap-2 font-sans text-xs font-semibold text-neutral-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-neutral-600 transition-colors hover:text-[#0B0B0C]"
           >
-            <ArrowLeft size={14} className="rtl:-scale-x-100" />
+            <ArrowLeft size={15} className="rtl:-scale-x-100" />
             <span>{isAr ? 'العودة لنظرة عامة' : 'Back to Training Overview'}</span>
           </Link>
 
-          <span className="font-mono text-[11px] sm:text-xs text-neutral-300 font-semibold uppercase tracking-wider">
+          <span className="rounded-full border border-neutral-200 bg-white px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.06em] text-neutral-600 sm:text-xs">
             {isAr ? 'طلب تدريب مؤسسي' : 'Enterprise Intake'}
           </span>
         </div>
 
         {/* Header Intro */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#16171B] border border-[#26282D] text-neutral-300 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.06em] mb-3 shadow-xs">
-            <Building2 size={13} className="text-white" />
+        <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#FFF1E8] px-3.5 py-1.5 font-sans text-xs font-semibold text-[#C2410C]">
+            <Building2 size={14} />
             <span>{isAr ? 'خدمة مجانية 100% للشركات' : '100% Free for Enterprises'}</span>
           </span>
 
@@ -109,16 +123,16 @@ export default async function FindTrainingRequestPage({
             as="h1"
             text={isAr ? 'حدد متطلبات التدريب المؤسسي' : 'Define Your Workforce Training Scope'}
             onScroll={false}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold text-white font-heading tracking-tight leading-[1.1]"
+            className="font-heading text-3xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-4xl md:text-5xl"
           />
 
-          <p className="mt-2 font-sans text-sm sm:text-base text-neutral-400 leading-relaxed">
+          <p className="mt-3 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
             {isAr
               ? 'أكمل النموذج في نحو دقيقتين. نشخّص احتياجك، ونقيّم مزودي تدريب مؤسسي موثوقين، ونرتّب تقديمات مركزة.'
               : 'Complete this short questionnaire in about two minutes. We diagnose your requirement, evaluate vetted providers, and arrange curated introductions.'}
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-neutral-400">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 font-sans text-xs font-medium text-neutral-700">
             <span className="inline-flex items-center gap-2">
               <IconFrame variant="brand" size="xs">
                 <BadgeDollarSign size={14} strokeWidth={1.75} />
@@ -141,26 +155,24 @@ export default async function FindTrainingRequestPage({
         </div>
 
         {/* Multi-Step Intake Funnel */}
-        <div className="bg-[#0F1013] border border-[#26282D] rounded-2xl p-5 sm:p-10 shadow-xl">
-          <Suspense fallback={<FunnelLoadingFallback />}>
-            <MultiStepFunnel initialLang={lang} />
-          </Suspense>
-        </div>
+        <Suspense fallback={<FunnelLoadingFallback />}>
+          <MultiStepFunnel initialLang={lang} />
+        </Suspense>
 
         {/* Trust Footnotes */}
-        <div className="mt-8 grid grid-cols-3 gap-3 text-center">
-          <div className="p-3 bg-[#0F1013] border border-[#26282D] rounded-xl shadow-xs">
-            <div className="text-xs text-neutral-400 font-semibold">
+        <div className="mt-6 grid grid-cols-1 gap-3 text-center sm:grid-cols-3">
+          <div className="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-sm">
+            <div className="font-sans text-xs font-semibold text-neutral-700">
               {isAr ? 'مزودون تمت مراجعتهم' : 'Providers Reviewed'}
             </div>
           </div>
-          <div className="p-3 bg-[#0F1013] border border-[#26282D] rounded-xl shadow-xs">
-            <div className="text-xs text-neutral-400 font-semibold">
+          <div className="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-sm">
+            <div className="font-sans text-xs font-semibold text-neutral-700">
               {isAr ? 'بدون أي التزام بالشراء' : 'No obligation to buy'}
             </div>
           </div>
-          <div className="p-3 bg-[#0F1013] border border-[#26282D] rounded-xl shadow-xs">
-            <div className="text-xs text-neutral-400 font-semibold">
+          <div className="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-sm">
+            <div className="font-sans text-xs font-semibold text-neutral-700">
               {isAr ? 'متوافق مع حماية البيانات' : 'KSA PDPL Aligned'}
             </div>
           </div>

@@ -8,10 +8,13 @@ export interface SubDomain {
 export interface TrainingCategory {
   id: string;
   title: string;
+  titleAr?: string;
   shortDescription: string;
+  shortDescriptionAr?: string;
   targetBuyers: string;
   icon: string;
   badge: string;
+  badgeAr?: string;
   subDomains: SubDomain[];
 }
 
@@ -19,7 +22,10 @@ export const TRAINING_CATEGORIES: TrainingCategory[] = [
   {
     id: 'soft-skills',
     title: 'Soft Skills',
+    titleAr: 'المهارات الشخصية والقيادية',
     shortDescription: 'Leadership, communication, emotional intelligence & people management.',
+    shortDescriptionAr: 'القيادة، التواصل، الذكاء العاطفي، وإدارة فرق العمل.',
+    badgeAr: 'الأشخاص والقيادة',
     targetBuyers: 'HR departments, business unit leaders, sales teams, government entities',
     icon: 'Users',
     badge: 'PEOPLE & LEADERSHIP',
@@ -34,7 +40,10 @@ export const TRAINING_CATEGORIES: TrainingCategory[] = [
   {
     id: 'hard-skills',
     title: 'Hard Skills',
+    titleAr: 'المهارات الفنية والتخصصية',
     shortDescription: 'Technical, professional, digital, operational, financial & engineering capabilities.',
+    shortDescriptionAr: 'القدرات التقنية والمهنية والرقمية والتشغيلية والمالية والهندسية.',
+    badgeAr: 'تقني ومهني',
     targetBuyers: 'Technical departments, Finance, IT, Operations, Engineering',
     icon: 'Cpu',
     badge: 'TECHNICAL & PROFESSIONAL',
@@ -49,7 +58,10 @@ export const TRAINING_CATEGORIES: TrainingCategory[] = [
   {
     id: 'qhse',
     title: 'QHSE (Quality, Health, Safety & Environment)',
+    titleAr: 'الجودة والصحة والسلامة والبيئة',
     shortDescription: 'Regulatory compliance, occupational safety, ESG, risk management & international certifications.',
+    shortDescriptionAr: 'الامتثال التنظيمي، السلامة المهنية، الاستدامة، إدارة المخاطر والشهادات الدولية.',
+    badgeAr: 'الامتثال والأنظمة',
     targetBuyers: 'HSE directors, contractors, energy, construction, manufacturing, healthcare',
     icon: 'ShieldCheck',
     badge: 'REGULATORY & COMPLIANCE',
@@ -64,7 +76,10 @@ export const TRAINING_CATEGORIES: TrainingCategory[] = [
   {
     id: 'collaborative-innovative',
     title: 'Collaborative & Innovative Skills',
+    titleAr: 'مهارات العمل الجماعي والابتكار',
     shortDescription: 'Cross functional teamwork, design thinking, ideation & business model innovation.',
+    shortDescriptionAr: 'العمل الجماعي بين الإدارات، التفكير التصميمي، توليد الأفكار وابتكار نماذج الأعمال.',
+    badgeAr: 'الابتكار والعمل الجماعي',
     targetBuyers: 'Executives, Innovation teams, Transformation departments, Startups',
     icon: 'Lightbulb',
     badge: 'INNOVATION & TEAMWORK',
@@ -94,9 +109,9 @@ export function findSubDomain(id: string): SubDomain | undefined {
   return undefined;
 }
 
-export function resolveDomainLabel(idOrTag: string): string {
+export function resolveDomainLabel(idOrTag: string, lang: string = 'en'): string {
   const category = findCategory(idOrTag);
-  if (category) return category.title;
+  if (category) return lang === 'ar' && category.titleAr ? category.titleAr : category.title;
 
   const subDomain = findSubDomain(idOrTag);
   if (subDomain) return subDomain.title;
@@ -105,13 +120,14 @@ export function resolveDomainLabel(idOrTag: string): string {
 }
 
 export function formatSelectedDomains(
-  selectedDomains?: string[] | SelectedDomainsPayload | null
+  selectedDomains?: string[] | SelectedDomainsPayload | null,
+  lang: string = 'en'
 ): string {
   if (!selectedDomains) return 'General / Unspecified';
 
   if (Array.isArray(selectedDomains)) {
     if (selectedDomains.length === 0) return 'General / Unspecified';
-    return selectedDomains.map(resolveDomainLabel).join(', ');
+    return selectedDomains.map((id) => resolveDomainLabel(id, lang)).join(', ');
   }
 
   const { categories = [], subDomains = [] } = selectedDomains;
@@ -120,14 +136,14 @@ export function formatSelectedDomains(
   for (const catId of categories) {
     const cat = findCategory(catId);
     if (cat) {
-      labels.push(cat.title);
+      labels.push(lang === 'ar' && cat.titleAr ? cat.titleAr : cat.title);
     } else {
       labels.push(catId);
     }
   }
 
   for (const subIdOrTag of subDomains) {
-    labels.push(resolveDomainLabel(subIdOrTag));
+    labels.push(resolveDomainLabel(subIdOrTag, lang));
   }
 
   return labels.length > 0 ? labels.join(', ') : 'General / Unspecified';

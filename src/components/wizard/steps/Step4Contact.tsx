@@ -2,14 +2,12 @@
 
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { zodResolver } from '@/lib/zodResolver';
 import {
   User,
   Briefcase,
   Mail,
   Building2,
-  Globe,
-  ShieldCheck,
   Lock,
   ChevronDown,
 } from '@/components/icons';
@@ -20,17 +18,31 @@ import {
   type WizardData,
 } from '../schemas';
 import { FormTextField, PhoneInputWithCountry, StepNavigation } from '../fields';
-import Signal from '@/components/shared/Signal';
+import type { FunnelDictionary, FunnelLocale } from '@/lib/i18n';
 import CountryFlag from '@/components/shared/CountryFlag';
+import { eyebrowClass, fieldLabel, inputNormal } from '@/components/funnel/formStyles';
+
+const COUNTRY_NAMES_AR: Record<string, string> = {
+  'Saudi Arabia': 'المملكة العربية السعودية',
+  'United Arab Emirates': 'الإمارات العربية المتحدة',
+  'Qatar': 'قطر',
+  'Kuwait': 'الكويت',
+  'Oman': 'عُمان',
+  'Bahrain': 'البحرين',
+  'Other Region': 'منطقة أخرى',
+};
 
 type Step4Props = {
   data: WizardData;
+  lang: FunnelLocale;
+  dict: FunnelDictionary;
   onNext: (values: Step4Data, e?: React.BaseSyntheticEvent | React.MouseEvent | React.FormEvent) => void;
   onBack: (e?: React.MouseEvent) => void;
   isSubmitting?: boolean;
 };
 
-export default function Step4Contact({ data, onNext, onBack, isSubmitting }: Step4Props) {
+export default function Step4Contact({ data, lang, dict, onNext, onBack, isSubmitting }: Step4Props) {
+  const isAr = lang === 'ar';
   const initialCountry = data.country || 'Saudi Arabia';
   const matchedCountry = GCC_COUNTRIES.find((c) => c.name === initialCountry);
   const initialPhoneCode = data.phoneCountryCode || matchedCountry?.dialCode || '+966';
@@ -75,25 +87,22 @@ export default function Step4Contact({ data, onNext, onBack, isSubmitting }: Ste
       }}
       className="space-y-6"
     >
-      <div className="space-y-2">
-        <div className="flex items-center gap-2">
-          <Signal />
-          <span className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.06em] text-emerald-400">
-            Final Step // Enterprise Verification
-          </span>
-        </div>
-        <h3 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-white">
-          Where should verified providers send their proposals?
-        </h3>
-        <p className="font-sans text-sm sm:text-base font-normal leading-relaxed text-slate-400">
-          All inquiries are verified by PontLook. Direct executive access only, zero automated vendor solicitations.
+      <div>
+        <span className={eyebrowClass}>
+          {isAr ? 'الخطوة 4 · التحقق المؤسسي والتواصل' : 'Step 4 · Enterprise verification'}
+        </span>
+        <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
+          {dict.step4.title}
+        </h2>
+        <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
+          {dict.step4.subtitle}
         </p>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <FormTextField
-          label="Full Name"
-          placeholder="e.g. Sarah Al Rashid"
+          label={dict.step4.fullNameLabel}
+          placeholder={dict.step4.fullNamePlaceholder}
           autoComplete="name"
           icon={<User size={18} />}
           registration={register('fullName')}
@@ -101,91 +110,96 @@ export default function Step4Contact({ data, onNext, onBack, isSubmitting }: Ste
         />
 
         <FormTextField
-          label="Official Job Title"
-          placeholder="e.g. VP of Human Capital / L&D Director"
+          label={dict.step4.jobTitleLabel}
+          placeholder={dict.step4.jobTitlePlaceholder}
           autoComplete="organization-title"
           icon={<Briefcase size={18} />}
           registration={register('jobTitle')}
           error={errors.jobTitle}
           optional
+          optionalLabel={dict.step3.kpiOptional}
         />
 
         <FormTextField
-          label="Corporate Work Email"
+          label={dict.step4.emailLabel}
           type="email"
-          placeholder="name@company.com"
+          placeholder={dict.step4.emailPlaceholder}
           autoComplete="email"
-          hint="Your official email address for receiving proposals"
+          hint={dict.step4.emailHint}
           icon={<Mail size={18} />}
           registration={register('workEmail')}
           error={errors.workEmail}
         />
 
         <FormTextField
-          label="Organization / Company Name"
-          placeholder="e.g. Saudi Aramco, FAB Bank, STC"
+          label={dict.step4.orgLabel}
+          placeholder={dict.step4.orgPlaceholder}
           autoComplete="organization"
           icon={<Building2 size={18} />}
           registration={register('organizationName')}
           error={errors.organizationName}
           optional
+          optionalLabel={dict.step3.kpiOptional}
         />
 
         <div className="w-full">
-          <label htmlFor="country" className="mb-2 block font-sans text-xs sm:text-sm font-semibold tracking-tight text-neutral-300">
-            Primary Country of Operation
+          <label htmlFor="country" className={`${fieldLabel} mb-2 block`}>
+            {dict.step4.countryLabel}
           </label>
           <div className="relative">
             <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
-              <CountryFlag code={currentCountry.code} className="w-5 h-3.5 rounded-sm shadow-sm border border-white/10" />
+              <CountryFlag
+                code={currentCountry.code}
+                className="h-3.5 w-5 rounded-sm shadow-sm ring-1 ring-black/5"
+              />
             </div>
             <select
               id="country"
               value={selectedCountry}
               onChange={handleCountryChange}
-              className="w-full appearance-none rounded-xl border border-[#26282D] bg-[#16171B] px-4 py-3.5 ps-11 pe-9 font-sans text-base sm:text-sm font-normal text-white shadow-sm transition-all focus:border-white/40 focus:outline-none focus:ring-1 focus:ring-white/20"
+              className={`${inputNormal} appearance-none ps-11 pe-9`}
             >
               {GCC_COUNTRIES.map((c) => (
-                <option key={c.code} value={c.name} className="bg-[#16171B] text-white">
-                  {c.name}
+                <option key={c.code} value={c.name} className="bg-white text-[#0B0B0C]">
+                  {isAr ? COUNTRY_NAMES_AR[c.name] || c.name : c.name}
                 </option>
               ))}
             </select>
-            <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3 text-neutral-500">
-              <ChevronDown size={15} />
+            <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3 text-neutral-400">
+              <ChevronDown size={16} />
             </div>
           </div>
           {errors.country && (
-            <p className="mt-1.5 font-sans text-xs font-medium text-red-400" role="alert">
-              {errors.country.message}
+            <p className="mt-1.5 font-sans text-xs font-medium text-rose-600" role="alert">
+              {isAr ? 'يرجى اختيار دولة المقر الرئيسية.' : errors.country.message}
             </p>
           )}
         </div>
 
         <PhoneInputWithCountry
-          label="Direct Phone / WhatsApp"
+          label={dict.step4.phoneLabel}
           codeRegistration={register('phoneCountryCode')}
           phoneRegistration={register('phoneNumber')}
           codeError={errors.phoneCountryCode}
           phoneError={errors.phoneNumber}
-          hint="For proposal dispatch notifications & verification"
+          hint={dict.step4.phoneHint}
           selectedDialCode={watch('phoneCountryCode')}
         />
       </div>
 
       <input type="text" {...register('_gotcha')} style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
 
-      <div className="rounded-2xl border border-[#26282D] bg-[#16171B] p-4 sm:p-5">
+      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 sm:p-5">
         <div className="flex items-start gap-3.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0F1013] border border-[#26282D] text-emerald-400 shadow-sm">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700 shadow-sm ring-1 ring-emerald-200">
             <Lock size={18} />
           </div>
           <div>
-            <h4 className="font-heading text-sm font-semibold tracking-tight text-white">
-              Confidentiality Commitment
+            <h4 className="font-heading text-sm font-semibold tracking-tight text-[#0B0B0C]">
+              {dict.step4.guaranteeTitle}
             </h4>
-            <p className="mt-1 font-sans text-xs leading-relaxed text-neutral-400">
-              Your request is private. We share only the details needed with providers relevant to your requirement. No vendor spam, no unsolicited cold calls.
+            <p className="mt-1 font-sans text-xs leading-relaxed text-neutral-600 sm:text-sm">
+              {dict.step4.guaranteeText}
             </p>
           </div>
         </div>
@@ -193,7 +207,9 @@ export default function Step4Contact({ data, onNext, onBack, isSubmitting }: Ste
 
       <StepNavigation
         onBack={onBack}
-        nextLabel="Request a Curated Provider Shortlist"
+        nextLabel={dict.step4.ctaSubmit}
+        backLabel={dict.step4.ctaBack}
+        submittingLabel={dict.step4.submitting}
         isFinalStep={true}
         isSubmitting={isSubmitting}
       />

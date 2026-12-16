@@ -27,6 +27,7 @@ import { identifyPontLookLead, inferMarket, markLeadCaptured, trackLeadSuccess, 
 import { getFunnelDictionary, type FunnelLocale } from '@/lib/i18n';
 import { submitWeb3Form } from '@/lib/web3forms';
 import TrustBadges from './TrustBadges';
+import { formCard } from '@/components/funnel/formStyles';
 
 const STEP_TITLES = [
   { step: 1, key: 'step1Short', titleEn: 'Training Scope', titleAr: 'المجال' },
@@ -202,7 +203,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
       analytics.syncState(next, updatedData);
 
         if (typeof window !== 'undefined') {
-        const wizardContainer = document.getElementById('multistep-funnel-container');
+        const wizardContainer = document.getElementById('company-intake-form');
         if (wizardContainer) {
           wizardContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -223,13 +224,16 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
     setCurrentStep(prev);
     persistSession(prev, formData);
     analytics.syncState(prev, formData);
+    if (typeof window !== 'undefined') {
+      document.getElementById('company-intake-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   const handleIntakeSubmission = async (finalData: WizardData) => {
     setIsSubmitting(true);
     setSubmissionError(null);
 
-    const domainNames = formatSelectedDomains(finalData.selectedDomains || finalData.domains);
+    const domainNames = formatSelectedDomains(finalData.selectedDomains || finalData.domains, lang);
 
     const deliveryModeName =
       DELIVERY_MODES.find((m) => m.id === finalData.deliveryMode)?.title || finalData.deliveryMode || 'N/A';
@@ -389,11 +393,19 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
 
   if (!hydrated) {
     return (
-      <div className="w-full rounded-2xl border border-[#26282D] bg-[#0F1013] p-5 shadow-sm sm:p-12">
-        <div className="flex animate-pulse flex-col items-center space-y-4">
-          <div className="h-6 w-48 rounded-full bg-[#16171B]" />
-          <div className="h-4 w-72 rounded-full bg-[#16171B]" />
-          <div className="mt-8 h-64 w-full rounded-2xl bg-[#16171B]" />
+      <div className="w-full space-y-4">
+        <div className={`${formCard} p-5 sm:p-6`}>
+          <div className="flex animate-pulse flex-col space-y-3">
+            <div className="h-4 w-40 rounded-full bg-neutral-200" />
+            <div className="h-5 w-64 rounded-full bg-neutral-100" />
+          </div>
+        </div>
+        <div className={`${formCard} p-6 sm:p-10`}>
+          <div className="flex animate-pulse flex-col space-y-4">
+            <div className="h-6 w-48 rounded-full bg-neutral-200" />
+            <div className="h-4 w-72 rounded-full bg-neutral-100" />
+            <div className="mt-4 h-40 w-full rounded-2xl bg-neutral-100" />
+          </div>
         </div>
       </div>
     );
@@ -402,7 +414,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
   if (isSubmitted) {
     return (
       <div id="company-intake-form" className={`w-full ${className}`} dir={dict.dir}>
-        <Step5Confirmation data={formData} />
+        <Step5Confirmation data={formData} lang={lang} dict={dict} />
       </div>
     );
   }
@@ -410,72 +422,77 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
   return (
     <div
       id="company-intake-form"
-      className={`w-full space-y-4 sm:space-y-6 ${className}`}
+      className={`w-full space-y-4 sm:space-y-5 ${className}`}
       dir={dict.dir}
     >
-      <div className="rounded-2xl border border-[#26282D] bg-[#16171B] p-3.5 sm:p-6 shadow-sm">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-semibold text-black font-mono">
+      <div className={`${formCard} p-4 sm:p-6`}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FF5C00] font-sans text-xs font-bold text-white">
               {currentStep}
             </span>
-            <span className="font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-white shrink-0">
-              {lang === 'ar' ? `الخطوة ${currentStep}/4:` : `Step ${currentStep}/4:`}
+            <span className="shrink-0 font-sans text-xs font-semibold uppercase tracking-[0.06em] text-[#C2410C]">
+              {dict.scaffolding.stepOf
+                .replace('{current}', String(currentStep))
+                .replace('{total}', '4')}
             </span>
-            <span className="font-heading text-xs sm:text-sm font-semibold text-neutral-300 truncate">
-              {lang === 'ar' ? STEP_TITLES[currentStep - 1]?.titleAr : STEP_TITLES[currentStep - 1]?.titleEn}
+            <span className="truncate font-heading text-sm font-semibold text-[#0B0B0C]">
+              {lang === 'ar'
+                ? STEP_TITLES[currentStep - 1]?.titleAr
+                : STEP_TITLES[currentStep - 1]?.titleEn}
             </span>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] sm:text-xs font-semibold text-neutral-400">
-              <Clock size={12} className="text-white shrink-0" />
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-neutral-600">
+              <Clock size={13} className="shrink-0 text-neutral-400" />
               <span>{dict.scaffolding.estimatedTime}</span>
             </span>
-            <span className="hidden items-center gap-1 rounded-full bg-[#0F1013] border border-[#26282D] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-400 sm:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 font-sans text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200 sm:inline-flex">
               <ShieldCheck size={12} />
               <span>{dict.scaffolding.autoSaving}</span>
             </span>
           </div>
         </div>
 
-        <div className="mt-3 sm:mt-4 grid grid-cols-4 gap-1.5 sm:gap-2">
+        <div className="mt-4 grid grid-cols-4 gap-2">
           {STEP_TITLES.map((def) => {
             const isCompleted = def.step < currentStep;
             const isCurrent = def.step === currentStep;
 
             return (
-              <div key={def.step} className="space-y-1 sm:space-y-1.5">
-                <div className="h-1.5 sm:h-2 w-full overflow-hidden rounded-full bg-[#0F1013]">
+              <div key={def.step} className="space-y-1.5">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
                   <div
-                    className={`h-full transition-all duration-300 ${
-                      isCompleted || isCurrent ? 'bg-white' : 'bg-transparent'
+                    className={`h-full rounded-full transition-all duration-300 ${
+                      isCompleted || isCurrent ? 'bg-[#FF5C00]' : 'bg-transparent'
                     }`}
                     style={{ width: isCompleted || isCurrent ? '100%' : '0%' }}
                   />
                 </div>
-                <div className="hidden sm:block">
-                  <span
-                    className={`font-mono text-[11px] font-semibold uppercase tracking-wider ${
-                      isCurrent
-                        ? 'text-white'
-                        : isCompleted
-                        ? 'text-neutral-300'
-                        : 'text-neutral-600'
-                    }`}
-                  >
-                    {lang === 'ar' ? def.titleAr : def.titleEn}
-                  </span>
-                </div>
+                <span
+                  className={`hidden font-sans text-[11px] font-semibold sm:block ${
+                    isCurrent
+                      ? 'text-[#0B0B0C]'
+                      : isCompleted
+                        ? 'text-neutral-600'
+                        : 'text-neutral-400'
+                  }`}
+                >
+                  {lang === 'ar' ? def.titleAr : def.titleEn}
+                </span>
               </div>
             );
           })}
         </div>
       </div>
 
-      <div className="relative rounded-2xl border border-[#26282D] bg-[#0F1013] p-4 sm:p-8 md:p-10 shadow-sm">
+      <div className={`${formCard} p-4 sm:p-8 md:p-10`}>
         {submissionError && (
-          <div className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-700" role="alert">
+          <div
+            className="mb-6 rounded-2xl border border-rose-200 bg-rose-50 p-4 font-sans text-sm font-medium text-rose-700"
+            role="alert"
+          >
             {submissionError}
           </div>
         )}
@@ -483,14 +500,16 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
         <AnimatePresence mode="wait">
           <m.div
             key={currentStep}
-            initial={{ opacity: 0, x: isRtl ? -20 : 20 }}
+            initial={{ opacity: 0, x: isRtl ? -16 : 16 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: isRtl ? 20 : -20 }}
+            exit={{ opacity: 0, x: isRtl ? 16 : -16 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
           >
             {currentStep === 1 && (
               <Step1Domain
                 data={formData}
+                lang={lang}
+                dict={dict}
                 onNext={handleAdvance}
                 isSubmitting={isSubmitting}
               />
@@ -498,6 +517,8 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
             {currentStep === 2 && (
               <Step2Delivery
                 data={formData}
+                lang={lang}
+                dict={dict}
                 onNext={handleAdvance}
                 onBack={handleBack}
                 isSubmitting={isSubmitting}
@@ -506,6 +527,8 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
             {currentStep === 3 && (
               <Step3CohortBudget
                 data={formData}
+                lang={lang}
+                dict={dict}
                 onNext={handleAdvance}
                 onBack={handleBack}
                 isSubmitting={isSubmitting}
@@ -514,6 +537,8 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
             {currentStep === 4 && (
               <Step4Contact
                 data={formData}
+                lang={lang}
+                dict={dict}
                 onNext={handleAdvance}
                 onBack={handleBack}
                 isSubmitting={isSubmitting}
@@ -523,7 +548,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
         </AnimatePresence>
       </div>
 
-      <TrustBadges />
+      <TrustBadges isAr={lang === 'ar'} />
     </div>
   );
 }

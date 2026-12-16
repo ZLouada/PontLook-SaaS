@@ -2,9 +2,8 @@
 
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { zodResolver } from '@/lib/zodResolver';
 import {
-  Users,
   Calendar,
   CircleDollarSign,
   HelpCircle,
@@ -20,26 +19,30 @@ import {
   type WizardData,
 } from '../schemas';
 import { StepNavigation } from '../fields';
-import Signal from '@/components/shared/Signal';
+import type { FunnelDictionary, FunnelLocale } from '@/lib/i18n';
+import { eyebrowClass, choiceCard, checkBubble, inputNormal, fieldLabel } from '@/components/funnel/formStyles';
 
 type Step3Props = {
   data: WizardData;
+  lang: FunnelLocale;
+  dict: FunnelDictionary;
   onNext: (values: Step3Data, e?: React.BaseSyntheticEvent | React.MouseEvent | React.FormEvent) => void;
   onBack: (e?: React.MouseEvent) => void;
   isSubmitting?: boolean;
 };
 
-export default function Step3CohortBudget({ data, onNext, onBack, isSubmitting }: Step3Props) {
+export default function Step3CohortBudget({ data, lang, dict, onNext, onBack, isSubmitting }: Step3Props) {
+  const isAr = lang === 'ar';
   const initialCohort =
     data.cohortSize ||
     (data.employeesToTrain
       ? Number(data.employeesToTrain) <= 5
         ? '1_5_execs'
         : Number(data.employeesToTrain) <= 20
-        ? '6_20_team'
-        : Number(data.employeesToTrain) <= 50
-        ? '21_50_dept'
-        : '50_plus_enterprise'
+          ? '6_20_team'
+          : Number(data.employeesToTrain) <= 50
+            ? '21_50_dept'
+            : '50_plus_enterprise'
       : '6_20_team');
 
   const initialTimeline = data.timeline || 'within_30_days';
@@ -49,12 +52,12 @@ export default function Step3CohortBudget({ data, onNext, onBack, isSubmitting }
     (data.budgetRange?.includes('Under $10,000')
       ? 'under_10k'
       : data.budgetRange?.includes('$10,000 to $25,000')
-      ? '10k_25k'
-      : data.budgetRange?.includes('$25,000 to $50,000')
-      ? '25k_50k'
-      : data.budgetRange?.includes('$50,000') || data.budgetRange?.includes('$100,000+')
-      ? '50k_plus'
-      : '10k_25k');
+        ? '10k_25k'
+        : data.budgetRange?.includes('$25,000 to $50,000')
+          ? '25k_50k'
+          : data.budgetRange?.includes('$50,000') || data.budgetRange?.includes('$100,000+')
+            ? '50k_plus'
+            : '10k_25k');
 
   const {
     handleSubmit,
@@ -86,51 +89,46 @@ export default function Step3CohortBudget({ data, onNext, onBack, isSubmitting }
       noValidate
       className="space-y-8"
     >
+      <div>
+        <span className={eyebrowClass}>
+          {isAr ? 'الخطوة 3 · المجموعة والجدول الزمني' : 'Step 3 · Cohort & timeline'}
+        </span>
+      </div>
+
       <section className="space-y-3">
         <div>
-          <div className="flex items-center gap-2.5">
-            <Signal />
-            <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-white">
-              Target Cohort Size
-            </h2>
-          </div>
-          <p className="mt-1 font-sans text-sm sm:text-base text-neutral-400 leading-relaxed">
-            How many participants or leaders will be trained in this intake cycle?
+          <h2 className="font-heading text-xl font-bold tracking-tight text-[#0B0B0C] sm:text-2xl">
+            {dict.step3.cohortTitle}
+          </h2>
+          <p className="mt-1.5 font-sans text-sm leading-relaxed text-neutral-600">
+            {dict.step3.cohortSubtitle}
           </p>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {COHORT_SIZES.map((size) => {
             const isSelected = selectedCohort === size.id;
+            const label = isAr ? (size as any).labelAr || size.label : size.label;
+            const sublabel = isAr ? (size as any).sublabelAr || size.sublabel : size.sublabel;
             return (
               <button
                 key={size.id}
                 type="button"
                 onClick={() => setValue('cohortSize', size.id as any, { shouldValidate: true })}
                 aria-pressed={isSelected}
-                className={`relative flex flex-col justify-between rounded-2xl border p-4 text-start transition-all duration-200 active:scale-[0.98] touch-manipulation focus:outline-none focus:ring-2 focus:ring-blue-600 ${
-                  isSelected
-                    ? 'border border-white/40 bg-white/[0.04] shadow-sm ring-1 ring-white/20'
-                    : 'border border-[#26282D] bg-[#0F1013] hover:border-white/20'
-                }`}
+                className={choiceCard(isSelected, 'flex flex-col justify-between')}
               >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-white">
-                      {size.label}
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-sans text-sm font-semibold text-[#0B0B0C]">
+                      {label}
                     </span>
-                    <div
-                      className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-                        isSelected
-                          ? 'border-white bg-white text-black'
-                          : 'border-[#26282D] bg-[#16171B]'
-                      }`}
-                    >
-                      {isSelected && <Check size={10} strokeWidth={3} />}
-                    </div>
+                    <span className={checkBubble(isSelected)}>
+                      <Check size={12} strokeWidth={3} />
+                    </span>
                   </div>
-                  <p className="mt-2 text-xs text-neutral-400">
-                    {size.sublabel}
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-neutral-500">
+                    {sublabel}
                   </p>
                 </div>
               </button>
@@ -138,8 +136,8 @@ export default function Step3CohortBudget({ data, onNext, onBack, isSubmitting }
           })}
         </div>
         {errors.cohortSize && (
-          <p className="text-xs font-medium text-red-600" role="alert">
-            {errors.cohortSize.message}
+          <p className="font-sans text-xs font-medium text-rose-600" role="alert">
+            {isAr ? 'يرجى اختيار حجم المجموعة التدريبية.' : errors.cohortSize.message}
           </p>
         )}
       </section>
@@ -147,13 +145,13 @@ export default function Step3CohortBudget({ data, onNext, onBack, isSubmitting }
       <section className="space-y-3">
         <div>
           <div className="flex items-center gap-2">
-            <Calendar size={18} className="text-white" />
-            <h3 className="font-heading text-base font-semibold text-white">
-              Target Start Horizon
+            <Calendar size={18} className="text-[#FF5C00]" />
+            <h3 className="font-heading text-lg font-semibold tracking-tight text-[#0B0B0C]">
+              {dict.step3.timelineTitle}
             </h3>
           </div>
-          <p className="mt-0.5 text-xs text-neutral-400">
-            When do you expect instruction or onboarding to commence?
+          <p className="mt-1 font-sans text-sm leading-relaxed text-neutral-600">
+            {dict.step3.timelineSubtitle}
           </p>
         </div>
 
@@ -161,29 +159,32 @@ export default function Step3CohortBudget({ data, onNext, onBack, isSubmitting }
           {TIMELINES.map((t) => {
             const isSelected = selectedTimeline === t.id;
             const isUrgent = t.id === 'immediate';
+            const label = isAr ? (t as any).labelAr || t.label : t.label;
+            const priority = isAr ? (t as any).priorityAr || t.priority : t.priority;
 
             return (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setValue('timeline', t.id as any, { shouldValidate: true })}
-                className={`relative flex flex-col justify-between rounded-xl border p-4 text-start transition-all active:scale-[0.98] touch-manipulation ${
-                  isSelected
-                    ? 'border border-white/40 bg-white/[0.04] shadow-sm ring-1 ring-white/20'
-                    : 'border border-[#26282D] bg-[#0F1013] hover:border-white/20'
-                }`}
+                aria-pressed={isSelected}
+                className={choiceCard(isSelected, 'flex flex-col justify-between')}
               >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-white">
-                      {t.label}
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-sans text-sm font-semibold text-[#0B0B0C]">
+                      {label}
                     </span>
-                    {isUrgent && (
-                      <Clock size={14} className="text-amber-500" />
+                    {isUrgent ? (
+                      <Clock size={15} className="shrink-0 text-[#FF5C00]" />
+                    ) : (
+                      <span className={checkBubble(isSelected)}>
+                        <Check size={12} strokeWidth={3} />
+                      </span>
                     )}
                   </div>
-                  <span className="mt-1 text-[11px] font-medium text-neutral-400">
-                    {t.priority}
+                  <span className="mt-1.5 block font-sans text-xs font-medium text-neutral-500">
+                    {priority}
                   </span>
                 </div>
               </button>
@@ -191,8 +192,8 @@ export default function Step3CohortBudget({ data, onNext, onBack, isSubmitting }
           })}
         </div>
         {errors.timeline && (
-          <p className="text-xs font-medium text-red-600" role="alert">
-            {errors.timeline.message}
+          <p className="font-sans text-xs font-medium text-rose-600" role="alert">
+            {isAr ? 'يرجى اختيار الأفق الزمني لبدء التدريب.' : errors.timeline.message}
           </p>
         )}
       </section>
@@ -200,13 +201,13 @@ export default function Step3CohortBudget({ data, onNext, onBack, isSubmitting }
       <section className="space-y-3">
         <div>
           <div className="flex items-center gap-2">
-            <CircleDollarSign size={18} className="text-white" />
-            <h3 className="font-heading text-base font-semibold text-white">
-              Estimated Budget Allocation (USD)
+            <CircleDollarSign size={18} className="text-[#FF5C00]" />
+            <h3 className="font-heading text-lg font-semibold tracking-tight text-[#0B0B0C]">
+              {dict.step3.budgetTitle}
             </h3>
           </div>
-          <p className="mt-0.5 text-xs text-neutral-400">
-            Helps us shortlist providers within your approved procurement tier.
+          <p className="mt-1 font-sans text-sm leading-relaxed text-neutral-600">
+            {dict.step3.budgetSubtitle}
           </p>
         </div>
 
@@ -214,38 +215,29 @@ export default function Step3CohortBudget({ data, onNext, onBack, isSubmitting }
           {BUDGET_BANDS.map((band) => {
             const isSelected = selectedBudget === band.id;
             const isGuidance = band.id === 'pending_guidance';
+            const label = isAr ? (band as any).labelAr || band.label : band.label;
+            const sublabel = isAr ? (band as any).sublabelAr || band.sublabel : band.sublabel;
 
             return (
               <button
                 key={band.id}
                 type="button"
                 onClick={() => setValue('budgetBand', band.id as any, { shouldValidate: true })}
-                className={`relative flex flex-col justify-between rounded-xl border p-4 text-start transition-all active:scale-[0.98] touch-manipulation ${
-                  isGuidance ? 'sm:col-span-2 lg:col-span-3' : ''
-                } ${
-                  isSelected
-                    ? 'border border-white/40 bg-white/[0.04] shadow-sm ring-1 ring-white/20'
-                    : 'border border-[#26282D] bg-[#0F1013] hover:border-white/20'
-                }`}
+                aria-pressed={isSelected}
+                className={choiceCard(isSelected, `flex flex-col justify-between ${isGuidance ? 'sm:col-span-2 lg:col-span-3' : ''}`)}
               >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1.5 font-semibold text-white">
-                      {isGuidance && <HelpCircle size={15} className="text-white" />}
-                      <span className="text-sm">{band.label}</span>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-1.5 font-sans text-sm font-semibold text-[#0B0B0C]">
+                      {isGuidance && <HelpCircle size={15} className="shrink-0 text-[#FF5C00]" />}
+                      <span>{label}</span>
                     </div>
-                    <div
-                      className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-                        isSelected
-                          ? 'border-white bg-white text-black'
-                          : 'border-[#26282D] bg-[#16171B]'
-                      }`}
-                    >
-                      {isSelected && <Check size={10} strokeWidth={3} />}
-                    </div>
+                    <span className={checkBubble(isSelected)}>
+                      <Check size={12} strokeWidth={3} />
+                    </span>
                   </div>
-                  <p className="mt-1 text-xs text-neutral-400">
-                    {band.sublabel}
+                  <p className="mt-1.5 font-sans text-xs leading-relaxed text-neutral-500">
+                    {sublabel}
                   </p>
                 </div>
               </button>
@@ -253,34 +245,35 @@ export default function Step3CohortBudget({ data, onNext, onBack, isSubmitting }
           })}
         </div>
         {errors.budgetBand && (
-          <p className="text-xs font-medium text-red-600" role="alert">
-            {errors.budgetBand.message}
+          <p className="font-sans text-xs font-medium text-rose-600" role="alert">
+            {isAr ? 'يرجى اختيار فئة الميزانية أو طلب الإرشاد.' : errors.budgetBand.message}
           </p>
         )}
       </section>
 
       <section>
-        <label
-          htmlFor="additionalContext"
-          className="mb-1.5 flex items-center justify-between text-sm font-semibold text-white"
-        >
-          <span>Specific Outcomes or KPIs to Target</span>
-          <span className="text-xs font-normal text-neutral-500">Optional</span>
-        </label>
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <label htmlFor="additionalContext" className={fieldLabel}>
+            {dict.step3.kpiLabel}
+          </label>
+          <span className="font-sans text-xs font-medium text-neutral-400">{dict.step3.kpiOptional}</span>
+        </div>
         <textarea
           id="additionalContext"
           rows={3}
-          placeholder="e.g., We need to reduce manager turnover by 20%, prepare directors for Vision 2030 initiatives, or align sales teams with enterprise bidding..."
-          className="w-full rounded-xl border border-[#26282D] bg-[#16171B] px-4 py-3.5 sm:py-3 text-base sm:text-sm text-white placeholder:text-neutral-500 focus:border-white/40 focus:outline-none focus:ring-1 focus:ring-white/20"
+          placeholder={dict.step3.kpiPlaceholder}
+          className={`${inputNormal} resize-y`}
           {...register('additionalContext')}
         />
       </section>
 
       <StepNavigation
         onBack={onBack}
-        nextLabel="Continue to Enterprise Verification"
+        nextLabel={dict.step3.ctaNext}
+        backLabel={dict.step3.ctaBack}
+        submittingLabel={dict.step4.submitting}
+        trustMessage={dict.step3.trustNote}
         isSubmitting={isSubmitting}
-        trustMessage="No obligation · Free for companies seeking training"
       />
     </form>
   );

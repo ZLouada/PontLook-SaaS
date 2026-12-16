@@ -81,64 +81,83 @@ export const DELIVERY_MODES = [
   {
     id: 'in_person',
     title: 'In Person / Onsite',
+    titleAr: 'حضوري في الموقع',
     description: 'On premises at your company HQ or dedicated corporate training venue.',
+    descriptionAr: 'في مقر شركتكم أو قاعة تدريب مؤسسية مخصصة.',
     badge: 'Popular for Executive Cohorts',
+    badgeAr: 'الأكثر طلباً للقيادات التنفيذية',
   },
   {
     id: 'virtual',
     title: 'Virtual Instructor Led',
+    titleAr: 'افتراضي بقيادة مدرب',
     description: 'Live interactive digital sessions via Zoom/Teams with collaborative breakouts.',
+    descriptionAr: 'جلسات مباشرة تفاعلية عبر Zoom أو Teams مع مجموعات عمل تطبيقية.',
     badge: 'High Flexibility',
+    badgeAr: 'مرونة عالية',
   },
   {
     id: 'hybrid',
     title: 'Hybrid (Blended Cohort)',
+    titleAr: 'مدمج (هجين)',
     description: 'Combined in person immersion workshops and live digital reinforcement.',
+    descriptionAr: 'ورش حضورية مكثفة مدعومة بلقاءات رقمية مباشرة للمتابعة.',
     badge: 'Best Retention',
+    badgeAr: 'أفضل استدامة للمخرجات',
   },
 ] as const;
 
 export const DELIVERY_LANGUAGES = [
-  { id: 'arabic', label: 'Arabic Only', sublabel: 'العربية' },
-  { id: 'english', label: 'English Only', sublabel: 'Global Standard' },
-  { id: 'bilingual', label: 'Bilingual (Arabic & English)', sublabel: 'Most Popular for Regional Multinationals' },
+  { id: 'arabic', label: 'Arabic Only', labelAr: 'العربية فقط', sublabel: 'العربية', sublabelAr: 'مواد ومناهج بالعربية' },
+  { id: 'english', label: 'English Only', labelAr: 'الإنجليزية فقط', sublabel: 'Global Standard', sublabelAr: 'المعيار العالمي' },
+  {
+    id: 'bilingual',
+    label: 'Bilingual (Arabic & English)',
+    labelAr: 'ثنائي اللغة (عربي وإنجليزي)',
+    sublabel: 'Most Popular for Regional Multinationals',
+    sublabelAr: 'الأكثر شيوعاً للشركات الإقليمية والعالمية',
+  },
 ] as const;
 
 export const CUSTOMIZATION_OPTIONS = [
   {
     id: 'tailored',
     title: 'Tailored Cohort Program',
+    titleAr: 'برنامج مخصص لمجموعتكم',
     description: 'Customized to your internal KPIs, proprietary case studies, and organizational culture.',
+    descriptionAr: 'مصمم وفق مؤشرات الأداء الداخلية ودراسات الحالة وثقافة منشأتكم.',
     recommended: true,
   },
   {
     id: 'standard',
     title: 'Standard Off the Shelf Courseware',
+    titleAr: 'منهج قياسي جاهز',
     description: 'Established industry curriculum with standard professional accreditation.',
+    descriptionAr: 'محتوى تدريبي معتمد وجاهز للمشاركة فوراً.',
     recommended: false,
   },
 ] as const;
 
 export const COHORT_SIZES = [
-  { id: '1_5_execs', label: '1 to 5 Executives', sublabel: 'C Level & Senior Leadership Intensive' },
-  { id: '6_20_team', label: '6 to 20 Team Members', sublabel: 'Specialized Team / High Potential Cohort' },
-  { id: '21_50_dept', label: '21 to 50 Dept Scale', sublabel: 'Departmental Capability Upskilling' },
-  { id: '50_plus_enterprise', label: '50+ Enterprise Wide', sublabel: 'Company wide Transformation Program' },
+  { id: '1_5_execs', label: '1 to 5 Executives', labelAr: '1 إلى 5 قيادات تنفيذية', sublabel: 'C Level & Senior Leadership Intensive', sublabelAr: 'مكثف للإدارة العليا والقيادات' },
+  { id: '6_20_team', label: '6 to 20 Team Members', labelAr: '6 إلى 20 عضواً', sublabel: 'Specialized Team / High Potential Cohort', sublabelAr: 'فريق متخصص أو كفاءات واعدة' },
+  { id: '21_50_dept', label: '21 to 50 Dept Scale', labelAr: '21 إلى 50 على مستوى الإدارة', sublabel: 'Departmental Capability Upskilling', sublabelAr: 'تطوير قدرات إدارة كاملة' },
+  { id: '50_plus_enterprise', label: '50+ Enterprise Wide', labelAr: 'أكثر من 50 على مستوى المنشأة', sublabel: 'Company wide Transformation Program', sublabelAr: 'برنامج تحول مؤسسي شامل' },
 ] as const;
 
 export const TIMELINES = [
-  { id: 'immediate', label: 'Immediate (< 2 weeks)', priority: 'Urgent / Priority' },
-  { id: 'within_30_days', label: 'Within 30 Days', priority: 'Standard Schedule' },
-  { id: 'next_quarter', label: 'Next Quarter (60 to 90 Days)', priority: 'Planned Cycle' },
-  { id: 'planning', label: 'Planning / Exploratory', priority: 'Budgeting Stage' },
+  { id: 'immediate', label: 'Immediate (< 2 weeks)', labelAr: 'فوري (أقل من أسبوعين)', priority: 'Urgent / Priority', priorityAr: 'عاجل وأولوية قصوى' },
+  { id: 'within_30_days', label: 'Within 30 Days', labelAr: 'خلال 30 يوماً', priority: 'Standard Schedule', priorityAr: 'جدول قياسي' },
+  { id: 'next_quarter', label: 'Next Quarter (60 to 90 Days)', labelAr: 'الربع القادم (60 إلى 90 يوماً)', priority: 'Planned Cycle', priorityAr: 'دورة مخططة مسبقاً' },
+  { id: 'planning', label: 'Planning / Exploratory', labelAr: 'تخطيط / استكشاف', priority: 'Budgeting Stage', priorityAr: 'مرحلة دراسـة الميزانية' },
 ] as const;
 
 export const BUDGET_BANDS = [
-  { id: 'under_10k', label: '< $10,000', sublabel: 'Focused Workshop / Small Cohort' },
-  { id: '10k_25k', label: '$10,000 to $25,000', sublabel: 'Standard Multi day Intensive' },
-  { id: '25k_50k', label: '$25,000 to $50,000', sublabel: 'Comprehensive Multi week Cohort' },
-  { id: '50k_plus', label: '$50,000+', sublabel: 'Enterprise Academy / Organization Rollout' },
-  { id: 'pending_guidance', label: 'Budget Pending Approval / Need Guidance', sublabel: 'Benchmark market rates with PontLook team' },
+  { id: 'under_10k', label: '< $10,000', labelAr: 'أقل من 10,000 $', sublabel: 'Focused Workshop / Small Cohort', sublabelAr: 'ورشة مركزة / مجموعة صغيرة' },
+  { id: '10k_25k', label: '$10,000 to $25,000', labelAr: '10,000 $ إلى 25,000 $', sublabel: 'Standard Multi day Intensive', sublabelAr: 'برنامج مكثف لعدة أيام' },
+  { id: '25k_50k', label: '$25,000 to $50,000', labelAr: '25,000 $ إلى 50,000 $', sublabel: 'Comprehensive Multi week Cohort', sublabelAr: 'برنامج شامل لعدة أسابيع' },
+  { id: '50k_plus', label: '$50,000+', labelAr: 'أكثر من 50,000 $', sublabel: 'Enterprise Academy / Organization Rollout', sublabelAr: 'أكاديمية مؤسسية / تعميم على المنشأة' },
+  { id: 'pending_guidance', label: 'Budget Pending Approval / Need Guidance', labelAr: 'الميزانية قيد الاعتماد / أحتاج إرشاداً', sublabel: 'Benchmark market rates with PontLook team', sublabelAr: 'نراجع معكم متوسطات السوق مع فريق PontLook' },
 ] as const;
 
 // Consumer email domains to reject in Step 4

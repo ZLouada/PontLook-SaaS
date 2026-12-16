@@ -8,16 +8,39 @@ import {
   Phone,
   Mail,
   Check,
+  Video,
+  MapPin,
+  Layers,
+  Building2,
+  User,
+  Briefcase,
 } from '@/components/icons';
-import Signal, { Seal } from '@/components/shared/Signal';
+import { Seal } from '@/components/shared/Signal';
 import CountryFlag from '@/components/shared/CountryFlag';
 import { identifyPontLookLead, inferMarket, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
 import { submitWeb3Form } from '@/lib/web3forms';
+import {
+  formCard,
+  eyebrowClass,
+  fieldLabel,
+  inputNormal,
+  choiceCard,
+  checkBubble,
+  primaryButton,
+  secondaryButton,
+} from '@/components/funnel/formStyles';
 
 interface ProviderApplicationWizardProps {
   lang: string;
   isAr: boolean;
 }
+
+const STEP_META = [
+  { en: 'Organization', ar: 'المنشأة' },
+  { en: 'Capabilities', ar: 'القدرات' },
+  { en: 'Markets & Scale', ar: 'الأسواق والحجم' },
+  { en: 'Contact', ar: 'التواصل' },
+];
 
 const DOMAINS_EN = [
   'Executive Leadership & Strategy',
@@ -42,16 +65,22 @@ const DOMAINS_AR = [
 ];
 
 const DELIVERY_MODES_EN = [
-  { id: 'in_person', label: 'In Person Onsite' },
-  { id: 'virtual', label: 'Virtual Live Interactive' },
-  { id: 'blended', label: 'Blended Executive Format' },
+  { id: 'in_person', label: 'In Person Onsite', description: 'Delivered at client premises or a dedicated venue.' },
+  { id: 'virtual', label: 'Virtual Live Interactive', description: 'Live instructor-led sessions online.' },
+  { id: 'blended', label: 'Blended Executive Format', description: 'Combined in-person and live online modules.' },
 ];
 
 const DELIVERY_MODES_AR = [
-  { id: 'in_person', label: 'تدريب حضوري مباشر' },
-  { id: 'virtual', label: 'تدريب افتراضي تفاعلي' },
-  { id: 'blended', label: 'تدريب مدمج هجين' },
+  { id: 'in_person', label: 'تدريب حضوري مباشر', description: 'يُقدَّم في مقر العميل أو قاعة مخصصة.' },
+  { id: 'virtual', label: 'تدريب افتراضي تفاعلي', description: 'جلسات مباشرة عبر الإنترنت بقيادة مدرب.' },
+  { id: 'blended', label: 'تدريب مدمج هجين', description: 'يجمع بين اللقاءات الحضورية والجلسات الرقمية.' },
 ];
+
+const DELIVERY_ICONS: Record<string, typeof MapPin> = {
+  in_person: MapPin,
+  virtual: Video,
+  blended: Layers,
+};
 
 const GCC_MARKETS_EN = [
   'Saudi Arabia (Riyadh, Eastern Province, Jeddah)',
@@ -71,11 +100,11 @@ const GCC_MARKETS_AR = [
 
 // Map each market label (EN index) to its flag code(s)
 const MARKET_FLAG_CODES: Record<number, string[]> = {
-  0: ['SA'],           // Saudi Arabia
-  1: ['AE'],           // UAE
-  2: ['QA'],           // Qatar
-  3: ['KW'],           // Kuwait
-  4: ['BH', 'OM'],     // Bahrain & Oman
+  0: ['SA'],
+  1: ['AE'],
+  2: ['QA'],
+  3: ['KW'],
+  4: ['BH', 'OM'],
 };
 
 const YEARS_OPTIONS_EN = [
@@ -93,17 +122,17 @@ const YEARS_OPTIONS_AR = [
 ];
 
 const COHORT_OPTIONS_EN = [
-  { value: 'exec_1_5', label: 'Executive 1 to 5 Leaders' },
-  { value: 'dept_6_20', label: 'Department Teams 6 to 20 Participants' },
-  { value: 'cross_20_50', label: 'Cross Functional 20 to 50 Participants' },
-  { value: 'large_50_plus', label: 'Large Scale 50+ Workforce' },
+  { value: 'exec_1_5', label: 'Executive 1 to 5 Leaders', sublabel: 'C-suite and senior leadership cohorts' },
+  { value: 'dept_6_20', label: 'Department Teams 6 to 20 Participants', sublabel: 'Focused team upskilling' },
+  { value: 'cross_20_50', label: 'Cross Functional 20 to 50 Participants', sublabel: 'Multi-department programs' },
+  { value: 'large_50_plus', label: 'Large Scale 50+ Workforce', sublabel: 'Enterprise-wide rollouts' },
 ];
 
 const COHORT_OPTIONS_AR = [
-  { value: 'exec_1_5', label: 'قيادات تنفيذية 1 إلى 5' },
-  { value: 'dept_6_20', label: 'فرق وأقسام 6 إلى 20 مشاركاً' },
-  { value: 'cross_20_50', label: 'إدارات مشتركة 20 إلى 50 مشاركاً' },
-  { value: 'large_50_plus', label: 'كوادر ومجموعات كبرى 50 فأكثر' },
+  { value: 'exec_1_5', label: 'قيادات تنفيذية 1 إلى 5', sublabel: 'الإدارة العليا والقيادات' },
+  { value: 'dept_6_20', label: 'فرق وأقسام 6 إلى 20 مشاركاً', sublabel: 'تطوير فريق أو إدارة محددة' },
+  { value: 'cross_20_50', label: 'إدارات مشتركة 20 إلى 50 مشاركاً', sublabel: 'برامج متعددة الإدارات' },
+  { value: 'large_50_plus', label: 'كوادر ومجموعات كبرى 50 فأكثر', sublabel: 'تعميم على مستوى المنشأة' },
 ];
 
 const REFERRAL_OPTIONS_EN = [
@@ -121,6 +150,8 @@ const REFERRAL_OPTIONS_AR = [
   'مؤتمر أو فعالية متخصصة',
   'مصدر آخر',
 ];
+
+const REFERRAL_KEYS = REFERRAL_OPTIONS_EN;
 
 export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplicationWizardProps) {
   const [step, setStep] = useState(1);
@@ -346,7 +377,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
         });
         window.scrollTo({ top: 100, behavior: 'smooth' });
       } else {
-        const msg = result.message || 'Submission failed. Please verify your details and try again.';
+        const msg = result.message || (isAr ? 'تعذر إرسال الطلب. يرجى التحقق من البيانات والمحاولة مرة أخرى.' : 'Submission failed. Please verify your details and try again.');
         setErrorMessage(msg);
       }
     } catch (err) {
@@ -363,53 +394,51 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
 
   if (isSubmitted) {
     return (
-      <div className="max-w-2xl mx-auto py-12 px-4 sm:px-6">
-        <div className="bg-[#0F1013] border border-[#26282D] rounded-2xl p-8 sm:p-12 text-center relative overflow-hidden shadow-xl">
-          <div className="absolute top-0 inset-x-0 mx-auto w-80 h-32 bg-orange-500/10 blur-3xl pointer-events-none" />
-
-          <div className="flex justify-center mb-6">
-            <Seal size={56} label={applicationRef || undefined} />
+      <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14" dir={isAr ? 'rtl' : 'ltr'}>
+        <div className={`${formCard} p-8 text-center sm:p-12`}>
+          <div className="mb-6 flex justify-center">
+            <Seal size={56} tone="orange" label={applicationRef || undefined} />
           </div>
 
-          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+          <h2 className="mb-3 font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
             {isAr ? 'تم استلام طلب الشراكة بنجاح' : 'Partner Application Received'}
           </h2>
 
-          <p className="font-sans text-sm sm:text-base leading-relaxed max-w-lg mx-auto mb-8 font-normal text-neutral-400">
+          <p className="mx-auto mb-8 max-w-lg font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
             {isAr
               ? 'شكراً لكم. يقوم فريق الشراكات بمراجعة بيانات مؤسستكم التدريبية، وسنتواصل معكم عبر البريد والواتساب خلال يومي عمل لجدولة مكالمة التأهيل وبدء استقبال الفرص.'
               : 'Thank you for applying. Our partnerships team is reviewing your profile and credentials. We will reach out via email and WhatsApp within 2 business days to schedule your qualification call.'}
           </p>
 
           {/* Roadmap */}
-          <div className="bg-[#16171B] border border-[#26282D] rounded-2xl p-5 sm:p-6 text-start mb-8 space-y-4">
-            <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.06em] text-neutral-400 font-semibold">
+          <div className="mb-8 space-y-4 rounded-2xl border border-neutral-200 bg-[#FAFAF8] p-5 text-start sm:p-6">
+            <div className="font-sans text-xs font-semibold uppercase tracking-[0.06em] text-neutral-500">
               {isAr ? 'مسار التأهيل والاعتماد' : 'Qualification Roadmap'}
             </div>
 
             <div className="flex items-start gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-black text-xs font-bold font-mono">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF5C00] font-sans text-xs font-bold text-white">
                 1
               </span>
               <div>
-                <div className="text-sm font-semibold text-white">
+                <div className="font-sans text-sm font-semibold text-[#0B0B0C]">
                   {isAr ? 'مراجعة الاعتمادات وسجل التدريب' : 'Faculty & Credential Verification'}
                 </div>
-                <div className="text-xs text-neutral-400 mt-0.5">
+                <div className="mt-0.5 font-sans text-xs text-neutral-600">
                   {isAr ? 'خلال يومي عمل كحد أقصى' : 'Completed within 2 business days'}
                 </div>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0F1013] border border-[#26282D] text-neutral-300 text-xs font-bold font-mono">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white font-sans text-xs font-bold text-neutral-600">
                 2
               </span>
               <div>
-                <div className="text-sm font-semibold text-white">
+                <div className="font-sans text-sm font-semibold text-[#0B0B0C]">
                   {isAr ? 'مكالمة التعارف والتوافق 20 دقيقة' : '20 Minute Alignment Consultation'}
                 </div>
-                <div className="text-xs text-neutral-400 mt-0.5">
+                <div className="mt-0.5 font-sans text-xs text-neutral-600">
                   {isAr
                     ? 'تحديد مجالات التركيز والميزانيات المستهدفة'
                     : 'Target budget tiers and industry preferences alignment'}
@@ -418,14 +447,14 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
             </div>
 
             <div className="flex items-start gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0F1013] border border-[#26282D] text-neutral-300 text-xs font-bold font-mono">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white font-sans text-xs font-bold text-neutral-600">
                 3
               </span>
               <div>
-                <div className="text-sm font-semibold text-white">
+                <div className="font-sans text-sm font-semibold text-[#0B0B0C]">
                   {isAr ? 'تفعيل العضوية واستقبال الفرص' : 'Network Activation & Lead Delivery'}
                 </div>
-                <div className="text-xs text-neutral-400 mt-0.5">
+                <div className="mt-0.5 font-sans text-xs text-neutral-600">
                   {isAr
                     ? 'استلام بيانات أصحاب القرار للشركات المهتمة'
                     : 'Receive verified decision maker opportunities directly'}
@@ -434,10 +463,10 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href={`/${lang}/for-providers`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-white/[0.05] hover:bg-white/[0.10] text-white font-semibold text-sm border border-[#26282D] hover:border-white/30 backdrop-blur-md shadow-xs active:scale-[0.98] transition-all duration-200"
+              className={`${primaryButton} w-full sm:w-auto`}
             >
               <span>{isAr ? 'العودة لصفحة مزودي التدريب' : 'Return to Providers Overview'}</span>
               <ArrowRight size={16} className={isAr ? 'rotate-180' : ''} />
@@ -445,7 +474,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
 
             <Link
               href={`/${lang}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-transparent hover:bg-white/[0.05] text-neutral-300 hover:text-white font-medium text-sm border border-[#26282D] hover:border-white/20 shadow-xs transition-all duration-200"
+              className={`${secondaryButton} w-full sm:w-auto`}
             >
               <span>{isAr ? 'الصفحة الرئيسية' : 'Homepage'}</span>
             </Link>
@@ -456,46 +485,63 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
   }
 
   return (
-    <div className="max-w-3xl mx-auto py-6 xs:py-8 sm:py-12 px-3.5 xs:px-4 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-12" dir={isAr ? 'rtl' : 'ltr'}>
       {/* Top Bar Navigation */}
-      <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
+      <div className="mb-6 flex items-center justify-between gap-4 sm:mb-8">
         <Link
           href={`/${lang}/for-providers`}
-          className="inline-flex items-center gap-2 text-xs font-mono text-neutral-400 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-neutral-600 transition-colors hover:text-[#0B0B0C]"
         >
-          <ArrowLeft size={14} className={isAr ? 'rotate-180' : ''} />
+          <ArrowLeft size={15} className={isAr ? 'rotate-180' : ''} />
           <span>{isAr ? 'العودة إلى نظرة عامة' : 'Back to Providers Overview'}</span>
         </Link>
 
-        <div className="flex items-center gap-2 text-xs font-mono text-neutral-400">
-          <Signal size={16} />
-          <span>{isAr ? `الخطوة ${step} من 4` : `Step ${step} of 4`}</span>
-        </div>
+        <span className="rounded-full border border-neutral-200 bg-white px-3 py-1 font-sans text-xs font-semibold text-neutral-600">
+          {isAr ? `الخطوة ${step} من 4` : `Step ${step} of 4`}
+        </span>
       </div>
 
-      {/* Sleek Progress Bar */}
-      <div className="w-full h-2 bg-[#16171B] rounded-full overflow-hidden mb-8 border border-[#26282D]">
-        <div
-          className="h-full bg-[#FF5C00] transition-all duration-300 ease-out"
-          style={{ width: `${(step / 4) * 100}%` }}
-        />
+      {/* Stepper */}
+      <div className="mb-6 grid grid-cols-4 gap-2">
+        {STEP_META.map((meta, index) => {
+          const stepNumber = index + 1;
+          const isComplete = stepNumber < step;
+          const isCurrent = stepNumber === step;
+          return (
+            <div key={meta.en} className="space-y-1.5">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
+                <div
+                  className={`h-full rounded-full transition-all duration-300 ${
+                    isComplete || isCurrent ? 'bg-[#FF5C00]' : 'bg-transparent'
+                  }`}
+                  style={{ width: isComplete || isCurrent ? '100%' : '0%' }}
+                />
+              </div>
+              <span
+                className={`hidden font-sans text-[11px] font-semibold sm:block ${
+                  isCurrent ? 'text-[#0B0B0C]' : isComplete ? 'text-neutral-600' : 'text-neutral-400'
+                }`}
+              >
+                {isAr ? meta.ar : meta.en}
+              </span>
+            </div>
+          );
+        })}
       </div>
 
       {/* Main Card Container */}
-      <div id="provider-application-form" className="bg-[#0F1013] border border-[#26282D] rounded-2xl p-4 xs:p-6 sm:p-10 relative overflow-hidden shadow-xl">
-        <div className="pointer-events-none absolute top-0 end-0 w-80 h-32 bg-white/[0.02] blur-3xl" />
-
+      <div id="provider-application-form" className={`${formCard} p-5 sm:p-10`}>
         {/* Step 1: Organization & Identity */}
         {step === 1 && (
           <div>
             <div className="mb-6 sm:mb-8">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#16171B] border border-[#26282D] font-mono text-[11px] xs:text-xs text-neutral-300 font-semibold uppercase tracking-[0.06em] mb-3">
-                {isAr ? 'الخطوة 1 · معلومات المنشأة' : 'Step 1 · Basic Information'}
+              <span className={eyebrowClass}>
+                {isAr ? 'الخطوة 1 · معلومات المنشأة' : 'Step 1 · Basic information'}
               </span>
-              <h1 className="font-heading text-xl xs:text-2xl sm:text-3xl font-bold text-white tracking-tight leading-[1.1]">
+              <h1 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
                 {isAr ? 'معلومات عن مؤسستكم التدريبية' : 'Tell us about your training organization'}
               </h1>
-              <p className="mt-2 font-sans text-xs xs:text-sm sm:text-base text-neutral-400 leading-relaxed font-normal">
+              <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
                 {isAr
                   ? 'نتعاون مع المعاهد التدريبية المعتمدة ومراكز التدريب المتخصصة لتزويدهم بعملاء مؤسسيين مؤهلين.'
                   : 'We partner with accredited boutique academies and enterprise training institutions across the GCC.'}
@@ -504,11 +550,12 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
 
             <div className="space-y-5">
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium mb-2">
+                <label htmlFor="provider-company" className={`${fieldLabel} mb-2`}>
                   {isAr ? 'اسم الشركة أو المعهد التدريبي' : 'Company or Institute Name'}{' '}
-                  <span className="text-red-500">*</span>
+                  <span className="text-rose-500">*</span>
                 </label>
                 <input
+                  id="provider-company"
                   type="text"
                   required
                   value={formData.companyName}
@@ -516,64 +563,77 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                   placeholder={
                     isAr ? 'مثال: أكاديمية المستقبل للتدريب والتطوير' : 'e.g. Apex Executive Academy'
                   }
-                  className="w-full bg-[#16171B] border border-[#26282D] focus:border-white/40 focus:ring-1 focus:ring-white/20 rounded-xl px-4 py-3.5 text-sm text-white placeholder-neutral-500 transition-all outline-none shadow-xs"
+                  className={inputNormal}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium mb-2">
+                <label htmlFor="provider-website" className={`${fieldLabel} mb-2`}>
                   {isAr ? 'الموقع الإلكتروني أو الملف التعريفي' : 'Website or Portfolio Link'}
                 </label>
                 <input
+                  id="provider-website"
                   type="text"
                   value={formData.website}
                   onChange={(e) => setFormData({ ...formData, website: e.target.value })}
                   placeholder="https://..."
-                  className="w-full bg-[#16171B] border border-[#26282D] focus:border-white/40 focus:ring-1 focus:ring-white/20 rounded-xl px-4 py-3.5 text-sm text-white placeholder-neutral-500 transition-all outline-none shadow-xs"
+                  className={inputNormal}
                 />
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium mb-2">
+                  <label htmlFor="provider-fullname" className={`${fieldLabel} mb-2`}>
                     {isAr ? 'الاسم الكامل لمسؤول التواصل' : 'Your Full Name'}{' '}
-                    <span className="text-red-500">*</span>
+                    <span className="text-rose-500">*</span>
                   </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.fullName}
-                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                    placeholder={isAr ? 'الاسم الثلاثي' : 'e.g. Tariq Al Mansoor'}
-                    className="w-full bg-[#16171B] border border-[#26282D] focus:border-white/40 focus:ring-1 focus:ring-white/20 rounded-xl px-4 py-3.5 text-sm text-white placeholder-neutral-500 transition-all outline-none shadow-xs"
-                  />
+                  <div className="relative">
+                    <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4 text-neutral-400">
+                      <User size={18} />
+                    </div>
+                    <input
+                      id="provider-fullname"
+                      type="text"
+                      required
+                      value={formData.fullName}
+                      onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                      placeholder={isAr ? 'الاسم الثلاثي' : 'e.g. Tariq Al Mansoor'}
+                      className={`${inputNormal} ps-11`}
+                    />
+                  </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium mb-2">
+                  <label htmlFor="provider-role" className={`${fieldLabel} mb-2`}>
                     {isAr ? 'المسمى الوظيفي' : 'Your Job Title / Seniority'}{' '}
-                    <span className="text-red-500">*</span>
+                    <span className="text-rose-500">*</span>
                   </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.role}
-                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    placeholder={
-                      isAr
-                        ? 'مثال: الرئيس التنفيذي، مدير تطوير الأعمال'
-                        : 'e.g. Managing Director, Head of Corporate Training'
-                    }
-                    className="w-full bg-[#16171B] border border-[#26282D] focus:border-white/40 focus:ring-1 focus:ring-white/20 rounded-xl px-4 py-3.5 text-sm text-white placeholder-neutral-500 transition-all outline-none shadow-xs"
-                  />
+                  <div className="relative">
+                    <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4 text-neutral-400">
+                      <Briefcase size={18} />
+                    </div>
+                    <input
+                      id="provider-role"
+                      type="text"
+                      required
+                      value={formData.role}
+                      onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                      placeholder={
+                        isAr
+                          ? 'مثال: الرئيس التنفيذي، مدير تطوير الأعمال'
+                          : 'e.g. Managing Director, Head of Corporate Training'
+                      }
+                      className={`${inputNormal} ps-11`}
+                    />
+                  </div>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium mb-2">
+                <span className={`${fieldLabel} mb-2 block`}>
                   {isAr ? 'سنوات الخبرة في التدريب المؤسسي' : 'Years Operating in Enterprise Training'}
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                </span>
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   {yearsOptions.map((opt) => {
                     const isSelected = formData.yearsInBusiness === opt.value;
                     return (
@@ -581,13 +641,15 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                         key={opt.value}
                         type="button"
                         onClick={() => setFormData({ ...formData, yearsInBusiness: opt.value })}
-                        className={`px-3 py-3 rounded-xl border text-xs sm:text-sm font-medium transition-all ${
-                          isSelected
-                            ? 'bg-white/[0.08] border-white/40 text-white font-semibold shadow-xs'
-                            : 'bg-[#16171B] border-[#26282D] text-neutral-300 hover:bg-white/[0.04] hover:border-white/20'
-                        }`}
+                        aria-pressed={isSelected}
+                        className={choiceCard(isSelected, 'flex items-center justify-between gap-2 px-3.5 py-3')}
                       >
-                        {opt.label}
+                        <span className={`font-sans text-sm ${isSelected ? 'font-semibold text-[#0B0B0C]' : 'font-medium text-neutral-700'}`}>
+                          {opt.label}
+                        </span>
+                        <span className={checkBubble(isSelected, 'h-4 w-4')}>
+                          <Check size={10} strokeWidth={3} />
+                        </span>
                       </button>
                     );
                   })}
@@ -601,13 +663,13 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
         {step === 2 && (
           <div>
             <div className="mb-6 sm:mb-8">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#16171B] border border-[#26282D] font-mono text-[11px] sm:text-xs text-neutral-300 font-semibold uppercase tracking-[0.06em] mb-3">
-                {isAr ? 'الخطوة 2 · مجالات التدريب والتخصص' : 'Step 2 · Capabilities & Focus'}
+              <span className={eyebrowClass}>
+                {isAr ? 'الخطوة 2 · مجالات التدريب والتخصص' : 'Step 2 · Capabilities & focus'}
               </span>
-              <h1 className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-[1.1]">
+              <h1 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
                 {isAr ? 'ما هي مجالات تخصصكم التدريبي؟' : 'What are your core training specialties?'}
               </h1>
-              <p className="mt-2 font-sans text-xs sm:text-sm md:text-base text-neutral-400 leading-relaxed font-normal">
+              <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
                 {isAr
                   ? 'حدد كافة المجالات التي تمتلكون فيها برامج معتمدة وخبرات تنفيذية مثبتة مع كبرى الشركات.'
                   : 'Select all disciplines where your faculty holds accredited credentials and verified client outcomes.'}
@@ -616,10 +678,10 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
 
             <div className="space-y-6">
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium mb-3">
+                <span className={`${fieldLabel} mb-3 block`}>
                   {isAr ? 'مجالات التدريب الأساسية' : 'Core Training Disciplines'}{' '}
-                  <span className="text-red-500">*</span>
-                </label>
+                  <span className="text-rose-500">*</span>
+                </span>
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {domains.map((dom) => {
                     const isSelected = formData.specialties.includes(dom);
@@ -628,21 +690,14 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                         key={dom}
                         type="button"
                         onClick={() => toggleSpecialty(dom)}
-                        className={`text-start p-3.5 rounded-xl border flex items-center justify-between gap-3 text-xs sm:text-sm transition-all ${
-                          isSelected
-                            ? 'bg-white/[0.08] border-white/40 text-white font-semibold shadow-xs'
-                            : 'bg-[#16171B] border-[#26282D] text-neutral-300 hover:bg-white/[0.04] hover:border-white/20'
-                        }`}
+                        aria-pressed={isSelected}
+                        className={choiceCard(isSelected, 'flex items-center justify-between gap-3 p-3.5')}
                       >
-                        <span className="leading-snug">{dom}</span>
-                        <span
-                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] transition-all ${
-                            isSelected
-                              ? 'bg-white border-white text-black'
-                              : 'border-[#26282D] bg-[#16171B]'
-                          }`}
-                        >
-                          {isSelected && <Check size={12} strokeWidth={3} />}
+                        <span className={`font-sans text-sm leading-snug ${isSelected ? 'font-semibold text-[#0B0B0C]' : 'font-medium text-neutral-700'}`}>
+                          {dom}
+                        </span>
+                        <span className={checkBubble(isSelected)}>
+                          <Check size={12} strokeWidth={3} />
                         </span>
                       </button>
                     );
@@ -651,25 +706,42 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium mb-3">
+                <span className={`${fieldLabel} mb-3 block`}>
                   {isAr ? 'طرق التنفيذ والتقديم' : 'Primary Delivery Formats'}{' '}
-                  <span className="text-red-500">*</span>
-                </label>
+                  <span className="text-rose-500">*</span>
+                </span>
                 <div className="grid gap-2.5 sm:grid-cols-3">
                   {deliveryModes.map((mode) => {
                     const isSelected = formData.deliveryModes.includes(mode.id);
+                    const Icon = DELIVERY_ICONS[mode.id] || MapPin;
                     return (
                       <button
                         key={mode.id}
                         type="button"
                         onClick={() => toggleDeliveryMode(mode.id)}
-                        className={`p-3.5 rounded-xl border text-center text-xs sm:text-sm font-medium transition-all ${
-                          isSelected
-                            ? 'bg-white/[0.08] border-white/40 text-white font-semibold shadow-xs'
-                            : 'bg-[#16171B] border-[#26282D] text-neutral-300 hover:bg-white/[0.04] hover:border-white/20'
-                        }`}
+                        aria-pressed={isSelected}
+                        className={choiceCard(isSelected, 'flex flex-col justify-between')}
                       >
-                        {mode.label}
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={`flex h-9 w-9 items-center justify-center rounded-xl ${
+                                isSelected ? 'bg-[#FF5C00] text-white' : 'bg-[#F4F3EF] text-neutral-600'
+                              }`}
+                            >
+                              <Icon size={18} />
+                            </span>
+                            <span className={checkBubble(isSelected)}>
+                              <Check size={12} strokeWidth={3} />
+                            </span>
+                          </div>
+                          <div className="mt-3 font-sans text-sm font-semibold text-[#0B0B0C]">
+                            {mode.label}
+                          </div>
+                          <p className="mt-1 font-sans text-xs leading-relaxed text-neutral-500">
+                            {mode.description}
+                          </p>
+                        </div>
                       </button>
                     );
                   })}
@@ -683,13 +755,13 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
         {step === 3 && (
           <div>
             <div className="mb-6 sm:mb-8">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#16171B] border border-[#26282D] font-mono text-[11px] sm:text-xs text-neutral-300 font-semibold uppercase tracking-[0.06em] mb-3">
-                {isAr ? 'الخطوة 3 · التغطية الجغرافية والحجم' : 'Step 3 · Geographic Reach & Scale'}
+              <span className={eyebrowClass}>
+                {isAr ? 'الخطوة 3 · التغطية الجغرافية والحجم' : 'Step 3 · Geographic reach & scale'}
               </span>
-              <h1 className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-[1.1]">
+              <h1 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
                 {isAr ? 'أين تنفذون برامجكم التدريبية؟' : 'Where do you deliver corporate programs?'}
               </h1>
-              <p className="mt-2 font-sans text-xs sm:text-sm md:text-base text-neutral-400 leading-relaxed font-normal">
+              <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
                 {isAr
                   ? 'يستقبل بونت لوك طلبات تدريبية مستمرة من جهات وشركات كبرى في مدن الأعمال الخليجية.'
                   : 'PontLook receives corporate training requests across major business hubs in the GCC.'}
@@ -698,10 +770,10 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
 
             <div className="space-y-6">
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium mb-3">
+                <span className={`${fieldLabel} mb-3 block`}>
                   {isAr ? 'الأسواق والمناطق المستهدفة' : 'Active Target GCC Markets'}{' '}
-                  <span className="text-red-500">*</span>
-                </label>
+                  <span className="text-rose-500">*</span>
+                </span>
                 <div className="space-y-2">
                   {gccMarkets.map((mkt, mktIdx) => {
                     const isSelected = formData.markets.includes(mkt);
@@ -711,32 +783,25 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                         key={mkt}
                         type="button"
                         onClick={() => toggleMarket(mkt)}
-                        className={`w-full text-start p-3.5 rounded-xl border flex items-center justify-between gap-3 text-xs sm:text-sm transition-all ${
-                          isSelected
-                            ? 'bg-white/[0.08] border-white/40 text-white font-semibold shadow-xs'
-                            : 'bg-[#16171B] border-[#26282D] text-neutral-300 hover:bg-white/[0.04] hover:border-white/20'
-                        }`}
+                        aria-pressed={isSelected}
+                        className={choiceCard(isSelected, 'flex w-full items-center justify-between gap-3 p-3.5')}
                       >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="flex items-center gap-1 shrink-0">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex shrink-0 items-center gap-1">
                             {flags.map((code) => (
                               <CountryFlag
                                 key={code}
                                 code={code}
-                                className="w-5 h-3.5 rounded-sm shadow-sm border border-white/10"
+                                className="h-3.5 w-5 rounded-sm shadow-sm ring-1 ring-black/5"
                               />
                             ))}
                           </div>
-                          <span className="truncate">{mkt}</span>
+                          <span className={`truncate font-sans text-sm ${isSelected ? 'font-semibold text-[#0B0B0C]' : 'font-medium text-neutral-700'}`}>
+                            {mkt}
+                          </span>
                         </div>
-                        <span
-                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] transition-all ${
-                            isSelected
-                              ? 'bg-white border-white text-black'
-                              : 'border-[#26282D] bg-[#16171B]'
-                          }`}
-                        >
-                          {isSelected && <Check size={12} strokeWidth={3} />}
+                        <span className={checkBubble(isSelected)}>
+                          <Check size={12} strokeWidth={3} />
                         </span>
                       </button>
                     );
@@ -745,9 +810,9 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium mb-3">
+                <span className={`${fieldLabel} mb-3 block`}>
                   {isAr ? 'الحجم النموذجي للمجموعات التدريبية' : 'Typical Cohort Engagement Scale'}
-                </label>
+                </span>
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {cohortOptions.map((opt) => {
                     const isSelected = formData.cohortScale === opt.value;
@@ -756,13 +821,20 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                         key={opt.value}
                         type="button"
                         onClick={() => setFormData({ ...formData, cohortScale: opt.value })}
-                        className={`p-3.5 text-start rounded-xl border text-xs sm:text-sm font-medium transition-all ${
-                          isSelected
-                            ? 'bg-white/[0.08] border-white/40 text-white font-semibold shadow-xs'
-                            : 'bg-[#16171B] border-[#26282D] text-neutral-300 hover:bg-white/[0.04] hover:border-white/20'
-                        }`}
+                        aria-pressed={isSelected}
+                        className={choiceCard(isSelected, 'flex flex-col justify-between')}
                       >
-                        {opt.label}
+                        <div>
+                          <div className="flex items-start justify-between gap-2">
+                            <span className="font-sans text-sm font-semibold text-[#0B0B0C]">{opt.label}</span>
+                            <span className={checkBubble(isSelected)}>
+                              <Check size={12} strokeWidth={3} />
+                            </span>
+                          </div>
+                          <p className="mt-1 font-sans text-xs leading-relaxed text-neutral-500">
+                            {opt.sublabel}
+                          </p>
+                        </div>
                       </button>
                     );
                   })}
@@ -770,10 +842,11 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium mb-2">
+                <label htmlFor="provider-differentiators" className={`${fieldLabel} mb-2`}>
                   {isAr ? 'أبرز الاعتمادات أو العملاء السابقين' : 'Notable Accreditations or Past Clients'}
                 </label>
                 <textarea
+                  id="provider-differentiators"
                   rows={3}
                   value={formData.differentiators}
                   onChange={(e) => setFormData({ ...formData, differentiators: e.target.value })}
@@ -782,7 +855,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                       ? 'مثال: اعتمادات معهد PMI، هيئات تنظيمية محلية، أو تجارب سابقة مع كبرى الهيئات والشركات...'
                       : 'e.g. PMI, NEBOSH, HRCI accreditations, or notable enterprise and government track record...'
                   }
-                  className="w-full bg-[#16171B] border border-[#26282D] focus:border-white/40 focus:ring-1 focus:ring-white/20 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 transition-all outline-none resize-none shadow-xs"
+                  className={`${inputNormal} resize-y`}
                 />
               </div>
             </div>
@@ -793,13 +866,13 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
         {step === 4 && (
           <div>
             <div className="mb-6 sm:mb-8">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#16171B] border border-[#26282D] font-mono text-[11px] sm:text-xs text-neutral-300 font-semibold uppercase tracking-[0.06em] mb-3">
-                {isAr ? 'الخطوة 4 · التواصل والتحقق' : 'Step 4 · Verification & Next Steps'}
+              <span className={eyebrowClass}>
+                {isAr ? 'الخطوة 4 · التواصل والتحقق' : 'Step 4 · Verification & next steps'}
               </span>
-              <h1 className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-[1.1]">
+              <h1 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
                 {isAr ? 'بيانات التواصل لاستقبال الفرص' : 'Where should we deliver qualified opportunities?'}
               </h1>
-              <p className="mt-2 font-sans text-xs sm:text-sm md:text-base text-neutral-400 leading-relaxed font-normal">
+              <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
                 {isAr
                   ? 'سيتواصل فريق الشراكات معكم لجدولة مكالمة التحقق ومطابقة أولى الفرص التدريبية المتاحة.'
                   : 'Our partnerships team will reach out directly to finalize accreditation verification and begin lead delivery.'}
@@ -808,52 +881,59 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
 
             <div className="space-y-5">
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium mb-2">
+                <label htmlFor="provider-email" className={`${fieldLabel} mb-2`}>
                   {isAr ? 'البريد الإلكتروني الرسمي للعمل' : 'Official Work Email'}{' '}
-                  <span className="text-red-500">*</span>
+                  <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
+                  <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4 text-neutral-400">
+                    <Mail size={18} />
+                  </div>
                   <input
+                    id="provider-email"
                     type="email"
                     required
                     value={formData.businessEmail}
                     onChange={(e) => setFormData({ ...formData, businessEmail: e.target.value })}
                     placeholder="partner@institution.com"
-                    className="w-full bg-[#16171B] border border-[#26282D] focus:border-white/40 focus:ring-1 focus:ring-white/20 rounded-xl px-4 py-3.5 text-sm text-white placeholder-neutral-500 transition-all outline-none shadow-xs"
+                    className={`${inputNormal} ps-11`}
                   />
-                  <Mail size={16} className="absolute end-4 top-1/2 -translate-y-1/2 text-neutral-500" />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium mb-2">
+                <label htmlFor="provider-phone" className={`${fieldLabel} mb-2`}>
                   {isAr ? 'رقم الهاتف المباشر أو الواتساب' : 'Direct Phone or WhatsApp with Country Code'}{' '}
-                  <span className="text-red-500">*</span>
+                  <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
+                  <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4 text-neutral-400">
+                    <Phone size={18} />
+                  </div>
                   <input
+                    id="provider-phone"
                     type="tel"
                     required
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+966 50 123 4567"
-                    className="w-full bg-[#16171B] border border-[#26282D] focus:border-white/40 focus:ring-1 focus:ring-white/20 rounded-xl px-4 py-3.5 text-sm text-white placeholder-neutral-500 transition-all outline-none shadow-xs"
+                    className={`${inputNormal} ps-11`}
                   />
-                  <Phone size={16} className="absolute end-4 top-1/2 -translate-y-1/2 text-neutral-500" />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium mb-2">
+                <label htmlFor="provider-referral" className={`${fieldLabel} mb-2`}>
                   {isAr ? 'كيف سمعتم عن بونت لوك؟' : 'How did you hear about PontLook?'}
                 </label>
                 <select
+                  id="provider-referral"
                   value={formData.referralSource}
                   onChange={(e) => setFormData({ ...formData, referralSource: e.target.value })}
-                  className="w-full bg-[#16171B] border border-[#26282D] focus:border-white/40 focus:ring-1 focus:ring-white/20 rounded-xl px-4 py-3.5 text-sm text-white transition-all outline-none shadow-xs"
+                  className={`${inputNormal} appearance-none`}
                 >
-                  {referralOptions.map((opt) => (
-                    <option key={opt} value={opt} className="bg-[#16171B] text-white">
+                  {referralOptions.map((opt, idx) => (
+                    <option key={REFERRAL_KEYS[idx] || opt} value={REFERRAL_KEYS[idx] || opt} className="bg-white text-[#0B0B0C]">
                       {opt}
                     </option>
                   ))}
@@ -861,15 +941,15 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
               </div>
 
               {/* Agreement Checkbox */}
-              <div className="pt-2">
-                <label className="flex items-start gap-3 cursor-pointer group">
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+                <label className="flex cursor-pointer items-start gap-3">
                   <input
                     type="checkbox"
                     checked={formData.agreementConfirmed}
                     onChange={(e) => setFormData({ ...formData, agreementConfirmed: e.target.checked })}
-                    className="mt-1 h-4 w-4 rounded border-[#26282D] bg-[#16171B] text-white focus:ring-white/20"
+                    className="mt-0.5 h-5 w-5 shrink-0 rounded border-neutral-300 accent-[#FF5C00]"
                   />
-                  <span className="text-xs sm:text-sm text-neutral-400 group-hover:text-neutral-200 leading-relaxed select-none">
+                  <span className="select-none font-sans text-sm leading-relaxed text-neutral-700">
                     {isAr
                       ? 'أؤكد أن مؤسستنا تمتلك مدربين معتمدين وجاهزية فعلية لتنفيذ برامج التدريب المؤسسي للشركات.'
                       : 'I confirm that our organization has verified trainers and active capacity to deliver corporate training programs.'}
@@ -882,21 +962,21 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
 
         {/* Error Notification */}
         {errorMessage && (
-          <div className="mt-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-700">
+          <div className="mt-5 rounded-2xl border border-rose-200 bg-rose-50 p-4 font-sans text-sm font-medium text-rose-700" role="alert">
             {errorMessage}
           </div>
         )}
 
-        {/* Actions Bar: Sticky on mobile for effortless one-thumb completion */}
-        <div className="mt-8 pt-6 border-t border-[#26282D]">
-          <div className="sticky bottom-0 -mx-4 xs:-mx-6 sm:mx-0 px-4 xs:px-6 sm:px-0 py-3 sm:py-0 bg-[#0F1013]/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-t border-[#26282D] sm:border-t-0 shadow-[0_-4px_12px_rgba(0,0,0,0.4)] sm:shadow-none pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-0 z-20">
-            <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+        {/* Actions Bar: sticky on mobile */}
+        <div className="mt-8 border-t border-neutral-200 pt-5 sm:mt-10 sm:pt-6">
+          <div className="sticky bottom-0 z-20 -mx-5 border-t border-neutral-200 bg-white/95 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+            <div className="flex flex-col-reverse items-center justify-between gap-3 sm:flex-row">
               {step > 1 ? (
                 <button
                   type="button"
                   onClick={handleBack}
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-transparent hover:bg-white/[0.05] text-neutral-300 hover:text-white font-medium text-sm border border-[#26282D] hover:border-white/20 shadow-xs transition-all active:scale-[0.98] min-h-[44px] touch-manipulation"
+                  className={`${secondaryButton} w-full px-5 sm:w-auto`}
                 >
                   <ArrowLeft size={16} className={isAr ? 'rotate-180' : ''} />
                   <span>{isAr ? 'السابق' : 'Previous'}</span>
@@ -909,7 +989,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-8 rounded-xl bg-white/[0.05] hover:bg-white/[0.10] text-white font-semibold text-sm border border-[#26282D] hover:border-white/30 backdrop-blur-md shadow-xs active:scale-[0.98] transition-all min-h-[48px] touch-manipulation"
+                  className={`${primaryButton} w-full sm:w-auto sm:min-w-[160px]`}
                 >
                   <span>{isAr ? 'المتابعة' : 'Continue'}</span>
                   <ArrowRight size={16} className={isAr ? 'rotate-180' : ''} />
@@ -919,7 +999,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                   type="button"
                   onClick={handleSubmit}
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-8 rounded-xl bg-[#FF5C00] hover:bg-[#FF6A1A] text-white font-semibold text-sm shadow-lg shadow-orange-500/25 active:scale-[0.98] disabled:opacity-50 transition-all min-h-[48px] touch-manipulation"
+                  className={`${primaryButton} w-full sm:w-auto sm:min-w-[220px]`}
                 >
                   <span>
                     {isSubmitting
@@ -939,19 +1019,19 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
       </div>
 
       {/* Trust Micro-Badges at the bottom */}
-      <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-center">
-        <div className="p-3 bg-[#0F1013] border border-[#26282D] rounded-xl shadow-xs">
-          <div className="text-xs font-mono text-neutral-400 font-medium">
-            {isAr ? '0$ رسوم اشتراك' : 'No Subscription Fee'}
+      <div className="mt-6 grid grid-cols-1 gap-3 text-center sm:mt-8 sm:grid-cols-3">
+        <div className="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-sm">
+          <div className="font-sans text-xs font-semibold text-neutral-700">
+            {isAr ? 'بدون رسوم اشتراك' : 'No Subscription Fee'}
           </div>
         </div>
-        <div className="p-3 bg-[#0F1013] border border-[#26282D] rounded-xl shadow-xs">
-          <div className="text-xs font-mono text-neutral-400 font-medium">
+        <div className="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-sm">
+          <div className="font-sans text-xs font-semibold text-neutral-700">
             {isAr ? 'شركات موثقة فقط' : 'Verified Companies'}
           </div>
         </div>
-        <div className="p-3 bg-[#0F1013] border border-[#26282D] rounded-xl shadow-xs">
-          <div className="text-xs font-mono text-neutral-400 font-medium">
+        <div className="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-sm">
+          <div className="font-sans text-xs font-semibold text-neutral-700">
             {isAr ? 'رد عبر البريد أو واتساب' : 'Email or WhatsApp Follow-up'}
           </div>
         </div>

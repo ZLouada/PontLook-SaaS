@@ -71,15 +71,21 @@ export default async function ProviderApplyPage({
   });
 
   return (
-    <div className="min-h-screen bg-black pt-24 sm:pt-28 pb-16 relative overflow-hidden">
+    <div
+      data-nav-light="true"
+      data-nav-theme="light"
+      className="relative min-h-screen overflow-x-clip bg-[#F8F7F4] pb-16 pt-24 text-[#0B0B0C] sm:pt-28"
+    >
       {/* Search Engine & Rich Snippets Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(providerSchema) }}
       />
-      {/* Ambient background glows */}
-      <div className="pointer-events-none absolute top-1/4 start-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-white/[0.02] blur-3xl -z-10 rounded-full" />
-      <div className="pointer-events-none absolute top-10 start-1/4 w-[350px] h-[350px] bg-white/[0.01] blur-3xl -z-10 rounded-full" />
+      {/* Soft warm ambient accent */}
+      <div
+        className="pointer-events-none absolute -top-24 start-1/2 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#FF5C00]/[0.06] blur-3xl"
+        aria-hidden="true"
+      />
 
       <ProviderApplicationWizard lang={lang} isAr={isAr} />
     </div>
