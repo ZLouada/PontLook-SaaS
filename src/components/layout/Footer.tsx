@@ -3,6 +3,8 @@ import { Linkedin, Mail, MapPin, ShieldCheck } from '@/components/icons';
 import IconFrame from '@/components/shared/IconFrame';
 import FooterCtaCard from './FooterCtaCard';
 import { getDictionary, Locale } from '@/i18n';
+import { isArabicLocale } from '@/i18n/config';
+import { getMarketContent } from '@/i18n/markets';
 
 interface FooterProps {
   lang?: Locale;
@@ -10,7 +12,15 @@ interface FooterProps {
 
 export default async function Footer({ lang = 'en' }: FooterProps) {
   const dict = await getDictionary(lang);
+  const market = getMarketContent(lang);
+  const isAr = isArabicLocale(lang);
   const year = new Date().getFullYear();
+  const platformLabel = dict.footer?.platform || (isAr ? 'الشركة' : 'Platform');
+  const legalLabel = isAr ? 'القانون والامتثال' : 'Legal & compliance';
+  const contactLabel = dict.footer?.get_in_touch || (isAr ? 'تواصل معنا' : 'Get in touch');
+  const copyright = isAr
+    ? `© ${year} PontLook، تعمل تحت Firstnestcare, LLC. جميع الحقوق محفوظة.`
+    : `© ${year} PontLook, operating under Firstnestcare, LLC. All rights reserved.`;
 
   return (
     <footer data-nav-dark="true" className="relative bg-black text-neutral-400 overflow-hidden">
@@ -64,7 +74,7 @@ export default async function Footer({ lang = 'en' }: FooterProps) {
 
           {/* Column 2: Platform */}
           <nav aria-label="Footer: platform" className="space-y-3 sm:space-y-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-200">PLATFORM</p>
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-200">{platformLabel}</p>
             <ul className="space-y-1 font-sans text-sm font-medium text-neutral-400">
               <li>
                 <Link href={`/${lang}/who-we-are`} className="inline-flex min-h-[44px] items-center hover:text-white transition-colors sm:min-h-0 sm:py-1.5">
@@ -97,7 +107,7 @@ export default async function Footer({ lang = 'en' }: FooterProps) {
           {/* Column 3: Legal & Compliance */}
           <div className="space-y-3 sm:space-y-4">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-200">
-              LEGAL &amp; COMPLIANCE
+              {legalLabel}
             </p>
             <ul className="space-y-1 font-sans text-sm font-medium text-neutral-400">
               <li>
@@ -123,26 +133,30 @@ export default async function Footer({ lang = 'en' }: FooterProps) {
 
           {/* Column 4: Get In Touch */}
           <div className="space-y-3 sm:space-y-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-200">GET IN TOUCH</p>
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-200">{contactLabel}</p>
             <ul className="space-y-2 font-sans text-sm font-medium text-neutral-400">
-              <li>
-                <a href="mailto:contact@pontlook.com" className="group inline-flex min-h-[44px] items-center gap-2.5 hover:text-white transition-colors sm:min-h-0 sm:py-1">
-                  <IconFrame variant="brand" size="xs">
-                    <Mail size={13} />
-                  </IconFrame>
-                  <span>contact@pontlook.com</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/company/pontlook" className="group inline-flex min-h-[44px] items-center gap-2.5 hover:text-white transition-colors sm:min-h-0 sm:py-1" target="_blank" rel="noopener noreferrer">
-                  <IconFrame variant="brand" size="xs">
-                    <Linkedin size={13} />
-                  </IconFrame>
-                  <span>LinkedIn</span>
-                </a>
-              </li>
+              {market.contact.email ? (
+                <li>
+                  <a href={`mailto:${market.contact.email}`} className="group inline-flex min-h-[44px] items-center gap-2.5 hover:text-white transition-colors sm:min-h-0 sm:py-1">
+                    <IconFrame variant="brand" size="xs">
+                      <Mail size={13} />
+                    </IconFrame>
+                    <span>{market.contact.email}</span>
+                  </a>
+                </li>
+              ) : null}
+              {market.contact.linkedin ? (
+                <li>
+                  <a href={market.contact.linkedin} className="group inline-flex min-h-[44px] items-center gap-2.5 hover:text-white transition-colors sm:min-h-0 sm:py-1" target="_blank" rel="noopener noreferrer">
+                    <IconFrame variant="brand" size="xs">
+                      <Linkedin size={13} />
+                    </IconFrame>
+                    <span>LinkedIn</span>
+                  </a>
+                </li>
+              ) : null}
               <li className="pt-2 text-[0.8125rem] text-neutral-400">
-                {lang === 'ar' ? 'الرياض · دبي · نيوارك ديلاوير' : 'Riyadh · Dubai · Newark DE'}
+                {market.footerLocation}
               </li>
             </ul>
           </div>
@@ -150,9 +164,7 @@ export default async function Footer({ lang = 'en' }: FooterProps) {
 
         {/* Bottom Copyright Line */}
         <div className="container-site border-t border-[#26282D] mt-12 pt-8 pb-safe mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[0.8125rem] font-medium text-neutral-400 text-center sm:text-start">
-          <p>
-            &copy; {year} PontLook, operating under Firstnestcare, LLC. All rights reserved.
-          </p>
+          <p>{copyright}</p>
           <div className="flex items-center justify-center gap-2 text-neutral-400">
             <ShieldCheck size={14} className="text-[#FF5C00]" />
             <span>{dict.footer?.badge || 'Corporate Training Matchmaking'}</span>

@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { getSitemapArticles } from '@/lib/payload/resources';
 import { locales } from '@/i18n/config';
+import { getMarketContent } from '@/i18n/markets';
 
 export const revalidate = 3600;
 
@@ -44,9 +45,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
 
     for (const locale of locales) {
+      const market = getMarketContent(locale);
+      const lastModified = item.path === '' ? new Date(market.updatedAt) : now;
       routes.push({
         url: `${baseUrl}/${locale}${sub}`,
-        lastModified: now,
+        lastModified,
         changeFrequency: item.changeFrequency,
         priority: item.priority,
         alternates: {

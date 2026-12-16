@@ -1,12 +1,38 @@
 import type { Metadata } from 'next';
 import Hero from '@/components/home/Hero';
 import HomeSections from '@/components/home/HomeSections';
-import { Locale, i18n, isArabicLocale } from '@/i18n/config';
+import { MarketFaq } from '@/components/home/MarketSections';
+import { Locale, i18n, getHtmlLang, isArabicLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
+import { getMarketContent } from '@/i18n/markets';
 import { constructAlternates } from '@/lib/seo';
+import type { Dictionary, TrustBarAudienceCopy } from '@/i18n/dictionaries/en';
 
 export async function generateStaticParams() {
   return i18n.locales.map((lang) => ({ lang }));
+}
+
+/**
+ * Swap the regulator chips in the trust bar for the ones that apply to this
+ * market, so Saudi pages do not advertise UAE regulators and vice versa.
+ */
+function withMarketRegulators(
+  trustBar: Dictionary['trustBar'],
+  regulators: string[]
+): Dictionary['trustBar'] {
+  const replaceChips = (audience: TrustBarAudienceCopy): TrustBarAudienceCopy => ({
+    ...audience,
+    panels: audience.panels.map((panel) =>
+      panel.visual.type === 'chips'
+        ? { ...panel, visual: { ...panel.visual, items: regulators } }
+        : panel
+    ),
+  });
+
+  return {
+    buyer: replaceChips(trustBar.buyer),
+    provider: replaceChips(trustBar.provider),
+  } as Dictionary['trustBar'];
 }
 
 export async function generateMetadata({
@@ -16,15 +42,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
-  const isAr = isArabicLocale(lang);
+  const market = getMarketContent(lang);
 
-  const title = isAr
-    ? 'مزودو التدريب المؤسسي والمطابقة في الخليج | PontLook'
-    : 'Corporate Training Providers & Matchmaking in the GCC | PontLook';
-
-  const description = isAr
-    ? 'تواصل مع مزودي تدريب مؤسسي موثوقين في دول الخليج. تساعد PontLook الشركات على إيجاد شركاء تدريب مناسبين مجاناً وتساعد المزودين على الوصول إلى شركات تبحث فعلاً عن التدريب.'
-    : 'Connect with verified corporate training providers across the GCC. PontLook helps companies find suitable training partners free of charge and helps providers reach companies actively seeking training.';
+  const title = market.title;
+  const description = market.description;
 
   return {
     title: {
@@ -37,7 +58,7 @@ export async function generateMetadata({
       description,
       url: `https://pontlook.com/${lang}`,
       siteName: 'PontLook',
-      locale: isAr ? 'ar_SA' : 'en_US',
+      locale: market.ogLocale,
       type: 'website',
       images: [
         {
@@ -68,10 +89,47 @@ export default async function HomePage({
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
   const dict = await getDictionary(lang);
+  const market = getMarketContent(lang);
+  const trustBar = withMarketRegulators(dict.trustBar, market.proof.regulators);
+
+  const webPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `https://pontlook.com/${lang}#webpage`,
+    url: `https://pontlook.com/${lang}`,
+    name: market.title,
+    description: market.description,
+    inLanguage: getHtmlLang(lang),
+    isPartOf: { '@id': 'https://pontlook.com/#website' },
+    about: { '@id': 'https://pontlook.com/#organization' },
+    areaServed: market.areaServed.map((name) => ({ '@type': 'Country', name })),
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `https://pontlook.com/${lang}#faqpage`,
+    mainEntity: market.faq.items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  };
 
   return (
     <>
-      <Hero trustBar={dict.trustBar} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <Hero trustBar={trustBar} market={market.hero} />
       <HomeSections
         lang={lang}
         isAr={isAr}
@@ -80,7 +138,11 @@ export default async function HomePage({
         process={dict.process}
         verification={dict.verification}
         twoSided={dict.twoSided}
+        market={market}
       />
+      <div data-nav-light="true" data-nav-theme="light" className="bg-white">
+        <MarketFaq content={market} lang={lang} />
+      </div>
     </>
   );
 }

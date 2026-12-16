@@ -1,11 +1,13 @@
 import { ArrowRight } from '@/components/icons';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries/en';
+import type { MarketContent } from '@/i18n/markets';
 import TrackedLink from './TrackedLink';
 import DeferredHomeProblem from './DeferredHomeProblem';
 import HomeProblemFallback from './HomeProblemFallback';
 import HowPontLookHelps from './HowPontLookHelps';
 import QualityCredibility from './QualityCredibility';
+import { MarketProof } from './MarketSections';
 
 interface HomeSectionsProps {
   isAr: boolean;
@@ -15,6 +17,7 @@ interface HomeSectionsProps {
   process: Dictionary['process'];
   verification: Dictionary['verification'];
   twoSided: Dictionary['twoSided'];
+  market: MarketContent;
 }
 
 const EXPLORE_COPY = {
@@ -62,6 +65,7 @@ export default function HomeSections({
   process,
   verification,
   twoSided,
+  market,
 }: HomeSectionsProps) {
   const explore = EXPLORE_COPY[isAr ? 'ar' : 'en'];
   const locale = String(lang);
@@ -119,6 +123,9 @@ export default function HomeSections({
 
         {/* 06. Provider verification */}
         <QualityCredibility copy={verification} isAr={isAr} />
+
+        {/* 06b. Market proof */}
+        <MarketProof content={market} />
 
         {/* 07. Two-sided model */}
         <section className="pb-20 md:pb-28">

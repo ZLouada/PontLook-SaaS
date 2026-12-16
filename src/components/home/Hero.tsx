@@ -66,17 +66,35 @@ const HERO_COPY = {
   },
 } as const;
 
-interface HeroProps {
-  trustBar: Dictionary['trustBar'];
+export interface HeroMarketCopy {
+  headline: string;
+  subtitle: string;
+  providerHeadline: string;
+  providerSubtitle: string;
 }
 
-export default function Hero({ trustBar }: HeroProps) {
+interface HeroProps {
+  trustBar: Dictionary['trustBar'];
+  market?: HeroMarketCopy;
+}
+
+export default function Hero({ trustBar, market }: HeroProps) {
   const params = useParams();
   const lang = (params?.lang as string) || 'en';
   const isAr = isArabicLocale(lang);
   const [audience, setAudience] = useState<'co' | 'pr'>('co');
   const copy = HERO_COPY[isAr ? 'ar' : 'en'];
   const active = copy[audience];
+  const heading = market
+    ? audience === 'co'
+      ? market.headline
+      : market.providerHeadline
+    : active.h;
+  const subheading = market
+    ? audience === 'co'
+      ? market.subtitle
+      : market.providerSubtitle
+    : active.s;
   const primaryIsProvider = active.ha.startsWith('for-providers');
   const secondaryIsProvider = active.hb.startsWith('for-providers');
 
@@ -395,11 +413,11 @@ export default function Hero({ trustBar }: HeroProps) {
         </div>
 
         <h1 className="mx-auto max-w-[13em] font-heading text-[clamp(34px,5.4vw,66px)] font-bold leading-[1.1] tracking-tight text-white">
-          {active.h}
+          {heading}
         </h1>
 
         <p className="mx-auto mb-7 mt-5 max-w-[34em] font-sans text-[17px] font-normal leading-relaxed text-[#8C8C96]">
-          {active.s}
+          {subheading}
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
@@ -453,15 +471,16 @@ export default function Hero({ trustBar }: HeroProps) {
         style={{ direction: 'ltr' }}
         className="pointer-events-none absolute inset-x-0 bottom-[-0.15em] z-[2] select-none"
       >
-        <h1
+        <div
           id="big"
           dir="ltr"
+          role="img"
+          aria-label="PontLook"
           style={{ direction: 'ltr' }}
           className="w-full whitespace-nowrap bg-gradient-to-b from-white via-white/55 to-white/[0.04] bg-clip-text text-center font-heading text-[clamp(90px,21vw,320px)] font-extrabold leading-[0.9] tracking-[-0.05em] text-transparent"
-          aria-label="PontLook"
         >
           PontLook
-        </h1>
+        </div>
       </div>
       </section>
 

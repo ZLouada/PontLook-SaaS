@@ -14,6 +14,7 @@ import {
   getBaseLanguage,
 } from '@/i18n/config';
 import { constructAlternates } from '@/lib/seo';
+import { getMarketContent } from '@/i18n/markets';
 import { getNavbarResourcesCard } from '@/lib/payload/resources';
 import { DictionaryProvider } from '@/components/providers/DictionaryProvider';
 import FramerMotionProvider from '@/components/shared/FramerMotionProvider';
@@ -159,6 +160,7 @@ export default async function RootLayout({
   const isAr = baseLang === 'ar';
   const dir = isAr ? 'rtl' : 'ltr';
   const htmlLang = getHtmlLang(lang);
+  const market = getMarketContent(lang);
 
   const enableAnalytics = process.env.NODE_ENV === 'production';
 
@@ -215,7 +217,7 @@ export default async function RootLayout({
           "postalCode": "19713",
           "addressCountry": "US"
         },
-        "areaServed": ["Saudi Arabia", "United Arab Emirates", "Qatar", "Kuwait", "Bahrain", "Oman"],
+        "areaServed": market.areaServed,
         "sameAs": [
           "https://www.linkedin.com/company/pontlook",
           "https://x.com/pontlook"
