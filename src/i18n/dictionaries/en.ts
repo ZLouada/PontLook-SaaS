@@ -279,15 +279,26 @@ export const en = {
     ]
   },
   verification: {
+    eyebrow: "Review before introduction",
     heading: "Quality and Credibility Matter",
     subheading: "Before introducing a provider, PontLook reviews its:",
     items: [
-      { title: "Background and offering." },
-      { title: "Accreditations." },
-      { title: "Trainer credentials." },
-      { title: "Fit with your brief." }
+      { title: "Background and offering.", desc: "What the provider does and who it serves." },
+      { title: "Accreditations.", desc: "Claimed accreditations are checked." },
+      { title: "Trainer credentials.", desc: "Qualifications and experience are reviewed." },
+      { title: "Fit with your brief.", desc: "Relevance to your objective, audience, format and location." }
     ],
-    closingNote: "The final decision is yours."
+    cardAriaLabel: "A provider profile being reviewed against four checks, each one ticked off, ending in a Reviewed stamp.",
+    underReview: "Under review",
+    reviewed: "Reviewed",
+    pending: "Pending",
+    illustrative: "Illustrative provider profile",
+    replay: "Replay review",
+    closingNote: "The final decision is yours.",
+    decisionNotNow: "Not now",
+    decisionRequest: "Request introduction",
+    noteNotNow: "No problem. Nothing happens until you decide.",
+    noteRequest: "We arrange the introduction. Contracting stays between you and the provider."
   },
   twoSided: {
     buyerHeading: "For Companies Looking for Training",

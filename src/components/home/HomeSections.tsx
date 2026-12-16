@@ -5,6 +5,7 @@ import TrackedLink from './TrackedLink';
 import DeferredHomeProblem from './DeferredHomeProblem';
 import HomeProblemFallback from './HomeProblemFallback';
 import HowPontLookHelps from './HowPontLookHelps';
+import QualityCredibility from './QualityCredibility';
 
 interface HomeSectionsProps {
   isAr: boolean;
@@ -117,34 +118,7 @@ export default function HomeSections({
         </section>
 
         {/* 06. Provider verification */}
-        <section className="pb-20 md:pb-28">
-          <div className="mx-auto max-w-[1120px] px-6">
-            <div className="max-w-3xl">
-              <h2 className="font-heading text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-[#020617] md:text-5xl">
-                {verification.heading}
-              </h2>
-              <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base">
-                {verification.subheading}
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#E2E8F0] sm:grid-cols-2">
-              {verification.items.map((item) => (
-                <div key={item.title} className="bg-white p-7 md:p-8">
-                  <h3 className="font-heading text-lg font-semibold tracking-tight text-[#020617] md:text-xl">
-                    {item.title}
-                  </h3>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-6 py-5 text-center">
-              <p className="font-heading text-base font-semibold tracking-tight text-[#020617]">
-                {verification.closingNote}
-              </p>
-            </div>
-          </div>
-        </section>
+        <QualityCredibility copy={verification} isAr={isAr} />
 
         {/* 07. Two-sided model */}
         <section className="pb-20 md:pb-28">
