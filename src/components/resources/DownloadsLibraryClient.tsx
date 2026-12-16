@@ -109,6 +109,33 @@ export function DownloadsLibraryClient({
     setSearchQuery('');
   };
 
+  // Nothing published yet: show a dedicated empty state instead of a filter
+  // bar that reports "no resources match your filter criteria".
+  if (initialToolkits.length === 0) {
+    return (
+      <div className="p-12 sm:p-16 rounded-[32px] border-2 border-[#0B0B10] bg-[#FFF8F1] text-center max-w-xl mx-auto shadow-[6px_6px_0px_#FF5A1F]">
+        <div className="w-14 h-14 rounded-full bg-[#FF5A1F] text-white flex items-center justify-center mx-auto mb-4">
+          <FileText size={24} />
+        </div>
+        <h3 className="font-heading font-bold text-xl text-[#0B0B10] mb-2">
+          {isAr ? 'جاري إعداد الأدوات' : 'Toolkits Coming Soon'}
+        </h3>
+        <p className="font-sans text-xs sm:text-sm text-[#3B3B44] leading-relaxed mb-6">
+          {isAr
+            ? 'ستُنشر الأدلة التنفيذية والنماذج الجاهزة للتحميل هنا قريباً.'
+            : 'New executive guides and ready-to-use templates will be published here shortly.'}
+        </p>
+        <Link
+          href={`/${lang}/resources`}
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0B0B10] hover:bg-black text-white text-xs font-semibold transition-transform hover:-translate-y-0.5"
+        >
+          <span>{isAr ? 'العودة إلى الموارد' : 'Back to Resources'}</span>
+          <ArrowRight size={13} className="rtl:-scale-x-100" />
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div>
       {/* HubSpot Style Filter Bar */}

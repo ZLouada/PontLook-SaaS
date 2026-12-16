@@ -16,6 +16,7 @@ import {
 import { constructAlternates } from '@/lib/seo';
 import { getNavbarResourcesCard } from '@/lib/payload/resources';
 import { DictionaryProvider } from '@/components/providers/DictionaryProvider';
+import FramerMotionProvider from '@/components/shared/FramerMotionProvider';
 
 
 export const viewport: Viewport = {
@@ -248,9 +249,11 @@ export default async function RootLayout({
       </head>
       <body className="bg-black text-neutral-300 font-sans antialiased selection:bg-[#FF5500]/20 selection:text-[#FF5500]">
         <DictionaryProvider dictionary={dictionary}>
-          <Navbar lang={lang} resourcesCard={resourcesCard} />
-          <main className="min-h-screen">{children}</main>
-          <Footer lang={lang} />
+          <FramerMotionProvider>
+            <Navbar lang={lang} resourcesCard={resourcesCard} />
+            <main className="min-h-screen">{children}</main>
+            <Footer lang={lang} />
+          </FramerMotionProvider>
         </DictionaryProvider>
         {process.env.NODE_ENV === 'production' ? (
           <MixpanelProvider locale={lang} />
