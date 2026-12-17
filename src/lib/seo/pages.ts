@@ -40,9 +40,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
   '': {
     indexable: true,
     en: {
-      title: 'PontLook | Corporate Training Matchmaking Agency',
+      title: 'Corporate training in UAE',
       description:
-        'PontLook connects companies with suitable training providers: we diagnose the need, search, evaluate and match. Free for companies; providers pay after a deal.',
+        'Discover corporate training in UAE with PontLook. Find tailored training solutions and connect with qualified training providers to meet your business and employee development needs.',
       h1: 'Connecting companies that need training with the providers who can deliver it',
       h2: [
         'How PontLook helps your company',
@@ -53,9 +53,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
       ],
     },
     ar: {
-      title: 'PontLook | وكالة ربط الشركات بمزودي التدريب',
+      title: 'التدريب المؤسسي في دولة الإمارات العربية المتحدة',
       description:
-        'تربط PontLook الشركات بمزودي التدريب المناسبين: نحدد الاحتياج ونبحث ونقيّم ونطابق. الخدمة مجانية للشركات، ويدفع المزود بعد إتمام الصفقة.',
+        'اكتشف حلول التدريب المؤسسي في الإمارات مع PontLook. اعثر على برامج تدريبية مخصصة، وتواصل مع مزودي التدريب المؤهلين لتطوير مهارات الموظفين وتحقيق أهداف شركتك.',
       h1: 'نربط الشركات بمزودي التدريب المناسبين',
       h2: [
         'كيف تساعد PontLook شركتك؟',
@@ -69,9 +69,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
   'find-training': {
     indexable: true,
     en: {
-      title: 'Find Corporate Training Providers | PontLook',
+      title: 'Corporate Training providers in UAE, Find the Right Training',
       description:
-        'Share your training need with PontLook. We help clarify it, search for and evaluate providers, then introduce you to suitable options. Free for companies.',
+        'Find and compare corporate training providers in UAE with PontLook. Connect with qualified trainers and training companies to find the right solutions for your business.',
       h1: "Find training providers suited to your company's needs",
       h2: [
         'How we help your company',
@@ -82,9 +82,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
       ],
     },
     ar: {
-      title: 'اعثر على مزودي التدريب المناسبين لشركتك | PontLook',
+      title: 'مقدمو خدمات التدريب للشركات في الإمارات العربية المتحدة | ابحث عن حلول التدريب المناسبة',
       description:
-        'شارك احتياجات شركتك التدريبية مع PontLook. نساعدك على توضيح المتطلبات والبحث عن مزودي التدريب وتقييم ملاءمتهم، ثم نرتب التواصل معهم. الخدمة مجانية للشركات.',
+        'ابحث عن أفضل مزودي التدريب المؤسسي في الإمارات عبر PontLook. قارن بين شركات التدريب والمدربين المحترفين، واختر الحلول التدريبية المناسبة لاحتياجات شركتك.',
       h1: 'اعثر على مزودي التدريب المناسبين لاحتياجات شركتك',
       h2: [
         'كيف نساعد شركتك؟',
@@ -98,9 +98,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
   'find-training/request': {
     indexable: true,
     en: {
-      title: 'Request Corporate Training Providers | PontLook',
+      title: 'Corporate Training providers in UAE, Find the Right Training | request',
       description:
-        'Tell PontLook what training your organisation needs. We help define the requirement, search for suitable providers and evaluate options. Free for companies.',
+        'Find and compare corporate training providers in UAE with PontLook. Connect with qualified trainers and training companies to find the right solutions for your business.',
       h1: 'Request training providers for your organisation',
       h2: [
         'What we need from you',
@@ -109,9 +109,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
       ],
     },
     ar: {
-      title: 'طلب مزودي تدريب للشركات | PontLook',
+      title: 'طلب عروض تدريبية مخصصة للشركات',
       description:
-        'أخبرنا بالتدريب الذي تحتاجه مؤسستك لنساعدك على تحديد المتطلبات والبحث عن مزودين مناسبين وتقييم الخيارات. الخدمة مجانية للشركات.',
+        'ابحث عن أفضل مزودي التدريب المؤسسي في الإمارات عبر PontLook. قارن بين شركات التدريب والمدربين المحترفين، واختر الحلول التدريبية المناسبة لاحتياجات شركتك.',
       h1: 'اطلب مزودي تدريب مناسبين لمؤسستك',
       h2: [
         'ما المعلومات التي نحتاجها؟',
@@ -150,9 +150,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
   'for-providers': {
     indexable: true,
     en: {
-      title: 'Corporate Training Opportunities for Providers | PontLook',
+      title: 'Get Corporate Training Clients in UAE',
       description:
-        'PontLook introduces training providers to companies seeking training that fits their expertise. No upfront fees; PontLook is paid only after a deal closes.',
+        'Looking for corporate training clients in UAE? PontLook connects training providers with companies seeking training solutions. Get qualified opportunities and grow your business.',
       h1: 'Connect with companies looking for training services',
       h2: [
         'How we connect you with relevant companies',
@@ -162,9 +162,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
       ],
     },
     ar: {
-      title: 'فرص تدريب الشركات لمزودي التدريب | PontLook',
+      title: 'احصل على عملاء جدد لخدمات التدريب المؤسسي في الإمارات',
       description:
-        'تعرّف PontLook مزودي التدريب بشركات تبحث عن تدريب يناسب خبراتهم. لا رسوم مقدمة، وتُستحق رسوم PontLook بعد إتمام الصفقة فقط.',
+        'هل تبحث عن عملاء جدد لخدمات التدريب المؤسسي في الإمارات ؟ تربط PontLook شركات التدريب بالمؤسسات التي تبحث عن حلول تدريبية. اكتشف فرصاً تجارية مؤهلة ونمّ أعمالك.',
       h1: 'تواصل مع شركات تبحث عن خدمات التدريب',
       h2: [
         'كيف نربطك بالشركات المناسبة؟',
@@ -177,9 +177,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
   'for-providers/apply': {
     indexable: false,
     en: {
-      title: 'Join as a Training Provider | PontLook',
+      title: 'Get Corporate Training Clients in UAE | apply',
       description:
-        'Register your training firm with PontLook so we can review how your services fit company requests. No upfront fees; fees apply only after a deal closes.',
+        'Looking for corporate training clients in UAE? PontLook connects training providers with companies seeking training solutions. Get qualified opportunities and grow your business.',
       h1: 'Apply as a training provider',
       h2: [
         'Your organisation and services',
@@ -189,9 +189,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
       ],
     },
     ar: {
-      title: 'التسجيل كمزود تدريب | PontLook',
+      title: 'احصل على عملاء تدريب الشركات في الإمارات العربية المتحدة | استماره',
       description:
-        'سجّل بيانات مؤسستك كمزود تدريب لدى PontLook لنراجع ملاءمة خدماتك لطلبات الشركات. لا رسوم مقدمة، وتُستحق الرسوم بعد إتمام الصفقة.',
+        'هل تبحث عن عملاء تدريب الشركات في دولة الإمارات العربية المتحدة؟ تعمل PontLook على ربط مقدمي التدريب بالشركات التي تبحث عن حلول تدريبية. احصل على فرص مؤهلة وقم بتنمية أعمالك.',
       h1: 'سجّل كمزود تدريب',
       h2: [
         'معلومات المزود وخدماته',
@@ -204,9 +204,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
   'who-we-are': {
     indexable: true,
     en: {
-      title: 'About PontLook | Corporate Training Matchmaking Agency',
+      title: 'About PontLook | Corporate Training Matchmaking Agency in UAE',
       description:
-        'PontLook is a matchmaking agency connecting companies that need training with providers who can deliver it. Free for companies; providers pay after a deal.',
+        'Discover PontLook, a corporate training matchmaking agency connecting businesses in UAE with qualified training providers through tailored needs assessment and expert matching.',
       h1: 'About PontLook: a corporate training matchmaking agency',
       h2: [
         'What PontLook does',
@@ -216,9 +216,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
       ],
     },
     ar: {
-      title: 'من هي PontLook | وكالة ربط الشركات بمزودي التدريب',
+      title: 'من نحن | PontLook منصة الربط بين الشركات ومزودي التدريب المؤسسي',
       description:
-        'PontLook وكالة تربط الشركات التي تحتاج إلى تدريب بمزودي التدريب القادرين على تقديمه. نحدد الاحتياج ونبحث ونقيّم ونطابق. الخدمة مجانية للشركات.',
+        'تعرّف على PontLook، منصة متخصصة في الربط بين الشركات ومزودي التدريب المؤسسي في الإمارات، لمساعدة المؤسسات في الوصول إلى شركاء التدريب المناسبين لاحتياجاتها.',
       h1: 'من هي PontLook؟',
       h2: [
         'ماذا تفعل PontLook؟',
@@ -294,9 +294,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
   resources: {
     indexable: true,
     en: {
-      title: 'Corporate Training & L&D Resources | PontLook',
+      title: 'Free Learning & Development Resources in UAE | PontLook',
       description:
-        'Explore articles, downloads, events and podcasts for HR and L&D professionals working on corporate training and workforce development.',
+        'Explore free learning and development resources in UAE with PontLook. Access practical guides, industry insights, templates and tools for HR and L&D professionals.',
       h1: 'Corporate training and L&D resources',
       h2: [
         'Blog articles',
@@ -323,9 +323,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
   'resources/blog': {
     indexable: true,
     en: {
-      title: 'Corporate Training & L&D Articles | PontLook',
+      title: 'Corporate Training & L&D Insights in UAE',
       description:
-        'Articles on corporate training, L&D and workforce development for HR and business teams, including guidance on choosing a training provider.',
+        'Explore corporate training, HR and learning & development insights in UAE. Discover practical guides, workforce trends and strategies to develop employee skills.',
       h1: 'Corporate training and L&D articles',
       h2: [
         'Latest articles',
@@ -350,9 +350,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
   'resources/downloads': {
     indexable: true,
     en: {
-      title: 'L&D Templates, Guides & Workbooks | PontLook',
+      title: 'Download Free L&D Resources, Guides & Templates',
       description:
-        'Browse learning and development templates, guides and workbooks for HR and training teams. Access conditions are shown before you download.',
+        'Download free learning and development resources, HR templates, corporate training guides and practical tools to support employee development and workplace learning.',
       h1: 'L&D templates, guides and workbooks',
       h2: ['Templates', 'Guides', 'Workbooks', 'How downloads work'],
     },
@@ -367,9 +367,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
   'resources/events': {
     indexable: true,
     en: {
-      title: 'Corporate Training & L&D Events | PontLook',
+      title: 'Corporate Training Events & HR Conferences in UAE',
       description:
-        'Find corporate training, HR and L&D events. Browse upcoming dates and past events, and check with the organiser for current details.',
+        'Discover corporate training events, HR conferences, leadership summits and L&D networking opportunities in UAE. Connect with industry experts and professionals.',
       h1: 'Corporate training and L&D events',
       h2: ['Upcoming events', 'Past events', 'Event topics', 'Related resources'],
     },
@@ -384,9 +384,9 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
   'resources/podcasts': {
     indexable: true,
     en: {
-      title: 'Corporate Learning & L&D Podcasts | PontLook',
+      title: 'HR & Corporate Learning Podcasts in UAE',
       description:
-        'Explore podcasts on corporate learning, leadership development and HR for L&D and business teams.',
+        'Listen to conversations about corporate learning, leadership development, HR strategies and workforce transformation. Explore insights from L&D experts across UAE',
       h1: 'Corporate learning and L&D podcasts',
       h2: ['Featured episodes', 'Topics', 'Hosts and sources', 'Related articles'],
     },

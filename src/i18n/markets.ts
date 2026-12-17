@@ -61,9 +61,9 @@ export const markets = {
     id: 'gcc',
     ogLocale: 'en_US',
     updatedAt: '2026-12-17',
-    title: 'PontLook | Corporate Training Matchmaking Agency',
+    title: 'Corporate training in UAE',
     description:
-      'PontLook connects companies with suitable training providers: we diagnose the need, search, evaluate and match. Free for companies; providers pay after a deal.',
+      'Discover corporate training in UAE with PontLook. Find tailored training solutions and connect with qualified training providers to meet your business and employee development needs.',
     hero: {
       headlineLead: 'Connecting companies that need training with the providers who can deliver it',
       headlineAccent: '',
@@ -121,9 +121,9 @@ export const markets = {
     id: 'gcc',
     ogLocale: 'ar_SA',
     updatedAt: '2026-12-17',
-    title: 'PontLook | وكالة ربط الشركات بمزودي التدريب',
+    title: 'التدريب المؤسسي في دولة الإمارات العربية المتحدة',
     description:
-      'تربط PontLook الشركات بمزودي التدريب المناسبين: نحدد الاحتياج ونبحث ونقيّم ونطابق. الخدمة مجانية للشركات، ويدفع المزود بعد إتمام الصفقة.',
+      'اكتشف حلول التدريب المؤسسي في الإمارات مع PontLook. اعثر على برامج تدريبية مخصصة، وتواصل مع مزودي التدريب المؤهلين لتطوير مهارات الموظفين وتحقيق أهداف شركتك.',
     hero: {
       headlineLead: 'نربط الشركات بمزودي التدريب المناسبين',
       headlineAccent: '',
