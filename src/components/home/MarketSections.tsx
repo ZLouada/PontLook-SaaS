@@ -18,12 +18,12 @@ export function MarketProof({ content }: MarketSectionProps) {
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FF6A1A]">
               {content.proof.eyebrow}
             </p>
-            <h2
+            <div
               id="market-proof-heading"
               className="mt-5 max-w-[15em] font-heading text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-[#0A0A0B] md:text-5xl"
             >
               {content.proof.heading}
-            </h2>
+            </div>
             <p className="mt-5 max-w-[34em] text-[16px] leading-relaxed text-[#5B5B66]">
               {content.proof.body}
             </p>

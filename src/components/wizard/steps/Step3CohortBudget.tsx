@@ -97,9 +97,9 @@ export default function Step3CohortBudget({ data, lang, dict, onNext, onBack, is
 
       <section className="space-y-3">
         <div>
-          <h2 className="font-heading text-xl font-bold tracking-tight text-[#0B0B0C] sm:text-2xl">
+          <h3 className="font-heading text-xl font-bold tracking-tight text-[#0B0B0C] sm:text-2xl">
             {dict.step3.cohortTitle}
-          </h2>
+          </h3>
           <p className="mt-1.5 font-sans text-sm leading-relaxed text-neutral-600">
             {dict.step3.cohortSubtitle}
           </p>

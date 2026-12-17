@@ -102,8 +102,8 @@ export const DELIVERY_MODES = [
     titleAr: 'مدمج (هجين)',
     description: 'Combined in person immersion workshops and live digital reinforcement.',
     descriptionAr: 'ورش حضورية مكثفة مدعومة بلقاءات رقمية مباشرة للمتابعة.',
-    badge: 'Best Retention',
-    badgeAr: 'أفضل استدامة للمخرجات',
+    badge: 'Long-term retention',
+    badgeAr: 'استدامة طويلة الأمد',
   },
 ] as const;
 
@@ -132,8 +132,8 @@ export const CUSTOMIZATION_OPTIONS = [
     id: 'standard',
     title: 'Standard Off the Shelf Courseware',
     titleAr: 'منهج قياسي جاهز',
-    description: 'Established industry curriculum with standard professional accreditation.',
-    descriptionAr: 'محتوى تدريبي معتمد وجاهز للمشاركة فوراً.',
+    description: 'Established industry curriculum ready to deliver.',
+    descriptionAr: 'محتوى تدريبي قياسي جاهز للتنفيذ.',
     recommended: false,
   },
 ] as const;

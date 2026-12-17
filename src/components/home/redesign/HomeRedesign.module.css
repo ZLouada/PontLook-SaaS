@@ -2085,6 +2085,7 @@
   box-shadow: 0 50px 90px -50px rgba(10, 10, 11, 0.5);
 }
 
+.aud h2,
 .aud h3 {
   font-size: clamp(28px, 3.2vw, 42px);
   max-width: 9em;
@@ -2120,6 +2121,7 @@
   border-color: var(--ink);
 }
 
+.audDk h2,
 .audDk h3 {
   color: #fff;
 }

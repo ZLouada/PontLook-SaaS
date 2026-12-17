@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Reveal from '@/components/shared/Reveal';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates } from '@/lib/seo';
+import { getSeoCopy, getPageRobots } from '@/lib/seo/pages';
 
 export async function generateMetadata({
   params,
@@ -12,15 +13,15 @@ export async function generateMetadata({
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
-  const title = isAr ? 'سياسة الخصوصية | PontLook' : 'Privacy Policy | PontLook';
-  const description = isAr
-    ? 'سياسة الخصوصية المحدثة لـPontlook وشركة Firstnestcare, LLC، سارية اعتباراً من 5 ديسمبر 2026.'
-    : 'Updated Privacy Policy for pontlook.com and Firstnestcare, LLC, effective December 5, 2026.';
+  const seo = getSeoCopy('privacy-policy', lang);
+  const title = seo.title;
+  const description = seo.description;
 
   return {
     title: { absolute: title },
     description,
     alternates: constructAlternates(lang, 'privacy-policy'),
+    robots: getPageRobots('privacy-policy'),
     openGraph: {
       title,
       description,
@@ -211,6 +212,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
+  const seo = getSeoCopy('privacy-policy', lang);
 
   return (
     <>
@@ -219,7 +221,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
           <Reveal>
             <span className="chip mx-auto">{isAr ? 'الامتثال والخصوصية' : 'Legal & Compliance'}</span>
             <h1 className="mt-6 font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white">
-              {isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}
+              {seo.h1}
             </h1>
             <p className="mt-4 font-sans text-base sm:text-lg font-normal leading-relaxed text-slate-400 max-w-2xl mx-auto">
               {isAr

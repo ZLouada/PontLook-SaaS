@@ -5,6 +5,7 @@ import TextReveal from '@/components/shared/TextReveal';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
 import { constructAlternates } from '@/lib/seo';
+import { getSeoCopy, getPageRobots } from '@/lib/seo/pages';
 
 export async function generateMetadata({
   params,
@@ -15,12 +16,9 @@ export async function generateMetadata({
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
 
-  const title = isAr
-    ? 'الأسئلة الشائعة | PontLook وكالة مطابقة التدريب المؤسسي'
-    : 'Frequently Asked Questions | PontLook Corporate Training Matchmaking';
-  const description = isAr
-    ? 'إجابات واضحة حول كيفية عمل PontLook، ولماذا المطابقة مجانية للشركات، وكيف يدفع المزودون فقط بعد إغلاق الصفقة، وكيف نراجع شركاء التدريب في الخليج.'
-    : 'Clear answers about how PontLook works, why matching is free for companies, how providers pay only after closing a deal, and how we review GCC training partners.';
+  const seo = getSeoCopy('faq', lang);
+  const title = seo.title;
+  const description = seo.description;
 
   return {
     title: {
@@ -28,6 +26,7 @@ export async function generateMetadata({
     },
     description,
     alternates: constructAlternates(lang, 'faq'),
+    robots: getPageRobots('faq'),
     openGraph: {
       title,
       description,
@@ -59,6 +58,7 @@ export default async function FAQPage({ params }: { params: Promise<{ lang: stri
   const isAr = isArabicLocale(lang);
   const dict = await getDictionary(lang);
   const copy = dict.pages.faq;
+  const seo = getSeoCopy('faq', lang);
 
   // FAQPage JSON-LD is generated 1:1 from the visible, localized Q&A text below.
   const faqSchema = {
@@ -90,7 +90,7 @@ export default async function FAQPage({ params }: { params: Promise<{ lang: stri
             <TextReveal
               as="h1"
               onScroll={false}
-              text={copy.title}
+              text={seo.h1}
               className="mt-6 font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white"
             />
             <p className="mt-6 font-sans text-base sm:text-lg lg:text-xl font-normal leading-relaxed text-slate-400 max-w-2xl mx-auto">
@@ -147,7 +147,7 @@ export default async function FAQPage({ params }: { params: Promise<{ lang: stri
           <Reveal delay={0.2}>
             <div className="mt-16 bg-[#0F1013] border border-[#26282D] p-5 xs:p-7 sm:p-10 rounded-2xl text-center shadow-sm">
               <TextReveal
-                as="h2"
+                as="h3"
                 text={copy.stillTitle}
                 className="mb-4 font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white text-center"
               />

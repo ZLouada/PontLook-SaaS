@@ -70,7 +70,7 @@ export function EndOfPostDownloadCard({
 
   const displayDescription = isDuplicateDesc
     ? (isAr
-      ? 'أطر عمل ونماذج استراتيجية معتمدة لفرق القيادة والتطوير.'
+      ? 'أطر عمل ونماذج استراتيجية لفرق القيادة والتطوير.'
       : 'Executive frameworks & strategic benchmarks for decision-makers.')
     : rawDesc;
 
@@ -317,7 +317,7 @@ export function EndOfPostDownloadCard({
       {/* Trust Footer */}
       <div className="flex items-center justify-center gap-1.5 text-[10.5px] font-sans text-[#585865] mt-2">
         <span className="text-[#10B981] font-bold">✓</span>
-        <span>{isAr ? 'ملف رسمي معتمد · تحميل فوري' : 'Verified PontLook Framework · Instant Download'}</span>
+        <span>{isAr ? 'ملف من PontLook · تحميل فوري' : 'PontLook resource · Instant download'}</span>
       </div>
 
       <DownloadGateModal

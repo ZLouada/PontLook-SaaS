@@ -3,7 +3,7 @@ import Reveal from '@/components/shared/Reveal';
 import TextReveal from '@/components/shared/TextReveal';
 import ContactForm from '@/components/contact/ContactForm';
 import Signal from '@/components/shared/Signal';
-import { Mail, MapPin, Clock } from '@/components/icons';
+import { Mail, MapPin } from '@/components/icons';
 import { getDictionary } from '@/i18n';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 
@@ -19,11 +19,11 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
 
   const title = isAr
-    ? 'اتصل بنا | PontLook لدعم وشراكات التدريب'
-    : 'Contact PontLook | Enterprise Partnerships & Support';
+    ? 'تواصل مع PontLook | وكالة مطابقة التدريب المؤسسي'
+    : 'Contact PontLook | Corporate Training Matchmaking Agency';
   const description = isAr
-    ? 'تواصل مع فريق PontLook لاستفسارات التدريب المؤسسي، طلبات انضمام مزودي التدريب، أو شراكات الأعمال في السعودية والإمارات والخليج.'
-    : 'Get in touch with PontLook for corporate training inquiries, provider partnership applications, or enterprise support across Saudi Arabia and the UAE.';
+    ? 'تواصل مع فريق PontLook بخصوص احتياج تدريبي لشركتك، أو تسجيل مزود تدريب، أو أي سؤال حول خدمة المطابقة.'
+    : 'Contact PontLook about a training need for your company, registering as a training provider, or any question about the matching service.';
 
   return {
     title: {
@@ -74,10 +74,10 @@ export default async function ContactPage({
   const contactData = dict?.contact || {
     chip: 'Contact',
     title: 'Let’s talk',
-    subtitle: 'Whether you deliver training or need it, we’ll point you in the right direction, usually within one business day.',
+    subtitle: 'Whether you deliver training or need it, tell us what you are trying to achieve and we will point you in the right direction.',
     emailLabel: 'contact@pontlook.com',
-    location: 'Riyadh · Dubai · Serving the Region',
-    hours: 'Sunday to Thursday · 9:00 to 18:00 (GST)',
+    location: 'Supporting companies and training providers',
+    hours: '',
   };
 
   return (
@@ -112,12 +112,7 @@ export default async function ContactPage({
               </span>
               <span>{contactData.location}</span>
             </li>
-            <li className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#16171B] border border-[#26282D] text-white">
-                <Clock size={18} />
-              </span>
-              <span>{contactData.hours}</span>
-            </li>
+
           </ul>
         </Reveal>
         <Reveal className="lg:col-span-3" delay={0.1}>

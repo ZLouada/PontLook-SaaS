@@ -20,7 +20,7 @@ export function buildOrganizationSchema() {
     },
     image: `${SITE_URL}/images/brand/og-main.png`,
     description:
-      'Corporate training matchmaking agency connecting companies in Saudi Arabia, the UAE, and the GCC with verified training providers. Free for companies; providers pay only after a deal is closed.',
+      'Corporate training matchmaking agency connecting companies in Saudi Arabia, the UAE, and the GCC with training providers. Free for companies; providers pay only after a deal is closed.',
     sameAs: [
       'https://www.linkedin.com/company/pontlook',
       'https://twitter.com/pontlook',
@@ -90,7 +90,7 @@ export function buildProviderNetworkSchema({
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${canonicalUrl}#organization`,
-    name: isAr ? 'شبكة مزودي التدريب المعتمدين | PontLook' : 'PontLook for Providers Network',
+    name: isAr ? 'شبكة مزودي التدريب لدى PontLook' : 'PontLook for Providers Network',
     legalName: 'Firstnestcare, LLC',
     url: canonicalUrl,
     logo: {
@@ -102,8 +102,8 @@ export function buildProviderNetworkSchema({
     },
     image: `${SITE_URL}/images/brand/og-providers.png`,
     description: isAr
-      ? 'شبكة مزودي تدريب مؤسسي موثوقين في السعودية والإمارات ودول الخليج. يدفع المزودون فقط بعد إغلاق الصفقة.'
-      : 'A network of verified corporate training providers in Saudi Arabia, the UAE, and the GCC. Providers pay only after a deal is closed.',
+      ? 'شبكة مزودي تدريب مؤسسي في السعودية والإمارات ودول الخليج. يدفع المزودون فقط بعد إغلاق الصفقة.'
+      : 'A network of corporate training providers in Saudi Arabia, the UAE, and the GCC. Providers pay only after a deal is closed.',
     sameAs: [
       'https://www.linkedin.com/company/pontlook',
       'https://twitter.com/pontlook',

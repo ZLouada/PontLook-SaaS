@@ -4,12 +4,9 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { m } from 'framer-motion';
 import {
-  Check,
   Clock,
   MailCheck,
   ShieldCheck,
-  Download,
-  FileText,
 } from '@/components/icons';
 import { Seal } from '@/components/shared/Signal';
 import {
@@ -31,8 +28,6 @@ type Step5Props = {
 
 export default function Step5Confirmation({ data, lang, dict }: Step5Props) {
   const isAr = lang === 'ar';
-  const [downloading, setDownloading] = useState(false);
-  const [downloadSuccess, setDownloadSuccess] = useState(false);
 
   const selectedDomainNames = React.useMemo(() => {
     if (data.selectedDomains) {
@@ -89,53 +84,6 @@ export default function Step5Confirmation({ data, lang, dict }: Step5Props) {
     ? (budget as any)?.labelAr || budget?.label || data.budgetBand || '10,000 $ إلى 25,000 $'
     : budget?.label || data.budgetBand || '$10,000 to $25,000';
 
-  const handleDownloadReport = () => {
-    setDownloading(true);
-    setTimeout(() => {
-      setDownloading(false);
-      setDownloadSuccess(true);
-      const reportContent = `PONTLOOK GCC CORPORATE TRAINING BENCHMARK REPORT (2026 EDITION)
-================================================================================
-Generated for: ${data.fullName || 'Executive Leader'} (${data.jobTitle || 'Executive'})
-Organization: ${data.organizationName || 'GCC Enterprise'}
-Email: ${data.workEmail || 'N/A'}
-Date: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-
-MATCHED INTAKE SPECIFICATIONS:
-- Target Domains: ${selectedDomainNames.join(', ') || 'Executive Leadership'}
-- Delivery Format: ${deliveryModeName} ${data.city ? `(${data.city})` : ''}
-- Target Cohort: ${cohortName}
-- Horizon: ${timelineName}
-- Budget Tier: ${budgetName}
-
-EXECUTIVE SUMMARY & 2026 BENCHMARK HIGHLIGHTS:
-1. GCC Corporate Training Context:
-   - Tailored cohort programs are often preferred over off-the-shelf catalog training for role-specific outcomes.
-   - Bilingual (Arabic & English) senior facilitators are frequently requested by Saudi and UAE organisations.
-
-2. Price & Duration Benchmarks:
-   - Executive Leadership Intensives (1 to 5 CXOs): Indicative market range $18,000 to $35,000.
-   - AI & Tech Transformations: Indicative market range $25,000 to $65,000 across GCC regional hubs.
-   - GRC & Board Governance: Highly localized accreditation requirements (SAMA/CMA/ADGM).
-
-3. Next Milestone:
-   - Our team is currently reviewing the training requirement.
-   - We will follow up by email or WhatsApp with a curated provider shortlist.
-
-Thank you for choosing PontLook.com : The GCC Corporate Training Matchmaking Network.
-`;
-      const blob = new Blob([reportContent], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `PontLook_2026_GCC_Training_Benchmark_Report_${(data.organizationName || 'Enterprise').replace(/\s+/g, '_')}.txt`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 1000);
-  };
-
   return (
     <m.div
       initial={{ opacity: 0, y: 8 }}
@@ -153,27 +101,11 @@ Thank you for choosing PontLook.com : The GCC Corporate Training Matchmaking Net
           </span>
         </div>
 
-        <h2 className="mt-5 font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
-          {isAr
-            ? 'تم استلام نطاق التدريب. بدأت المطابقة الآن.'
-            : 'Enterprise Scope Received. Matching Begins Now.'}
-        </h2>
+        <h3 className="mt-5 font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
+          {dict.step5.title(data.fullName || '', data.organizationName || '')}
+        </h3>
         <p className="mx-auto mt-2 max-w-xl font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
-          {isAr ? (
-            <>
-              شكراً لك <strong className="font-semibold text-[#0B0B0C]">{data.fullName || 'القائد'}</strong>. تم إدراج
-              متطلبات التدريب الخاصة بـ{' '}
-              <strong className="font-semibold text-[#0B0B0C]">{data.organizationName || 'منشأتكم'}</strong> ضمن قائمة
-              المطابقة ذات الأولوية.
-            </>
-          ) : (
-            <>
-              Thank you, <strong className="font-semibold text-[#0B0B0C]">{data.fullName || 'Leader'}</strong>. Your
-              training specifications for{' '}
-              <strong className="font-semibold text-[#0B0B0C]">{data.organizationName || 'your organization'}</strong>{' '}
-              have been prioritized in our qualification queue.
-            </>
-          )}
+          {dict.step5.subtitle}
         </p>
 
         <div className="mt-8 grid gap-4 text-start sm:grid-cols-3">
@@ -231,51 +163,6 @@ Thank you for choosing PontLook.com : The GCC Corporate Training Matchmaking Net
       </div>
 
       <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-7">
-        <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FFF1E8] text-[#FF5C00]">
-              <FileText size={24} />
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#F4F3EF] px-2.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-neutral-600">
-                  {dict.step5.reportBadge}
-                </span>
-                <span className="font-sans text-xs text-neutral-500">{dict.step5.reportType}</span>
-              </div>
-              <h3 className="mt-1 font-heading text-base font-semibold text-[#0B0B0C]">
-                {dict.step5.reportTitle}
-              </h3>
-              <p className="mt-0.5 font-sans text-xs leading-relaxed text-neutral-600">
-                {dict.step5.reportDesc}
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleDownloadReport}
-            disabled={downloading}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FF5C00] px-6 py-3.5 font-sans text-xs font-semibold text-white shadow-lg shadow-orange-500/20 transition-all hover:bg-[#E65200] active:scale-[0.99] disabled:opacity-60 sm:w-auto"
-          >
-            {downloading ? (
-              <span>{dict.step5.downloading}</span>
-            ) : downloadSuccess ? (
-              <>
-                <Check size={16} className="text-white" />
-                <span>{dict.step5.downloaded}</span>
-              </>
-            ) : (
-              <>
-                <Download size={16} />
-                <span>{dict.step5.downloadBtn}</span>
-              </>
-            )}
-          </button>
-        </div>
-      </div>
-
-      <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-7">
         <h3 className="font-heading text-sm font-semibold text-[#0B0B0C] sm:text-base">
           {dict.step5.recapTitle}
         </h3>
@@ -328,7 +215,7 @@ Thank you for choosing PontLook.com : The GCC Corporate Training Matchmaking Net
 
           <div className="rounded-xl border border-neutral-200 bg-[#FAFAF8] p-3.5">
             <span className="font-sans text-xs font-medium text-neutral-500">
-              {isAr ? 'بريد التحقق' : 'Verification Email'}
+              {isAr ? 'البريد الإلكتروني' : 'Email'}
             </span>
             <p className="mt-1 break-all font-sans text-sm font-semibold text-[#0B0B0C]">
               {data.workEmail || 'N/A'}

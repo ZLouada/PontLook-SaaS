@@ -2,9 +2,19 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates } from '@/lib/seo';
+import { getSeoCopy, getPageRobots } from '@/lib/seo/pages';
 import Reveal from '@/components/shared/Reveal';
-import { getEvents } from '@/lib/payload/resources';
-import { Calendar, MapPin, Clock, ArrowRight, ArrowUpRight } from '@/components/icons';
+import { getEvents, type AdaptedEvent } from '@/lib/payload/resources';
+import {
+  Calendar,
+  MapPin,
+  Clock,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Download,
+  Headphones,
+} from '@/components/icons';
 
 export const revalidate = 60;
 
@@ -16,23 +26,18 @@ export async function generateMetadata({
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
-
-  const title = isAr
-    ? 'الفعاليات والموائد المستديرة | PontLook'
-    : 'Executive Roundtables & Training Events | PontLook';
-  const description = isAr
-    ? 'فعاليات حصرية، ندوات رقمية، وموائد مستديرة تجمع مسؤولي التدريب في كبرى شركات السعودية والإمارات بنخبة المزودين المعتمدين.'
-    : 'Curated executive roundtables, virtual briefings, and corporate training matchmaking summits across Riyadh and Dubai.';
+  const seo = getSeoCopy('resources/events', lang);
 
   return {
     title: {
-      absolute: title,
+      absolute: seo.title,
     },
-    description,
+    description: seo.description,
     alternates: constructAlternates(lang, 'resources/events'),
+    robots: getPageRobots('resources/events'),
     openGraph: {
-      title,
-      description,
+      title: seo.title,
+      description: seo.description,
       url: `https://pontlook.com/${lang}/resources/events`,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
@@ -42,7 +47,7 @@ export async function generateMetadata({
           url: 'https://pontlook.com/images/brand/og-main.png',
           width: 1200,
           height: 630,
-          alt: title,
+          alt: seo.title,
         },
       ],
     },
@@ -61,8 +66,136 @@ export default async function EventsPage({
   const { lang: rawLang } = await params;
   const lang = (rawLang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
+  const seo = getSeoCopy('resources/events', lang);
 
   const dynamicEvents = await getEvents(lang);
+  const now = Date.now();
+  const upcomingEvents = dynamicEvents.filter((evt) => {
+    if (!evt.isoDate) return true;
+    const time = new Date(evt.isoDate).getTime();
+    return Number.isNaN(time) || time >= now;
+  });
+  const pastEvents = dynamicEvents.filter((evt) => {
+    if (!evt.isoDate) return false;
+    const time = new Date(evt.isoDate).getTime();
+    return !Number.isNaN(time) && time < now;
+  });
+
+  const eventTopics = isAr
+    ? [
+        {
+          title: 'تحليل الاحتياجات التدريبية',
+          desc: 'كيف تحدد فرق الموارد البشرية والتطوير الفجوة في القدرات قبل البحث عن مزودي التدريب.',
+        },
+        {
+          title: 'القيادة وتنمية القوى العاملة',
+          desc: 'موضوعات حول بناء القدرات الإدارية ومهارات القوى العاملة.',
+        },
+        {
+          title: 'تقييم مزودي التدريب',
+          desc: 'ما الذي يمكن مقارنته عند مراجعة عروض المزودين وقدرتهم على التنفيذ.',
+        },
+      ]
+    : [
+        {
+          title: 'Training needs analysis',
+          desc: 'How HR and L&D teams define the capability gap before searching for providers.',
+        },
+        {
+          title: 'Leadership and workforce development',
+          desc: 'Topics around building management capability and workforce skills.',
+        },
+        {
+          title: 'Evaluating training providers',
+          desc: 'What to compare when reviewing provider proposals and delivery capacity.',
+        },
+      ];
+
+  const relatedResources = isAr
+    ? [
+        { title: 'مقالات التدريب والتطوير', href: `/${lang}/resources/blog`, icon: BookOpen },
+        { title: 'النماذج والتحميلات', href: `/${lang}/resources/downloads`, icon: Download },
+        { title: 'البودكاست', href: `/${lang}/resources/podcasts`, icon: Headphones },
+        { title: 'اعثر على مزودي التدريب', href: `/${lang}/find-training`, icon: ArrowRight },
+      ]
+    : [
+        { title: 'Corporate training articles', href: `/${lang}/resources/blog`, icon: BookOpen },
+        { title: 'Templates and downloads', href: `/${lang}/resources/downloads`, icon: Download },
+        { title: 'Podcasts', href: `/${lang}/resources/podcasts`, icon: Headphones },
+        { title: 'Find training providers', href: `/${lang}/find-training`, icon: ArrowRight },
+      ];
+
+  const renderEventCard = (evt: AdaptedEvent) => {
+    const isExternal = evt.link?.startsWith('http');
+    return (
+      <div
+        key={evt.id}
+        className="flex flex-col justify-between gap-6 rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition-all duration-300 hover:border-neutral-300 hover:shadow-md sm:p-8 lg:flex-row lg:items-center"
+      >
+        <div className="flex-1">
+          <div className="mb-3 flex flex-wrap items-center gap-2.5 text-xs text-neutral-500">
+            {evt.type && (
+              <span className="rounded-full border border-[#FF5C00]/20 bg-[#FF5C00]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FF5C00] sm:text-[11px]">
+                {evt.type}
+              </span>
+            )}
+            {evt.spotsLeft && (
+              <span className="font-mono text-[11px] font-semibold tabular-nums text-neutral-700">
+                {evt.spotsLeft}
+              </span>
+            )}
+          </div>
+
+          <h3 className="mb-3 font-heading text-xl font-semibold leading-[1.3] tracking-tight text-neutral-950 sm:text-2xl">
+            {evt.title}
+          </h3>
+
+          <div className="mb-4 flex flex-wrap items-center gap-4 text-xs text-neutral-600">
+            {evt.date && (
+              <div className="flex items-center gap-1.5 font-mono font-medium tabular-nums text-neutral-800">
+                <Calendar size={13} className="text-[#FF5C00]" />
+                <span>{evt.date}</span>
+              </div>
+            )}
+            {evt.time && (
+              <div className="flex items-center gap-1.5 font-mono font-medium tabular-nums">
+                <Clock size={13} />
+                <span>{evt.time}</span>
+              </div>
+            )}
+            {evt.location && (
+              <div className="flex items-center gap-1.5 font-sans font-medium">
+                <MapPin size={13} />
+                <span>{evt.location}</span>
+              </div>
+            )}
+          </div>
+
+          {evt.desc && (
+            <p className="max-w-3xl font-sans text-xs leading-relaxed text-neutral-600 sm:text-sm">
+              {evt.desc}
+            </p>
+          )}
+        </div>
+
+        <div className="w-full shrink-0 lg:w-auto">
+          <Link
+            href={evt.link || `/${lang}/resources/events`}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-neutral-950 px-6 py-3 font-sans text-sm font-semibold tracking-tight text-white shadow-sm transition-all hover:bg-black active:scale-95 lg:w-auto"
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener noreferrer' : undefined}
+          >
+            <span>{isExternal ? (isAr ? 'صفحة الفعالية' : 'View event') : (isAr ? 'تفاصيل الفعالية' : 'Event details')}</span>
+            {isExternal ? (
+              <ArrowUpRight size={14} />
+            ) : (
+              <ArrowRight size={14} className="rtl:-scale-x-100" />
+            )}
+          </Link>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div
@@ -70,118 +203,127 @@ export default async function EventsPage({
       data-nav-theme="light"
       className="min-h-screen bg-white text-neutral-900 transition-colors duration-200"
     >
-      <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="max-w-3xl mb-14">
+      <div className="mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-6 lg:px-8">
+        <div className="mb-14 max-w-3xl">
           <Reveal>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-200 bg-neutral-100/80 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.06em] text-neutral-700 mb-5">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100/80 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-neutral-700 sm:text-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FF5C00]" />
-              <Link href={`/${lang}/resources`} className="hover:text-black transition-colors font-medium">
+              <Link href={`/${lang}/resources`} className="font-medium transition-colors hover:text-black">
                 {isAr ? 'الموارد' : 'Resources'}
               </Link>
               <span className="text-neutral-400">/</span>
-              <span className="text-neutral-950 font-semibold">{isAr ? 'الفعاليات' : 'Events'}</span>
+              <span className="font-semibold text-neutral-950">{isAr ? 'الفعاليات' : 'Events'}</span>
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-950 tracking-tight leading-[1.1] mb-4">
-              {isAr ? 'فعاليات وموائد مستديرة تجمع صُنّاع القرار' : 'Executive Events, Summits & Briefings'}
+            <h1 className="mb-4 font-heading text-3xl font-bold leading-[1.1] tracking-tight text-neutral-950 sm:text-4xl md:text-5xl">
+              {seo.h1}
             </h1>
           </Reveal>
 
           <Reveal delay={0.2}>
-            <p className="font-sans text-neutral-600 text-sm sm:text-base leading-relaxed">
+            <p className="font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
               {isAr
-                ? 'لقاءات حضورية وافتراضية هادفة تركز على تبادل التجارب الحقيقية والربط المباشر بين قادة التدريب في منشآت الخليج والخبراء المعتمدين.'
-                : 'Curated peer discussions and direct matchmaking sessions designed to connect corporate training buyers with verified specialists.'}
+                ? 'استعرض الفعاليات والندوات واللقاءات ذات الصلة بالتدريب المؤسسي والموارد البشرية والتطوير. راجع كل قائمة للتفاصيل والمنظم.'
+                : 'Browse events, briefings and sessions relevant to corporate training, HR and L&D. Check each listing for current details and organiser information.'}
             </p>
           </Reveal>
         </div>
 
-        {/* Events List */}
-        <div className="space-y-6">
-          {dynamicEvents.length > 0 ? (
-            dynamicEvents.map((evt, idx) => (
-              <Reveal key={evt.id} delay={0.1 * (idx + 1)}>
-                <div className="p-8 rounded-3xl bg-white hover:bg-neutral-50/80 border border-neutral-200 hover:border-neutral-300 transition-all duration-300 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-sm hover:shadow-md">
-                  <div className="flex-1">
-                    <div className="flex flex-wrap items-center gap-2.5 text-xs text-neutral-500 mb-3">
-                      {evt.type && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#FF5C00]/10 border border-[#FF5C00]/20 text-[#FF5C00] font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider tabular-nums">
-                          {evt.type}
-                        </span>
-                      )}
-                      {evt.spotsLeft && (
-                        <>
-                          <span className="text-neutral-400">•</span>
-                          <span className="font-mono text-[11px] text-neutral-800 font-semibold tabular-nums">{evt.spotsLeft}</span>
-                        </>
-                      )}
-                    </div>
-
-                    <h2 className="font-heading text-xl sm:text-2xl font-semibold text-neutral-950 tracking-tight leading-[1.3] mb-3">
-                      {evt.title}
-                    </h2>
-
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-neutral-600 mb-4">
-                      {evt.date && (
-                        <div className="flex items-center gap-1.5 font-mono text-neutral-800 font-medium tabular-nums">
-                          <Calendar size={13} className="text-[#FF5C00]" />
-                          <span>{evt.date}</span>
-                        </div>
-                      )}
-                      {evt.time && (
-                        <div className="flex items-center gap-1.5 font-mono font-medium tabular-nums">
-                          <Clock size={13} />
-                          <span>{evt.time}</span>
-                        </div>
-                      )}
-                      {evt.location && (
-                        <div className="flex items-center gap-1.5 font-sans font-medium">
-                          <MapPin size={13} />
-                          <span>{evt.location}</span>
-                        </div>
-                      )}
-                    </div>
-
-                    {evt.desc && (
-                      <p className="font-sans text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-3xl">
-                        {evt.desc}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="w-full lg:w-auto shrink-0">
-                    <Link
-                      href={evt.link ? evt.link : `/${lang}/contact?event=${encodeURIComponent(evt.id)}`}
-                      className="w-full lg:w-auto inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-neutral-950 hover:bg-black text-white font-sans text-sm font-semibold tracking-tight transition-all active:scale-95 shadow-sm"
-                      target={evt.link && evt.link.startsWith('http') ? '_blank' : undefined}
-                      rel={evt.link && evt.link.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    >
-                      <span>
-                        {evt.link && evt.link.startsWith('http')
-                          ? (isAr ? 'الموقع الرسمي والتسجيل' : 'Official Website & RSVP')
-                          : (isAr ? 'حجز مقعد / استفسار' : 'Request Invitation')}
-                      </span>
-                      {evt.link && evt.link.startsWith('http') ? (
-                        <ArrowUpRight size={14} />
-                      ) : (
-                        <ArrowRight size={14} className="rtl:-scale-x-100" />
-                      )}
-                    </Link>
-                  </div>
-                </div>
-              </Reveal>
-            ))
-          ) : (
-            <div className="p-12 rounded-3xl border border-dashed border-neutral-300 bg-neutral-50 text-center">
-              <p className="font-sans text-sm sm:text-base text-neutral-600 font-normal">
-                {isAr ? 'لا توجد فعاليات مجدولة حالياً. يرجى المتابعة لاحقاً.' : 'No upcoming events scheduled at this moment. Please check back soon.'}
+        {/* Upcoming events */}
+        <section className="mb-16" aria-labelledby="events-upcoming">
+          <h2
+            id="events-upcoming"
+            className="mb-6 border-b border-neutral-200 pb-4 font-heading text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl"
+          >
+            {seo.h2[0]}
+          </h2>
+          <div className="space-y-6">
+            {upcomingEvents.length > 0 ? (
+              upcomingEvents.map(renderEventCard)
+            ) : (
+              <p className="rounded-3xl border border-dashed border-neutral-300 bg-neutral-50 p-10 text-center font-sans text-sm text-neutral-600 sm:text-base">
+                {isAr
+                  ? 'لا توجد فعاليات قادمة مدرجة حالياً. يرجى المراجعة لاحقاً.'
+                  : 'No upcoming events are listed at the moment. Please check back soon.'}
               </p>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        </section>
+
+        {/* Past events */}
+        <section className="mb-16" aria-labelledby="events-past">
+          <h2
+            id="events-past"
+            className="mb-6 border-b border-neutral-200 pb-4 font-heading text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl"
+          >
+            {seo.h2[1]}
+          </h2>
+          <div className="space-y-6">
+            {pastEvents.length > 0 ? (
+              pastEvents.map(renderEventCard)
+            ) : (
+              <p className="rounded-3xl border border-dashed border-neutral-300 bg-neutral-50 p-10 text-center font-sans text-sm text-neutral-600 sm:text-base">
+                {isAr
+                  ? 'لا توجد فعاليات سابقة مدرجة حالياً.'
+                  : 'No past events are listed at the moment.'}
+              </p>
+            )}
+          </div>
+        </section>
+
+        {/* Event topics */}
+        <section className="mb-16" aria-labelledby="event-topics">
+          <h2
+            id="event-topics"
+            className="mb-6 border-b border-neutral-200 pb-4 font-heading text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl"
+          >
+            {seo.h2[2]}
+          </h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {eventTopics.map((topic) => (
+              <div key={topic.title} className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm">
+                <h3 className="font-heading text-lg font-bold tracking-tight text-neutral-950">
+                  {topic.title}
+                </h3>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600">{topic.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Related resources */}
+        <section aria-labelledby="events-related">
+          <h2
+            id="events-related"
+            className="mb-6 border-b border-neutral-200 pb-4 font-heading text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl"
+          >
+            {seo.h2[3]}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {relatedResources.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="group flex items-center justify-between gap-4 rounded-2xl border border-neutral-200 bg-white p-5 font-sans text-sm font-semibold text-neutral-900 shadow-sm transition-all hover:border-neutral-400 hover:text-[#FF5C00]"
+                >
+                  <span className="flex items-center gap-3">
+                    <Icon size={17} className="text-[#FF5C00]" aria-hidden="true" />
+                    {item.title}
+                  </span>
+                  <ArrowRight
+                    size={15}
+                    className="shrink-0 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              );
+            })}
+          </div>
+        </section>
       </div>
     </div>
   );

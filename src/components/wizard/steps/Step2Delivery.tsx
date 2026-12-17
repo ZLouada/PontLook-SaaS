@@ -122,9 +122,9 @@ export default function Step2Delivery({ data, lang, dict, onNext, onBack, isSubm
         <span className={eyebrowClass}>
           {isAr ? 'الخطوة 2 · أسلوب التنفيذ والموقع' : 'Step 2 · Delivery & location'}
         </span>
-        <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
+        <h3 className="mt-3 font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
           {dict.step2.modeTitle}
-        </h2>
+        </h3>
         <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
           {dict.step2.modeSubtitle}
         </p>

@@ -265,7 +265,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
         'Organization & Identity',
         'Capabilities',
         'Markets & Scale',
-        'Contact & Verification',
+        'Contact Details',
       ];
       trackPontLookEvent({
         action: 'intake_step_completed',
@@ -307,8 +307,8 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
     if (!formData.agreementConfirmed) {
       setErrorMessage(
         isAr
-          ? 'يرجى تأكيد الجاهزية والاعتماد لمتابعة الطلب'
-          : 'Please confirm trainer capacity and credentials to proceed'
+          ? 'يرجى تأكيد صحة المعلومات للمتابعة'
+          : 'Please confirm the information is accurate to proceed'
       );
       return;
     }
@@ -400,20 +400,20 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
             <Seal size={56} tone="orange" label={applicationRef || undefined} />
           </div>
 
-          <h2 className="mb-3 font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
+          <h3 className="mb-3 font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
             {isAr ? 'تم استلام طلب الشراكة بنجاح' : 'Partner Application Received'}
-          </h2>
+          </h3>
 
           <p className="mx-auto mb-8 max-w-lg font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
             {isAr
-              ? 'شكراً لكم. يقوم فريق الشراكات بمراجعة بيانات مؤسستكم التدريبية، وسنتواصل معكم عبر البريد والواتساب خلال يومي عمل لجدولة مكالمة التأهيل وبدء استقبال الفرص.'
-              : 'Thank you for applying. Our partnerships team is reviewing your profile and credentials. We will reach out via email and WhatsApp within 2 business days to schedule your qualification call.'}
+              ? 'شكراً لكم. سيراجع فريقنا بيانات مؤسستكم ونتواصل معكم عبر البريد أو واتساب لمناقشة الخطوات التالية.'
+              : 'Thank you for applying. Our team will review your organisation’s details and contact you by email or WhatsApp to discuss next steps.'}
           </p>
 
-          {/* Roadmap */}
+          {/* Next steps */}
           <div className="mb-8 space-y-4 rounded-2xl border border-neutral-200 bg-[#FAFAF8] p-5 text-start sm:p-6">
             <div className="font-sans text-xs font-semibold uppercase tracking-[0.06em] text-neutral-500">
-              {isAr ? 'مسار التأهيل والاعتماد' : 'Qualification Roadmap'}
+              {isAr ? 'الخطوات التالية' : 'Next steps'}
             </div>
 
             <div className="flex items-start gap-3">
@@ -422,10 +422,12 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
               </span>
               <div>
                 <div className="font-sans text-sm font-semibold text-[#0B0B0C]">
-                  {isAr ? 'مراجعة الاعتمادات وسجل التدريب' : 'Faculty & Credential Verification'}
+                  {isAr ? 'مراجعة الطلب' : 'Application review'}
                 </div>
                 <div className="mt-0.5 font-sans text-xs text-neutral-600">
-                  {isAr ? 'خلال يومي عمل كحد أقصى' : 'Completed within 2 business days'}
+                  {isAr
+                    ? 'نراجع المعلومات التي شاركتموها عن مؤسستكم وخدماتها.'
+                    : 'We review the information you shared about your organisation and services.'}
                 </div>
               </div>
             </div>
@@ -436,12 +438,12 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
               </span>
               <div>
                 <div className="font-sans text-sm font-semibold text-[#0B0B0C]">
-                  {isAr ? 'مكالمة التعارف والتوافق 20 دقيقة' : '20 Minute Alignment Consultation'}
+                  {isAr ? 'متابعة أولية' : 'Follow-up conversation'}
                 </div>
                 <div className="mt-0.5 font-sans text-xs text-neutral-600">
                   {isAr
-                    ? 'تحديد مجالات التركيز والميزانيات المستهدفة'
-                    : 'Target budget tiers and industry preferences alignment'}
+                    ? 'نتواصل معكم لمناقشة مجالات التدريب وقدرة التنفيذ.'
+                    : 'We contact you to discuss your training areas and delivery capacity.'}
                 </div>
               </div>
             </div>
@@ -452,12 +454,12 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
               </span>
               <div>
                 <div className="font-sans text-sm font-semibold text-[#0B0B0C]">
-                  {isAr ? 'تفعيل العضوية واستقبال الفرص' : 'Network Activation & Lead Delivery'}
+                  {isAr ? 'الخطوات التالية' : 'Next steps'}
                 </div>
                 <div className="mt-0.5 font-sans text-xs text-neutral-600">
                   {isAr
-                    ? 'استلام بيانات أصحاب القرار للشركات المهتمة'
-                    : 'Receive verified decision maker opportunities directly'}
+                    ? 'إذا كان هناك توافق مع طلبات الشركات، نوضح كيفية التواصل والرسوم.'
+                    : 'If there is a fit with company requests, we explain how introductions and fees work.'}
                 </div>
               </div>
             </div>
@@ -538,13 +540,13 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
               <span className={eyebrowClass}>
                 {isAr ? 'الخطوة 1 · معلومات المنشأة' : 'Step 1 · Basic information'}
               </span>
-              <h1 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
+              <h3 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
                 {isAr ? 'معلومات عن مؤسستكم التدريبية' : 'Tell us about your training organization'}
-              </h1>
+              </h3>
               <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
                 {isAr
-                  ? 'نتعاون مع المعاهد التدريبية المعتمدة ومراكز التدريب المتخصصة لتزويدهم بعملاء مؤسسيين مؤهلين.'
-                  : 'We partner with accredited boutique academies and enterprise training institutions across the GCC.'}
+                  ? 'نتعاون مع مقدمي التدريب والمراكز المتخصصة في الخليج لربطهم بطلبات التدريب المؤسسي.'
+                  : 'We work with training firms and specialist centers across the GCC to connect them with corporate training requests.'}
               </p>
             </div>
 
@@ -666,13 +668,13 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
               <span className={eyebrowClass}>
                 {isAr ? 'الخطوة 2 · مجالات التدريب والتخصص' : 'Step 2 · Capabilities & focus'}
               </span>
-              <h1 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
+              <h3 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
                 {isAr ? 'ما هي مجالات تخصصكم التدريبي؟' : 'What are your core training specialties?'}
-              </h1>
+              </h3>
               <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
                 {isAr
-                  ? 'حدد كافة المجالات التي تمتلكون فيها برامج معتمدة وخبرات تنفيذية مثبتة مع كبرى الشركات.'
-                  : 'Select all disciplines where your faculty holds accredited credentials and verified client outcomes.'}
+                  ? 'حدد المجالات التي تقدم بها مؤسستكم برامج تدريبية للشركات.'
+                  : 'Select the disciplines your organisation offers for corporate training.'}
               </p>
             </div>
 
@@ -758,9 +760,9 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
               <span className={eyebrowClass}>
                 {isAr ? 'الخطوة 3 · التغطية الجغرافية والحجم' : 'Step 3 · Geographic reach & scale'}
               </span>
-              <h1 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
+              <h3 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
                 {isAr ? 'أين تنفذون برامجكم التدريبية؟' : 'Where do you deliver corporate programs?'}
-              </h1>
+              </h3>
               <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
                 {isAr
                   ? 'يستقبل بونت لوك طلبات تدريبية مستمرة من جهات وشركات كبرى في مدن الأعمال الخليجية.'
@@ -852,8 +854,8 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                   onChange={(e) => setFormData({ ...formData, differentiators: e.target.value })}
                   placeholder={
                     isAr
-                      ? 'مثال: اعتمادات معهد PMI، هيئات تنظيمية محلية، أو تجارب سابقة مع كبرى الهيئات والشركات...'
-                      : 'e.g. PMI, NEBOSH, HRCI accreditations, or notable enterprise and government track record...'
+                      ? 'مثال: شهادات مهنية، خبرة قطاعية، أو عملاء مؤسسيون سابقون...'
+                      : 'e.g. professional certifications, sector experience, or past corporate clients...'
                   }
                   className={`${inputNormal} resize-y`}
                 />
@@ -867,15 +869,15 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
           <div>
             <div className="mb-6 sm:mb-8">
               <span className={eyebrowClass}>
-                {isAr ? 'الخطوة 4 · التواصل والتحقق' : 'Step 4 · Verification & next steps'}
+                {isAr ? 'الخطوة 4 · بيانات التواصل' : 'Step 4 · Contact details'}
               </span>
-              <h1 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
-                {isAr ? 'بيانات التواصل لاستقبال الفرص' : 'Where should we deliver qualified opportunities?'}
-              </h1>
+              <h3 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
+                {isAr ? 'كيف يمكننا التواصل معكم؟' : 'How can we contact you?'}
+              </h3>
               <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
                 {isAr
-                  ? 'سيتواصل فريق الشراكات معكم لجدولة مكالمة التحقق ومطابقة أولى الفرص التدريبية المتاحة.'
-                  : 'Our partnerships team will reach out directly to finalize accreditation verification and begin lead delivery.'}
+                  ? 'سيتواصل فريقنا معكم لمناقشة الخطوات التالية بعد مراجعة طلبكم.'
+                  : 'Our team will contact you to discuss next steps after reviewing your application.'}
               </p>
             </div>
 
@@ -951,8 +953,8 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                   />
                   <span className="select-none font-sans text-sm leading-relaxed text-neutral-700">
                     {isAr
-                      ? 'أؤكد أن مؤسستنا تمتلك مدربين معتمدين وجاهزية فعلية لتنفيذ برامج التدريب المؤسسي للشركات.'
-                      : 'I confirm that our organization has verified trainers and active capacity to deliver corporate training programs.'}
+                      ? 'أؤكد أن المعلومات المقدمة صحيحة وأن مؤسستنا قادرة على تقديم برامج التدريب المؤسسي.'
+                      : 'I confirm that the information provided is accurate and that our organisation can deliver corporate training programs.'}
                   </span>
                 </label>
               </div>
@@ -1027,7 +1029,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
         </div>
         <div className="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-sm">
           <div className="font-sans text-xs font-semibold text-neutral-700">
-            {isAr ? 'شركات موثقة فقط' : 'Verified Companies'}
+            {isAr ? 'طلبات تدريب مؤسسية' : 'Corporate training requests'}
           </div>
         </div>
         <div className="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-sm">

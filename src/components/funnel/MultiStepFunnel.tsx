@@ -33,7 +33,7 @@ const STEP_TITLES = [
   { step: 1, key: 'step1Short', titleEn: 'Training Scope', titleAr: 'المجال' },
   { step: 2, key: 'step2Short', titleEn: 'Delivery & Region', titleAr: 'أسلوب التنفيذ' },
   { step: 3, key: 'step3Short', titleEn: 'Cohort & Budget', titleAr: 'المجموعة والميزانية' },
-  { step: 4, key: 'step4Short', titleEn: 'Enterprise Verification', titleAr: 'التحقق المؤسسي' },
+  { step: 4, key: 'step4Short', titleEn: 'Contact', titleAr: 'التواصل' },
 ];
 
 export interface MultiStepFunnelProps {
@@ -185,7 +185,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
     const updatedData: WizardData = { ...formData, ...stepValues };
     setFormData(updatedData);
 
-    const stepNames = ['Training Scope', 'Delivery & Region', 'Cohort & Budget', 'Enterprise Verification'];
+    const stepNames = ['Training Scope', 'Delivery & Region', 'Cohort & Budget', 'Contact Details'];
     const stepName = stepNames[currentStep - 1] || `Step ${currentStep}`;
     analytics.trackStepCompleted(currentStep, stepName, updatedData);
     trackPontLookEvent({
@@ -265,8 +265,8 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
     const web3formsPayload = {
       access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '8b61988b-d8e3-414b-a843-5ea273292bb5',
       from_name: 'PontLook Lead Engine',
-      subject: `New Lead Request from PontLook: Enterprise Training Intake (${finalData.organizationName || finalData.fullName || 'Enterprise Lead'})`,
-      form_type: 'B2B Enterprise Training Intake',
+      subject: `New Training Request from PontLook (${finalData.organizationName || finalData.fullName || 'Company'})`,
+      form_type: 'Corporate Training Request',
       name: finalData.fullName || 'N/A',
       full_name: finalData.fullName || 'N/A',
       email: finalData.workEmail || 'N/A',
@@ -300,7 +300,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
     };
 
     try {
-      // Direct browser dispatch to Web3Forms (guarantees instant email to PontLook admin)
+      // Direct browser dispatch to Web3Forms (sends the request to PontLook admin)
       const result = await submitWeb3Form(web3formsPayload);
 
       if (result.success) {

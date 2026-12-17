@@ -1,3 +1,4 @@
+import { getSeoCopy } from '@/lib/seo/pages';
 import Link from 'next/link';
 
 interface ProvidersHeroProps {
@@ -6,6 +7,7 @@ interface ProvidersHeroProps {
 }
 
 export default function ProvidersHero({ isAr = false, lang }: ProvidersHeroProps) {
+  const seo = getSeoCopy('for-providers', isAr ? 'ar' : 'en');
   return (
     <section
       id="hero"
@@ -25,18 +27,8 @@ export default function ProvidersHero({ isAr = false, lang }: ProvidersHeroProps
           <p className="mb-[22px] text-sm font-medium text-[#FF6A1A]">
             {isAr ? 'لمزودي التدريب' : 'For training providers'}
           </p>
-          <h1 className="max-w-[11em] font-heading text-[clamp(34px,5.4vw,76px)] font-bold leading-[1.05] tracking-[-0.04em] text-[#0A0A0B]">
-            {isAr ? (
-              <>
-                وفّر وقت البحث. قابل شركات لديها{' '}
-                <span className="text-[#FF6A1A]">احتياجات تدريب حقيقية.</span>
-              </>
-            ) : (
-              <>
-                Spend Less Time Prospecting. Meet Companies With{' '}
-                <span className="text-[#FF6A1A]">Real Training Needs.</span>
-              </>
-            )}
+          <h1 className="max-w-[13em] font-heading text-[clamp(34px,5.4vw,76px)] font-bold leading-[1.05] tracking-[-0.04em] text-[#0A0A0B]">
+            {seo.h1}
           </h1>
         </div>
 

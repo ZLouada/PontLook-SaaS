@@ -3,8 +3,9 @@ import Link from 'next/link';
 import ResourceImage from '@/components/resources/ResourceImage';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates } from '@/lib/seo';
+import { getSeoCopy, getPageRobots } from '@/lib/seo/pages';
 import Reveal from '@/components/shared/Reveal';
-import { ArrowRight, BookOpen, Calendar, Clock, User } from '@/components/icons';
+import { ArrowRight, BookOpen, Download, Headphones, HelpCircle, Layers } from '@/components/icons';
 import { getArticles } from '@/lib/payload/resources';
 
 export const revalidate = 60;
@@ -17,23 +18,18 @@ export async function generateMetadata({
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
-
-  const title = isAr
-    ? 'مدونة التدريب المؤسسي ورؤى سوق العمل | PontLook'
-    : 'Corporate Training & Workforce Intelligence Blog | PontLook';
-  const description = isAr
-    ? 'أبحاث استراتيجية، تحليلات مهارية، وأطر عمل تشخيصية لتطوير رأس المال البشري بدول مجلس التعاون الخليجي.'
-    : 'Strategic research, talent benchmarks, and actionable diagnostic frameworks for corporate capability building in the GCC.';
+  const seo = getSeoCopy('resources/blog', lang);
 
   return {
     title: {
-      absolute: title,
+      absolute: seo.title,
     },
-    description,
+    description: seo.description,
     alternates: constructAlternates(lang, 'resources/blog'),
+    robots: getPageRobots('resources/blog'),
     openGraph: {
-      title,
-      description,
+      title: seo.title,
+      description: seo.description,
       url: `https://pontlook.com/${lang}/resources/blog`,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
@@ -43,7 +39,7 @@ export async function generateMetadata({
           url: 'https://pontlook.com/images/brand/og-main.png',
           width: 1200,
           height: 630,
-          alt: title,
+          alt: seo.title,
         },
       ],
     },
@@ -62,8 +58,8 @@ export default async function BlogPage({
   const { lang: rawLang } = await params;
   const lang = (rawLang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
+  const seo = getSeoCopy('resources/blog', lang);
 
-  // Load published articles from Payload Local API
   let articles: any[] = [];
   try {
     articles = await getArticles(lang);
@@ -74,6 +70,80 @@ export default async function BlogPage({
   const featuredPost = articles[0] || null;
   const regularPosts = articles.slice(1);
 
+  const providerGuide = isAr
+    ? [
+        {
+          title: 'وضّح الاحتياج التدريبي',
+          desc: 'حدد الفئة المستهدفة والنتائج المطلوبة وأسلوب التنفيذ والقيود قبل طلب العروض.',
+        },
+        {
+          title: 'راجع المؤهلات ذات الصلة وقدرة التنفيذ',
+          desc: 'تحقق من التسجيل والسياق التنظيمي ذي الصلة وخبرة المدربين والقدرة على تقديم البرنامج للمجموعة المطلوبة.',
+        },
+        {
+          title: 'قارن العروض وفق الموجز نفسه',
+          desc: 'قيّم النطاق والمدرب والمواد وأسلوب التقييم والتكلفة الإجمالية بناءً على المتطلبات ذاتها.',
+        },
+      ]
+    : [
+        {
+          title: 'Clarify the training need',
+          desc: 'Define the audience, intended outcomes, delivery format and constraints before requesting proposals.',
+        },
+        {
+          title: 'Review relevant credentials and delivery capacity',
+          desc: 'Check registration, relevant regulatory context, trainer experience and ability to deliver to your cohort.',
+        },
+        {
+          title: 'Compare proposals against the same brief',
+          desc: 'Assess scope, facilitator, materials, evaluation approach and total cost using the same requirements.',
+        },
+      ];
+
+  const workforceTopics = isAr
+    ? [
+        {
+          title: 'تحليل الاحتياجات التدريبية',
+          desc: 'كيف تحدد الفجوة بين المهارات الحالية والمطلوبة قبل تصميم البرنامج.',
+        },
+        {
+          title: 'تخطيط القوى العاملة',
+          desc: 'ربط أهداف العمل باحتياجات المهارات والتدريب على المدى القريب والمتوسط.',
+        },
+        {
+          title: 'قياس نتائج التدريب',
+          desc: 'أفكار عملية لتقييم التعلم ومتابعة تطبيقه في بيئة العمل.',
+        },
+      ]
+    : [
+        {
+          title: 'Training needs analysis',
+          desc: 'How to define the gap between current and required skills before designing a programme.',
+        },
+        {
+          title: 'Workforce planning',
+          desc: 'Connecting business goals with near- and medium-term skills and training needs.',
+        },
+        {
+          title: 'Measuring training outcomes',
+          desc: 'Practical ideas for evaluating learning and following up on application at work.',
+        },
+      ];
+
+  const relatedServices = isAr
+    ? [
+        { title: 'اعثر على مزودي التدريب', href: `/${lang}/find-training`, icon: BookOpen },
+        { title: 'لمزودي التدريب', href: `/${lang}/for-providers`, icon: Layers },
+        { title: 'النماذج والتحميلات', href: `/${lang}/resources/downloads`, icon: Download },
+        { title: 'الأسئلة الشائعة', href: `/${lang}/faq`, icon: HelpCircle },
+      ]
+    : [
+        { title: 'Find training providers', href: `/${lang}/find-training`, icon: BookOpen },
+        { title: 'For training providers', href: `/${lang}/for-providers`, icon: Layers },
+        { title: 'Templates and downloads', href: `/${lang}/resources/downloads`, icon: Download },
+        { title: 'Frequently asked questions', href: `/${lang}/faq`, icon: HelpCircle },
+      ];
+
   return (
     <div
       data-nav-light="true"
@@ -81,172 +151,161 @@ export default async function BlogPage({
       dir={isAr ? 'rtl' : 'ltr'}
       className="min-h-screen bg-white text-[#3B3B44] transition-colors duration-200"
     >
-      <div className="pt-28 pb-16 px-4 sm:px-6 max-w-[1160px] mx-auto">
-        {/* Breadcrumb Navigation */}
+      <div className="mx-auto max-w-[1160px] px-4 pt-28 pb-16 sm:px-6">
+        {/* Breadcrumb */}
         <Reveal>
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs sm:text-[13px] text-[#585865] font-sans mb-6 overflow-x-auto whitespace-nowrap"
+            className="mb-6 flex items-center gap-2 overflow-x-auto whitespace-nowrap font-sans text-xs text-[#585865] sm:text-[13px]"
           >
-            <Link href={`/${lang}`} className="hover:text-[#0B0B10] transition-colors">
+            <Link href={`/${lang}`} className="transition-colors hover:text-[#0B0B10]">
               {isAr ? 'الرئيسية' : 'Home'}
             </Link>
             <span className="text-[#ECE7E2]">/</span>
-            <Link href={`/${lang}/resources`} className="hover:text-[#0B0B10] transition-colors">
+            <Link href={`/${lang}/resources`} className="transition-colors hover:text-[#0B0B10]">
               {isAr ? 'الموارد' : 'Resources'}
             </Link>
             <span className="text-[#ECE7E2]">/</span>
-            <span className="text-[#0B0B10] font-medium">{isAr ? 'المدونة' : 'Blog'}</span>
+            <span className="font-medium text-[#0B0B10]">{isAr ? 'المدونة' : 'Blog'}</span>
           </nav>
         </Reveal>
 
-        {/* Page Hero Header */}
-        <div className="max-w-3xl mb-14">
+        {/* Header */}
+        <div className="mb-14 max-w-3xl">
           <Reveal delay={0.05}>
-            <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF1E6] text-[#C93D07] text-xs sm:text-[13px] font-semibold tracking-wide mb-5">
-              {isAr ? 'أبحاث ودراسات PontLook' : 'PontLook Research & Intelligence'}
+            <span className="mb-5 inline-block rounded-full bg-[#FFF1E6] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#C93D07] sm:text-[13px]">
+              {isAr ? 'مقالات التدريب والتطوير' : 'Corporate training & L&D articles'}
             </span>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <h1 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.8rem] text-[#0B0B10] tracking-tight leading-[1.06] mb-5">
-              {isAr ? 'أحدث الرؤى والأدلة التدريبية' : 'Latest Workforce Insights & Guides'}
+            <h1 className="mb-5 font-heading text-3xl font-extrabold leading-[1.06] tracking-tight text-[#0B0B10] sm:text-5xl lg:text-[3.8rem]">
+              {seo.h1}
             </h1>
           </Reveal>
 
           <Reveal delay={0.15}>
-            <p className="font-sans text-base sm:text-lg md:text-xl text-[#3B3B44] leading-relaxed">
-              <span className="bg-gradient-to-b from-transparent from-60% to-[#FFD2B0] to-60% [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
-                {isAr
-                  ? 'أدلة إرشادية معمقة، دراسات حالة إقليمية،'
-                  : 'Actionable diagnostic frameworks, regional case studies,'}
-              </span>{' '}
+            <p className="font-sans text-base leading-relaxed text-[#3B3B44] sm:text-lg md:text-xl">
               {isAr
-                ? 'واستراتيجيات عملية لحل فجوات المهارات وتطوير رأس المال البشري في منشآت الخليج.'
-                : 'and corporate L&D strategy guides to bridge capability gaps across Saudi Arabia and the GCC.'}
+                ? 'مقالات عملية حول التدريب المؤسسي والتطوير المهني وتنمية القوى العاملة لفرق الموارد البشرية والأعمال.'
+                : 'Practical articles on corporate training, L&D and workforce development for HR and business teams.'}
             </p>
           </Reveal>
         </div>
 
-        {/* Featured Post Showcase (if available) */}
-        {featuredPost && (
-          <Reveal delay={0.2}>
-            <div className="mb-16 p-6 sm:p-10 rounded-[32px] bg-gradient-to-br from-[#FFF8F1] via-[#FFF1E6] to-[#FFE3CD]/40 border-2 border-[#0B0B10] shadow-[6px_6px_0px_#FF5A1F] sm:shadow-[8px_8px_0px_#FF5A1F]">
-              <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-12 items-center">
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-white text-[#C93D07] font-mono text-[11px] font-semibold uppercase tracking-wider border border-[#ECE7E2]">
-                      {isAr ? 'المقال الأبرز' : 'FEATURED INSIGHT'}
-                    </span>
-                    {featuredPost.category && (
-                      <span className="px-3 py-1 rounded-full bg-[#0B0B10] text-white font-mono text-[11px] font-semibold uppercase tracking-wider">
-                        {featuredPost.category}
+        {/* Latest articles */}
+        <section className="mb-20" aria-labelledby="blog-latest">
+          <h2
+            id="blog-latest"
+            className="mb-8 border-b border-[#ECE7E2] pb-4 font-heading text-2xl font-bold tracking-tight text-[#0B0B10] sm:text-3xl"
+          >
+            {seo.h2[0]}
+          </h2>
+
+          {featuredPost && (
+            <Reveal delay={0.2}>
+              <div className="mb-12 rounded-[32px] border-2 border-[#0B0B10] bg-gradient-to-br from-[#FFF8F1] via-[#FFF1E6] to-[#FFE3CD]/40 p-6 shadow-[6px_6px_0px_#FF5A1F] sm:p-10">
+                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+                  <div>
+                    <div className="mb-4 flex items-center gap-3">
+                      <span className="rounded-full border border-[#ECE7E2] bg-white px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#C93D07]">
+                        {isAr ? 'المقال الأبرز' : 'FEATURED'}
                       </span>
+                      {featuredPost.category && (
+                        <span className="rounded-full bg-[#0B0B10] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-white">
+                          {featuredPost.category}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="mb-4 font-heading text-2xl font-extrabold leading-[1.12] tracking-tight text-[#0B0B10] sm:text-3xl md:text-4xl">
+                      <Link
+                        href={`/${lang}/resources/blog/${featuredPost.slug}`}
+                        className="transition-colors hover:text-[#C93D07]"
+                      >
+                        {featuredPost.title}
+                      </Link>
+                    </h3>
+
+                    {featuredPost.excerpt && (
+                      <p className="mb-6 line-clamp-3 font-sans text-sm leading-relaxed text-[#3B3B44] sm:text-base">
+                        {featuredPost.excerpt}
+                      </p>
+                    )}
+
+                    <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#0B0B10]/10 pt-4">
+                      <div className="flex items-center gap-3 font-sans text-xs text-[#585865] sm:text-[13px]">
+                        <span className="font-semibold text-[#0B0B10]">
+                          {featuredPost.author?.name || 'PontLook Research'}
+                        </span>
+                        {featuredPost.date && <span>·</span>}
+                        {featuredPost.date && <span>{featuredPost.date}</span>}
+                        {featuredPost.readTime && <span>·</span>}
+                        {featuredPost.readTime && <span>{featuredPost.readTime}</span>}
+                      </div>
+
+                      <Link
+                        href={`/${lang}/resources/blog/${featuredPost.slug}`}
+                        className="inline-flex items-center gap-2 rounded-full bg-[#0B0B10] px-5 py-2.5 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-black sm:text-sm"
+                      >
+                        <span>{isAr ? 'اقرأ المقال' : 'Read article'}</span>
+                        <ArrowRight size={14} className="rtl:-scale-x-100" />
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] border-2 border-[#0B0B10] bg-white shadow-sm">
+                    {featuredPost.image ? (
+                      <ResourceImage
+                        src={featuredPost.image}
+                        alt={featuredPost.title}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 480px"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-b from-[#FFF8F1] via-[#FFE3CD] to-[#FFC397] p-8 text-center">
+                        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#FF5A1F] font-heading text-xl font-bold text-white shadow-md">
+                          PL
+                        </div>
+                      </div>
                     )}
                   </div>
-
-                  <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#0B0B10] tracking-tight leading-[1.12] mb-4">
-                    <Link
-                      href={`/${lang}/resources/blog/${featuredPost.slug}`}
-                      className="hover:text-[#C93D07] transition-colors"
-                    >
-                      {featuredPost.title}
-                    </Link>
-                  </h2>
-
-                  {featuredPost.excerpt && (
-                    <p className="font-sans text-sm sm:text-base text-[#3B3B44] leading-relaxed line-clamp-3 mb-6">
-                      {featuredPost.excerpt}
-                    </p>
-                  )}
-
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#0B0B10]/10">
-                    <div className="flex items-center gap-3 text-xs sm:text-[13px] text-[#585865] font-sans">
-                      <span className="font-semibold text-[#0B0B10]">
-                        {featuredPost.author?.name || 'PontLook Research'}
-                      </span>
-                      {featuredPost.date && <span>·</span>}
-                      {featuredPost.date && <span>{featuredPost.date}</span>}
-                      {featuredPost.readTime && <span>·</span>}
-                      {featuredPost.readTime && <span>{featuredPost.readTime}</span>}
-                    </div>
-
-                    <Link
-                      href={`/${lang}/resources/blog/${featuredPost.slug}`}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B0B10] hover:bg-black text-white text-xs sm:text-sm font-semibold transition-transform hover:-translate-y-0.5"
-                    >
-                      <span>{isAr ? 'اقرأ المقال بالكامل' : 'Read full article'}</span>
-                      <ArrowRight size={14} className="rtl:-scale-x-100" />
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden border-2 border-[#0B0B10] bg-white shadow-sm">
-                  {featuredPost.image ? (
-                    <ResourceImage
-                      src={featuredPost.image}
-                      alt={featuredPost.title}
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 480px"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-b from-[#FFF8F1] via-[#FFE3CD] to-[#FFC397] flex items-center justify-center p-8 text-center">
-                      <div className="w-16 h-16 rounded-full bg-[#FF5A1F] text-white flex items-center justify-center text-xl font-bold font-heading shadow-md">
-                        PL
-                      </div>
-                    </div>
-                  )}
                 </div>
               </div>
-            </div>
-          </Reveal>
-        )}
+            </Reveal>
+          )}
 
-        {/* Regular Articles Grid */}
-        {regularPosts.length > 0 && (
-          <div className="mb-20">
-            <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#0B0B10] tracking-tight mb-8">
-              {isAr ? 'جميع المقالات والأبحاث' : 'All Articles & Intelligence'}
-            </h3>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {regularPosts.length > 0 && (
+            <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
               {regularPosts.map((post, idx) => (
                 <Reveal key={post.id} delay={0.06 * (idx + 1)}>
-                  <article className="group h-full flex flex-col justify-between p-6 sm:p-7 rounded-[24px] bg-white border border-[#ECE7E2] hover:border-[#0B0B10] shadow-2xs hover:shadow-[6px_6px_0px_#FF5A1F] transition-all duration-200">
+                  <article className="group flex h-full flex-col justify-between rounded-[24px] border border-[#ECE7E2] bg-white p-6 shadow-2xs transition-all duration-200 hover:border-[#0B0B10] hover:shadow-[6px_6px_0px_#FF5A1F] sm:p-7">
                     <div>
-                      {/* Category & Read Time */}
-                      <div className="flex items-center justify-between gap-2 mb-3.5">
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#FFF1E6] text-[#C93D07] font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider">
+                      <div className="mb-3.5 flex items-center justify-between gap-2">
+                        <span className="rounded-full bg-[#FFF1E6] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#C93D07] sm:text-[11px]">
                           {post.category || (isAr ? 'مقال' : 'Article')}
                         </span>
                         {post.readTime && (
-                          <span className="text-[11px] font-mono text-[#585865]">
-                            {post.readTime}
-                          </span>
+                          <span className="font-mono text-[11px] text-[#585865]">{post.readTime}</span>
                         )}
                       </div>
 
-                      {/* Title */}
-                      <h4 className="font-heading font-bold text-lg sm:text-xl text-[#0B0B10] group-hover:text-[#C93D07] tracking-tight leading-[1.28] transition-colors mb-3">
-                        <Link href={`/${lang}/resources/blog/${post.slug}`}>
-                          {post.title}
-                        </Link>
-                      </h4>
+                      <h3 className="mb-3 font-heading text-lg font-bold leading-[1.28] tracking-tight text-[#0B0B10] transition-colors group-hover:text-[#C93D07] sm:text-xl">
+                        <Link href={`/${lang}/resources/blog/${post.slug}`}>{post.title}</Link>
+                      </h3>
 
-                      {/* Excerpt */}
                       {post.excerpt && (
-                        <p className="font-sans text-xs sm:text-sm text-[#4F4F5B] leading-relaxed line-clamp-3 mb-6">
+                        <p className="mb-6 line-clamp-3 font-sans text-xs leading-relaxed text-[#4F4F5B] sm:text-sm">
                           {post.excerpt}
                         </p>
                       )}
                     </div>
 
-                    {/* Footer */}
-                    <div className="pt-4 border-t border-[#ECE7E2] flex items-center justify-between text-xs text-[#585865]">
+                    <div className="flex items-center justify-between border-t border-[#ECE7E2] pt-4 text-xs text-[#585865]">
                       <div className="flex items-center gap-2">
-                        <div className="w-5 h-5 rounded-full bg-[#0B0B10] text-white flex items-center justify-center text-[10px] font-heading font-bold">
+                        <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0B0B10] font-heading text-[10px] font-bold text-white">
                           {(post.author?.name || 'PL')[0]}
                         </div>
                         <span className="font-medium text-[#0B0B10]">
@@ -256,7 +315,7 @@ export default async function BlogPage({
 
                       <Link
                         href={`/${lang}/resources/blog/${post.slug}`}
-                        className="inline-flex items-center gap-1 font-semibold text-[#FF5A1F] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform"
+                        className="inline-flex items-center gap-1 font-semibold text-[#FF5A1F] transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
                       >
                         <span>{isAr ? 'اقرأ' : 'Read'}</span>
                         <ArrowRight size={12} className="rtl:-scale-x-100" />
@@ -266,34 +325,141 @@ export default async function BlogPage({
                 </Reveal>
               ))}
             </div>
-          </div>
-        )}
+          )}
 
-        {/* Empty state if 0 articles */}
-        {articles.length === 0 && (
-          <Reveal>
-            <div className="p-12 sm:p-16 rounded-[32px] border-2 border-[#0B0B10] bg-[#FFF8F1] text-center max-w-xl mx-auto shadow-[6px_6px_0px_#FF5A1F]">
-              <div className="w-14 h-14 rounded-full bg-[#FF5A1F] text-white flex items-center justify-center mx-auto mb-4">
-                <BookOpen size={24} />
+          {articles.length === 0 && (
+            <Reveal>
+              <div className="mx-auto max-w-xl rounded-[32px] border-2 border-[#0B0B10] bg-[#FFF8F1] p-12 text-center shadow-[6px_6px_0px_#FF5A1F] sm:p-16">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#FF5A1F] text-white">
+                  <BookOpen size={24} />
+                </div>
+                <h3 className="mb-2 font-heading text-xl font-bold text-[#0B0B10]">
+                  {isAr ? 'ستُنشر المقالات هنا' : 'Articles will be listed here'}
+                </h3>
+                <p className="mb-6 font-sans text-xs leading-relaxed text-[#3B3B44] sm:text-sm">
+                  {isAr
+                    ? 'نضيف المقالات والأدلة عند نشرها.'
+                    : 'New articles and guides will appear here when published.'}
+                </p>
+                <Link
+                  href={`/${lang}/resources`}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0B0B10] px-6 py-2.5 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-black"
+                >
+                  <span>{isAr ? 'العودة للموارد' : 'Back to Resources'}</span>
+                  <ArrowRight size={13} className="rtl:-scale-x-100" />
+                </Link>
               </div>
-              <h3 className="font-heading font-bold text-xl text-[#0B0B10] mb-2">
-                {isAr ? 'جاري إعداد المقالات' : 'Articles Coming Soon'}
-              </h3>
-              <p className="font-sans text-xs sm:text-sm text-[#3B3B44] leading-relaxed mb-6">
-                {isAr
-                  ? 'سيتم نشر التحليلات والأدلة التدريبية قريباً عبر استوديو إدارة المحتوى.'
-                  : 'New corporate capability research and GCC benchmarks will be published shortly.'}
-              </p>
-              <Link
-                href={`/${lang}/resources`}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0B0B10] hover:bg-black text-white text-xs font-semibold transition-transform hover:-translate-y-0.5"
-              >
-                <span>{isAr ? 'العودة للموارد' : 'Back to Resources'}</span>
-                <ArrowRight size={13} className="rtl:-scale-x-100" />
-              </Link>
-            </div>
-          </Reveal>
-        )}
+            </Reveal>
+          )}
+        </section>
+
+        {/* Choosing a training provider */}
+        <section className="mb-20" aria-labelledby="blog-choosing-provider">
+          <h2
+            id="blog-choosing-provider"
+            className="mb-4 border-b border-[#ECE7E2] pb-4 font-heading text-2xl font-bold tracking-tight text-[#0B0B10] sm:text-3xl"
+          >
+            {seo.h2[1]}
+          </h2>
+          <p className="mb-8 max-w-3xl font-sans text-sm leading-relaxed text-[#3B3B44] sm:text-base">
+            {isAr
+              ? 'نقاط عملية تساعد فرق الموارد البشرية والأعمال على مقارنة مزودي التدريب واتخاذ قرار مبني على الاحتياج.'
+              : 'Practical points to help HR and business teams compare training providers and make a decision grounded in the requirement.'}
+          </p>
+          <div className="mb-8 grid gap-6 md:grid-cols-3">
+            {providerGuide.map((item, index) => (
+              <div key={item.title} className="rounded-[24px] border border-[#ECE7E2] bg-white p-6">
+                <span className="font-mono text-xs font-bold text-[#FF5A1F]">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-2 font-heading text-lg font-bold tracking-tight text-[#0B0B10]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-[#4F4F5B]">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+          <Link
+            href={`/${lang}/find-training`}
+            className="inline-flex items-center gap-2 rounded-full bg-[#0B0B10] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#FF5A1F] hover:text-[#0B0B10]"
+          >
+            <span>{isAr ? 'اعثر على مزودي التدريب' : 'Find training providers'}</span>
+            <ArrowRight size={15} className="rtl:-scale-x-100" />
+          </Link>
+        </section>
+
+        {/* L&D and workforce development */}
+        <section className="mb-20" aria-labelledby="blog-workforce-development">
+          <h2
+            id="blog-workforce-development"
+            className="mb-4 border-b border-[#ECE7E2] pb-4 font-heading text-2xl font-bold tracking-tight text-[#0B0B10] sm:text-3xl"
+          >
+            {seo.h2[2]}
+          </h2>
+          <p className="mb-8 max-w-3xl font-sans text-sm leading-relaxed text-[#3B3B44] sm:text-base">
+            {isAr
+              ? 'موضوعات تتكرر في أسئلة فرق التعلم والتطوير حول تحديد الاحتياج وتنمية القوى العاملة وقياس أثر التدريب.'
+              : 'Recurring topics for L&D teams working on needs analysis, workforce development and measuring training outcomes.'}
+          </p>
+          <div className="grid gap-6 md:grid-cols-3">
+            {workforceTopics.map((topic) => (
+              <div key={topic.title} className="rounded-[24px] border border-[#ECE7E2] bg-[#FFF8F1] p-6">
+                <h3 className="font-heading text-lg font-bold tracking-tight text-[#0B0B10]">
+                  {topic.title}
+                </h3>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-[#4F4F5B]">{topic.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href={`/${lang}/resources/downloads`}
+              className="inline-flex items-center gap-2 rounded-full border border-[#ECE7E2] bg-white px-5 py-2.5 text-sm font-semibold text-[#0B0B10] transition-colors hover:border-[#0B0B10]"
+            >
+              <Download size={15} aria-hidden="true" />
+              {isAr ? 'تصفح النماذج' : 'Browse templates'}
+            </Link>
+            <Link
+              href={`/${lang}/resources/podcasts`}
+              className="inline-flex items-center gap-2 rounded-full border border-[#ECE7E2] bg-white px-5 py-2.5 text-sm font-semibold text-[#0B0B10] transition-colors hover:border-[#0B0B10]"
+            >
+              <Headphones size={15} aria-hidden="true" />
+              {isAr ? 'استمع إلى البودكاست' : 'Browse podcasts'}
+            </Link>
+          </div>
+        </section>
+
+        {/* Related services */}
+        <section aria-labelledby="blog-related-services">
+          <h2
+            id="blog-related-services"
+            className="mb-6 border-b border-[#ECE7E2] pb-4 font-heading text-2xl font-bold tracking-tight text-[#0B0B10] sm:text-3xl"
+          >
+            {seo.h2[3]}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {relatedServices.map((service) => {
+              const Icon = service.icon;
+              return (
+                <Link
+                  key={service.href}
+                  href={service.href}
+                  className="group flex items-center justify-between gap-4 rounded-2xl border border-[#ECE7E2] bg-white p-5 font-sans text-sm font-semibold text-[#0B0B10] transition-all hover:border-[#0B0B10] hover:text-[#C93D07]"
+                >
+                  <span className="flex items-center gap-3">
+                    <Icon size={17} className="text-[#FF5A1F]" aria-hidden="true" />
+                    {service.title}
+                  </span>
+                  <ArrowRight
+                    size={15}
+                    className="shrink-0 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              );
+            })}
+          </div>
+        </section>
       </div>
     </div>
   );

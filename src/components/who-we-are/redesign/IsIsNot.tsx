@@ -29,9 +29,9 @@ export default function WhoRedesignIsIsNot({ copy, lang, isAr }: IsIsNotProps) {
       <div className={s.wrap}>
         <div className={`${s.head} ${s.rv}`} data-rv>
           <div className={s.mono}>{copy.eyebrow}</div>
-          <h2 className={s.h2} aria-label={copy.heading}>
+          <div className={s.h2} aria-label={copy.heading}>
             <WordReveal text={copy.heading} />
-          </h2>
+          </div>
           <p>{copy.intro}</p>
         </div>
 

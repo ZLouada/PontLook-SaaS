@@ -120,7 +120,8 @@ export default function RedesignSolution({ copy, lang, isAr }: SolutionProps) {
           <div>
             <div className={s.mono}>{copy.eyebrow}</div>
             <h2 className={s.h2}>
-              {copy.headingLead} <span className={s.o}>{copy.headingAccent}</span>
+              {copy.headingLead}
+              {copy.headingAccent ? <span className={s.o}> {copy.headingAccent}</span> : null}
             </h2>
           </div>
           <p className={s.leadText} style={{ maxWidth: '26em', margin: 0 }}>

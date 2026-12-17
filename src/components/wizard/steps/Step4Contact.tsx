@@ -89,11 +89,11 @@ export default function Step4Contact({ data, lang, dict, onNext, onBack, isSubmi
     >
       <div>
         <span className={eyebrowClass}>
-          {isAr ? 'الخطوة 4 · التحقق المؤسسي والتواصل' : 'Step 4 · Enterprise verification'}
+          {isAr ? 'الخطوة 4 · بيانات التواصل' : 'Step 4 · Contact details'}
         </span>
-        <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
+        <h3 className="mt-3 font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
           {dict.step4.title}
-        </h2>
+        </h3>
         <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
           {dict.step4.subtitle}
         </p>
@@ -196,10 +196,10 @@ export default function Step4Contact({ data, lang, dict, onNext, onBack, isSubmi
           </div>
           <div>
             <h4 className="font-heading text-sm font-semibold tracking-tight text-[#0B0B0C]">
-              {dict.step4.guaranteeTitle}
+              {dict.step4.privacyTitle}
             </h4>
             <p className="mt-1 font-sans text-xs leading-relaxed text-neutral-600 sm:text-sm">
-              {dict.step4.guaranteeText}
+              {dict.step4.privacyText}
             </p>
           </div>
         </div>

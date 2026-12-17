@@ -114,8 +114,8 @@ export default function NewsletterSubscribeForm({
             ? 'جارٍ الاشتراك...'
             : 'Subscribing...'
           : isAr
-            ? 'اشترك مجاناً'
-            : 'Subscribe Free'}
+            ? 'اشترك'
+            : 'Subscribe'}
       </button>
       {status === 'error' && errorMsg && (
         <p role="alert" className="w-full text-center text-xs text-red-600">

@@ -41,7 +41,7 @@ export const en = {
     enterprise_track: "For companies seeking training",
     provider_track: "For training providers",
     about: "About",
-    about_desc: "Our role, regional focus, and verification standards",
+    about_desc: "Our role, regional focus, and matching process",
     who_we_are: "Who we are",
     who_we_are_desc: "Structured corporate training matchmaking across the GCC",
     for_providers: "For providers",
@@ -59,16 +59,16 @@ export const en = {
     podcasts: "Podcasts",
     podcasts_desc: "Conversations with regional L&D and talent leaders",
     downloads: "Downloads",
-    downloads_desc: "Free templates, benchmark reports, and toolkits",
+    downloads_desc: "Templates, guides, workbooks and toolkits",
     events: "Events",
     events_desc: "Upcoming webinars, roundtables, and workshops",
     switch_lang: "العربية"
   },
   hero: {
     eyebrow: "CORPORATE TRAINING MATCHMAKING · GCC",
-    headline: "The Bridge Between Corporate Training Needs and Verified Expertise",
+    headline: "Connecting companies that need training with the providers who can deliver it",
     subtitle:
-      "PontLook is a corporate training matchmaking agency connecting companies in Saudi Arabia, the UAE, and the GCC with verified training providers. Matching is free for companies; providers pay no upfront fees and only pay after a deal is closed.",
+      "PontLook is a corporate training matchmaking agency. We clarify training requirements, search for suitable providers, evaluate fit and arrange introductions. Free for companies; providers pay only after a deal closes.",
     btn_provider: "Join the Provider Network",
     btn_buyer: "Find a Training Partner",
     badges: {
@@ -81,55 +81,55 @@ export const en = {
   trust_bar: {
     needs: {
       title: "Requirements diagnosed first",
-      desc: "We clarify the training objective, audience, format, location, and timeline before any provider is suggested."
+      desc: "We clarify the training objective, audience, format, location and timeline before any provider is suggested."
     },
     access: {
       title: "Introductions to relevant people",
-      desc: "Companies and providers are connected with the people who own or influence the training decision."
+      desc: "We arrange introductions between companies and providers so both sides can discuss the requirement directly."
     },
     insights: {
-      title: "Free L&D guides and toolkits",
-      desc: "Practical checklists, templates, and regional workforce resources in our knowledge hub."
+      title: "Practical L&D resources",
+      desc: "Checklists, templates and planning resources in our knowledge hub."
     },
     gcc: {
-      title: "Saudi Arabia & UAE focused",
-      desc: "Primary coverage in KSA and the UAE, with wider GCC requests reviewed based on verified provider availability."
+      title: "Corporate training focus",
+      desc: "We support companies and training providers with corporate training requirements."
     }
   },
   trustBar: {
     buyer: {
-      eyebrow: "Why Companies Trust the Matching Process",
-      headingLead: "Reviewed before you ever speak to",
+      eyebrow: "Why companies trust the matching process",
+      headingLead: "A structured process before you speak with",
       headingAccent: "a provider.",
       intro:
         "A structured process, so your first conversation starts with providers that fit your brief.",
       panels: [
         {
-          title: "Provider screening.",
-          desc: "Providers are reviewed before they are introduced.",
+          title: "Provider information.",
+          desc: "We gather the business and delivery information providers share.",
           visual: {
             type: "rows",
             items: [
-              "Commercial registration",
-              "Local accreditation",
-              "Trainer credentials",
+              "Business profile",
+              "Services offered",
+              "Trainer backgrounds",
               "Delivery capacity"
             ]
           }
         },
         {
-          title: "Accreditation checks.",
-          desc: "Claimed accreditations are checked.",
+          title: "Accreditation context.",
+          desc: "We ask about accreditation claims relevant to your brief.",
           visual: {
             type: "chips",
-            items: ["TVTC", "HRDF", "KHDA", "ACTVET"],
-            from: "Claimed",
-            to: "Checked"
+            items: ["Registration", "Accreditation", "Trainer credentials", "Delivery capacity"],
+            from: "Shared",
+            to: "Clarified"
           }
         },
         {
-          title: "Trainer credentials.",
-          desc: "Trainer qualifications and experience are reviewed.",
+          title: "Trainer background.",
+          desc: "Providers share trainer qualifications and experience.",
           visual: { type: "doc", tags: ["Qualifications", "Experience"] }
         },
         {
@@ -143,8 +143,8 @@ export const en = {
       cta: "Find a Training Partner"
     },
     provider: {
-      eyebrow: "Why Providers Trust the Matching Process",
-      headingLead: "A clear need before you ever",
+      eyebrow: "Why providers trust the matching process",
+      headingLead: "A clear need before you",
       headingAccent: "take a call.",
       intro: "Introductions start from a defined requirement, not a cold enquiry.",
       panels: [
@@ -220,8 +220,8 @@ export const en = {
   },
   solution: {
     eyebrow: "How PontLook helps",
-    headingLead: "How PontLook Helps",
-    headingAccent: "Your Organisation",
+    headingLead: "How PontLook helps your company",
+    headingAccent: "",
     subheading:
       "PontLook is a matchmaking agency. We clarify your training need, then find, evaluate and introduce suitable providers.",
     comparison: {
@@ -258,7 +258,7 @@ export const en = {
     cta: "Looking for Training"
   },
   process: {
-    heading: "Four Steps to the Right Training Partner",
+    heading: "How matching works",
     steps: [
       {
         title: "Understand.",
@@ -280,12 +280,12 @@ export const en = {
   },
   verification: {
     eyebrow: "Review before introduction",
-    heading: "Quality and Credibility Matter",
-    subheading: "Before introducing a provider, PontLook reviews its:",
+    heading: "What we consider before an introduction",
+    subheading: "Before introducing a provider, we consider:",
     items: [
       { title: "Background and offering.", desc: "What the provider does and who it serves." },
-      { title: "Accreditations.", desc: "Claimed accreditations are checked." },
-      { title: "Trainer credentials.", desc: "Qualifications and experience are reviewed." },
+      { title: "Accreditation context.", desc: "Accreditation information shared by the provider is considered." },
+      { title: "Trainer background.", desc: "Qualifications and experience shared by the provider are reviewed." },
       { title: "Fit with your brief.", desc: "Relevance to your objective, audience, format and location." }
     ],
     cardAriaLabel: "A provider profile being reviewed against four checks, each one ticked off, ending in a Reviewed stamp.",
@@ -301,11 +301,11 @@ export const en = {
     noteRequest: "We arrange the introduction. Contracting stays between you and the provider."
   },
   twoSided: {
-    buyerHeading: "For Companies Looking for Training",
+    buyerHeading: "For companies looking for training",
     buyerBody:
-      "Share your requirement and get matched with suitable providers. Free for your organisation. Submit a Training Request.",
+      "Share your requirement and we will help you evaluate suitable providers. Free for your organisation. Submit a training request.",
     buyerCta: "Find a Training Partner",
-    providerHeading: "For Training Providers",
+    providerHeading: "For training providers",
     providerBody:
       "Meet potential corporate clients whose training needs align with your expertise.",
     providerCta: "Join as a Provider"
@@ -565,8 +565,8 @@ export const en = {
     subtitle:
       "Whether you deliver training or need it, tell us what you are trying to achieve and we will point you in the right direction.",
     emailLabel: "contact@pontlook.com",
-    location: "Riyadh · Dubai · Regional coverage",
-    hours: "Sunday to Thursday · 9:00 to 18:00 (GST)",
+    location: "Supporting companies and training providers",
+    hours: "Contact by email",
     form: {
       name: "Name",
       namePlaceholder: "Your full name",
@@ -593,13 +593,13 @@ export const en = {
   },
   footer: {
     about:
-      "PontLook is a corporate training matchmaking agency. We diagnose training requirements, search for suitable providers, evaluate fit, and facilitate introductions. Matching is free for companies; providers pay only after a deal is closed.",
+      "PontLook is a corporate training matchmaking agency. We diagnose training requirements, search for suitable providers, evaluate fit, and facilitate introductions. Matching is free for companies; providers pay only after a deal closes.",
     location: "31 Continental Dr, Newark, Delaware 19713, US",
     platform: "Company",
     get_in_touch: "Get in touch",
     privacy_policy: "Privacy Policy",
     terms_of_service: "Terms of Service",
-    returns_faq: "Returns & FAQ",
+    returns_faq: "FAQ",
     badge: "Corporate Training Matchmaking",
     rights: "© 2025-2026 PontLook, operating under Firstnestcare, LLC. All rights reserved."
   },
@@ -828,17 +828,17 @@ export const en = {
     },
     findTraining: {
       eyebrow: "The bridge for corporate training",
-      h1: "Find the Right Training Providers for Your Organisation",
+      h1: "Find training providers suited to your company's needs",
       intro:
-        "PontLook helps your organisation clarify its training needs, identify suitable training providers, evaluate relevant options and make introductions.",
+        "PontLook helps your organisation clarify its training needs, search for suitable training providers, evaluate the options against your requirements and arrange introductions.",
       introSecondary:
         "The matching service is free for companies. You contract and pay the selected provider directly.",
-      cta: "Request Training Matches",
-      ctaSecondary: "How it works",
+      cta: "Request a training match",
+      ctaSecondary: "How matching works",
       heroMeta: [
         { value: "Free", label: "For companies" },
-        { value: "Direct", label: "Provider contract" },
-        { value: "GCC", label: "KSA · UAE · wider Gulf" }
+        { value: "Direct", label: "Contract with provider" },
+        { value: "Four steps", label: "Diagnose, search, evaluate, match" }
       ],
       pillars: [
         {
@@ -847,7 +847,7 @@ export const en = {
         },
         {
           title: "Provider evaluation",
-          desc: "We review relevant experience, credentials and delivery capability."
+          desc: "We review the information providers share against your requirement."
         },
         {
           title: "Free for companies",
@@ -862,7 +862,7 @@ export const en = {
         label: "How PontLook works",
         title: "A matchmaking agency, not a training provider.",
         body:
-          "PontLook identifies your organisation's training needs, searches for suitable training providers, evaluates relevant options and facilitates introductions. Training is delivered - and contracted - directly with the provider you choose.",
+          "PontLook identifies your organisation's training needs, searches for suitable training providers, evaluates relevant options and facilitates introductions. Training is delivered and contracted directly with the provider you choose.",
         items: [
           {
             title: "We diagnose",
@@ -870,7 +870,7 @@ export const en = {
           },
           {
             title: "We search and evaluate",
-            desc: "Providers are reviewed against your requirement, not ranked by advertising spend."
+            desc: "Providers are reviewed against your requirement before any introduction is arranged."
           },
           {
             title: "You decide",
@@ -879,8 +879,8 @@ export const en = {
         ]
       },
       journeys: {
-        title: "Two Simple Journeys",
-        subtitle: "One bridge, two sides. Choose the path that fits your organisation.",
+        title: "Two simple journeys",
+        subtitle: "One process, two sides. Choose the path that fits your organisation.",
         company: {
           label: "For companies",
           title: "Find the right training partner",
@@ -890,37 +890,37 @@ export const en = {
         provider: {
           label: "For training providers",
           title: "Meet companies with defined training needs",
-          desc: "Reach organisations with a defined requirement. No upfront fees - providers pay only after a deal is closed.",
-          cta: "Join as a provider"
+          desc: "Reach organisations with a defined requirement. No upfront fees; providers pay only after a deal is closed.",
+          cta: "Apply as a provider"
         }
       },
       receive: {
-        title: "Why Companies Use PontLook",
+        title: "How we evaluate providers",
         intro:
-          "Searching for training providers can take time and make it difficult to compare relevant options. PontLook helps organise the search around your organisation's actual training requirements.",
+          "We review the information providers share against your training requirement before arranging an introduction.",
         items: [
           {
-            title: "Requirement Diagnosis",
-            desc: "We work to understand your organisation's training objectives, audience, requirements and preferences before beginning the search."
+            title: "Fit with your brief",
+            desc: "We compare the provider's stated expertise and delivery approach with your objective, audience, format, location and timeline."
           },
           {
-            title: "Provider Evaluation",
-            desc: "We review relevant provider experience, credentials and delivery capabilities against your organisation's requirements."
+            title: "Registration and accreditation context",
+            desc: "We review the registration and relevant accreditation information a provider shares for the markets and scope in the brief."
           },
           {
-            title: "Curated Introductions",
-            desc: "We introduce your organisation to suitable training providers so you can discuss their approach and proposals directly."
+            title: "Trainer background",
+            desc: "We consider the trainer qualifications and experience shared for the proposed programme."
           },
           {
-            title: "Free Matching Service",
-            desc: "PontLook's matching service is free for companies. You contract and pay the selected training provider directly for training delivery."
+            title: "Delivery capacity",
+            desc: "We consider whether the provider describes the capacity to deliver to your cohort in the required format and location."
           }
         ],
         note:
-          "PontLook identifies your organisation's training needs, searches for suitable training providers, evaluates relevant options and facilitates introductions. The service is free for companies seeking training. Providers pay PontLook only after a deal is closed."
+          "Review is a screening step, not an endorsement of results. Your organisation makes the final choice and contracts directly with the provider."
       },
       after: {
-        title: "What Happens Next",
+        title: "Steps to finding a training partner",
         intro: "Three clear steps from requirement to introduction.",
         steps: [
           {
@@ -933,17 +933,18 @@ export const en = {
           },
           {
             title: "Meet suitable providers",
-            desc: "We facilitate introductions so you can discuss the training approach and proposals directly with the providers."
+            desc: "We arrange introductions so you can discuss the training approach and proposals directly with the providers."
           }
         ]
       },
       gcc: {
-        title: "Built for the GCC",
-        body: "PontLook focuses on corporate training requirements across Saudi Arabia, the United Arab Emirates and the wider Gulf.",
-        cta: "Learn about PontLook"
+        title: "Free for companies",
+        body:
+          "The matching service is free for your organisation. You contract with and pay the selected training provider directly. Providers pay PontLook only after a deal closes.",
+        cta: "Request a training match"
       },
       freeNote:
-        "The matching service is free for companies. PontLook does not deliver training courses and does not add a markup to provider pricing.",
+        "Tell us about your training objective, audience, format, location and timeline. We will review the requirement and contact you to discuss suitable provider options.",
       faqLink: "Read common questions",
       resourcesLink: "Explore training resources"
     },
@@ -1003,14 +1004,14 @@ export const en = {
     },
     whoWeAre: {
       meta: {
-        title: "Who We Are | PontLook Corporate Training Matchmaking Agency",
+        title: "About PontLook | Corporate Training Matchmaking Agency",
         description:
-          "PontLook is a corporate training matchmaking agency built on alignment. We connect companies that need workforce training with suitable providers across the GCC. Free for companies; providers pay only after a deal is closed."
+          "PontLook is a matchmaking agency connecting companies that need training with providers who can deliver it. Free for companies; providers pay after a deal."
       },
       hero: {
         eyebrow: "Who we are",
-        h1Lead: "A Corporate Training Matchmaking Agency",
-        h1Accent: "Built on Alignment",
+        h1Lead: "About PontLook:",
+        h1Accent: "a corporate training matchmaking agency",
         intro:
           "PontLook connects companies that need workforce training with suitable training providers across the GCC. Companies use our diagnosis, search, evaluation, and matching service free of charge, while training providers pay only after a deal is closed.",
         primaryCta: "Request training matches",
@@ -1019,7 +1020,7 @@ export const en = {
       },
       why: {
         eyebrow: "Why we exist",
-        heading: "Why Corporate Training Selection Often Breaks Down",
+        heading: "What PontLook does",
         body:
           "Finding the right training partner takes significant internal effort. HR and operations teams often spend weeks sorting through broad vendor lists, comparing inconsistent proposals, and verifying provider credentials without knowing who truly fits their cohort.",
         note:
@@ -1041,13 +1042,13 @@ export const en = {
           label: "What PontLook is not",
           title: "Not a training firm, directory, or lead broker.",
           body:
-            "Not a training firm: accredited training providers design and deliver all training programmes. Not a passive directory: we do not list hundreds of unvetted vendors or leave companies to filter unsolicited outreach. Not a pay-per-lead broker or consultancy: our focus is accurate matchmaking, not selling raw contact lists or delivering advisory engagements.",
+            "Not a training firm: training providers design and deliver all training programmes. Not a passive directory: we do not list hundreds of unscreened vendors or leave companies to filter unsolicited outreach. Not a pay-per-lead broker or consultancy: our focus is accurate matchmaking, not selling raw contact lists or delivering advisory engagements.",
           cta: "Apply to join the network"
         }
       },
       process: {
         eyebrow: "How we work",
-        heading: "Diagnose, Search, Evaluate, Match",
+        heading: "How matching works",
         intro: "Every engagement follows a structured four-step agency process managed by our team.",
         steps: [
           {
@@ -1075,8 +1076,8 @@ export const en = {
       },
       audiences: {
         eyebrow: "Two audiences, clear commitments",
-        headingLead: "Built to serve ",
-        headingAccent: "both sides fairly.",
+        headingLead: "Who we ",
+        headingAccent: "serve",
         company: {
           label: "For companies looking for training",
           heading: "Structured support, at no cost.",
@@ -1109,12 +1110,12 @@ export const en = {
     },
     faq: {
       eyebrow: "Help & information",
-      title: "Frequently Asked Questions",
+      title: "Frequently asked questions",
       intro:
-        "Clear answers about how PontLook works, why matching is free for companies, how providers pay only after closing a deal, and how we review GCC training partners.",
+        "Answers about PontLook's matching service for companies and training providers, including how fees work. Free for companies; providers pay after a deal closes.",
       categories: [
         {
-          title: "General & How PontLook Works",
+          title: "About PontLook",
           items: [
             {
               q: "What is PontLook?",
@@ -1126,41 +1127,71 @@ export const en = {
             },
             {
               q: "Which countries does PontLook cover?",
-              a: "PontLook focuses primarily on Saudi Arabia (KSA) and the United Arab Emirates (UAE). We also review and support requests across the wider GCC - Qatar, Kuwait, Bahrain, and Oman - based on verified provider availability."
+              a: "PontLook focuses primarily on Saudi Arabia (KSA) and the United Arab Emirates (UAE). We also review and support requests across the wider GCC - Qatar, Kuwait, Bahrain, and Oman - based on provider availability."
             }
           ]
         },
         {
-          title: "For Companies Looking for Training",
+          title: "For companies seeking training",
           items: [
             {
               q: "Is PontLook really free for companies?",
-              a: "Yes. The matching service is free for companies seeking training. There are no platform fees, retainers, or markups. You contract and pay the chosen training provider directly for training delivery."
+              a: "Yes. The matching service is free for companies seeking training. There are no fees or markups charged to companies for the matching service. You contract and pay the chosen training provider directly for training delivery."
             },
             {
               q: "How does PontLook evaluate providers?",
-              a: "We review providers against commercial registration, relevant local regulatory accreditation such as TVTC or HRDF in KSA and KHDA or ACTVET in the UAE where applicable, trainer credentials, and corporate delivery capacity. Verification is a screening process, not a guarantee of outcomes."
+              a: "We review providers against commercial registration, relevant local regulatory accreditation such as TVTC or HRDF in KSA and KHDA or ACTVET in the UAE where applicable, trainer credentials, and corporate delivery capacity. Review is a screening step, not an endorsement of outcomes."
             },
             {
               q: "What happens after submitting a training request?",
-              a: "Our team reviews your requirement, searches for providers with relevant accreditation and delivery experience, and arranges curated introductions. You then receive proposals directly from providers and choose who to contract with."
+              a: "Our team reviews your requirement, searches for providers with relevant accreditation and delivery experience, and arranges introductions. You then receive proposals directly from providers and choose who to contract with."
             }
           ]
         },
         {
-          title: "For Training Providers",
+          title: "For training providers",
           items: [
             {
               q: "How much does it cost for a training provider to join PontLook?",
-              a: "There is no upfront fee, no monthly retainer, and no charge for introductions. Under PontLook's commercial model, training providers pay a success-based fee only after a deal is closed with an introduced company."
+              a: "There is no upfront fee, no monthly retainer, and no charge for introductions. Training providers pay PontLook an agreed fee only after a deal is closed with an introduced company."
             },
+            {
+              q: "Are opportunities sent to only one provider?",
+              a: "Not necessarily. We curate a shortlist based on the requirement, and the number of providers introduced depends on the scope and the availability of suitable firms. We do not claim exclusivity unless it is agreed in writing."
+            },
+            {
+              q: "How does PontLook connect providers with companies?",
+              a: "We review the company's training requirement, look for providers whose expertise and delivery capacity match it, and arrange introductions so both sides can discuss the requirement directly."
+            }
+          ]
+        },
+        {
+          title: "Fees and payment",
+          items: [
             {
               q: "What qualifies as a “closed deal”?",
               a: "A closed deal means a company introduced through PontLook has agreed commercial terms with the provider for training delivery. Discovery calls, proposals, and introductions on their own do not trigger a fee."
             },
             {
-              q: "Are opportunities sent to only one provider?",
-              a: "Not necessarily. We curate a shortlist based on the requirement, and the number of providers introduced depends on the scope and the availability of suitable firms. We do not claim exclusivity unless it is agreed in writing."
+              q: "When do providers pay PontLook?",
+              a: "Only after a deal with an introduced company is closed. There are no upfront fees and no monthly retainer."
+            },
+            {
+              q: "Do companies pay PontLook anything?",
+              a: "No. Companies use the matching service free of charge and contract with and pay the chosen training provider directly."
+            }
+          ]
+        },
+        {
+          title: "Contact",
+          items: [
+            {
+              q: "How can I contact PontLook?",
+              a: "Email contact@pontlook.com or use the contact page to reach our team."
+            },
+            {
+              q: "How can I request a training match?",
+              a: "Companies can submit a training request through the Find Training page. Training providers can apply through the For Providers page."
             }
           ]
         }

@@ -1,5 +1,6 @@
 'use client';
 
+import { getSeoCopy } from '@/lib/seo/pages';
 import { useEffect, useRef, useState } from 'react';
 import ProviderHelix from './ProviderHelix';
 
@@ -17,7 +18,7 @@ interface Phase {
 const PHASES_EN: Phase[] = [
   {
     num: '01',
-    title: 'Verified Demand',
+    title: 'Defined Demand',
     desc: 'Companies with active corporate training requirements. We clarify the training objective, audience, format, location, and timeline before any provider is suggested.',
     chips: ['Objective', 'Audience', 'Format', 'Location', 'Timeline'],
   },
@@ -44,7 +45,7 @@ const PHASES_EN: Phase[] = [
 const PHASES_AR: Phase[] = [
   {
     num: '01',
-    title: 'الطلب الموثق',
+    title: 'الطلب المحدد',
     desc: 'شركات لديها احتياجات تدريب مؤسسي فعلية. نوضح هدف التدريب والجمهور والأسلوب والموقع والجدول الزمني قبل اقتراح أي مزود.',
     chips: ['الهدف', 'الجمهور', 'الأسلوب', 'الموقع', 'الجدول'],
   },
@@ -73,6 +74,7 @@ export default function ProvidersDna({ isAr = false }: ProvidersDnaProps) {
   const [active, setActive] = useState(0);
   const phases = isAr ? PHASES_AR : PHASES_EN;
   const current = phases[active] ?? phases[0];
+  const seo = getSeoCopy('for-providers', isAr ? 'ar' : 'en');
 
   useEffect(() => {
     const pin = pinRef.current;
@@ -113,7 +115,7 @@ export default function ProvidersDna({ isAr = false }: ProvidersDnaProps) {
               {isAr ? 'الحمض النووي لكل فرصة' : 'The DNA of every opportunity'}
             </p>
             <h2 className="max-w-[14em] font-heading text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-white">
-              {isAr ? 'مسار أوضح إلى فرص التدريب المؤسسي' : 'A clearer route to corporate training opportunities'}
+              {seo.h2[0]}
             </h2>
             <p className="mt-4 max-w-[38em] text-[17px] leading-[1.7]">
               {isAr

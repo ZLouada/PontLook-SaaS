@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
 import { constructAlternates } from '@/lib/seo';
+import { getSeoCopy, getPageRobots } from '@/lib/seo/pages';
 import {
   ArrowRight,
   Building2,
@@ -24,12 +25,9 @@ export async function generateMetadata({
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
 
-  const title = isAr
-    ? 'ابحث عن مزودي تدريب مؤسسي في الخليج | PontLook'
-    : 'Find Corporate Training Providers in the GCC | PontLook';
-  const description = isAr
-    ? 'تساعد PontLook منشأتك على توضيح احتياجها التدريبي، وتقييم مزودي تدريب مناسبين، وترتيب تقديمات مركزة مجاناً للشركات.'
-    : 'PontLook helps your organisation clarify its training needs, evaluate suitable corporate training providers, and arrange introductions at no cost to companies.';
+  const seo = getSeoCopy('find-training', lang);
+  const title = seo.title;
+  const description = seo.description;
 
   return {
     title: {
@@ -37,6 +35,7 @@ export async function generateMetadata({
     },
     description,
     alternates: constructAlternates(lang, 'find-training'),
+    robots: getPageRobots('find-training'),
     openGraph: {
       title,
       description,
@@ -84,6 +83,7 @@ export default async function FindTrainingPage({
   const isAr = isArabicLocale(lang);
   const dict = await getDictionary(lang);
   const copy = dict.pages.findTraining;
+  const seo = getSeoCopy('find-training', lang);
 
   const imageMask = {
     WebkitMaskImage: isAr
@@ -217,7 +217,7 @@ export default async function FindTrainingPage({
         <div className="rounded-3xl border border-neutral-200/80 bg-white p-7 shadow-[0_28px_80px_-30px_rgba(0,0,0,0.3)] sm:p-10">
           <div className="text-center">
             <h2 className="font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
-              {isAr ? 'لماذا تختار PontLook؟' : 'Why Choose PontLook?'}
+              {seo.h2[0]}
             </h2>
           </div>
 
@@ -244,9 +244,9 @@ export default async function FindTrainingPage({
       <section className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-2xl text-center">
           <SectionLabel>{isAr ? 'اختر مسارك' : 'Choose your side'}</SectionLabel>
-          <h2 className="mt-4 font-heading text-3xl font-bold tracking-[-0.03em] text-[#0B0B0C] sm:text-4xl">
+          <div className="mt-4 font-heading text-3xl font-bold tracking-[-0.03em] text-[#0B0B0C] sm:text-4xl">
             {copy.journeys.title}
-          </h2>
+          </div>
           <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
             {copy.journeys.subtitle}
           </p>
@@ -323,7 +323,7 @@ export default async function FindTrainingPage({
           <div className="mx-auto max-w-2xl text-center">
             <SectionLabel>{isAr ? 'الخطوات' : 'The process'}</SectionLabel>
             <h2 className="mt-4 font-heading text-3xl font-bold tracking-[-0.03em] text-[#0B0B0C] sm:text-4xl">
-              {copy.after.title}
+              {seo.h2[1]}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
               {copy.after.intro}
@@ -357,7 +357,7 @@ export default async function FindTrainingPage({
         <div className="rounded-3xl border border-neutral-200 bg-white p-7 shadow-sm sm:p-10">
           <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-10">
             <h2 className="text-balance font-heading text-3xl font-bold tracking-[-0.03em] text-[#0B0B0C] sm:text-4xl">
-              {copy.receive.title}
+              {seo.h2[2]}
             </h2>
             <p className="text-sm leading-relaxed text-neutral-600 sm:text-base">
               {copy.receive.intro}
@@ -404,7 +404,7 @@ export default async function FindTrainingPage({
           <div className="relative max-w-md p-8 sm:p-12">
             <SectionLabel>{isAr ? 'نطاق عملنا' : 'Our focus'}</SectionLabel>
             <h2 className="mt-4 font-heading text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
-              {copy.gcc.title}
+              {seo.h2[3]}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-neutral-300 sm:text-base">
               {copy.gcc.body}
@@ -429,7 +429,7 @@ export default async function FindTrainingPage({
         <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
           <SectionLabel>{isAr ? 'ابدأ الآن' : 'Start here'}</SectionLabel>
           <h2 className="mx-auto mt-4 max-w-[18em] text-balance font-heading text-3xl font-bold tracking-[-0.03em] text-[#0B0B0C] sm:text-4xl">
-            {isAr ? 'أخبرنا بما تحتاجه منشأتك.' : 'Tell us what your organisation needs.'}
+            {seo.h2[4]}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 sm:text-base">
             {copy.freeNote}

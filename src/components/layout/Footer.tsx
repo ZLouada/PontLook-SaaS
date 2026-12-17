@@ -15,7 +15,7 @@ export default async function Footer({ lang = 'en' }: FooterProps) {
   const market = getMarketContent(lang);
   const isAr = isArabicLocale(lang);
   const year = new Date().getFullYear();
-  const platformLabel = dict.footer?.platform || (isAr ? 'الشركة' : 'Platform');
+  const platformLabel = dict.footer?.platform || (isAr ? 'الشركة' : 'Company');
   const legalLabel = isAr ? 'القانون والامتثال' : 'Legal & compliance';
   const contactLabel = dict.footer?.get_in_touch || (isAr ? 'تواصل معنا' : 'Get in touch');
   const copyright = isAr
@@ -48,7 +48,7 @@ export default async function Footer({ lang = 'en' }: FooterProps) {
             cardTitle={dict.final_cta?.card_title || 'Ready to discuss your training objectives?'}
             cardSubtitle={
               dict.final_cta?.card_subtitle ||
-              'Connect directly with our enterprise advisory team to explore verified provider matching or discuss partnership opportunities across the region.'
+              'Speak with the PontLook team to explore provider matching for your organisation or discuss joining the provider network.'
             }
             btnCall={dict.final_cta?.btn_call || (lang === 'ar' ? 'احجز استشارة' : 'Book a consultation')}
           />
@@ -62,7 +62,7 @@ export default async function Footer({ lang = 'en' }: FooterProps) {
           <div className="space-y-4">
             <p className="text-[0.8125rem] sm:text-sm leading-relaxed text-neutral-400 font-sans font-normal">
               {dict.footer?.about ||
-                'We identify enterprise organizations experiencing verified workforce challenges and connect them with the right corporate training providers. Qualified opportunities only, no retainers, no cold outreach.'}
+                'PontLook is a corporate training matchmaking agency. We diagnose training requirements, search for suitable providers, evaluate fit, and facilitate introductions. Matching is free for companies; providers pay only after a deal closes.'}
             </p>
             <div className="pt-2 flex items-start gap-2.5 text-[0.8125rem] text-neutral-300 font-sans font-medium leading-snug">
               <IconFrame variant="blue" size="xs">
@@ -72,8 +72,8 @@ export default async function Footer({ lang = 'en' }: FooterProps) {
             </div>
           </div>
 
-          {/* Column 2: Platform */}
-          <nav aria-label="Footer: platform" className="space-y-3 sm:space-y-4">
+          {/* Column 2: Company */}
+          <nav aria-label="Footer: company" className="space-y-3 sm:space-y-4">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-200">{platformLabel}</p>
             <ul className="space-y-1 font-sans text-sm font-medium text-neutral-400">
               <li>
@@ -121,8 +121,8 @@ export default async function Footer({ lang = 'en' }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href={`/${lang}/returns-faq`} className="inline-flex min-h-[44px] items-center hover:text-white transition-colors sm:min-h-0 sm:py-1.5">
-                  {dict.footer?.returns_faq || 'Returns & FAQ'}
+                <Link href={`/${lang}/faq`} className="inline-flex min-h-[44px] items-center hover:text-white transition-colors sm:min-h-0 sm:py-1.5">
+                  {dict.footer?.returns_faq || 'FAQ'}
                 </Link>
               </li>
               <li className="pt-2 font-mono text-xs text-neutral-400 font-medium">

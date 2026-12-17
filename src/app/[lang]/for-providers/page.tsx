@@ -7,6 +7,7 @@ import ProvidersHero from '@/components/providers/ProvidersHero';
 import ProvidersDna from '@/components/providers/ProvidersDna';
 import ProvidersModel from '@/components/providers/ProvidersModel';
 import RevealObserver from '@/components/who-we-are/RevealObserver';
+import { getSeoCopy, getPageRobots } from '@/lib/seo/pages';
 
 export async function generateMetadata({
   params,
@@ -17,12 +18,9 @@ export async function generateMetadata({
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
 
-  const title = isAr
-    ? 'فرص التدريب المؤسسي في الخليج | PontLook لمزودي التدريب'
-    : 'Corporate Training Opportunities in the GCC | PontLook for Providers';
-  const description = isAr
-    ? 'انضم إلى شبكة مزودي PontLook وتواصل مع شركات تبحث عن تدريب مؤسسي في السعودية والإمارات ودول الخليج. بدون اشتراكات شهرية - ادفع فقط بعد إغلاق الصفقة.'
-    : 'Join the PontLook provider network and connect with companies seeking corporate training in KSA, the UAE, and the GCC. Zero monthly retainers - pay only after a deal is closed.';
+  const seo = getSeoCopy('for-providers', lang);
+  const title = seo.title;
+  const description = seo.description;
 
   return {
     title: {
@@ -31,6 +29,7 @@ export async function generateMetadata({
     description,
     icons: providerIcons,
     alternates: constructAlternates(lang, 'for-providers'),
+    robots: getPageRobots('for-providers'),
     openGraph: {
       title,
       description,
@@ -70,6 +69,7 @@ export default async function ForProvidersPage({
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
+  const seo = getSeoCopy('for-providers', lang);
 
   const providerSchema = buildProviderNetworkSchema({
     lang: isAr ? 'ar' : 'en',
@@ -95,6 +95,57 @@ export default async function ForProvidersPage({
       {/* 3. THE MODEL IN PLAIN TERMS */}
       <ProvidersModel isAr={isAr} />
 
+      {/* 3b. WHO SHOULD APPLY */}
+      <section id="who-should-apply" className="pb-[40px] pt-[20px]">
+        <div className="mx-auto w-full max-w-[1120px] px-6">
+          <div className="rv">
+            <h2 className="max-w-[14em] font-heading text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-white">
+              {seo.h2[2]}
+            </h2>
+          </div>
+          <div className="rv mt-8 grid gap-5 md:grid-cols-3">
+            {(isAr
+              ? [
+                  {
+                    title: 'مؤسسات تدريب مؤسسي',
+                    desc: 'مزودو تدريب لديهم برامج ومدربون قادرون على تنفيذها للشركات.',
+                  },
+                  {
+                    title: 'تخصص وخبرة واضحة',
+                    desc: 'خبرة في مجال أو أكثر من مجالات التدريب المؤسسي التي تطلبها الشركات.',
+                  },
+                  {
+                    title: 'قدرة على التنفيذ في الخليج',
+                    desc: 'إمكانية تقديم البرامج حضورياً أو افتراضياً أو بأسلوب مدمج حسب متطلبات الشركة.',
+                  },
+                ]
+              : [
+                  {
+                    title: 'Corporate training organisations',
+                    desc: 'Providers with training programmes and trainers able to deliver them to companies.',
+                  },
+                  {
+                    title: 'Clear focus and expertise',
+                    desc: 'Recognised capability in one or more corporate training areas companies request.',
+                  },
+                  {
+                    title: 'Delivery capacity in the GCC',
+                    desc: 'Ability to deliver in person, virtually or in a blended format to suit company requirements.',
+                  },
+                ]
+            ).map((item, index) => (
+              <div key={item.title} className="rounded-3xl border border-white/[0.12] p-6">
+                <span className="font-heading text-sm font-medium text-[#FF6A1A]">0{index + 1}</span>
+                <h3 className="mt-3 font-heading text-xl font-semibold tracking-tight text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-[1.7] text-[#A8A8B3]">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 4. PROVIDER APPLICATION CTA */}
       <section
         id="provider-application-form"
@@ -105,14 +156,12 @@ export default async function ForProvidersPage({
             {isAr ? 'الخطوة التالية' : 'The next step'}
           </p>
           <h2 className="mx-auto mb-4 max-w-[13em] font-heading text-[clamp(32px,4.6vw,56px)] font-semibold leading-[1.1] tracking-[-0.025em] text-white">
-            {isAr
-              ? 'هل أنت مستعد للتقديم إلى شبكة مزودي PontLook؟'
-              : 'Ready to apply to the PontLook provider network?'}
+            {seo.h2[3]}
           </h2>
           <p className="mx-auto mb-[30px] max-w-[34em] text-base leading-[1.7]">
             {isAr
-              ? 'شاركنا مجالات تدريب مؤسستك ومؤهلاتها وقدراتها على التنفيذ. نراجع الطلبات لمدى ملاءمتها للاحتياجات التدريبية التي ندعمها.'
-              : 'Share your organisation’s training focus, credentials, and delivery capabilities. We review applications for relevance to the training needs we support.'}
+              ? 'شاركنا مجالات تدريب مؤسستك وقدرتها على التنفيذ. نراجع الطلبات لمدى ملاءمتها للاحتياجات التدريبية التي ندعمها.'
+              : 'Share your organisation’s training focus and delivery capabilities. We review applications for relevance to the training needs we support.'}
           </p>
           <Link
             href={`/${lang}/for-providers/apply`}

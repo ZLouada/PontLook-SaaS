@@ -121,7 +121,7 @@ export default function RedesignQuality({ copy }: QualityProps) {
         <div>
           <div className={s.mono}>{copy.eyebrow}</div>
           <div className={s.head}>
-            <h2 className={s.h2}>{copy.heading}</h2>
+            <div className={s.h2}>{copy.heading}</div>
           </div>
           <p className={s.sub2}>{copy.subheading}</p>
           <ol className={s.items}>

@@ -1,7 +1,12 @@
+import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowLeft, Building2, FileText, User, ArrowRight } from '@/components/icons';
+import MultiStepFunnel from '@/components/funnel/MultiStepFunnel';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
+import { getDictionary } from '@/i18n';
 import { constructAlternates } from '@/lib/seo';
-import FindTrainingRequestPage from '../request/page';
+import { getSeoCopy, getPageRobots } from '@/lib/seo/pages';
 
 export async function generateMetadata({
   params,
@@ -11,23 +16,18 @@ export async function generateMetadata({
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
-
-  const title = isAr
-    ? 'طلب عروض تدريبية مخصصة للشركات | PontLook'
-    : 'Request Corporate Training Proposals | PontLook';
-  const description = isAr
-    ? 'اطرح متطلبات تدريب فريقك، وستشخّص PontLook احتياجك وتقيّم مزودي تدريب مؤسسي موثوقين وترتّب تقديمات مركزة مجاناً للشركات. يستغرق النموذج نحو دقيقتين.'
-    : 'Submit your corporate training requirement. PontLook diagnoses the need, evaluates vetted corporate training providers, and arranges curated introductions free for companies. The form takes about two minutes.';
+  const seo = getSeoCopy('find-training/apply', lang);
 
   return {
     title: {
-      absolute: title,
+      absolute: seo.title,
     },
-    description,
+    description: seo.description,
     alternates: constructAlternates(lang, 'find-training/apply'),
+    robots: getPageRobots('find-training/apply'),
     openGraph: {
-      title,
-      description,
+      title: seo.title,
+      description: seo.description,
       url: `https://pontlook.com/${lang}/find-training/apply`,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
@@ -39,7 +39,7 @@ export async function generateMetadata({
           width: 1200,
           height: 630,
           type: 'image/png',
-          alt: title,
+          alt: seo.title,
         },
       ],
     },
@@ -50,4 +50,165 @@ export async function generateStaticParams() {
   return i18n.locales.map((lang) => ({ lang }));
 }
 
-export default FindTrainingRequestPage;
+function FunnelLoadingFallback() {
+  return (
+    <div className="w-full space-y-4">
+      <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm">
+        <div className="flex animate-pulse flex-col space-y-3">
+          <div className="h-4 w-40 rounded-full bg-neutral-200" />
+          <div className="h-5 w-64 rounded-full bg-neutral-100" />
+        </div>
+      </div>
+      <div className="rounded-3xl border border-neutral-200 bg-white p-8 shadow-sm sm:p-12">
+        <div className="flex animate-pulse flex-col space-y-4">
+          <div className="h-6 w-48 rounded-full bg-neutral-200" />
+          <div className="h-4 w-72 rounded-full bg-neutral-100" />
+          <div className="mt-4 h-40 w-full rounded-2xl bg-neutral-100" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default async function FindTrainingApplyPage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const resolvedParams = await params;
+  const lang = (resolvedParams?.lang as Locale) || 'en';
+  const isAr = isArabicLocale(lang);
+  const dict = await getDictionary(lang);
+  const copy = dict.pages.findTraining;
+  const seo = getSeoCopy('find-training/apply', lang);
+
+  const summary = isAr
+    ? [
+        {
+          title: seo.h2[0],
+          desc: 'اسم المنشأة وقطاعها وحجمها والدولة التي تعمل فيها.',
+        },
+        {
+          title: seo.h2[1],
+          desc: 'مجالات التدريب المطلوبة، وأسلوب التنفيذ، والموقع، وحجم المجموعة، والجدول الزمني.',
+        },
+        {
+          title: seo.h2[2],
+          desc: 'اسم الشخص المسؤول، ومسماه الوظيفي، وبريد العمل، ورقم التواصل.',
+        },
+      ]
+    : [
+        {
+          title: seo.h2[0],
+          desc: 'Your organisation name, sector, size and country of operation.',
+        },
+        {
+          title: seo.h2[1],
+          desc: 'The training areas required, delivery format, location, cohort size and timeline.',
+        },
+        {
+          title: seo.h2[2],
+          desc: 'The contact person, their job title, work email and phone number.',
+        },
+      ];
+
+  const summaryIcons = [Building2, FileText, User];
+
+  return (
+    <div
+      data-nav-light="true"
+      data-nav-theme="light"
+      className="relative min-h-screen overflow-x-clip bg-[#F8F7F4] pb-16 pt-24 text-[#0B0B0C] sm:pt-28"
+    >
+      <div
+        className="pointer-events-none absolute -top-24 start-1/2 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#FF5C00]/[0.06] blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="container-site mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="mb-6 flex items-center justify-between gap-4 sm:mb-8">
+          <Link
+            href={`/${lang}/find-training`}
+            className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-neutral-600 transition-colors hover:text-[#0B0B0C]"
+          >
+            <ArrowLeft size={15} className="rtl:-scale-x-100" />
+            <span>{isAr ? 'العودة إلى صفحة العثور على التدريب' : 'Back to Find Training'}</span>
+          </Link>
+        </div>
+
+        <header className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
+          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#FFF1E8] px-3.5 py-1.5 font-sans text-xs font-semibold text-[#C2410C]">
+            <Building2 size={14} />
+            <span>{isAr ? 'نموذج الطلب' : 'Request form'}</span>
+          </span>
+
+          <h1 className="text-balance font-heading text-3xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-4xl md:text-5xl">
+            {seo.h1}
+          </h1>
+
+          <p className="mt-4 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
+            {isAr
+              ? 'يغطي النموذج أدناه بيانات مؤسستك واحتياجها التدريبي وبيانات التواصل. نراجع الطلب ثم نبحث عن مزودين قد يناسبون احتياجك.'
+              : 'The form below covers your organisation, training need and contact details. We review the request and look for providers that may fit your requirement.'}
+          </p>
+        </header>
+
+        {/* Approved H2 summary sections in order */}
+        <div className="mb-8 grid gap-4 sm:grid-cols-3">
+          {summary.map((item, index) => {
+            const Icon = summaryIcons[index];
+            return (
+              <section
+                key={item.title}
+                className="rounded-3xl border border-neutral-200 bg-white p-5 shadow-sm"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF1E8] text-[#FF5C00]">
+                  <Icon size={19} aria-hidden="true" />
+                </span>
+                <h2 className="mt-4 font-heading text-lg font-bold tracking-tight text-[#0B0B0C]">
+                  {item.title}
+                </h2>
+                <p className="mt-1.5 font-sans text-sm leading-relaxed text-neutral-600">{item.desc}</p>
+              </section>
+            );
+          })}
+        </div>
+
+        {/* Form */}
+        <Suspense fallback={<FunnelLoadingFallback />}>
+          <MultiStepFunnel initialLang={lang} />
+        </Suspense>
+
+        {/* Approved H2 4: What happens after you submit */}
+        <section className="mt-12 rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
+            {seo.h2[3]}
+          </h2>
+          <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
+            {copy.after.intro}
+          </p>
+          <ol className="mt-6 grid gap-5 sm:grid-cols-3">
+            {copy.after.steps.map((step, index) => (
+              <li key={step.title} className="rounded-2xl bg-[#F8F7F4] p-5">
+                <span className="font-mono text-xs font-bold text-[#FF5C00]">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-2 font-heading text-base font-semibold tracking-tight text-[#0B0B0C]">
+                  {step.title}
+                </h3>
+                <p className="mt-1.5 font-sans text-sm leading-relaxed text-neutral-600">{step.desc}</p>
+              </li>
+            ))}
+          </ol>
+          <Link
+            href={`/${lang}/faq`}
+            className="mt-6 inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-[#FF5C00] transition-colors hover:text-[#E65200]"
+          >
+            <span>{copy.faqLink}</span>
+            <ArrowRight size={14} className="rtl:rotate-180" aria-hidden="true" />
+          </Link>
+        </section>
+      </div>
+    </div>
+  );
+}

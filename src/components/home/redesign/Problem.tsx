@@ -119,9 +119,9 @@ export default function RedesignProblem({ copy, lang }: ProblemProps) {
       <div className={s.wrap} style={{ paddingTop: 110 }}>
         <div className={s.head}>
           <div className={s.mono}>{copy.eyebrow}</div>
-          <h2 className={s.h2}>
+          <div className={s.h2}>
             {copy.headingLead} <span className={s.o}>{copy.headingAccent}</span>
-          </h2>
+          </div>
           <p className={s.leadText}>{copy.subheading}</p>
         </div>
       </div>

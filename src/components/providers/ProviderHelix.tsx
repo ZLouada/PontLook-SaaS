@@ -37,8 +37,8 @@ const TOPICS_AR = [
   'الاحتفاظ بالموظفين',
 ];
 
-const NAMES_EN = ['Verified Demand', 'Understood Need', 'Decision-Maker', 'Commercial Terms'];
-const NAMES_AR = ['الطلب الموثق', 'الاحتياج المفهوم', 'صانع القرار', 'الشروط التجارية'];
+const NAMES_EN = ['Defined Demand', 'Understood Need', 'Decision-Maker', 'Commercial Terms'];
+const NAMES_AR = ['الطلب المحدد', 'الاحتياج المفهوم', 'صانع القرار', 'الشروط التجارية'];
 
 export default function ProviderHelix({ active, isAr = false }: ProviderHelixProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -228,8 +228,8 @@ export default function ProviderHelix({ active, isAr = false }: ProviderHelixPro
       role="img"
       aria-label={
         isAr
-          ? 'رسم حلزوني مزدوج مقسّم إلى أربع مراحل: الطلب الموثق، الاحتياج المفهوم، صانع القرار، والشروط التجارية.'
-          : 'A double helix divided into four phases: verified demand, understood need, decision-maker, commercial terms.'
+          ? 'رسم حلزوني مزدوج مقسّم إلى أربع مراحل: الطلب المحدد، الاحتياج المفهوم، صانع القرار، والشروط التجارية.'
+          : 'A double helix divided into four phases: defined demand, understood need, decision-maker, commercial terms.'
       }
       className="absolute inset-0 h-full w-full"
     />

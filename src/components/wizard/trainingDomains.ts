@@ -70,7 +70,7 @@ export const TRAINING_CATEGORIES: TrainingCategory[] = [
       { id: 'quality-management', title: 'Quality Management Systems (QMS)', tags: ['ISO 9001', 'Total Quality Management', 'Lead Auditor', 'Continuous Improvement'] },
       { id: 'environment-esg', title: 'Environmental Management & ESG', tags: ['ISO 14001', 'Sustainability', 'Carbon Management', 'Waste Management', 'Compliance'] },
       { id: 'fire-emergency', title: 'Fire & Emergency Management', tags: ['Fire Safety', 'First Aid / CPR', 'Crisis Management', 'Disaster Recovery'] },
-      { id: 'qhse-certifications', title: 'Accredited Certifications', tags: ['NEBOSH', 'IOSH', 'ISO 45001', 'ISO 22000 / HACCP'] }
+      { id: 'qhse-certifications', title: 'Professional Certifications', tags: ['NEBOSH', 'IOSH', 'ISO 45001', 'ISO 22000 / HACCP'] }
     ]
   },
   {

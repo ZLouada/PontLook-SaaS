@@ -1,102 +1,125 @@
 ---
 name: The PontLook Skill
-description: End-to-end PontLook operating skill for design, content, and strategy. Use whenever working on PontLook pages, sections, components, copy, SEO, bilingual EN/AR or GCC locale variants, brand visuals, CTA and funnel work, analytics, or when reviewing PontLook work for consistency. Covers corporate training matchmaking positioning, the orange editorial design system, six-locale RTL rules, conversion paths, and the ship checklist.
+description: Complete A-to-Z operating system for PontLook - brand, code, content, SEO, outreach, GCC renewable-energy niche, and agentic delivery. Use whenever working on PontLook pages, components, CMS, copy, SEO, bilingual locales, leads, providers, content, resources, or strategy. It combines the PontLook brand, 6-locale architecture, US/Morocco legal model, 7-day settlement SOP, and verified execution workflow.
 ---
 
-# The PontLook Skill
+# The PontLook Complete Operating System
 
-The single operating reference for building, writing, and reviewing PontLook. It exists so every page, section, sentence, and release decision sounds and looks like the same company.
-
-Use the quick reference to load only the files needed for the task. Do not load all references by default.
+Use this skill for every PontLook task. It is the source of truth for positioning, implementation, content, market strategy, outreach, and delivery.
 
 ## When to Apply
 
-Use this skill when:
-
-- Building or restyling PontLook pages, sections, or components.
-- Writing, editing, or translating PontLook copy (EN, AR, or regional variants).
-- Working on SEO, metadata, schema, blog content, or the resources hub.
-- Changing CTAs, forms, funnel steps, or analytics events.
-- Reviewing work for brand, accessibility, RTL, responsive, or strategy fit.
-- Planning content, campaigns, or product changes for the PontLook marketplace.
-
-Do not use this skill for unrelated client projects or generic web advice that contradicts PontLook rules.
+- Building or reviewing PontLook web pages, components, Payload collections, resources, or technical architecture.
+- Writing English or Arabic copy, metadata, outreach, E-Books, audio briefs, or sales rebuttals.
+- Qualifying corporate buyers or accredited providers.
+- Implementing or reviewing the six GCC locales.
+- Planning campaigns, the renewable-energy niche, intake flows, pricing, contracts, or lead operations.
+- Executing multi-phase engineering work that needs checkpoints and verification.
 
 ## Quick Reference
 
-| Task | Load |
+Load only the relevant reference:
+
+| Task | Reference |
 | --- | --- |
-| Colors, type, layout, motion, components, RTL design, responsive rules | `references/design-system.md` |
-| Voice, messaging, punctuation, claims, CTA labels, bilingual copy, editorial SEO | `references/content-and-voice.md` |
-| Positioning, audiences, funnel, pricing model, metrics, SEO strategy, experiments | `references/strategy-and-funnel.md` |
-| Step-by-step delivery, commands, verification, git, known pitfalls | `references/workflow-and-qa.md` |
+| Brand, logo, colors, typography, layout, RTL, accessibility | `references/brand-and-design-tokens.md` |
+| Market, avatars, renewable EPC niche, lead scoring, brokerage SOP | `references/market-and-avatars.md` |
+| Outreach, reciprocity, scripts, rebuttals, E-Book distribution | `references/outreach-and-content-playbooks.md` |
+| Next.js, Payload, PostgreSQL, SEO, performance, legal, payments | `references/technical-and-legal-architecture.md` |
+| Agentic planning, phased delivery, context isolation, verification | `references/agentic-workflow.md` |
+| Existing voice, dictionary, CTA, and editorial rules | `references/content-and-voice.md` |
+| Existing visual implementation patterns | `references/design-system.md` |
+| Existing positioning and funnel model | `references/strategy-and-funnel.md` |
+| Existing delivery and QA commands | `references/workflow-and-qa.md` |
+
+## One-Line Identity
+
+PontLook is a corporate training matchmaking agency operated by Firstnestcare, LLC d/b/a PontLook. It diagnoses corporate training needs, searches and evaluates providers, and introduces reviewed matches. It is not a training firm, directory, lead broker, consultancy, or provider endorser.
 
 ## Non-Negotiables
 
-1. **Source of truth wins.** When a design file, screenshot, or written brief is supplied, implement it. Do not invent layout, copy, imagery, or sections from imagination.
-2. **No em dashes in UI copy.** Use ` - ` (spaced hyphen) or restructure the sentence. This applies to dictionaries, components, metadata, and CMS content.
-3. **Bilingual parity.** Every user-facing string needs `en` and `ar` coverage. Regional locales (`en-sa`, `ar-sa`, `en-ae`, `ar-ae`) inherit the base language plus market context. Arabic is RTL and uses Cairo.
-4. **No unverifiable claims.** No invented statistics, client logos, testimonials, guarantees, rankings, or outcomes. If it is not verified, do not ship it.
-5. **Positioning stays fixed.** PontLook is a corporate training matchmaking agency. It is not a training firm, directory, lead broker, or consultancy. The role ends at the introduction.
-6. **Two audiences, one brand.** Companies seeking training and training providers must both feel addressed, without confusing their paths.
-7. **Server-first.** Prefer React Server Components. Add client islands only for state, animation, or tracking.
-8. **Ship verified.** Typecheck, lint, production build, and a multi-viewport browser check are required before pushing to `main`.
+1. **Source of truth wins.** Preserve supplied design, screenshots, briefs, and verified facts.
+2. **No em dashes in UI copy.** Rewrite with a spaced hyphen or separate sentences.
+3. **Bilingual parity.** Every user-facing string needs English and Arabic coverage.
+4. **Six locales.** Support `en`, `ar`, `en-sa`, `ar-sa`, `en-ae`, `ar-ae`. Use language-country codes only.
+5. **No invented claims.** Do not add statistics, logos, testimonials, guarantees, rankings, or outcomes without a source.
+6. **Two audiences, separate paths.** Companies seek training. Providers join the network. Never merge their CTAs or forms.
+7. **Role boundary stays fixed.** Reviewed and matched, not endorsed or delivered.
+8. **Server-first and performance-first.** Use React Server Components and small client islands.
+9. **No bypass or circumvention.** Protect lead identity and commercial terms until a provider accepts PontLook terms.
+10. **Ship verified.** Run typecheck, lint, build, visual QA, and a production check before pushing.
 
 ## Brand at a Glance
 
 - **Name:** PontLook
 - **Category:** Corporate training matchmaking agency
-- **Entity:** Firstnestcare, LLC, Newark, Delaware, US
-- **Markets:** Saudi Arabia and the UAE first, wider GCC reviewed case by case
-- **Model:** Free for companies. Providers pay only after a deal is closed. No upfront or monthly fees.
-- **Process:** Diagnose, search, evaluate, match and introduce.
-- **Promise:** Relevant, reviewed introductions instead of cold lists.
-- **Boundary:** Reviewed, not endorsed. The final decision is always the client's.
+- **Entity:** Firstnestcare, LLC d/b/a PontLook
+- **Primary markets:** Saudi Arabia and the UAE
+- **Demand avatar:** 50-500 employee organizations with a confirmed 10+ learner cohort and a 30-90 day timeline
+- **Primary niche:** Renewable-energy, EPC, MEP, grid, ESCO, and clean-tech supply-chain organizations
+- **Core process:** Diagnose, search, evaluate, match, introduce
+- **Promise:** Relevant, reviewed introductions instead of cold lists
+- **Company model:** Free for companies
+- **Provider model:** No retainer or monthly fee. Commercial terms are accepted and settled after delivery and verification
 
 ## Decision Hierarchy
 
-When rules conflict, resolve in this order:
+1. Legal, privacy, accessibility, and factual accuracy
+2. Supplied design, brief, or written source
+3. This skill and the referenced files
+4. Existing repository patterns
+5. Personal preference
 
-1. Legal, privacy, accessibility, and factual accuracy.
-2. Supplied design or brief for the current task.
-3. This skill.
-4. Existing code patterns in the repository.
-5. Personal preference.
+Stop and clarify when a request conflicts with legal, factual, positioning, or design requirements.
 
-If a request would violate level 1 or 2, stop and ask rather than guessing.
+## Agentic Execution Protocol
+
+For complex work:
+
+1. Inspect the brief and repository state.
+2. Identify scope, constraints, and out-of-scope work.
+3. Split work into end-to-end vertical phases.
+4. Complete and verify one phase before starting the next.
+5. Revert to a clean checkpoint instead of patching over repeated failures.
+6. Offload large research or file-reading work when possible.
+7. Finish with objective verification and a concise handoff.
+
+Load `references/agentic-workflow.md` before delegating or planning a multi-phase implementation.
+
+## Market and Commercial Guardrails
+
+- Primary vertical: 50-500 employee renewable-energy and EPC supply-chain companies.
+- Hard enterprise exclusions include state utilities and mega-entities with portal procurement cycles unless the task explicitly changes approved strategy.
+- Only broker cross-domain corporate cohorts of approximately 10+ learners.
+- Disqualify proprietary OEM hardware repair training and single-seat retail requests.
+- Verify headcount, contact, need, cohort, accreditation, timeline, and budget before a lead is marked warm or hot.
+- Blind teaser details hide company name and decision-maker identity until provider terms are accepted.
+- Provider leads are inspected and replaced according to the 3-5 day inspection and 5-day replacement rules in the applicable offer.
+- The strict 7-calendar-day settlement rule must remain intact unless a new written commercial policy supersedes it.
+
+## Technical Guardrails
+
+- Next.js App Router, React Server Components, selective client islands, Payload CMS, and PostgreSQL.
+- Core routes: `/[lang]`, `/[lang]/find-training`, `/[lang]/for-providers`, `/[lang]/resources`, `/[lang]/resources/[slug]`, `/[lang]/who-we-are`, `/[lang]/intake`, `/payload-admin`.
+- Arabic uses RTL and Cairo. English and regional variants use the approved fonts and logical CSS properties.
+- Canonical, hreflang, sitemap, robots, schema, and internal links must stay locale-aware.
+- Audio uses `preload="none"` and reduced-motion-safe behavior.
+- Lazy-load only interactive islands that need client state.
+- Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, and a desktop/mobile production preview.
+
+## Required Verification
+
+- Copy exists in English and Arabic and contains no em dashes.
+- Claims use a visible source or are removed.
+- The correct audience reaches the correct form anchor.
+- RTL works with Cairo and logical layout properties.
+- Layout works at 320, 360, 390, 768, 900, 1024, 1280, and 1440 px.
+- Navbar theme attributes are correct.
+- Focus, keyboard, reduced motion, and contrast are verified.
+- Metadata, canonical, hreflang, and sitemap are correct.
+- No PII is sent to analytics event properties.
+- `git diff --check` passes, and only intended files are committed.
 
 ## Definition of Done
 
-A PontLook change is done only when all of the following are true:
-
-- [ ] Copy exists in both base languages and does not contain em dashes.
-- [ ] Layout works at 320, 360, 390, 768, 900, 1024, 1280, and 1440 px.
-- [ ] Arabic renders RTL with Cairo and mirrored layout where needed.
-- [ ] The fixed navbar switches to the correct light or dark theme over the section.
-- [ ] Animations respect `prefers-reduced-motion`.
-- [ ] Keyboard focus is visible and the tab order is sensible.
-- [ ] Inactive sticky states are inert and hidden from assistive tech.
-- [ ] Links use locale-aware paths and the correct form anchors.
-- [ ] CTA clicks emit the expected analytics event without PII.
-- [ ] `npx tsc --noEmit`, `npm run lint`, and `npm run build` pass.
-- [ ] A production preview was checked at desktop and mobile sizes.
-- [ ] The commit message is conventional and the change is pushed to `main`.
-
-## Red Flags - Stop and Ask
-
-- A request to add a claim, metric, logo, or testimonial with no source.
-- A request to change pricing, fees, or the legal entity description.
-- A request to add a seventh locale or a new market without routing and content plan.
-- A design that hides essential content on one breakpoint or depends on hover only.
-- Copy that implies PontLook delivers training or guarantees placement.
-- A "quick" fix that changes shared tokens, the navbar theme contract, or form anchors.
-
-## Related Repository Entry Points
-
-- Dictionary: `src/i18n/dictionaries/en.ts`, `src/i18n/dictionaries/ar.ts`
-- Locale config: `src/i18n/config.ts`
-- Global styles: `src/app/globals.css`
-- Motion tokens: `src/lib/motion.ts`
-- Analytics: `src/lib/analytics.ts`, `src/components/home/TrackedLink.tsx`
-- SEO: `src/lib/seo/metadata.ts`, `src/lib/seo/schema.ts`
-- Home composition: `src/app/[lang]/page.tsx`, `src/components/home/HomeSections.tsx`
+A task is complete only when its implementation or output is source-backed, bilingual where required, technically verified, visually checked, and handed off with its evidence and remaining unknowns.

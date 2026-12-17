@@ -1,28 +1,51 @@
 import type { Metadata } from 'next';
 import type { Locale } from '@/i18n/config';
+import { getBaseLanguage } from '@/i18n/config';
+import { isIndexablePath, normalizeSeoPath } from './pages';
 
 export const SITE_URL = 'https://pontlook.com';
 
 /**
- * Construct 6-way hreflang alternates and self-referencing canonical URL
- * for GCC regional and country-specific routes.
+ * Construct canonical and hreflang alternates.
+ *
+ * Home pages for the six locales carry distinct localized content and are
+ * self-canonical with six-way alternates. Non-home routes exist in English and
+ * Arabic; country-prefixed duplicates canonicalise to /en or /ar.
  */
 export function constructAlternates(lang: Locale | string, path: string = ''): Metadata['alternates'] {
-  const normalizedPath = path ? `/${path.replace(/^\/+|\/+$/g, '')}` : '';
-  const canonicalUrl = `${SITE_URL}/${lang}${normalizedPath}`;
+  const cleanPath = normalizeSeoPath(path);
+  const normalizedPath = cleanPath ? `/${cleanPath}` : '';
+  const baseLang = getBaseLanguage(lang);
+
+  if (!cleanPath) {
+    return {
+      canonical: `${SITE_URL}/${lang}`,
+      languages: {
+        en: `${SITE_URL}/en`,
+        ar: `${SITE_URL}/ar`,
+        'en-SA': `${SITE_URL}/en-sa`,
+        'ar-SA': `${SITE_URL}/ar-sa`,
+        'en-AE': `${SITE_URL}/en-ae`,
+        'ar-AE': `${SITE_URL}/ar-ae`,
+        'x-default': `${SITE_URL}/en`,
+      },
+    };
+  }
 
   return {
-    canonical: canonicalUrl,
+    canonical: `${SITE_URL}/${baseLang}${normalizedPath}`,
     languages: {
-      'en-SA': `${SITE_URL}/en-sa${normalizedPath}`,
-      'ar-SA': `${SITE_URL}/ar-sa${normalizedPath}`,
-      'en-AE': `${SITE_URL}/en-ae${normalizedPath}`,
-      'ar-AE': `${SITE_URL}/ar-ae${normalizedPath}`,
       en: `${SITE_URL}/en${normalizedPath}`,
       ar: `${SITE_URL}/ar${normalizedPath}`,
       'x-default': `${SITE_URL}/en${normalizedPath}`,
     },
   };
+}
+
+export function getPageRobots(path: string): Metadata['robots'] {
+  return isIndexablePath(path)
+    ? { index: true, follow: true }
+    : { index: false, follow: true };
 }
 
 

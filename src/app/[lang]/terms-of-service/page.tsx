@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Reveal from '@/components/shared/Reveal';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates } from '@/lib/seo';
+import { getSeoCopy, getPageRobots } from '@/lib/seo/pages';
 
 export async function generateMetadata({
   params,
@@ -12,17 +13,15 @@ export async function generateMetadata({
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
-  const title = isAr
-    ? 'الشروط والأحكام | PontLook'
-    : 'Terms and Conditions | PontLook';
-  const description = isAr
-    ? 'الشروط والأحكام المحدثة لموقع PontLook وشركة Firstnestcare, LLC، سارية اعتباراً من 5 ديسمبر 2026.'
-    : 'Updated Terms and Conditions for pontlook.com and Firstnestcare, LLC, effective December 5, 2026.';
+  const seo = getSeoCopy('terms-of-service', lang);
+  const title = seo.title;
+  const description = seo.description;
 
   return {
     title: { absolute: title },
     description,
     alternates: constructAlternates(lang, 'terms-of-service'),
+    robots: getPageRobots('terms-of-service'),
     openGraph: {
       title,
       description,
@@ -220,6 +219,7 @@ export default async function TermsOfServicePage({ params }: { params: Promise<{
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
+  const seo = getSeoCopy('terms-of-service', lang);
 
   return (
     <>
@@ -228,7 +228,7 @@ export default async function TermsOfServicePage({ params }: { params: Promise<{
           <Reveal>
             <span className="chip mx-auto">{isAr ? 'الشروط والأحكام' : 'Legal & Terms'}</span>
             <h1 className="mt-6 font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white">
-              {isAr ? 'الشروط والأحكام' : 'Terms and Conditions'}
+              {seo.h1}
             </h1>
             <p className="mt-4 font-sans text-base sm:text-lg font-normal leading-relaxed text-slate-400 max-w-2xl mx-auto">
               {isAr

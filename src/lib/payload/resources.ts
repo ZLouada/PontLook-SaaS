@@ -234,6 +234,7 @@ export interface AdaptedEvent {
   slug: string
   title: string
   date: string
+  isoDate?: string
   time: string
   location: string
   type: string
@@ -400,7 +401,7 @@ export function adaptDownloadDoc(dl: any, locale: Locale = 'en'): AdaptedDownloa
   const customLabel = isAr ? dl.downloadButtonLabelAr : dl.downloadButtonLabelEn
   const downloadButtonLabel =
     (typeof customLabel === 'string' && customLabel.trim()) ||
-    (isAr ? 'تحميل الملف مجاناً' : 'Download Free Resource')
+    (isAr ? 'تحميل المورد' : 'Download resource')
 
   const downloadFileName =
     dl.downloadFile && typeof dl.downloadFile === 'object'
@@ -945,6 +946,7 @@ export const getEvents = cache(async (locale: Locale = 'en'): Promise<AdaptedEve
         slug: ev.slug,
         title: ev.title || '',
         date: displayDate,
+        isoDate: ev.date || '',
         time: ev.time || '',
         location: ev.location || '',
         type: ev.type || (getBaseLanguage(locale) === 'ar' ? 'فعالية' : 'Event'),
@@ -1010,7 +1012,7 @@ export const FALLBACK_HERO_CARDS: AdaptedHeroCard[] = [
     titleEn: 'The Future of B2B Training',
     titleAr: 'مستقبل التدريب المؤسسي B2B',
     descEn:
-      'How GCC enterprises are shifting from broad catalog subscriptions to verified capability delivery, focused on outcomes.',
+      'How GCC enterprises are shifting from broad catalog subscriptions to capability programmes focused on outcomes.',
     descAr:
       'كيف تتحول المنشآت في الخليج من الاشتراكات العامة إلى برامج بناء الكفاءات الموجهة بالنتائج وقابلة للقياس.',
     href: '/resources/blog',
@@ -1046,9 +1048,9 @@ export const FALLBACK_HERO_CARDS: AdaptedHeroCard[] = [
     titleEn: 'Interactive Strategies',
     titleAr: 'استراتيجيات تفاعلية',
     descEn:
-      'Action blueprints for regional enterprises transitioning teams to high-stakes practical labs and verified outcomes.',
+      'Action blueprints for regional enterprises transitioning teams to practical labs focused on outcomes.',
     descAr:
-      'أدلة تنفيذية للمنشآت الإقليمية لنقل الفرق إلى معامل تطبيقية عالية الكفاءة ونتائج معتمدة.',
+      'أدلة تنفيذية للمنشآت الإقليمية لنقل الفرق إلى معامل تطبيقية ونتائج قابلة للقياس.',
     href: '/resources/blog',
     ctaEn: 'Read Brief',
     ctaAr: 'قراءة الملخص',
@@ -1064,7 +1066,7 @@ export const FALLBACK_HERO_CARDS: AdaptedHeroCard[] = [
     titleEn: 'Measuring Capability ROI',
     titleAr: 'قياس العائد على بناء القدرات',
     descEn:
-      'Proven audit frameworks to correlate specialized executive training directly with measurable business performance.',
+      'Practical audit frameworks to relate specialized executive training to measurable business performance.',
     descAr:
       'أطر تدقيق مثبتة لربط التدريب التنفيذي المتخصص مباشرة بالأداء التشغيلي والمالي للمنشأة.',
     href: '/resources/downloads',
@@ -1510,7 +1512,7 @@ function getStaticFallbackDeck(locale: Locale): HeroDeckCard[] {
         {
           title: 'The Future of B2B Training',
           excerpt:
-            'How GCC enterprises are shifting from broad catalog subscriptions to verified capability delivery, focused on outcomes.',
+            'How GCC enterprises are shifting from broad catalog subscriptions to capability programmes focused on outcomes.',
           footerTag: 'Q2 REPORT',
           href: `${base}/blog`,
           readingTimeLabel: '8 min read',
@@ -1791,11 +1793,11 @@ export const getResourcesFeatured = cache(async (locale: Locale = 'en'): Promise
     if (eventDoc) {
       const displayDate = formatDisplayDate(eventDoc.date, locale)
       editorPickEvent = {
-        badge: eventDoc.type || (isAr ? 'فعالية معتمدة' : 'VERIFIED EVENT'),
+        badge: eventDoc.type || (isAr ? 'فعالية' : 'EVENT'),
         date: displayDate || eventDoc.time || '',
         title: eventDoc.title || '',
         desc: eventDoc.description || '',
-        cta: isAr ? 'الموقع الرسمي والتسجيل' : 'Official Event & Agenda',
+        cta: isAr ? 'صفحة الفعالية' : 'View Event',
         link: eventDoc.rsvpLink || `/${locale}/resources/events`,
         isExternal: Boolean(eventDoc.rsvpLink && eventDoc.rsvpLink.startsWith('http')),
         badgeColor: 'bg-neutral-200 text-neutral-800 border-neutral-300',

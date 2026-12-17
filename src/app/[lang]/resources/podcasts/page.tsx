@@ -2,9 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates } from '@/lib/seo';
+import { getSeoCopy, getPageRobots } from '@/lib/seo/pages';
 import Reveal from '@/components/shared/Reveal';
 import { getPodcasts } from '@/lib/payload/resources';
-import { Headphones, ArrowRight, Calendar, Clock, Globe } from '@/components/icons';
+import {
+  Headphones,
+  ArrowRight,
+  Clock,
+  BookOpen,
+  Download,
+  Calendar,
+} from '@/components/icons';
 
 export const revalidate = 60;
 
@@ -16,23 +24,18 @@ export async function generateMetadata({
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
-
-  const title = isAr
-    ? 'بودكاست التدريب المؤسسي | PontLook'
-    : 'Corporate Learning & Leadership Podcasts | PontLook';
-  const description = isAr
-    ? 'حوارات صوتية حصرية مع قادة الموارد البشرية ومسؤولي التطوير والتدريب في كبرى شركات السعودية والإمارات والخليج.'
-    : 'Exclusive audio interviews with Chief People Officers, VP Talent, and corporate training executives across the GCC.';
+  const seo = getSeoCopy('resources/podcasts', lang);
 
   return {
     title: {
-      absolute: title,
+      absolute: seo.title,
     },
-    description,
+    description: seo.description,
     alternates: constructAlternates(lang, 'resources/podcasts'),
+    robots: getPageRobots('resources/podcasts'),
     openGraph: {
-      title,
-      description,
+      title: seo.title,
+      description: seo.description,
       url: `https://pontlook.com/${lang}/resources/podcasts`,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
@@ -42,7 +45,7 @@ export async function generateMetadata({
           url: 'https://pontlook.com/images/brand/og-main.png',
           width: 1200,
           height: 630,
-          alt: title,
+          alt: seo.title,
         },
       ],
     },
@@ -61,8 +64,37 @@ export default async function PodcastsPage({
   const { lang: rawLang } = await params;
   const lang = (rawLang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
+  const seo = getSeoCopy('resources/podcasts', lang);
 
   const dynamicEpisodes = await getPodcasts(lang);
+
+  const topics = isAr
+    ? [
+        { title: 'تطوير القيادات', desc: 'موضوعات حول إعداد القادة وبناء القدرات الإدارية.' },
+        { title: 'التعلم والتطوير', desc: 'أفكار عملية لتصميم برامج تدريب مؤسسي وتقييمها.' },
+        { title: 'تخطيط القوى العاملة', desc: 'نقاشات حول المهارات والاحتياجات الحالية والمستقبلية.' },
+        { title: 'الموارد البشرية', desc: 'موضوعات تتصل بتجربة الموظف وتطوير الأداء.' },
+      ]
+    : [
+        { title: 'Leadership development', desc: 'Topics on preparing managers and building leadership capability.' },
+        { title: 'Learning and development', desc: 'Practical ideas for designing and evaluating corporate training.' },
+        { title: 'Workforce planning', desc: 'Conversations on current and future workforce skills.' },
+        { title: 'HR and people operations', desc: 'Topics connected to employee experience and performance development.' },
+      ];
+
+  const relatedLinks = isAr
+    ? [
+        { title: 'مقالات التدريب والتطوير', href: `/${lang}/resources/blog`, icon: BookOpen },
+        { title: 'النماذج والتحميلات', href: `/${lang}/resources/downloads`, icon: Download },
+        { title: 'الفعاليات', href: `/${lang}/resources/events`, icon: Calendar },
+        { title: 'اعثر على مزودي التدريب', href: `/${lang}/find-training`, icon: ArrowRight },
+      ]
+    : [
+        { title: 'Corporate training articles', href: `/${lang}/resources/blog`, icon: BookOpen },
+        { title: 'Templates and downloads', href: `/${lang}/resources/downloads`, icon: Download },
+        { title: 'Events', href: `/${lang}/resources/events`, icon: Calendar },
+        { title: 'Find training providers', href: `/${lang}/find-training`, icon: ArrowRight },
+      ];
 
   return (
     <div
@@ -70,54 +102,63 @@ export default async function PodcastsPage({
       data-nav-theme="light"
       className="min-h-screen bg-white text-neutral-900 transition-colors duration-200"
     >
-      <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="max-w-3xl mb-14">
+      <div className="mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-6 lg:px-8">
+        <div className="mb-14 max-w-3xl">
           <Reveal>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-200 bg-neutral-100/80 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.06em] text-neutral-700 mb-5">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100/80 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-neutral-700 sm:text-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FF5C00]" />
-              <Link href={`/${lang}/resources`} className="hover:text-black transition-colors font-medium">
+              <Link href={`/${lang}/resources`} className="font-medium transition-colors hover:text-black">
                 {isAr ? 'الموارد' : 'Resources'}
               </Link>
               <span className="text-neutral-400">/</span>
-              <span className="text-neutral-900 font-semibold">{isAr ? 'البودكاست' : 'Podcasts'}</span>
+              <span className="font-semibold text-neutral-950">{isAr ? 'البودكاست' : 'Podcasts'}</span>
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-950 tracking-tight leading-[1.1] mb-4">
-              {isAr ? 'بودكاست حوارات التدريب المؤسسي' : 'The Corporate L&D Leadership Podcast'}
+            <h1 className="mb-4 font-heading text-3xl font-bold leading-[1.1] tracking-tight text-neutral-950 sm:text-4xl md:text-5xl">
+              {seo.h1}
             </h1>
           </Reveal>
 
           <Reveal delay={0.2}>
-            <p className="font-sans text-neutral-600 text-sm sm:text-base leading-relaxed">
+            <p className="font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
               {isAr
-                ? 'حوارات صريحة وغير مكررة مع صُنّاع القرار في كبرى المنشآت والجهات التدريبية حول أحدث توجهات تطوير الكوادر.'
-                : 'Direct conversations with enterprise talent deciders and vetted training directors navigating workforce transformation across the GCC.'}
+                ? 'استكشف حلقات بودكاست مختارة حول التعلم المؤسسي وتطوير القيادات والموارد البشرية لفرق التطوير والأعمال.'
+                : 'Explore featured podcast episodes on corporate learning, leadership development and HR for L&D and business teams.'}
             </p>
           </Reveal>
         </div>
 
-        {/* Episodes list */}
-        <div className="space-y-6">
-          {dynamicEpisodes.length > 0 ? (
-            dynamicEpisodes.map((ep, idx) => (
-              <Reveal key={ep.id} delay={0.1 * (idx + 1)}>
-                <div className="p-8 rounded-3xl bg-white hover:bg-neutral-50/80 border border-neutral-200 hover:border-neutral-300 transition-all duration-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm hover:shadow-md">
-                  <div className="flex items-start gap-4 flex-1">
-                    <div className="h-14 w-14 rounded-2xl bg-[#FF5C00]/10 border border-[#FF5C00]/20 text-[#FF5C00] flex items-center justify-center shrink-0">
-                      <Headphones size={24} />
+        {/* Featured episodes */}
+        <section className="mb-16" aria-labelledby="podcasts-featured">
+          <h2
+            id="podcasts-featured"
+            className="mb-6 border-b border-neutral-200 pb-4 font-heading text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl"
+          >
+            {seo.h2[0]}
+          </h2>
+
+          <div className="space-y-6">
+            {dynamicEpisodes.length > 0 ? (
+              dynamicEpisodes.map((ep) => (
+                <div
+                  key={ep.id}
+                  className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition-all duration-300 hover:border-neutral-300 hover:shadow-md sm:p-8 md:flex-row md:items-center"
+                >
+                  <div className="flex flex-1 items-start gap-4">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#FF5C00]/20 bg-[#FF5C00]/10 text-[#FF5C00]">
+                      <Headphones size={24} aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2.5 text-xs text-neutral-500 mb-2">
+                      <div className="mb-2 flex flex-wrap items-center gap-2.5 text-xs text-neutral-500">
                         {ep.tag && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-700 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider tabular-nums">
+                          <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-neutral-700 sm:text-[11px]">
                             {ep.tag}
                           </span>
                         )}
                         {ep.duration && (
-                          <span className="flex items-center gap-1 font-mono text-[11px] font-semibold text-neutral-500 tabular-nums">
+                          <span className="flex items-center gap-1 font-mono text-[11px] font-semibold tabular-nums text-neutral-500">
                             <Clock size={11} />
                             {ep.duration}
                           </span>
@@ -125,61 +166,124 @@ export default async function PodcastsPage({
                         {ep.date && (
                           <>
                             <span className="text-neutral-300">•</span>
-                            <span className="font-mono text-[11px] font-semibold text-neutral-500 tabular-nums">{ep.date}</span>
+                            <span className="font-mono text-[11px] font-semibold tabular-nums text-neutral-500">
+                              {ep.date}
+                            </span>
                           </>
                         )}
                       </div>
 
-                      <h2 className="font-heading text-lg sm:text-xl font-semibold text-neutral-950 tracking-tight leading-[1.3] mb-1.5">
+                      <h3 className="mb-1.5 font-heading text-lg font-semibold leading-[1.3] tracking-tight text-neutral-950 sm:text-xl">
                         {ep.title}
-                      </h2>
+                      </h3>
 
                       {ep.guest && (
-                        <p className="font-sans text-xs text-[#FF5C00] font-semibold mb-2">
-                          {ep.guest}
+                        <p className="mb-2 font-sans text-xs font-semibold text-[#FF5C00]">
+                          {isAr ? `الضيف: ${ep.guest}` : `Guest: ${ep.guest}`}
                         </p>
                       )}
 
                       {ep.desc && (
-                        <p className="font-sans text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-2xl">
+                        <p className="max-w-2xl font-sans text-xs leading-relaxed text-neutral-600 sm:text-sm">
                           {ep.desc}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="w-full md:w-auto shrink-0 flex items-center gap-3">
-                    {ep.audioUrl ? (
+                  {ep.audioUrl && (
+                    <div className="flex w-full shrink-0 items-center gap-3 md:w-auto">
                       <a
                         href={ep.audioUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-neutral-950 hover:bg-black text-white font-sans text-sm font-semibold tracking-tight transition-all shadow-sm active:scale-95"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-neutral-950 px-5 py-2.5 font-sans text-sm font-semibold tracking-tight text-white shadow-sm transition-all hover:bg-black active:scale-95 md:w-auto"
                       >
                         <Headphones size={14} />
-                        <span>{isAr ? 'استمع للحلقة' : 'Listen Episode'}</span>
+                        <span>{isAr ? 'استمع للحلقة' : 'Listen episode'}</span>
                       </a>
-                    ) : (
-                      <button
-                        type="button"
-                        className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-neutral-950 hover:bg-black text-white font-sans text-sm font-semibold tracking-tight transition-all shadow-sm active:scale-95"
-                      >
-                        <Headphones size={14} />
-                        <span>{isAr ? 'استمع للحلقة' : 'Listen Episode'}</span>
-                      </button>
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </div>
-              </Reveal>
-            ))
-          ) : (
-            <div className="p-12 rounded-3xl border border-dashed border-neutral-300 bg-neutral-50 text-center">
-              <p className="font-sans text-sm sm:text-base text-neutral-600 font-normal">
-                {isAr ? 'لا توجد حلقات بودكاست منشورة حالياً.' : 'No podcast episodes published at this moment. Please check back soon.'}
+              ))
+            ) : (
+              <p className="rounded-3xl border border-dashed border-neutral-300 bg-neutral-50 p-10 text-center font-sans text-sm text-neutral-600 sm:text-base">
+                {isAr
+                  ? 'لا توجد حلقات بودكاست مدرجة حالياً.'
+                  : 'No podcast episodes are listed at the moment.'}
               </p>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        </section>
+
+        {/* Topics */}
+        <section className="mb-16" aria-labelledby="podcasts-topics">
+          <h2
+            id="podcasts-topics"
+            className="mb-6 border-b border-neutral-200 pb-4 font-heading text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl"
+          >
+            {seo.h2[1]}
+          </h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {topics.map((topic) => (
+              <div key={topic.title} className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm">
+                <h3 className="font-heading text-lg font-bold tracking-tight text-neutral-950">
+                  {topic.title}
+                </h3>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600">{topic.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Hosts and sources */}
+        <section className="mb-16" aria-labelledby="podcasts-hosts">
+          <h2
+            id="podcasts-hosts"
+            className="mb-6 border-b border-neutral-200 pb-4 font-heading text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl"
+          >
+            {seo.h2[2]}
+          </h2>
+          <div className="rounded-3xl border border-neutral-200 bg-neutral-50 p-6 sm:p-8">
+            <p className="max-w-3xl font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
+              {isAr
+                ? 'قد تتضمن القوائم في هذه الصفحة حلقات مختارة أو مواد من جهات خارجية. راجع كل حلقة لمعرفة مضيفها ومصدرها، ولا تُعرض أي حلقة على أنها من إنتاج PontLook ما لم يُذكر ذلك بوضوح.'
+                : 'Listings on this page may include curated or featured episodes from third-party sources. Check each episode for its host and source; an episode is not presented as produced by PontLook unless clearly stated.'}
+            </p>
+          </div>
+        </section>
+
+        {/* Related articles */}
+        <section aria-labelledby="podcasts-related">
+          <h2
+            id="podcasts-related"
+            className="mb-6 border-b border-neutral-200 pb-4 font-heading text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl"
+          >
+            {seo.h2[3]}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {relatedLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="group flex items-center justify-between gap-4 rounded-2xl border border-neutral-200 bg-white p-5 font-sans text-sm font-semibold text-neutral-900 shadow-sm transition-all hover:border-neutral-400 hover:text-[#FF5C00]"
+                >
+                  <span className="flex items-center gap-3">
+                    <Icon size={17} className="text-[#FF5C00]" aria-hidden="true" />
+                    {item.title}
+                  </span>
+                  <ArrowRight
+                    size={15}
+                    className="shrink-0 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              );
+            })}
+          </div>
+        </section>
       </div>
     </div>
   );

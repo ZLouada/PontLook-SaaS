@@ -1,3 +1,4 @@
+import { getSeoCopy } from '@/lib/seo/pages';
 interface ProvidersModelProps {
   isAr?: boolean;
 }
@@ -13,7 +14,7 @@ const ITEMS_EN = [
   },
   {
     title: 'Built for the GCC',
-    desc: 'Focused on Saudi Arabia and the UAE, with wider GCC requests reviewed based on verified provider availability.',
+    desc: 'Focused on Saudi Arabia and the UAE, with wider GCC requests reviewed based on provider availability.',
   },
 ];
 
@@ -28,19 +29,20 @@ const ITEMS_AR = [
   },
   {
     title: 'مصممة لواقع الخليج',
-    desc: 'التركيز على السعودية والإمارات، مع مراجعة طلبات الخليج الأوسع وفق توافر مزودين موثوقين.',
+    desc: 'التركيز على السعودية والإمارات، مع مراجعة طلبات الخليج الأوسع وفق توافر المزودين.',
   },
 ];
 
 export default function ProvidersModel({ isAr = false }: ProvidersModelProps) {
   const items = isAr ? ITEMS_AR : ITEMS_EN;
+  const seo = getSeoCopy('for-providers', isAr ? 'ar' : 'en');
 
   return (
     <section className="py-[120px]">
       <div className="mx-auto w-full max-w-[1120px] px-6">
         <div className="rv">
           <h2 className="max-w-[14em] font-heading text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-white">
-            {isAr ? 'النموذج بكلمات واضحة' : 'The model, in plain terms'}
+            {seo.h2[1]}
           </h2>
         </div>
 

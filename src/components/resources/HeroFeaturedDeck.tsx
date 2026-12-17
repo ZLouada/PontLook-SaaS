@@ -190,9 +190,9 @@ export default function HeroFeaturedDeck({ cards, lang, children }: HeroFeatured
                       {active.indexLabel}
                     </span>
                     <div className="min-w-0 pt-1">
-                      <h2 className="line-clamp-2 font-heading text-[21px] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[26px]">
+                      <h3 className="line-clamp-2 font-heading text-[21px] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[26px]">
                         {active.title}
-                      </h2>
+                      </h3>
                       <p className="mt-3 line-clamp-3 text-[13px] leading-[1.65] text-slate-600 sm:text-[14px]">
                         {active.excerpt}
                       </p>

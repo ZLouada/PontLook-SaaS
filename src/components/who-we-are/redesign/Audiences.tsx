@@ -162,7 +162,7 @@ export default function WhoRedesignAudiences({
         </div>
 
         <div className={`${s.next} ${s.rv}`} data-rv>
-          <h2>{cta.ctaHeading}</h2>
+          <div className={s.nextTitle}>{cta.ctaHeading}</div>
           <div className={s.cta}>
             <TrackedLink
               href={`/${lang}/find-training#request-form`}

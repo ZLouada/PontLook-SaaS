@@ -190,9 +190,9 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
         <div className={s.top}>
           <div>
             <div className={s.mono}>{d.eyebrow}</div>
-            <h2 className={s.h2}>
+            <div className={s.h2}>
               {d.headingLead} <span className={s.o}>{d.headingAccent}</span>
-            </h2>
+            </div>
             <p className={s.leadText}>{d.intro}</p>
           </div>
 

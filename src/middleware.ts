@@ -111,7 +111,22 @@ function getSafeHost(rawHost: string): { host: string; protocol: string } {
     return NextResponse.next();
   }
 
-  // 5. Legacy Regional & Solutions clean redirects
+  // 5. Retire /returns-faq in favour of /faq (301)
+  const returnsFaqMatch = targetPath.match(/^\/(en-sa|ar-sa|en-ae|ar-ae|en|ar)\/returns-faq$/);
+  if (returnsFaqMatch) {
+    const locale = returnsFaqMatch[1];
+    const baseLocale = locale.startsWith('ar') ? 'ar' : 'en';
+    const redirectUrl = new URL(request.url);
+    redirectUrl.pathname = `/${baseLocale}/faq`;
+    return NextResponse.redirect(redirectUrl, 301);
+  }
+  if (targetPath === '/returns-faq') {
+    const redirectUrl = new URL(request.url);
+    redirectUrl.pathname = `/${defaultLocale}/faq`;
+    return NextResponse.redirect(redirectUrl, 301);
+  }
+
+  // 6. Legacy Regional & Solutions clean redirects
   for (const [prefix, destination] of Object.entries(LEGACY_REGIONAL_REDIRECTS)) {
     if (targetPath === prefix || targetPath.startsWith(`${prefix}/`)) {
       const redirectUrl = new URL(request.url);

@@ -296,9 +296,9 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
         </span>
         <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
+            <h3 className="font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
               {dict.step1.title}
-            </h2>
+            </h3>
             <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
               {dict.step1.subtitle}
             </p>

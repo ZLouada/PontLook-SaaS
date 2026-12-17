@@ -287,7 +287,8 @@ export default function RedesignHero({
       <canvas ref={canvasRef} className={s.globe} aria-hidden="true" />
 
       <h1 className={s.heroH1}>
-        {lead} <span className={s.o}>{accent}</span>
+        {lead}
+        {accent ? <span className={s.o}> {accent}</span> : null}
       </h1>
 
       <p className={s.heroSub}>{subtitle}</p>
