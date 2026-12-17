@@ -3,6 +3,7 @@
 import { getSeoCopy } from '@/lib/seo/pages';
 import { useEffect, useRef, useState } from 'react';
 import ProviderHelix from './ProviderHelix';
+import styles from './ProvidersPage.module.css';
 
 interface ProvidersDnaProps {
   isAr?: boolean;
@@ -75,6 +76,9 @@ export default function ProvidersDna({ isAr = false }: ProvidersDnaProps) {
   const phases = isAr ? PHASES_AR : PHASES_EN;
   const current = phases[active] ?? phases[0];
   const seo = getSeoCopy('for-providers', isAr ? 'ar' : 'en');
+  const details = isAr
+    ? ['الموضوع', 'الجمهور', 'الأسلوب', 'الموقع', 'مشاركة صانع القرار']
+    : ['Topic', 'Audience', 'Format', 'Location', 'Decision maker involvement'];
 
   useEffect(() => {
     const pin = pinRef.current;
@@ -107,27 +111,35 @@ export default function ProvidersDna({ isAr = false }: ProvidersDnaProps) {
 
   return (
     <>
-      {/* INTRO */}
-      <section id="dna" className="pb-[50px] pt-[120px]">
-        <div className="mx-auto w-full max-w-[1120px] px-6">
-          <div className="rv">
-            <p className="mb-[22px] text-sm font-medium text-[#FF6A1A]">
-              {isAr ? 'الحمض النووي لكل فرصة' : 'The DNA of every opportunity'}
+      <section id="dna" className={styles.dnaIntro}>
+        <div className={`${styles.wrap} ${styles.dnaGrid}`}>
+          <div>
+            <p className={styles.eyebrow}>
+              {isAr ? 'تفاصيل كل فرصة' : 'The DNA of every opportunity'}
             </p>
-            <h2 className="max-w-[14em] font-heading text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-white">
-              {seo.h2[0]}
-            </h2>
-            <p className="mt-4 max-w-[38em] text-[17px] leading-[1.7]">
+            <h2 className={styles.heading}>{seo.h2[0]}</h2>
+            <p className={styles.lead}>
               {isAr
-                ? 'نراجع كل احتياج تدريبي مؤسسي، ونقيّم المزودين المناسبين، ونرتّب تقديمات ذات صلة. ترى الموضوع والجمهور والأسلوب والموقع ومشاركة صانع القرار قبل أن تبدأ.'
-                : 'We review each corporate training requirement, evaluate suitable providers, and arrange relevant introductions. You see the topic, audience, format, location, and decision-maker involvement before you engage.'}
+                ? 'نراجع كل احتياج تدريبي مؤسسي، ونقيّم المزودين المناسبين، ونرتّب تقديمات ذات صلة.'
+                : 'We review each corporate training requirement, evaluate suitable providers, and arrange relevant introductions.'}
             </p>
+          </div>
+          <div className={styles.spec}>
+            <h3>{isAr ? 'ما تعرفه قبل بدء التواصل' : 'Before you engage, you see'}</h3>
+            <ol>
+              {details.map((detail, index) => (
+                <li key={detail}>
+                  <span className={styles.index} aria-hidden="true">0{index + 1}</span>
+                  <strong>{detail}</strong>
+                  <span className={styles.specCheck} aria-hidden="true">✓</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      {/* PINNED DNA */}
-      <div ref={pinRef} id="pin" className="relative h-[480vh]">
+      <div ref={pinRef} id="pin" data-nav-theme="dark" className={`${styles.dnaPanel} relative h-[480vh]`}>
         <div className="sticky top-0 grid h-[100svh] grid-cols-2 items-center gap-5 pb-5 pt-[70px] max-[860px]:grid-cols-1 max-[860px]:grid-rows-[38%_62%] max-[860px]:gap-0 max-[860px]:pt-[76px]">
           <div className="flex h-full flex-col justify-center pe-6 ps-[max(24px,calc((100vw_-_1120px)/2_+_24px))] max-[860px]:order-last max-[860px]:px-5">
             <div

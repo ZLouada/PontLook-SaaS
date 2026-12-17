@@ -1,70 +1,55 @@
 import { getSeoCopy } from '@/lib/seo/pages';
-interface ProvidersModelProps {
-  isAr?: boolean;
-}
+import styles from './ProvidersPage.module.css';
 
-const ITEMS_EN = [
-  {
-    title: 'No upfront or monthly fees',
-    desc: 'There is no joining fee and no monthly retainer to remain in the network.',
+const modelCopy = {
+  en: {
+    eyebrow: 'The model',
+    terms: [
+      ['No upfront or monthly fees', 'There is no joining fee and no monthly retainer to remain in the network.'],
+      ['Pay only after a deal is closed', 'PontLook’s provider-side fee is due only when you close a deal with a company we introduced.'],
+      ['Built for the GCC', 'Focused on Saudi Arabia and the UAE, with wider GCC requests reviewed based on provider availability.'],
+    ],
+    feeLabel: 'Where the fee applies',
+    feeTitle: 'Nothing is charged until the deal closes.',
+    stages: ['Apply', 'Introduction', 'Proposal', 'Deal closed', 'Fee'],
   },
-  {
-    title: 'Pay only after a deal is closed',
-    desc: 'PontLook’s provider-side fee is triggered only when a deal with an introduced company is closed.',
+  ar: {
+    eyebrow: 'نموذج العمل',
+    terms: [
+      ['لا رسوم مقدمة أو شهرية', 'لا رسوم للانضمام ولا اشتراك شهري للبقاء في الشبكة.'],
+      ['الدفع بعد إتمام الصفقة فقط', 'تُستحق رسوم PontLook على المزود عند إتمام صفقة مع شركة عرّفناك بها.'],
+      ['مصمم لدول الخليج', 'نركز على السعودية والإمارات، ونراجع طلبات بقية دول الخليج حسب توفر المزودين.'],
+    ],
+    feeLabel: 'متى تُستحق الرسوم؟',
+    feeTitle: 'لا تُستحق أي رسوم إلا بعد إتمام الصفقة.',
+    stages: ['التقديم', 'التعريف', 'العرض', 'إتمام الصفقة', 'الرسوم'],
   },
-  {
-    title: 'Built for the GCC',
-    desc: 'Focused on Saudi Arabia and the UAE, with wider GCC requests reviewed based on provider availability.',
-  },
-];
+};
 
-const ITEMS_AR = [
-  {
-    title: 'بدون رسوم مسبقة أو شهرية',
-    desc: 'لا توجد رسوم انضمام ولا اشتراك شهري للبقاء في الشبكة.',
-  },
-  {
-    title: 'الدفع فقط بعد إغلاق الصفقة',
-    desc: 'تستحق رسوم PontLook على المزود فقط عند إغلاق صفقة مع شركة تم التقديم إليها.',
-  },
-  {
-    title: 'مصممة لواقع الخليج',
-    desc: 'التركيز على السعودية والإمارات، مع مراجعة طلبات الخليج الأوسع وفق توافر المزودين.',
-  },
-];
-
-export default function ProvidersModel({ isAr = false }: ProvidersModelProps) {
-  const items = isAr ? ITEMS_AR : ITEMS_EN;
-  const seo = getSeoCopy('for-providers', isAr ? 'ar' : 'en');
+export default function ProvidersModel({ isAr }: { isAr: boolean }) {
+  const copy = isAr ? modelCopy.ar : modelCopy.en;
+  const { h2 } = getSeoCopy('for-providers', isAr ? 'ar' : 'en');
 
   return (
-    <section className="py-[120px]">
-      <div className="mx-auto w-full max-w-[1120px] px-6">
-        <div className="rv">
-          <h2 className="max-w-[14em] font-heading text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-white">
-            {seo.h2[1]}
-          </h2>
-        </div>
-
-        <div className="rv mt-[52px] grid grid-cols-3 border-t border-white/[0.12] max-[760px]:grid-cols-1">
-          {items.map((item, index) => (
-            <div
-              key={item.title}
-              className={`py-[34px] pe-[30px] max-[760px]:border-b max-[760px]:border-white/[0.12] max-[760px]:py-[26px] max-[760px]:pe-0 ${
-                index > 0
-                  ? 'border-s border-white/[0.12] ps-[30px] max-[760px]:border-s-0 max-[760px]:ps-0'
-                  : ''
-              }`}
-            >
-              <i className="mb-3.5 block font-heading text-sm font-medium not-italic text-[#FF6A1A]">
-                0{index + 1}
-              </i>
-              <h3 className="mb-2.5 font-heading text-[22px] font-semibold leading-[1.15] tracking-tight text-white">
-                {item.title}
-              </h3>
-              <p className="text-[15px] leading-[1.7] text-[#A8A8B3]">{item.desc}</p>
-            </div>
+    <section id="model" className={styles.section}>
+      <div className={styles.wrap}>
+        <p className={styles.eyebrow}>{copy.eyebrow}</p>
+        <h2 className={styles.heading}>{h2[1]}</h2>
+        <ol className={styles.terms}>
+          {copy.terms.map(([title, description], index) => (
+            <li key={title}>
+              <span className={styles.index} aria-hidden="true">0{index + 1}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
           ))}
+        </ol>
+        <div id="fee" className={styles.fee}>
+          <p className={styles.eyebrow}>{copy.feeLabel}</p>
+          <h3>{copy.feeTitle}</h3>
+          <ol className={styles.timeline} aria-label={copy.feeLabel}>
+            {copy.stages.map((stage) => <li key={stage}>{stage}</li>)}
+          </ol>
         </div>
       </div>
     </section>

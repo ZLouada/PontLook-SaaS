@@ -1,51 +1,113 @@
-import { getSeoCopy } from '@/lib/seo/pages';
 import Link from 'next/link';
+import styles from './ProvidersPage.module.css';
+
+const heroCopy = {
+  en: {
+    eyebrow: 'For training providers',
+    heading: 'Connect with companies looking for',
+    emphasis: 'training services',
+    lead: 'Corporate training matchmaking across Saudi Arabia, the UAE, and the GCC. We introduce you to companies whose training needs fit your expertise.',
+    apply: 'Apply as a provider',
+    learn: 'See how it works',
+    requirements: 'Incoming requirements',
+    illustrative: 'Illustrative',
+    status: 'Defined demand',
+    decision: 'Decision maker involved',
+    caption: 'You see this before you engage.',
+    stamp: 'No joining fee',
+    rows: [
+      ['Digital skills', 'Cross-functional teams', 'Blended', 'Riyadh'],
+      ['Onboarding programme', 'New joiners', 'In person', 'Abu Dhabi'],
+      ['Compliance training', 'Operations staff', 'Virtual', 'Jeddah'],
+      ['Customer service training', 'Frontline teams', 'Blended', 'Dubai'],
+    ],
+    facts: [
+      ['No upfront fees', 'There is no joining fee.'],
+      ['No monthly retainer', 'Nothing to pay to stay in the network.'],
+      ['Paid only after a deal closes', 'PontLook’s fee is triggered by a closed deal.'],
+    ],
+  },
+  ar: {
+    eyebrow: 'لمزودي التدريب',
+    heading: 'تواصل مع شركات تبحث عن',
+    emphasis: 'خدمات التدريب',
+    lead: 'نربط الشركات بمزودي التدريب في السعودية والإمارات ودول الخليج. نعرّفك بشركات تتوافق احتياجاتها التدريبية مع خبراتك.',
+    apply: 'قدّم كمزود تدريب',
+    learn: 'تعرّف على آلية العمل',
+    requirements: 'الاحتياجات الواردة',
+    illustrative: 'أمثلة توضيحية',
+    status: 'طلب واضح',
+    decision: 'صانع القرار مشارك',
+    caption: 'تطّلع على هذه التفاصيل قبل بدء التواصل.',
+    stamp: 'بلا رسوم انضمام',
+    rows: [
+      ['المهارات الرقمية', 'فرق متعددة التخصصات', 'مدمج', 'الرياض'],
+      ['برنامج تأهيل الموظفين', 'الموظفون الجدد', 'حضوري', 'أبوظبي'],
+      ['التدريب على الامتثال', 'فرق العمليات', 'افتراضي', 'جدة'],
+      ['التدريب على خدمة العملاء', 'فرق الخطوط الأمامية', 'مدمج', 'دبي'],
+    ],
+    facts: [
+      ['لا رسوم مقدمة', 'الانضمام إلى الشبكة مجاني.'],
+      ['لا اشتراك شهري', 'البقاء في الشبكة مجاني.'],
+      ['الدفع بعد إتمام الصفقة فقط', 'تُستحق رسوم PontLook عند إتمام الصفقة.'],
+    ],
+  },
+};
 
 interface ProvidersHeroProps {
-  isAr?: boolean;
+  isAr: boolean;
   lang: string;
 }
 
-export default function ProvidersHero({ isAr = false, lang }: ProvidersHeroProps) {
-  const seo = getSeoCopy('for-providers', isAr ? 'ar' : 'en');
+export default function ProvidersHero({ isAr, lang }: ProvidersHeroProps) {
+  const copy = isAr ? heroCopy.ar : heroCopy.en;
+
   return (
-    <section
-      id="hero"
-      data-nav-light="true"
-      data-nav-theme="light"
-      className="relative min-h-[max(780px,100svh)] overflow-hidden rounded-b-[48px] bg-white pt-[116px] text-[#0A0A0B]"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-0.17em] left-1/2 z-[1] -translate-x-1/2 select-none whitespace-nowrap bg-gradient-to-b from-[#FF6A1A] to-[#FF6A1A]/[0.05] bg-clip-text font-heading text-[clamp(100px,24vw,380px)] font-extrabold leading-[0.9] tracking-[-0.05em] text-transparent"
-      >
-        {isAr ? 'المزودون' : 'Providers'}
-      </div>
-
-      <div className="relative z-[3] mx-auto grid w-full max-w-[1120px] grid-cols-[1.2fr_0.8fr] items-start gap-10 px-6 max-[900px]:grid-cols-1">
-        <div>
-          <p className="mb-[22px] text-sm font-medium text-[#FF6A1A]">
-            {isAr ? 'لمزودي التدريب' : 'For training providers'}
-          </p>
-          <h1 className="max-w-[13em] font-heading text-[clamp(34px,5.4vw,76px)] font-bold leading-[1.05] tracking-[-0.04em] text-[#0A0A0B]">
-            {seo.h1}
-          </h1>
+    <section id="hero" className={styles.hero}>
+      <div className={styles.wrap}>
+        <div className={styles.heroGrid}>
+          <div>
+            <p className={styles.eyebrow}>{copy.eyebrow}</p>
+            <h1 className={styles.heroTitle}>{copy.heading}{' '}<span>{copy.emphasis}</span></h1>
+            <p className={styles.lead}>{copy.lead}</p>
+            <div className={styles.actions}>
+              <Link className={styles.button} href={`/${lang}/for-providers/apply`}>
+                {copy.apply}<span aria-hidden="true">{isAr ? '←' : '→'}</span>
+              </Link>
+              <a className={styles.textLink} href="#dna">{copy.learn}</a>
+            </div>
+          </div>
+          <div className={styles.ledger}>
+            <div className={styles.ledgerHeader}>
+              <h2>{copy.requirements}</h2>
+              <span className={styles.badge}>{copy.illustrative}</span>
+            </div>
+            <ul className={styles.requirements}>
+              {copy.rows.map(([title, audience, format, location]) => (
+                <li key={title} className={styles.requirement}>
+                  <div className={styles.requirementTop}>
+                    <h3>{title}</h3>
+                    <span className={styles.badge}>{copy.status}</span>
+                  </div>
+                  <ul className={styles.tags}>
+                    {[audience, format, location].map((item) => <li key={item}>{item}</li>)}
+                    <li className={styles.decision}>{copy.decision}</li>
+                  </ul>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.ledgerCaption}>{copy.caption}</p>
+            <span className={styles.stamp} aria-hidden="true">{copy.stamp}</span>
+          </div>
         </div>
-
-        <div className="flex w-[min(100%,280px)] flex-col gap-3.5 justify-self-end self-center max-[900px]:w-full max-[900px]:max-w-[340px] max-[900px]:justify-self-start">
-          <Link
-            href={`/${lang}/for-providers/apply`}
-            className="inline-flex w-full items-center justify-center rounded-full border border-[#0A0A0B] bg-[#0A0A0B] px-7 py-[18px] text-base font-semibold text-white transition-colors hover:border-[#FF6A1A] hover:bg-[#FF6A1A]"
-          >
-            {isAr ? 'قدّم كمزود →' : 'Apply as provider →'}
-          </Link>
-          <a
-            href="#dna"
-            className="inline-flex w-full items-center justify-center rounded-full border border-black/[0.22] px-7 py-[18px] text-base font-semibold text-[#0A0A0B] transition-colors hover:border-[#FF6A1A] hover:text-[#FF6A1A]"
-          >
-            {isAr ? 'شاهد كيف تعمل' : 'See how it works'}
-          </a>
-        </div>
+        <dl className={styles.facts}>
+          {copy.facts.map(([title, description]) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{description}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
