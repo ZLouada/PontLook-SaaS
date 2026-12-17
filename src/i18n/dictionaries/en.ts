@@ -1079,6 +1079,7 @@ export const en = {
         headingAccent: "both sides fairly.",
         company: {
           label: "For companies looking for training",
+          heading: "Structured support, at no cost.",
           body:
             "What you receive: structured support diagnosing your requirement, evaluating suitable providers, and receiving relevant introductions. What it costs: free of charge. Companies pay nothing to PontLook for our diagnosis, search, evaluation, and matching service. Why it works: you save procurement time and review only providers aligned with your specific training scope."
         },
@@ -1088,6 +1089,16 @@ export const en = {
           body:
             "What you receive: access to companies with defined workforce training needs that match your expertise and delivery capabilities. What it costs: no upfront fees and no monthly retainer. Providers pay PontLook an agreed fee only after a deal is closed. Why it works: your business development effort stays focused on relevant corporate opportunities rather than cold prospecting.",
           tags: ["No upfront fees", "No monthly retainer", "Pay only after a closed deal"]
+        },
+        flow: {
+          company: "Company",
+          companyNote: "Pays nothing to PontLook",
+          centre: "PontLook",
+          centreNote: "Diagnose, search, evaluate, match",
+          provider: "Training provider",
+          providerNote: "Delivers the training",
+          free: "Free of charge",
+          fee: "Fee only after a closed deal"
         }
       },
       cta: {

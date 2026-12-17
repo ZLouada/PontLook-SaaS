@@ -2,15 +2,13 @@ import type { Metadata } from 'next';
 import { Locale, i18n } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
 import { constructAlternates } from '@/lib/seo';
-import RevealObserver from '@/components/who-we-are/RevealObserver';
-import WhoWeAreHero from '@/components/who-we-are/WhoWeAreHero';
-import {
-  WhoWeAreAbout,
-  WhoWeAreAudiences,
-  WhoWeAreProcess,
-  WhoWeAreModel,
-  WhoWeAreCta,
-} from '@/components/who-we-are/WhoWeAreSections';
+import WhoRedesignHero from '@/components/who-we-are/redesign/Hero';
+import WhoRedesignManifesto from '@/components/who-we-are/redesign/Manifesto';
+import WhoRedesignIsIsNot from '@/components/who-we-are/redesign/IsIsNot';
+import WhoRedesignProcess from '@/components/who-we-are/redesign/Process';
+import WhoRedesignAudiences from '@/components/who-we-are/redesign/Audiences';
+import RevealOnScroll from '@/components/who-we-are/redesign/RevealOnScroll';
+import s from '@/components/who-we-are/redesign/WhoRedesign.module.css';
 
 export async function generateMetadata({
   params,
@@ -64,28 +62,35 @@ export default async function WhoWeArePage({
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const dictionary = await getDictionary(lang);
   const copy = dictionary.pages.whoWeAre;
+  const isAr = lang.startsWith('ar');
 
   return (
-    <div className="who-we-are-page min-h-screen touch-pan-y bg-white font-sans text-[#0A0A0B] selection:bg-[#FF6A1A] selection:text-white">
-      <RevealObserver rootSelector=".who-we-are-page" />
+    <div data-who-page className={s.page}>
+      <RevealOnScroll />
 
-      {/* 01. HERO */}
-      <WhoWeAreHero lang={lang} copy={copy.hero} />
+      {/* 01. HERO: content left, alignment visual right */}
+      <WhoRedesignHero lang={lang} copy={copy.hero} isAr={isAr} />
 
-      {/* 02. WHY PONTLOOK EXISTS */}
-      <WhoWeAreAbout lang={lang} copy={copy} />
+      {/* Everything below the dark hero is light, so the navbar switches theme. */}
+      <div data-nav-light="true" data-nav-theme="light">
+        {/* 02. WHY PONTLOOK EXISTS */}
+        <WhoRedesignManifesto copy={copy.why} />
 
-      {/* 03. OUR ROLE AND BOUNDARIES */}
-      <WhoWeAreAudiences lang={lang} copy={copy} />
+        {/* 03. OUR ROLE AND BOUNDARIES */}
+        <WhoRedesignIsIsNot copy={copy.role} lang={lang} isAr={isAr} />
 
-      {/* 04. HOW WE WORK */}
-      <WhoWeAreProcess lang={lang} copy={copy} />
+        {/* 04. HOW WE WORK */}
+        <WhoRedesignProcess copy={copy.process} isAr={isAr} />
 
-      {/* 05. TWO AUDIENCES, CLEAR COMMITMENTS */}
-      <WhoWeAreModel lang={lang} copy={copy} />
-
-      {/* 06. STANDARDS AND NEXT STEPS */}
-      <WhoWeAreCta lang={lang} copy={copy} />
+        {/* 05. TWO AUDIENCES, CLEAR COMMITMENTS */}
+        <WhoRedesignAudiences
+          copy={copy.audiences}
+          cta={copy.cta}
+          lang={lang}
+          isAr={isAr}
+          marqueeText={copy.hero.h1Accent}
+        />
+      </div>
     </div>
   );
 }
