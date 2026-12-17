@@ -1,4 +1,5 @@
 import { getSeoCopy } from '@/lib/seo/pages';
+import ProviderFeeTimeline from './ProviderFeeTimeline';
 import styles from './ProvidersPage.module.css';
 
 const modelCopy = {
@@ -47,9 +48,7 @@ export default function ProvidersModel({ isAr }: { isAr: boolean }) {
         <div id="fee" className={styles.fee}>
           <p className={styles.eyebrow}>{copy.feeLabel}</p>
           <h3>{copy.feeTitle}</h3>
-          <ol className={styles.timeline} aria-label={copy.feeLabel}>
-            {copy.stages.map((stage) => <li key={stage}>{stage}</li>)}
-          </ol>
+          <ProviderFeeTimeline stages={copy.stages} label={copy.feeLabel} />
         </div>
       </div>
     </section>

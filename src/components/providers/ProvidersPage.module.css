@@ -286,20 +286,28 @@
   text-align: center;
 }
 
-.timeline::before {
+.timeline::before, .timeline::after {
   position: absolute;
   inset-inline: 10%;
   inset-block-start: 15px;
   height: 5px;
   border-radius: 10px;
-  background: linear-gradient(to right, var(--provider-orange) 75%, #dbdbe0 75%);
   content: '';
 }
 
-.timeline:dir(rtl)::before { background: linear-gradient(to left, var(--provider-orange) 75%, #dbdbe0 75%); }
+.timeline::before { background: #dbdbe0; }
+
+.timeline::after {
+  inset-inline-end: 30%;
+  background: var(--provider-orange);
+  transform-origin: left center;
+}
+
+.timeline:dir(rtl)::after { transform-origin: right center; }
 
 .timeline li {
   position: relative;
+  z-index: 1;
   padding-inline: 2px;
   font-size: clamp(0.69rem, 1.2vw, 0.9rem);
   line-height: 1.35;
@@ -307,18 +315,64 @@
 }
 
 .timeline li::before {
+  --marker-border: var(--provider-ink);
+  --marker-fill: var(--provider-ink);
   display: block;
   width: 34px;
   height: 34px;
   margin: 0 auto 10px;
-  border: 2px solid var(--provider-ink);
+  border: 2px solid var(--marker-border);
   border-radius: 50%;
-  background: var(--provider-ink);
+  background: var(--marker-fill);
   content: '';
 }
 
-.timeline li:nth-last-child(2)::before { border-color: var(--provider-orange); background: #fff; }
-.timeline li:last-child::before { border-color: var(--provider-orange); background: var(--provider-orange); }
+.timeline li:nth-last-child(2)::before { --marker-border: var(--provider-orange); --marker-fill: #fff; }
+.timeline li:last-child::before { --marker-border: var(--provider-orange); --marker-fill: var(--provider-orange); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .timeline[data-motion='waiting']::after { transform: scaleX(0); }
+
+  .timeline[data-motion='waiting'] li::before {
+    border-color: #dbdbe0;
+    background: #fff;
+  }
+
+  .timeline[data-motion='playing']::after {
+    animation: drawFeeTimeline 1260ms linear both;
+  }
+
+  .timeline[data-motion='playing'] li::before {
+    animation: activateFeeMarker 360ms ease-out var(--marker-delay, 0ms) both;
+  }
+
+  .timeline li:nth-child(2) { --marker-delay: 420ms; }
+  .timeline li:nth-child(3) { --marker-delay: 840ms; }
+  .timeline li:nth-child(4) { --marker-delay: 1260ms; }
+  .timeline li:nth-child(5) { --marker-delay: 1520ms; }
+
+  .timeline[data-motion='playing'] li:last-child::before {
+    animation: activateFeeMarker 360ms ease-out var(--marker-delay) both,
+      highlightFeeMarker 650ms ease-out var(--marker-delay) both;
+  }
+}
+
+@keyframes drawFeeTimeline {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes activateFeeMarker {
+  from { border-color: #dbdbe0; background: #fff; }
+  55% { border-color: var(--marker-border); background: var(--marker-fill); transform: scale(1.14); }
+  to { border-color: var(--marker-border); background: var(--marker-fill); transform: scale(1); }
+}
+
+@keyframes highlightFeeMarker {
+  0% { box-shadow: 0 0 0 0 #ff6a1a00; }
+  35% { box-shadow: 0 0 0 4px #ff6a1a45; }
+  100% { box-shadow: 0 0 0 11px #ff6a1a00; }
+}
 
 .fitSection { padding-block-start: 0; }
 .fitCards {
@@ -419,6 +473,6 @@
   .facts > div + div, .terms > li + li { border-inline-start: 0; border-block-start: 1px solid var(--provider-line); }
   .ledger { box-shadow: 5px 6px 0 var(--provider-orange); }
   .stamp { inset-inline-end: 2px; }
-  .timeline::before { inset-block-start: 10px; }
+  .timeline::before, .timeline::after { inset-block-start: 10px; }
   .timeline li::before { width: 24px; height: 24px; }
 }
