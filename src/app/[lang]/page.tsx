@@ -50,6 +50,7 @@ export async function generateMetadata({
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const market = getMarketContent(lang);
 
+  const alternates = constructAlternates(lang);
   const title = market.title;
   const description = market.description;
 
@@ -58,11 +59,11 @@ export async function generateMetadata({
       absolute: title,
     },
     description,
-    alternates: constructAlternates(lang, ''),
+    alternates,
     openGraph: {
       title,
       description,
-      url: `https://pontlook.com/${lang}`,
+      url: alternates.canonical,
       siteName: 'PontLook',
       locale: market.ogLocale,
       type: 'website',
@@ -98,11 +99,12 @@ export default async function HomePage({
   const market = getMarketContent(lang);
   const trustBar = withMarketRegulators(dict.trustBar, market.proof.regulators);
 
+  const { canonical } = constructAlternates(lang);
   const webPageSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    '@id': `https://pontlook.com/${lang}#webpage`,
-    url: `https://pontlook.com/${lang}`,
+    '@id': `${canonical}#webpage`,
+    url: canonical,
     name: market.title,
     description: market.description,
     inLanguage: getHtmlLang(lang),
@@ -114,7 +116,7 @@ export default async function HomePage({
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    '@id': `https://pontlook.com/${lang}#faqpage`,
+    '@id': `${canonical}#faqpage`,
     mainEntity: market.faq.items.map((item) => ({
       '@type': 'Question',
       name: item.q,

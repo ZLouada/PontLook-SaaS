@@ -24,15 +24,16 @@ export async function generateMetadata({
   const title = seo.title;
   const description = seo.description;
 
+  const alternates = constructAlternates(lang, 'who-we-are');
   return {
     title: { absolute: title },
     description,
-    alternates: constructAlternates(lang, 'who-we-are'),
+    alternates,
     robots: getPageRobots('who-we-are'),
     openGraph: {
       title,
       description,
-      url: `https://pontlook.com/${lang}/who-we-are`,
+      url: alternates.canonical,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
       type: 'website',

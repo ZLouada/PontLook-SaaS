@@ -1,13 +1,14 @@
 import { MetadataRoute } from 'next';
 import { getSitemapArticles } from '@/lib/payload/resources';
+import { SITE_URL } from '@/lib/seo/metadata';
+import { getResourceSearchMetadata } from '@/lib/seo/resources';
 import { getMarketContent } from '@/i18n/markets';
 import { isIndexablePath } from '@/lib/seo/pages';
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://pontlook.com';
-  const now = new Date();
+  const baseUrl = SITE_URL;
 
   // Core routes. Noindex utility forms and retired /returns-faq are excluded.
   const corePaths = [
@@ -31,48 +32,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const item of corePaths) {
     if (!isIndexablePath(item.path)) continue;
-    const sub = item.path ? '/' + item.path : '';
-
-    if (!item.path) {
-      // Localized home pages with real country-specific content.
-      const homeLanguages: Record<string, string> = {
-        en: `${baseUrl}/en`,
-        ar: `${baseUrl}/ar`,
-        'en-SA': `${baseUrl}/en-sa`,
-        'ar-SA': `${baseUrl}/ar-sa`,
-        'en-AE': `${baseUrl}/en-ae`,
-        'ar-AE': `${baseUrl}/ar-ae`,
-        'x-default': `${baseUrl}/en`,
-      };
-
-      for (const locale of ['en', 'ar', 'en-sa', 'ar-sa', 'en-ae', 'ar-ae'] as const) {
-        const market = getMarketContent(locale);
-        routes.push({
-          url: `${baseUrl}/${locale}`,
-          lastModified: new Date(market.updatedAt),
-          changeFrequency: item.changeFrequency,
-          priority: item.priority,
-          alternates: { languages: homeLanguages },
-        });
-      }
-      continue;
-    }
-
-    // Non-home country variants canonicalise to /en or /ar, so only index the
-    // primary language URLs and pair them with two-way alternates.
-    const languages: Record<string, string> = {
-      en: `${baseUrl}/en${sub}`,
-      ar: `${baseUrl}/ar${sub}`,
-      'x-default': `${baseUrl}/en${sub}`,
-    };
-
-    for (const locale of ['en', 'ar'] as const) {
+    const locales = ['en', 'ar'] as const;
+    const metadata = await Promise.all(locales.map((locale) => getResourceSearchMetadata(item.path, locale)));
+    for (const [index, locale] of locales.entries()) {
+      const { alternates: { canonical, languages }, robots } = metadata[index];
+      if (!robots.index) continue;
       routes.push({
-        url: `${baseUrl}/${locale}${sub}`,
-        lastModified: now,
+        url: canonical,
+        lastModified: item.path ? undefined : new Date(getMarketContent(locale).updatedAt),
         changeFrequency: item.changeFrequency,
         priority: item.priority,
-        alternates: { languages },
+        alternates: languages ? { languages } : undefined,
       });
     }
   }

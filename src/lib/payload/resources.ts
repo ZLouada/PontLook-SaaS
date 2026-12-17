@@ -417,7 +417,7 @@ export function adaptDownloadDoc(dl: any, locale: Locale = 'en'): AdaptedDownloa
     contentType,
     contentTypeSlug: contentTypeRaw,
     format: dl.format || 'PDF',
-    fileSize: dl.fileSize || '1.8 MB',
+    fileSize: dl.fileSize || '',
     desc: getLocalizedValue<string>(dl.description, locale, '') || '',
     features,
     fileUrl,
@@ -908,7 +908,15 @@ export const getDownloads = cache(async (locale: Locale = 'en'): Promise<Adapted
       overrideAccess: false,
     })
 
-    return result.docs.map((dl: any) => adaptDownloadDoc(dl, locale))
+    // Mirror the gate's accepted file sources without sending gated URLs to the client.
+    return result.docs.flatMap((dl) => {
+      const item = adaptDownloadDoc(dl, locale)
+      const externalUrl = dl.externalDownloadUrl?.trim()
+      const gatedSource = item.isDownloadable && (
+        getMediaUrl(dl.downloadFile) || /^(https?:\/\/|\/)/i.test(externalUrl || '')
+      )
+      return item.title.trim() && (item.fileUrl || gatedSource) ? [item] : []
+    })
   } catch (error) {
     console.error('[Payload Data Layer] Failed to get downloads:', error)
     return []
@@ -919,21 +927,29 @@ export const getDownloads = cache(async (locale: Locale = 'en'): Promise<Adapted
 export const getEvents = cache(async (locale: Locale = 'en'): Promise<AdaptedEvent[]> => {
   try {
     const payload = await getPayloadClient()
-    const result = await payload.find({
-      collection: 'events',
-      where: {
-        status: {
-          equals: 'published',
-        },
-      },
+    const now = new Date().toISOString()
+    const options = {
+      collection: 'events' as const,
       locale: toPayloadLocale(locale),
       depth: 1,
-      sort: 'date',
       limit: 100,
       overrideAccess: false,
-    })
+    }
+    const status = { equals: 'published' }
+    const [upcoming, past] = await Promise.all([
+      payload.find({
+        ...options,
+        where: { status, date: { greater_than_equal: now } },
+        sort: 'date',
+      }),
+      payload.find({
+        ...options,
+        where: { status, date: { less_than: now } },
+        sort: '-date',
+      }),
+    ])
 
-    return result.docs.map((ev: any) => {
+    return [...past.docs.reverse(), ...upcoming.docs].map((ev) => {
       const displayDate = formatDisplayDate(ev.date, locale)
       const seatsStr = ev.spotsLeft
         ? getBaseLanguage(locale) === 'ar'
@@ -1358,6 +1374,7 @@ function buildHeroDeckCard(
 
   // Never surface unpublished content, even if an editor left a stale pick.
   if (doc.status && doc.status !== 'published') return null
+  if (relationTo === 'events' && !(Date.parse(doc.date) >= Date.now())) return null
 
   const copy = getHeroCopy(locale)
   const title = row.titleOverride || doc.title
@@ -1426,8 +1443,8 @@ async function getFallbackPublishedDeck(
     payload
       .find({
         collection: 'events',
-        where: { status: published },
-        sort: '-date',
+        where: { status: published, date: { greater_than_equal: new Date().toISOString() } },
+        sort: 'date',
         limit,
         depth: 0,
         locale: toPayloadLocale(locale),
@@ -1790,7 +1807,7 @@ export const getResourcesFeatured = cache(async (locale: Locale = 'en'): Promise
       eventDoc = featured.featuredEvent
     }
 
-    if (eventDoc) {
+    if (eventDoc?.status === 'published' && Date.parse(eventDoc.date) >= Date.now()) {
       const displayDate = formatDisplayDate(eventDoc.date, locale)
       editorPickEvent = {
         badge: eventDoc.type || (isAr ? 'فعالية' : 'EVENT'),
@@ -1918,7 +1935,7 @@ export const getNavbarResourcesCard = cache(async (locale: Locale = 'en'): Promi
         }
       }
 
-      if (evDoc && typeof evDoc === 'object') {
+      if (evDoc?.status === 'published' && Date.parse(evDoc.date) >= Date.now()) {
         const displayDate = formatDisplayDate(evDoc.date, locale)
         const eventBadge =
           customBadge ||

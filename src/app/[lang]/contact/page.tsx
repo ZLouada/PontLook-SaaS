@@ -25,16 +25,17 @@ export async function generateMetadata({
     ? 'تواصل مع فريق PontLook بخصوص احتياج تدريبي لشركتك، أو تسجيل مزود تدريب، أو أي سؤال حول خدمة المطابقة.'
     : 'Contact PontLook about a training need for your company, registering as a training provider, or any question about the matching service.';
 
+  const alternates = constructAlternates(lang, 'contact');
   return {
     title: {
       absolute: title,
     },
     description,
-    alternates: constructAlternates(lang, 'contact'),
+    alternates,
     openGraph: {
       title,
       description,
-      url: `https://pontlook.com/${lang}/contact`,
+      url: alternates.canonical,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
       type: 'website',

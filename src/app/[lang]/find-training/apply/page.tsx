@@ -18,17 +18,18 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
   const seo = getSeoCopy('find-training/apply', lang);
 
+  const alternates = constructAlternates(lang, 'find-training/apply');
   return {
     title: {
       absolute: seo.title,
     },
     description: seo.description,
-    alternates: constructAlternates(lang, 'find-training/apply'),
+    alternates,
     robots: getPageRobots('find-training/apply'),
     openGraph: {
       title: seo.title,
       description: seo.description,
-      url: `https://pontlook.com/${lang}/find-training/apply`,
+      url: alternates.canonical,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
       type: 'website',

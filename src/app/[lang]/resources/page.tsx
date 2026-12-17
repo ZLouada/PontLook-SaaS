@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Locale, i18n, getBaseLanguage } from '@/i18n/config';
+import { splitEvents } from '@/lib/seo/resources';
 import { constructAlternates } from '@/lib/seo';
 import { getSeoCopy, getPageRobots } from '@/lib/seo/pages';
 import {
@@ -36,17 +37,18 @@ export async function generateMetadata({
   const isAr = getBaseLanguage(lang) === 'ar';
   const seo = getSeoCopy('resources', lang);
 
+  const alternates = constructAlternates(lang, 'resources');
   return {
     title: {
       absolute: seo.title,
     },
     description: seo.description,
-    alternates: constructAlternates(lang, 'resources'),
+    alternates,
     robots: getPageRobots('resources'),
     openGraph: {
       title: seo.title,
       description: seo.description,
-      url: `https://pontlook.com/${lang}/resources`,
+      url: alternates.canonical,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
       type: 'website',
@@ -88,7 +90,7 @@ export default async function ResourcesPage({
 
   const spotlight = featured.spotlight;
   const previewArticles = dynamicArticles.slice(0, 3);
-  const previewEvents = eventsList.slice(0, 3);
+  const previewEvents = splitEvents(eventsList).upcomingEvents.slice(0, 3);
   const previewPodcasts = podcastsList.slice(0, 3);
 
   return (
@@ -367,8 +369,8 @@ export default async function ResourcesPage({
           ) : (
             <p className="rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 p-8 text-center font-sans text-sm text-neutral-600">
               {isAr
-                ? 'لا توجد فعاليات مدرجة حالياً. راجع صفحة الفعاليات للتفاصيل الحالية.'
-                : 'No events are listed at the moment. Check the events page for current details.'}
+                ? 'لا توجد فعاليات قادمة مدرجة حالياً. راجع صفحة الفعاليات للتفاصيل الحالية.'
+                : 'No upcoming events are listed at the moment. Check the events page for current details.'}
             </p>
           )}
         </section>

@@ -20,7 +20,8 @@ export function revalidatePaths(
   paths: (string | { path: string; type?: 'page' | 'layout' })[]
 ): void {
   scheduleAsync(() => {
-    for (const item of paths) {
+    // Publishing or removing resources can change which hubs belong in the sitemap.
+    for (const item of [...paths, '/sitemap.xml']) {
       const path = typeof item === 'string' ? item : item.path
       const type = typeof item === 'object' ? item.type : undefined
       try {

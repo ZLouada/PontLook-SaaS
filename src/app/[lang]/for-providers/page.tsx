@@ -22,18 +22,19 @@ export async function generateMetadata({
   const title = seo.title;
   const description = seo.description;
 
+  const alternates = constructAlternates(lang, 'for-providers');
   return {
     title: {
       absolute: title,
     },
     description,
     icons: providerIcons,
-    alternates: constructAlternates(lang, 'for-providers'),
+    alternates,
     robots: getPageRobots('for-providers'),
     openGraph: {
       title,
       description,
-      url: `https://pontlook.com/${lang}/for-providers`,
+      url: alternates.canonical,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
       type: 'website',
@@ -73,7 +74,7 @@ export default async function ForProvidersPage({
 
   const providerSchema = buildProviderNetworkSchema({
     lang: isAr ? 'ar' : 'en',
-    canonicalUrl: `https://pontlook.com/${lang}/for-providers`,
+    canonicalUrl: constructAlternates(lang, 'for-providers').canonical,
   });
 
   return (

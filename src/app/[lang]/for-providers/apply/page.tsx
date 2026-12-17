@@ -17,18 +17,19 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
   const seo = getSeoCopy('for-providers/apply', lang);
 
+  const alternates = constructAlternates(lang, 'for-providers/apply');
   return {
     title: {
       absolute: seo.title,
     },
     description: seo.description,
     icons: providerIcons,
-    alternates: constructAlternates(lang, 'for-providers/apply'),
+    alternates,
     robots: getPageRobots('for-providers/apply'),
     openGraph: {
       title: seo.title,
       description: seo.description,
-      url: `https://pontlook.com/${lang}/for-providers/apply`,
+      url: alternates.canonical,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
       type: 'website',
@@ -66,7 +67,7 @@ export default async function ProviderApplyPage({
 
   const providerSchema = buildProviderNetworkSchema({
     lang,
-    canonicalUrl: `https://pontlook.com/${lang}/for-providers/apply`,
+    canonicalUrl: constructAlternates(lang, 'for-providers/apply').canonical,
   });
 
   const summary = isAr

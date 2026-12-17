@@ -99,8 +99,7 @@ export async function generateMetadata({
     manifest: '/site.webmanifest',
     twitter: {
       card: 'summary_large_image',
-      title: home.title,
-      description: home.description,
+      // Next.js fills the title and description from each page's Open Graph metadata.
       images: ['https://pontlook.com/images/brand/og-main.png'],
     },
   };
@@ -199,11 +198,11 @@ export default async function RootLayout({
         "@id": "https://pontlook.com/#navigation",
         "name": "Main Navigation",
         "itemListElement": [
-          { "@type": "SiteNavigationElement", "position": 1, "name": dictionary.nav.who_we_are, "url": `https://pontlook.com/${lang}/who-we-are` },
-          { "@type": "SiteNavigationElement", "position": 2, "name": dictionary.nav.find_training, "url": `https://pontlook.com/${lang}/find-training` },
-          { "@type": "SiteNavigationElement", "position": 3, "name": dictionary.nav.for_providers, "url": `https://pontlook.com/${lang}/for-providers` },
-          { "@type": "SiteNavigationElement", "position": 4, "name": dictionary.nav.contact, "url": `https://pontlook.com/${lang}/contact` },
-          { "@type": "SiteNavigationElement", "position": 5, "name": dictionary.nav.resources, "url": `https://pontlook.com/${lang}/resources` }
+          { "@type": "SiteNavigationElement", "position": 1, "name": dictionary.nav.who_we_are, "url": `https://pontlook.com/${baseLang}/who-we-are` },
+          { "@type": "SiteNavigationElement", "position": 2, "name": dictionary.nav.find_training, "url": `https://pontlook.com/${baseLang}/find-training` },
+          { "@type": "SiteNavigationElement", "position": 3, "name": dictionary.nav.for_providers, "url": `https://pontlook.com/${baseLang}/for-providers` },
+          { "@type": "SiteNavigationElement", "position": 4, "name": dictionary.nav.contact, "url": `https://pontlook.com/${baseLang}/contact` },
+          { "@type": "SiteNavigationElement", "position": 5, "name": dictionary.nav.resources, "url": `https://pontlook.com/${baseLang}/resources` }
         ]
       }
     ]

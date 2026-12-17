@@ -197,8 +197,7 @@ export function DownloadsLibraryClient({
           <div className="p-6">
             <div className="flex items-center gap-2 text-[11px] font-mono text-neutral-500 mb-2">
               <span className="font-semibold text-neutral-700">{tool.category}</span>
-              <span>•</span>
-              <span className="tabular-nums">{tool.fileSize}</span>
+              {tool.fileSize && <span className="tabular-nums">• {tool.fileSize}</span>}
             </div>
 
             <h3 className="font-heading text-lg sm:text-xl font-bold tracking-tight text-neutral-950 leading-snug mb-2 group-hover:text-[#FF5C00] transition-colors">
@@ -223,6 +222,13 @@ export function DownloadsLibraryClient({
         </div>
 
         <div className="px-6 pb-6 pt-0">
+          <p className="mb-3 text-center text-xs text-neutral-600">
+            {tool.isDownloadable
+              ? tool.requireProEmail
+                ? (isAr ? 'يتطلب بريداً إلكترونياً للعمل' : 'Work email required')
+                : (isAr ? 'يتطلب بريداً إلكترونياً' : 'Email required')
+              : (isAr ? 'تحميل مباشر دون تعبئة نموذج' : 'Direct download, no form required')}
+          </p>
           {tool.isDownloadable ? (
             <button
               type="button"

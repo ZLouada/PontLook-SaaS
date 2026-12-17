@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
-import { constructAlternates } from '@/lib/seo';
-import { getSeoCopy, getPageRobots } from '@/lib/seo/pages';
+import { getResourceSearchMetadata } from '@/lib/seo/resources';
+import { getSeoCopy } from '@/lib/seo/pages';
 import Reveal from '@/components/shared/Reveal';
 import { getDownloads } from '@/lib/payload/resources';
 import { DownloadsLibraryClient } from '@/components/resources/DownloadsLibraryClient';
@@ -19,17 +19,18 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
   const seo = getSeoCopy('resources/downloads', lang);
 
+  const { alternates, robots } = await getResourceSearchMetadata('resources/downloads', lang);
   return {
     title: {
       absolute: seo.title,
     },
     description: seo.description,
-    alternates: constructAlternates(lang, 'resources/downloads'),
-    robots: getPageRobots('resources/downloads'),
+    alternates,
+    robots,
     openGraph: {
       title: seo.title,
       description: seo.description,
-      url: `https://pontlook.com/${lang}/resources/downloads`,
+      url: alternates.canonical,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
       type: 'website',

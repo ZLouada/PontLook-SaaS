@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import s from './WhoRedesign.module.css';
 
 /** Arrow that flips automatically in RTL via CSS. */
@@ -40,9 +40,12 @@ export function WordReveal({ text, start = 0 }: WordRevealProps) {
   return (
     <>
       {words.map((word, index) => (
-        <span key={`${word}-${index}`} className={s.hw} aria-hidden="true">
-          <i style={{ '--i': start + index } as CSSProperties}>{word}</i>
-        </span>
+        <Fragment key={`${word}-${index}`}>
+          {start + index > 0 && ' '}
+          <span className={s.hw} aria-hidden="true">
+            <i style={{ '--i': start + index } as CSSProperties}>{word}</i>
+          </span>
+        </Fragment>
       ))}
     </>
   );

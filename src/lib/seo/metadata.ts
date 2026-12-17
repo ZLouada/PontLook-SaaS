@@ -5,40 +5,15 @@ import { isIndexablePath, normalizeSeoPath } from './pages';
 
 export const SITE_URL = 'https://pontlook.com';
 
-/**
- * Construct canonical and hreflang alternates.
- *
- * Home pages for the six locales carry distinct localized content and are
- * self-canonical with six-way alternates. Non-home routes exist in English and
- * Arabic; country-prefixed duplicates canonicalise to /en or /ar.
- */
-export function constructAlternates(lang: Locale | string, path: string = ''): Metadata['alternates'] {
+// Regional routes stay usable, but the shared content has one URL per language.
+export function constructAlternates(lang: Locale | string, path: string = '') {
   const cleanPath = normalizeSeoPath(path);
-  const normalizedPath = cleanPath ? `/${cleanPath}` : '';
-  const baseLang = getBaseLanguage(lang);
-
-  if (!cleanPath) {
-    return {
-      canonical: `${SITE_URL}/${lang}`,
-      languages: {
-        en: `${SITE_URL}/en`,
-        ar: `${SITE_URL}/ar`,
-        'en-SA': `${SITE_URL}/en-sa`,
-        'ar-SA': `${SITE_URL}/ar-sa`,
-        'en-AE': `${SITE_URL}/en-ae`,
-        'ar-AE': `${SITE_URL}/ar-ae`,
-        'x-default': `${SITE_URL}/en`,
-      },
-    };
-  }
-
+  const suffix = cleanPath ? `/${cleanPath}` : '';
+  const en = `${SITE_URL}/en${suffix}`;
+  const ar = `${SITE_URL}/ar${suffix}`;
   return {
-    canonical: `${SITE_URL}/${baseLang}${normalizedPath}`,
-    languages: {
-      en: `${SITE_URL}/en${normalizedPath}`,
-      ar: `${SITE_URL}/ar${normalizedPath}`,
-      'x-default': `${SITE_URL}/en${normalizedPath}`,
-    },
+    canonical: getBaseLanguage(lang) === 'ar' ? ar : en,
+    languages: { en, ar, 'x-default': en },
   };
 }
 

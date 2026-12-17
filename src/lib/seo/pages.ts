@@ -369,14 +369,14 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
     en: {
       title: 'Corporate Training & L&D Events | PontLook',
       description:
-        'Find corporate training, HR and L&D events, with dates and organisers listed for each. Check each listing for current details.',
+        'Find corporate training, HR and L&D events. Browse upcoming dates and past events, and check with the organiser for current details.',
       h1: 'Corporate training and L&D events',
       h2: ['Upcoming events', 'Past events', 'Event topics', 'Related resources'],
     },
     ar: {
       title: 'فعاليات التدريب المؤسسي والتطوير | PontLook',
       description:
-        'اعثر على فعاليات التدريب المؤسسي والموارد البشرية والتطوير، مع ذكر التواريخ والمنظمين لكل فعالية. راجع كل قائمة للتفاصيل الحالية.',
+        'تصفّح مواعيد فعاليات التدريب المؤسسي والموارد البشرية والتطوير القادمة والسابقة، وتحقّق من آخر التفاصيل لدى الجهة المنظمة.',
       h1: 'فعاليات التدريب المؤسسي والتطوير',
       h2: ['الفعاليات القادمة', 'الفعاليات السابقة', 'موضوعات الفعاليات', 'موارد ذات صلة'],
     },

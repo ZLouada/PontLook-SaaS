@@ -17,15 +17,16 @@ export async function generateMetadata({
   const title = seo.title;
   const description = seo.description;
 
+  const alternates = constructAlternates(lang, 'terms-of-service');
   return {
     title: { absolute: title },
     description,
-    alternates: constructAlternates(lang, 'terms-of-service'),
+    alternates,
     robots: getPageRobots('terms-of-service'),
     openGraph: {
       title,
       description,
-      url: `https://pontlook.com/${lang}/terms-of-service`,
+      url: alternates.canonical,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
       type: 'website',

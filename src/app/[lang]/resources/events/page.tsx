@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
-import { constructAlternates } from '@/lib/seo';
-import { getSeoCopy, getPageRobots } from '@/lib/seo/pages';
+import { getResourceSearchMetadata, splitEvents } from '@/lib/seo/resources';
+import { getSeoCopy } from '@/lib/seo/pages';
 import Reveal from '@/components/shared/Reveal';
 import { getEvents, type AdaptedEvent } from '@/lib/payload/resources';
 import {
@@ -28,17 +28,18 @@ export async function generateMetadata({
   const isAr = isArabicLocale(lang);
   const seo = getSeoCopy('resources/events', lang);
 
+  const { alternates, robots } = await getResourceSearchMetadata('resources/events', lang);
   return {
     title: {
       absolute: seo.title,
     },
     description: seo.description,
-    alternates: constructAlternates(lang, 'resources/events'),
-    robots: getPageRobots('resources/events'),
+    alternates,
+    robots,
     openGraph: {
       title: seo.title,
       description: seo.description,
-      url: `https://pontlook.com/${lang}/resources/events`,
+      url: alternates.canonical,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
       type: 'website',
@@ -69,17 +70,7 @@ export default async function EventsPage({
   const seo = getSeoCopy('resources/events', lang);
 
   const dynamicEvents = await getEvents(lang);
-  const now = Date.now();
-  const upcomingEvents = dynamicEvents.filter((evt) => {
-    if (!evt.isoDate) return true;
-    const time = new Date(evt.isoDate).getTime();
-    return Number.isNaN(time) || time >= now;
-  });
-  const pastEvents = dynamicEvents.filter((evt) => {
-    if (!evt.isoDate) return false;
-    const time = new Date(evt.isoDate).getTime();
-    return !Number.isNaN(time) && time < now;
-  });
+  const { upcomingEvents, pastEvents } = splitEvents(dynamicEvents);
 
   const eventTopics = isAr
     ? [
@@ -125,7 +116,7 @@ export default async function EventsPage({
         { title: 'Find training providers', href: `/${lang}/find-training`, icon: ArrowRight },
       ];
 
-  const renderEventCard = (evt: AdaptedEvent) => {
+  const renderEventCard = (evt: AdaptedEvent, past = false) => {
     const isExternal = evt.link?.startsWith('http');
     return (
       <div
@@ -139,7 +130,7 @@ export default async function EventsPage({
                 {evt.type}
               </span>
             )}
-            {evt.spotsLeft && (
+            {!past && evt.spotsLeft && (
               <span className="font-mono text-[11px] font-semibold tabular-nums text-neutral-700">
                 {evt.spotsLeft}
               </span>
@@ -178,21 +169,23 @@ export default async function EventsPage({
           )}
         </div>
 
-        <div className="w-full shrink-0 lg:w-auto">
-          <Link
-            href={evt.link || `/${lang}/resources/events`}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-neutral-950 px-6 py-3 font-sans text-sm font-semibold tracking-tight text-white shadow-sm transition-all hover:bg-black active:scale-95 lg:w-auto"
-            target={isExternal ? '_blank' : undefined}
-            rel={isExternal ? 'noopener noreferrer' : undefined}
-          >
-            <span>{isExternal ? (isAr ? 'صفحة الفعالية' : 'View event') : (isAr ? 'تفاصيل الفعالية' : 'Event details')}</span>
-            {isExternal ? (
-              <ArrowUpRight size={14} />
-            ) : (
-              <ArrowRight size={14} className="rtl:-scale-x-100" />
-            )}
-          </Link>
-        </div>
+        {evt.link && !past && (
+          <div className="w-full shrink-0 lg:w-auto">
+            <Link
+              href={evt.link}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-neutral-950 px-6 py-3 font-sans text-sm font-semibold tracking-tight text-white shadow-sm transition-all hover:bg-black active:scale-95 lg:w-auto"
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
+            >
+              <span>{isExternal ? (isAr ? 'صفحة الفعالية' : 'View event') : (isAr ? 'تفاصيل الفعالية' : 'Event details')}</span>
+              {isExternal ? (
+                <ArrowUpRight size={14} />
+              ) : (
+                <ArrowRight size={14} className="rtl:-scale-x-100" />
+              )}
+            </Link>
+          </div>
+        )}
       </div>
     );
   };
@@ -241,7 +234,7 @@ export default async function EventsPage({
           </h2>
           <div className="space-y-6">
             {upcomingEvents.length > 0 ? (
-              upcomingEvents.map(renderEventCard)
+              upcomingEvents.map((event) => renderEventCard(event))
             ) : (
               <p className="rounded-3xl border border-dashed border-neutral-300 bg-neutral-50 p-10 text-center font-sans text-sm text-neutral-600 sm:text-base">
                 {isAr
@@ -262,7 +255,7 @@ export default async function EventsPage({
           </h2>
           <div className="space-y-6">
             {pastEvents.length > 0 ? (
-              pastEvents.map(renderEventCard)
+              pastEvents.map((event) => renderEventCard(event, true))
             ) : (
               <p className="rounded-3xl border border-dashed border-neutral-300 bg-neutral-50 p-10 text-center font-sans text-sm text-neutral-600 sm:text-base">
                 {isAr

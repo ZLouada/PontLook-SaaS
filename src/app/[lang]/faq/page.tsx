@@ -20,17 +20,18 @@ export async function generateMetadata({
   const title = seo.title;
   const description = seo.description;
 
+  const alternates = constructAlternates(lang, 'faq');
   return {
     title: {
       absolute: title,
     },
     description,
-    alternates: constructAlternates(lang, 'faq'),
+    alternates,
     robots: getPageRobots('faq'),
     openGraph: {
       title,
       description,
-      url: `https://pontlook.com/${lang}/faq`,
+      url: alternates.canonical,
       siteName: 'PontLook',
       locale: isAr ? 'ar_SA' : 'en_US',
       type: 'website',
