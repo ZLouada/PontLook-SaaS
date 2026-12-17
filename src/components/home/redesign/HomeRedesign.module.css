@@ -2015,22 +2015,27 @@
   color: var(--body);
   cursor: pointer;
   transition: color 0.3s;
+  outline: none;
 }
 
 .seg2 button.on {
   color: #0a0a0b;
 }
 
+.seg2 button:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--o);
+}
+
 .seg2 i {
   position: absolute;
   top: 5px;
   bottom: 5px;
-  inset-inline-start: 5px;
+  left: 5px;
   border-radius: 999px;
   background: var(--o);
   box-shadow: 0 12px 24px -12px rgba(255, 106, 26, 0.9);
   transition:
-    inset-inline-start 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
     width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 

@@ -29,10 +29,33 @@ interface QualityProps {
 export default function RedesignQuality({ copy }: QualityProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const timersRef = useRef<number[]>([]);
+  const segRef = useRef<HTMLDivElement>(null);
+  const segBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [active, setActive] = useState<number | null>(null);
   const [checked, setChecked] = useState<boolean[]>(() => copy.items.map(() => false));
   const [reviewed, setReviewed] = useState(false);
   const [decision, setDecision] = useState<0 | 1>(1);
+  const [pill, setPill] = useState({ start: 5, width: 0 });
+
+  // The two labels differ in width, so the highlight is measured from the
+  // active button instead of assuming an even 50/50 split.
+  useEffect(() => {
+    const seg = segRef.current;
+    if (!seg) return;
+
+    const measure = () => {
+      const button = segBtnRefs.current[decision];
+      if (!button) return;
+      const segRect = seg.getBoundingClientRect();
+      const buttonRect = button.getBoundingClientRect();
+      setPill({ start: buttonRect.left - segRect.left, width: buttonRect.width });
+    };
+
+    measure();
+    window.addEventListener('resize', measure);
+    document.fonts?.ready.then(measure).catch(() => {});
+    return () => window.removeEventListener('resize', measure);
+  }, [decision]);
 
   const clearTimers = useCallback(() => {
     timersRef.current.forEach((timer) => window.clearTimeout(timer));
@@ -172,15 +195,14 @@ export default function RedesignQuality({ copy }: QualityProps) {
 
           <div className={s.dec}>
             <span>{copy.closingNote}</span>
-            <div className={s.seg2}>
-              <i
-                style={{
-                  insetInlineStart: decision === 0 ? 5 : '50%',
-                  width: 'calc(50% - 5px)',
-                }}
-              />
+            <div className={s.seg2} ref={segRef}>
+              <i aria-hidden="true" style={{ left: pill.start, width: pill.width }} />
               <button
                 type="button"
+                ref={(el) => {
+                  segBtnRefs.current[0] = el;
+                }}
+                aria-pressed={decision === 0}
                 className={decision === 0 ? s.on : ''}
                 onClick={() => setDecision(0)}
               >
@@ -188,6 +210,10 @@ export default function RedesignQuality({ copy }: QualityProps) {
               </button>
               <button
                 type="button"
+                ref={(el) => {
+                  segBtnRefs.current[1] = el;
+                }}
+                aria-pressed={decision === 1}
                 className={decision === 1 ? s.on : ''}
                 onClick={() => setDecision(1)}
               >
