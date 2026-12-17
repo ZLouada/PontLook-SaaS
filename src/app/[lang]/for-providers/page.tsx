@@ -90,7 +90,7 @@ export default async function ForProvidersPage({
       <ProvidersModel isAr={isAr} />
       <ProvidersFit isAr={isAr} lang={lang} />
 
-      <section id="provider-application-form" className={styles.wrap}>
+      <section id="provider-application-form" className={`${styles.wrap} ${styles.application}`}>
         <div className={styles.next}>
           <p className={styles.eyebrow}>{isAr ? 'الخطوة التالية' : 'The next step'}</p>
           <h2 className={styles.heading}>{seo.h2[3]}</h2>
@@ -102,20 +102,6 @@ export default async function ForProvidersPage({
           <Link className={styles.button} href={`/${lang}/for-providers/apply`}>
             {isAr ? 'قدّم كمزود تدريب' : 'Apply as a provider'}
             <span aria-hidden="true">{isAr ? '←' : '→'}</span>
-          </Link>
-        </div>
-      </section>
-
-      <section className={styles.contact} data-nav-theme="dark">
-        <div className={styles.wrap}>
-          <h2>{isAr ? 'مستعد لمناقشة أهدافك التدريبية؟' : 'Ready to discuss your training objectives?'}</h2>
-          <p className={styles.lead}>
-            {isAr
-              ? 'تحدث مع فريق PontLook للتعرّف على آلية ربط الشركات بمزودي التدريب أو للانضمام إلى شبكة المزودين.'
-              : 'Speak with the PontLook team about finding a training provider or joining the provider network.'}
-          </p>
-          <Link className={styles.button} href={`/${lang}/contact`}>
-            {isAr ? 'احجز موعداً للتحدث' : 'Book a conversation'}
           </Link>
         </div>
       </section>

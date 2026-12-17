@@ -51,7 +51,7 @@
 }
 
 .heroTitle, .heading, .ledger h2, .ledger h3, .facts dt, .spec h3,
-.terms h3, .fee h3, .fitCard strong, .contact h2 {
+.terms h3, .fee h3, .fitCard strong {
   color: var(--provider-ink);
   font-family: var(--font-heading);
   font-weight: 600;
@@ -427,6 +427,8 @@
 .fitResult > div { flex: 1 1 200px; }
 .fitResult progress { display: block; width: 100%; height: 6px; margin-block-start: 10px; accent-color: var(--provider-orange); }
 
+.application { padding-block-end: clamp(40px, 6vw, 72px); }
+
 .next {
   display: grid;
   justify-items: center;
@@ -437,25 +439,10 @@
   text-align: center;
 }
 
-.next .heading, .next .lead, .contact .lead { max-width: 42ch; }
+.next .heading, .next .lead { max-width: 42ch; }
 .next .eyebrow { color: inherit; }
 .next .eyebrow::before { background: currentColor; }
-.next .button, .contact .button { margin-block-start: 24px; }
-
-.contact {
-  margin-block-start: clamp(46px, 7vw, 88px);
-  padding-block: clamp(44px, 7vw, 96px);
-  border-start-start-radius: clamp(24px, 4vw, 44px);
-  border-start-end-radius: clamp(24px, 4vw, 44px);
-  background: radial-gradient(ellipse at top, #381909 0%, transparent 60%), #080809;
-  color: #d5d5da;
-  text-align: center;
-}
-
-.contact h2 { color: #fff; font-size: clamp(1.5rem, 3.4vw, 2.2rem); }
-.contact .lead { margin-inline: auto; }
-.contact .button { background: var(--provider-orange); color: var(--provider-ink); }
-.contact .button:hover { background: #ff945a; }
+.next .button { margin-block-start: 24px; }
 
 .page:dir(rtl) :is(.eyebrow, .heroTitle, .heading, .badge, .index) { letter-spacing: normal; }
 
