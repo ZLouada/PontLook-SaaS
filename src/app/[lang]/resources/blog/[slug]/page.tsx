@@ -227,7 +227,7 @@ export default async function BlogPostDetailPage({
         dangerouslySetInnerHTML={{ __html: jsonLdString }}
       />
 
-      <div className="mx-auto max-w-[1440px] px-4 pb-10 pt-28 sm:px-6 sm:pb-12">
+      <div className="mx-auto max-w-[1440px] px-4 pt-28 sm:px-6">
         {/* Breadcrumb Navigation */}
         <Reveal>
           <nav
@@ -254,8 +254,8 @@ export default async function BlogPostDetailPage({
           </nav>
         </Reveal>
 
-        {/* Full-format article cover with the title and byline above it */}
-        <div className="pb-10 sm:pb-14">
+        {/* Article title and byline */}
+        <div>
           <Reveal delay={0.05}>
             {category && (
               <span className="mb-4 inline-block rounded-full bg-[#FFF1E6] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#C93D07] sm:text-[13px]">
@@ -279,7 +279,7 @@ export default async function BlogPostDetailPage({
           )}
 
           <Reveal delay={0.2}>
-            <div className="mb-7 flex flex-wrap items-center gap-4 sm:gap-6">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0B0B10] font-heading text-sm font-semibold text-white">
                   {authorInitials}
@@ -303,27 +303,19 @@ export default async function BlogPostDetailPage({
             </div>
           </Reveal>
 
-          <Reveal delay={0.2}>
-            <BlogHeroArch
-              imageUrl={imageUrl}
-              imageAlt={imageAlt || title}
-              readTime={readTime || '10 min read'}
-              authorName={article.author?.name || 'PontLook Research'}
-              isAr={isAr}
-            />
-          </Reveal>
+          {imageUrl && (
+            <Reveal delay={0.2}>
+              <div className="mt-7">
+                <BlogHeroArch imageUrl={imageUrl} imageAlt={imageAlt || title} />
+              </div>
+            </Reveal>
+          )}
         </div>
       </div>
 
-      {/* Article summary, centered reading column, and optional resource sidebar */}
-      <main className="mx-auto max-w-[1600px] px-4 pb-16 pt-8 sm:px-6 sm:pt-12" id="article-content">
-        <div
-          className={`grid grid-cols-1 items-start justify-center gap-8 xl:gap-10 ${
-            hasDownload
-              ? 'lg:grid-cols-[minmax(190px,220px)_minmax(0,760px)_minmax(260px,300px)]'
-              : 'lg:grid-cols-[minmax(190px,220px)_minmax(0,760px)]'
-          }`}
-        >
+      {/* Equal side tracks keep the reading column centered even without a download. */}
+      <main className="mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-6 sm:pt-12" id="article-content">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(190px,1fr)_minmax(0,760px)_minmax(190px,1fr)] xl:gap-10">
           <aside className="order-1 min-w-0">
             <BlogTableOfContents
               headings={headings}

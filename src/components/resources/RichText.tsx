@@ -319,7 +319,7 @@ const createCustomConverters = (isAr = false, content?: any): JSXConvertersFunct
       React.createElement(
         'table',
         {
-          className: 'w-full min-w-[560px] border-collapse text-start font-sans text-sm leading-relaxed text-[#183047]',
+          className: 'w-full min-w-[560px] border-collapse text-start font-sans text-sm leading-relaxed text-[#183047] sm:text-base [&_p]:mb-0 [&_p]:[font:inherit] [&_p]:text-inherit [&_p+p]:mt-2',
           role: 'table',
         },
         React.createElement('tbody', null, nodesToJSX({ nodes: node.children }))
@@ -329,8 +329,8 @@ const createCustomConverters = (isAr = false, content?: any): JSXConvertersFunct
     const isHeader = node.headerState > 0;
     const Tag = isHeader ? 'th' : 'td';
     const className = isHeader
-      ? 'border border-[#36536C] bg-[#19354F] px-3 py-2.5 text-start text-xs font-semibold tracking-wide text-white sm:px-4 sm:text-sm'
-      : 'border border-[#D7E0E9] bg-transparent px-3 py-2.5 text-start align-top text-xs text-[#24374A] sm:px-4 sm:text-sm';
+      ? 'border border-[#36536C] bg-[#19354F] px-3 py-2.5 text-start font-semibold text-white sm:px-4 [&_a]:text-white'
+      : 'border border-[#D7E0E9] bg-transparent px-3 py-2.5 text-start align-top text-[#24374A] sm:px-4';
     const style: CSSProperties = {};
     if (typeof node.backgroundColor === 'string' && /^#[0-9a-f]{3,8}$/i.test(node.backgroundColor)) {
       style.backgroundColor = node.backgroundColor;
