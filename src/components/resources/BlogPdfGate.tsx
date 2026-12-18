@@ -38,7 +38,8 @@ export function BlogPdfGate({ articleSlug, lang, children }: BlogPdfGateProps) {
       const isPdf = [url.pathname, linkedFileUrl, fileName].some((value) =>
         value.toLowerCase().split('?')[0].endsWith('.pdf')
       );
-      if (!isPdf) return;
+      // External publications in the bibliography are direct source links.
+      if (!isPdf || (!isSameOrigin && link.closest('[data-reference]'))) return;
 
       event.preventDefault();
       event.stopPropagation();

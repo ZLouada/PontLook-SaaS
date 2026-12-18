@@ -78,6 +78,8 @@ export function normalizePdfWrappedContent(data: any): any {
   if (!data?.root || !Array.isArray(data.root.children)) return data;
 
   const source = data.root.children;
+  // Structured editor content already has explicit paragraph boundaries.
+  if (source.some((node: any) => node.type === 'heading')) return data;
   const normalized: any[] = [];
   let currentParagraph: any = null;
   let currentText = '';
@@ -218,10 +220,11 @@ export function extractHeadingsFromContent(data: any): ArticleHeading[] {
     }
   }
 
+  const inferHeadings = !rootChildren.some(node => node.type === 'heading');
   const seenIds = new Set<string>();
 
   for (const [index, child] of rootChildren.entries()) {
-    const inferred = inferredParagraphHeading(child, rootChildren[index + 1]);
+    const inferred = inferHeadings ? inferredParagraphHeading(child, rootChildren[index + 1]) : undefined;
     if (child.type !== 'heading' && !inferred) continue;
 
     const text = inferred?.text || extractTextFromNode(child).trim();
@@ -291,6 +294,16 @@ const createCustomConverters = (isAr = false, content?: any): JSXConvertersFunct
   const inferredHeadingLevels = new Map(
     extractHeadingsFromContent(content).map((heading) => [heading.text, heading.level])
   );
+  const references = new Set<string>();
+  let inReferences = false;
+  for (const block of content?.root?.children || []) {
+    const value = extractTextFromNode(block).trim();
+    if (block.type === 'heading') {
+      inReferences = /references|further reading|المراجع|المصادر/i.test(value);
+    } else if (inReferences && block.type === 'paragraph' && /^(?:\[\d+\]|\d+\.)\s/.test(value)) {
+      references.add(value);
+    }
+  }
   let headingCount = 0;
   let tableRowIndex = 0;
 
@@ -439,6 +452,12 @@ const createCustomConverters = (isAr = false, content?: any): JSXConvertersFunct
   paragraph: ({ node, nodesToJSX }) => {
     const children = nodesToJSX({ nodes: node.children });
     const inferredText = extractTextFromNode(node).replace(/\s+/g, ' ').trim();
+    if (references.has(inferredText)) {
+      return React.createElement('p', {
+        'data-reference': true,
+        className: 'mb-5 border-b border-slate-200 pb-5 text-base leading-relaxed text-slate-800 [overflow-wrap:anywhere] [&_a]:my-1 [&_a]:block [&_a]:w-fit [&_a]:max-w-full [&_a]:text-sm',
+      }, children);
+    }
     const inferredLevel =
       node.type === 'paragraph' ? inferredHeadingLevels.get(inferredText) : undefined;
     if (inferredLevel) {

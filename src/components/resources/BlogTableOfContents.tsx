@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useTransition } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Clock, Layers, ChevronDown } from '@/components/icons';
 import type { ArticleHeading } from './RichText';
 
@@ -21,44 +21,50 @@ export function BlogTableOfContents({
 }: BlogTableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>('');
   const [isOpenMobile, setIsOpenMobile] = useState<boolean>(false);
-  const [, startTransition] = useTransition();
+  const listRef = useRef<HTMLUListElement>(null);
 
-  // Keep the current article section highlighted as the reader moves through the page.
   useEffect(() => {
-    if (headings.length === 0) return;
+    const elements = headings
+      .map(({ id }) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!elements.length) return;
 
-    const handleScroll = () => {
-      const headingElements = headings
-        .map((h) => document.getElementById(h.id))
-        .filter((el): el is HTMLElement => el !== null);
-
-      if (headingElements.length === 0) return;
-
-      // Determine the active section beneath the fixed navigation.
-      const scrollPosition = window.scrollY + 140;
-
-      let currentActive = headingElements[0].id;
-      for (let i = 0; i < headingElements.length; i++) {
-        const el = headingElements[i];
-        if (el.offsetTop <= scrollPosition) {
-          currentActive = el.id;
-        } else {
-          break;
-        }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = elements[0];
+      for (const element of elements) {
+        if (element.getBoundingClientRect().top > 152) break;
+        current = element;
       }
-
-      startTransition(() => {
-        setActiveId(currentActive);
-      });
+      setActiveId(current.id);
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener('scroll', handleScroll);
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
   }, [headings]);
 
-  if ((!headings || headings.length === 0) && !summary) {
+  // Scroll only the contents list, never the article itself.
+  useEffect(() => {
+    const list = listRef.current;
+    const link = list?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!list || !link || !list.clientHeight) return;
+    const item = link.getBoundingClientRect();
+    const bounds = list.getBoundingClientRect();
+    if (item.top < bounds.top || item.bottom > bounds.bottom) {
+      list.scrollTop += item.top - bounds.top - (bounds.height - item.height) / 2;
+    }
+  }, [activeId, isOpenMobile]);
+
+  if (!headings.length) {
     return null;
   }
 
@@ -66,8 +72,8 @@ export function BlogTableOfContents({
     e.preventDefault();
     const targetElement = document.getElementById(id);
     if (targetElement) {
-      const topOffset = targetElement.getBoundingClientRect().top + window.pageYOffset - 100;
-      window.scrollTo({ top: topOffset, behavior: 'smooth' });
+      const topOffset = targetElement.getBoundingClientRect().top + window.pageYOffset - 144;
+      window.scrollTo({ top: topOffset, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       setActiveId(id);
       window.history.replaceState(null, '', `#${id}`);
       setIsOpenMobile(false);
@@ -77,10 +83,10 @@ export function BlogTableOfContents({
   return (
     <nav
       aria-label={isAr ? 'جدول محتويات المقال' : 'Table of Contents'}
-      className={`rounded-2xl border border-neutral-200/90 bg-white shadow-xs p-5 transition-all duration-200 ${className}`}
+      className={`flex flex-col rounded-2xl border border-neutral-200/90 bg-white shadow-xs px-4 py-2 lg:p-5 max-h-[calc(100dvh-9rem)] ${className}`}
     >
       {/* Top Header */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="mb-4 hidden flex-wrap items-center justify-between gap-2 lg:flex">
         <div className="flex items-center gap-2 font-heading text-sm font-bold tracking-tight text-neutral-900">
           <Layers size={16} className="shrink-0 text-[#FF5C00]" />
           <span>{isAr ? 'المحتوى' : 'Contents'}</span>
@@ -95,7 +101,7 @@ export function BlogTableOfContents({
       </div>
 
       {summary && (
-        <section className="mb-4 rounded-xl bg-[#F7F8FA] p-3.5" aria-label={isAr ? 'ملخص سريع' : 'Quick overview'}>
+        <section className="mb-4 hidden max-h-[24dvh] overflow-y-auto lg:block rounded-xl lg:[@media(max-height:700px)]:hidden bg-[#F7F8FA] p-3.5" aria-label={isAr ? 'ملخص سريع' : 'Quick overview'}>
           <h2 className="mb-1.5 font-heading text-xs font-bold text-[#172B3F]">
             {isAr ? 'ملخص سريع' : 'Quick Overview'}
           </h2>
@@ -105,25 +111,23 @@ export function BlogTableOfContents({
 
       {headings.length > 0 && (
         <>
-          <h3 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
+          <h3 className="mb-2 hidden lg:block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
             {isAr ? 'أقسام المقال' : 'Article sections'}
           </h3>
 
           {/* Mobile Accordion Toggle */}
-          <div className="mb-2 lg:hidden">
+          <div className="lg:hidden">
             <button
               type="button"
+              aria-expanded={isOpenMobile}
               onClick={() => setIsOpenMobile(!isOpenMobile)}
-              className="flex w-full items-center justify-between py-2 text-xs font-semibold text-neutral-700 hover:text-black"
+              className="flex w-full items-center justify-between gap-2 py-2 text-xs font-semibold text-neutral-700 hover:text-black"
             >
-              <span>
+              <Layers size={16} className="shrink-0 text-[#FF5C00]" />
+              <span className="min-w-0 flex-1 truncate text-start">
                 {isOpenMobile
-                  ? isAr
-                    ? 'إخفاء الأقسام'
-                    : 'Hide Sections'
-                  : isAr
-                    ? 'عرض كل الأقسام'
-                    : 'Show All Sections'}
+                  ? (isAr ? 'إخفاء الأقسام' : 'Hide sections')
+                  : headings.find(heading => heading.id === activeId)?.text || (isAr ? 'المحتوى' : 'Contents')}
               </span>
               <ChevronDown
                 size={14}
@@ -133,7 +137,7 @@ export function BlogTableOfContents({
           </div>
 
           {/* List of Headings */}
-          <ul className={`space-y-1.5 ${isOpenMobile ? 'block' : 'hidden lg:block'}`}>
+          <ul ref={listRef} className={`min-h-0 space-y-1.5 overflow-y-auto overscroll-contain max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:max-h-[55dvh] max-lg:rounded-xl max-lg:border max-lg:bg-white max-lg:p-3 max-lg:shadow-lg ${isOpenMobile ? 'block' : 'hidden lg:block'}`}>
             {headings.map((heading) => {
               const isActive = activeId === heading.id;
               const isH3 = heading.level === 3;
@@ -141,6 +145,7 @@ export function BlogTableOfContents({
               return (
                 <li key={heading.id} className={isH3 ? (isAr ? 'pr-4' : 'pl-4') : ''}>
                   <a
+                    aria-current={isActive ? 'location' : undefined}
                     href={`#${heading.id}`}
                     onClick={(e) => handleHeadingClick(e, heading.id)}
                     className={`group flex items-start gap-2 rounded-lg px-2.5 py-1.5 text-xs leading-snug transition-all duration-150 ${
@@ -154,7 +159,7 @@ export function BlogTableOfContents({
                         isActive ? 'bg-[#FF5C00]' : 'bg-neutral-300 group-hover:bg-neutral-400'
                       }`}
                     />
-                    <span className="line-clamp-2">{heading.text}</span>
+                    <span className="break-words">{heading.text}</span>
                   </a>
                 </li>
               );

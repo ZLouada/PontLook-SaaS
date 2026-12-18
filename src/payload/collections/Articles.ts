@@ -5,6 +5,7 @@ import {
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 import { isAdmin, isEditorOrAdmin, isPublishedOrAuthenticated } from '../access'
+import { restoreFullText } from '../articles/fullText'
 import { TableauEmbed } from '../blocks/TableauEmbed'
 import { revalidateArticleChange, revalidateArticleDelete } from '../hooks/revalidate'
 import { formatSlug } from '../utilities/formatSlug'
@@ -28,6 +29,7 @@ export const Articles: CollectionConfig = {
     delete: isEditorOrAdmin,
   },
   hooks: {
+    afterRead: [restoreFullText],
     beforeChange: [
       ({ data }) => {
         if (data.status === 'published' && !data.publishedAt) {

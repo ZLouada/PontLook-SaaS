@@ -317,7 +317,7 @@ export default async function BlogPostDetailPage({
       {/* Equal side tracks keep the reading column centered even without a download. */}
       <main className="mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-6 sm:pt-12" id="article-content">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(190px,1fr)_minmax(0,760px)_minmax(190px,1fr)] xl:gap-10">
-          <aside className="order-1 min-w-0">
+          <aside className="sticky top-20 z-20 order-1 min-w-0 self-start lg:top-32">
             <BlogTableOfContents
               headings={headings}
               summary={articleSummary}
