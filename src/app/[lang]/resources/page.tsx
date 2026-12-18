@@ -96,7 +96,7 @@ export default async function ResourcesPage({
   return (
     <div className="min-h-screen bg-white text-neutral-900 transition-colors duration-200">
       {/* 1. Resources hub hero */}
-      <section className="relative w-full overflow-hidden rounded-b-[2.5rem] border-b border-neutral-900 bg-[#070707] pt-20 pb-10 text-white shadow-2xl selection:bg-[#FF5500]/30 selection:text-white sm:rounded-b-[3.5rem] sm:pt-24 sm:pb-12 lg:rounded-b-[48px] lg:pt-28 lg:pb-14">
+      <section className="relative w-full overflow-hidden rounded-b-[2.5rem] border-b border-neutral-900 bg-[#070707] pt-20 pb-10 text-white shadow-2xl selection:bg-[#FF5500]/30 selection:text-white sm:rounded-b-[3.5rem] sm:pt-24 sm:pb-12 lg:rounded-b-[48px] lg:pt-32 lg:pb-8">
         <div
           className="pointer-events-none absolute inset-0 z-0"
           style={{
@@ -115,17 +115,17 @@ export default async function ResourcesPage({
                 </span>
               </div>
 
-              <h1 className="mt-6 max-w-[14em] font-heading text-[clamp(42px,7vw,74px)] font-extrabold leading-[0.98] tracking-[-0.035em] text-white">
+              <h1 className="mt-5 max-w-[14em] text-balance font-heading text-[clamp(36px,6.6vw,66px)] font-extrabold leading-[1.04] tracking-[-0.035em] rtl:leading-[1.3] text-white">
                 {seo.h1}
               </h1>
 
-              <p className="mt-6 max-w-[34em] text-[15px] leading-[1.7] text-slate-300 sm:text-[17px]">
+              <p className="mt-5 max-w-[32em] text-[15px] leading-[1.7] text-slate-300 sm:text-[17px]">
                 {isAr
                   ? 'مقالات ونماذج وفعاليات وحلقات بودكاست لفرق الموارد البشرية والتطوير العاملين على التدريب المؤسسي وتنمية القوى العاملة.'
                   : 'Articles, downloads, events and podcasts for HR and L&D teams working on corporate training and workforce development.'}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-7 flex flex-wrap items-center gap-3 [&>a]:justify-center max-sm:[&>a]:w-full">
                 <Link
                   href={`/${lang}/resources/blog`}
                   className="group inline-flex items-center gap-2.5 rounded-full bg-[#FF5500] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_40px_-14px_rgba(255,85,0,0.8)] transition-all hover:bg-white hover:text-[#0A0A0B]"
@@ -157,7 +157,7 @@ export default async function ResourcesPage({
         className="relative mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16 lg:px-8"
       >
         {/* Blog articles */}
-        <section className="mb-20 sm:mb-24" aria-labelledby="hub-blog-articles">
+        <section id="browse-blog-articles" className="mb-20 scroll-mt-28 sm:mb-24" aria-labelledby="hub-blog-articles">
           <div className="mb-8 flex flex-col gap-4 border-b border-neutral-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <h2
@@ -271,7 +271,7 @@ export default async function ResourcesPage({
         </section>
 
         {/* Downloads */}
-        <section className="mb-20 sm:mb-24" aria-labelledby="hub-downloads">
+        <section id="browse-downloads" className="mb-20 scroll-mt-28 sm:mb-24" aria-labelledby="hub-downloads">
           <div className="mb-8 flex flex-col gap-4 border-b border-neutral-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <h2
@@ -298,7 +298,7 @@ export default async function ResourcesPage({
         </section>
 
         {/* Events */}
-        <section className="mb-20 sm:mb-24" aria-labelledby="hub-events">
+        <section id="browse-events" className="mb-20 scroll-mt-28 sm:mb-24" aria-labelledby="hub-events">
           <div className="mb-8 flex flex-col gap-4 border-b border-neutral-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <h2
@@ -376,7 +376,7 @@ export default async function ResourcesPage({
         </section>
 
         {/* Podcasts */}
-        <section className="mb-20 sm:mb-24" aria-labelledby="hub-podcasts">
+        <section id="browse-podcasts" className="mb-20 scroll-mt-28 sm:mb-24" aria-labelledby="hub-podcasts">
           <div className="mb-8 flex flex-col gap-4 border-b border-neutral-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <h2
