@@ -6,11 +6,15 @@ import { trackNewsletterSignup } from '@/lib/analytics';
 interface NewsletterSubscribeFormProps {
   locale: string;
   isAr?: boolean;
+  compact?: boolean;
+  sourcePage?: string;
 }
 
 export default function NewsletterSubscribeForm({
   locale,
   isAr = false,
+  compact = false,
+  sourcePage = `/${locale}/resources`,
 }: NewsletterSubscribeFormProps) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -35,7 +39,7 @@ export default function NewsletterSubscribeForm({
         body: JSON.stringify({
           email: email.trim(),
           locale,
-          sourcePage: `/${locale}/resources`,
+          sourcePage,
         }),
       });
 
@@ -86,7 +90,7 @@ export default function NewsletterSubscribeForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col sm:flex-row items-center gap-3 max-w-md mx-auto"
+      className={`mx-auto flex max-w-md flex-col items-center gap-3 ${compact ? '' : 'sm:flex-row'}`}
       noValidate
     >
       <label htmlFor="newsletter-email" className="sr-only">
@@ -99,15 +103,18 @@ export default function NewsletterSubscribeForm({
         autoComplete="email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
-        placeholder={isAr ? 'أدخل بريدك الإلكتروني المؤسسي' : 'Enter your corporate email'}
-        className="w-full px-5 py-3.5 rounded-full bg-white border border-neutral-300 text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:border-neutral-950 transition-colors shadow-2xs"
+        placeholder={compact
+          ? (isAr ? 'بريد العمل' : 'Work email')
+          : (isAr ? 'أدخل بريدك الإلكتروني المؤسسي' : 'Enter your corporate email')
+        }
+        className={`w-full min-w-0 ${compact ? 'px-3 py-2.5' : 'px-5 py-3.5'} rounded-full bg-white border border-neutral-300 text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:border-neutral-950 transition-colors shadow-2xs`}
         required
         disabled={status === 'loading'}
       />
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-neutral-950 text-white font-semibold text-xs sm:text-sm hover:bg-black transition-all shrink-0 cursor-pointer shadow-sm disabled:opacity-60"
+        className={`w-full ${compact ? 'px-3 py-2.5' : 'sm:w-auto px-6 py-3.5'} rounded-full bg-neutral-950 text-white font-semibold text-xs sm:text-sm hover:bg-black transition-all shrink-0 cursor-pointer shadow-sm disabled:opacity-60`}
       >
         {status === 'loading'
           ? isAr

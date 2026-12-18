@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates, SITE_URL, buildBlogPostingSchema, buildBreadcrumbSchema } from '@/lib/seo';
 import Reveal from '@/components/shared/Reveal';
-import { ChevronRight } from '@/components/icons';
+import NewsletterSubscribeForm from '@/components/resources/NewsletterSubscribeForm';
+import { ChevronRight, Mail } from '@/components/icons';
 import { getArticleBySlug, getAllArticleSlugs, getArticles, getDownloads } from '@/lib/payload/resources';
 import {
   RichText,
@@ -163,10 +164,10 @@ export default async function BlogPostDetailPage({
     }
   }
 
-  const hasDownload = Boolean(targetDownload || article.mediaAttachments?.downloadableAttachment);
   const sidebarDownloadsToShow =
     sidebarDownloads?.length ? sidebarDownloads : targetDownload ? [targetDownload] : [];
 
+  const hasDownload = Boolean(sidebarDownloadsToShow.length || article.mediaAttachments?.downloadableAttachment);
   const canonicalUrl = article.seo?.canonicalUrl || `${SITE_URL}/${lang}/resources/blog/${article.slug || slug}`;
   const absoluteImageUrl = imageUrl
     ? imageUrl.startsWith('http')
@@ -387,43 +388,65 @@ export default async function BlogPostDetailPage({
             </div>
           </div>
 
-          {/* Right Column: Downloadable resources, sticky while reading */}
-          {hasDownload && (
-            <aside className="order-3 mx-auto w-full max-w-[420px] min-w-0 lg:sticky lg:top-32 lg:mx-0 lg:max-w-none">
-              <div className="mb-4">
-                <h2 className="font-heading text-sm font-bold tracking-tight text-[#0B0B10]">
-                  {isAr ? 'موارد قابلة للتحميل' : 'Downloadable Resources'}
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#585865]">
-                  {isAr ? 'أدخل بريدك المهني لفتح التحميل الفوري.' : 'Enter your work email to unlock instant downloads.'}
-                </p>
-              </div>
-              <div className="space-y-5">
-                {sidebarDownloadsToShow.map((downloadItem) => (
-                  <EndOfPostDownloadCard
-                    key={downloadItem.id}
-                    download={downloadItem}
-                    postTitle={title}
-                    isAr={isAr}
-                    lang={lang}
-                    articleSlug={article.slug || slug}
-                    variant="sidebar"
-                  />
-                ))}
-                {article.mediaAttachments?.downloadableAttachment && (
-                  <EndOfPostDownloadCard
-                    attachment={article.mediaAttachments.downloadableAttachment}
-                    buttonLabel={article.mediaAttachments.downloadButtonLabel}
-                    postTitle={title}
-                    isAr={isAr}
-                    lang={lang}
-                    articleSlug={article.slug || slug}
-                    variant="sidebar"
-                  />
-                )}
-              </div>
-            </aside>
-          )}
+          <aside className="order-3 mx-auto w-full min-w-0 max-w-[420px] space-y-6 lg:sticky lg:top-32 lg:mx-0 lg:max-w-none">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white p-4 xl:p-5">
+              <Mail size={20} className="mb-3 text-[#E94D0B]" aria-hidden="true" />
+              <h2 className="font-heading text-base font-bold leading-tight text-[#0B0B10]">
+                {isAr ? 'نشرة بونت لوك' : 'PontLook newsletter'}
+              </h2>
+              <p className="mb-4 mt-2 text-sm leading-relaxed text-[#585865]">
+                {isAr
+                  ? 'تلقَّ أحدث المقالات وأدلة التدريب في بريدك الإلكتروني.'
+                  : 'Get new articles and practical training guides in your inbox.'}
+              </p>
+              <NewsletterSubscribeForm
+                compact
+                locale={lang}
+                isAr={isAr}
+                sourcePage={`/${lang}/resources/blog/${article.slug || slug}`}
+              />
+              <p className="mt-3 text-center text-xs text-neutral-600">
+                {isAr ? 'يمكنك إلغاء الاشتراك في أي وقت.' : 'Unsubscribe anytime.'}
+              </p>
+            </section>
+
+            {hasDownload && (
+              <section>
+                <div className="mb-4">
+                  <h2 className="font-heading text-sm font-bold tracking-tight text-[#0B0B10]">
+                    {isAr ? 'موارد قابلة للتحميل' : 'Downloadable Resources'}
+                  </h2>
+                  <p className="mt-1 text-xs leading-relaxed text-[#585865]">
+                    {isAr ? 'أدخل بريدك المهني لفتح التحميل الفوري.' : 'Enter your work email to unlock instant downloads.'}
+                  </p>
+                </div>
+                <div className="space-y-5">
+                  {sidebarDownloadsToShow.map((downloadItem) => (
+                    <EndOfPostDownloadCard
+                      key={downloadItem.id}
+                      download={downloadItem}
+                      postTitle={title}
+                      isAr={isAr}
+                      lang={lang}
+                      articleSlug={article.slug || slug}
+                      variant="sidebar"
+                    />
+                  ))}
+                  {article.mediaAttachments?.downloadableAttachment && (
+                    <EndOfPostDownloadCard
+                      attachment={article.mediaAttachments.downloadableAttachment}
+                      buttonLabel={article.mediaAttachments.downloadButtonLabel}
+                      postTitle={title}
+                      isAr={isAr}
+                      lang={lang}
+                      articleSlug={article.slug || slug}
+                      variant="sidebar"
+                    />
+                  )}
+                </div>
+              </section>
+            )}
+          </aside>
         </div>
       </main>
 

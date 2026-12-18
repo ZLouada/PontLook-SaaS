@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import ResourceImage from '@/components/resources/ResourceImage';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates } from '@/lib/seo';
@@ -267,9 +268,13 @@ export default async function BlogPage({
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-gradient-to-b from-[#FFF8F1] via-[#FFE3CD] to-[#FFC397] p-8 text-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#FF5A1F] font-heading text-xl font-bold text-white shadow-md">
-                          PL
-                        </div>
+                        <Image
+                          src="/images/brand/pontlook-logo-black.png"
+                          alt="PontLook"
+                          width={400}
+                          height={100}
+                          className="h-auto w-3/4 max-w-[260px]"
+                        />
                       </div>
                     )}
                   </div>
