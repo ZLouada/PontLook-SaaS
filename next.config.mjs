@@ -23,18 +23,18 @@ const securityHeaders = [
   },
   {
     key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
+    value: 'camera=(), microphone=(), geolocation=()',
   },
   {
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://api.web3forms.com https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://api.web3forms.com https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://connect.facebook.net",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "img-src 'self' data: blob: https: https://www.google-analytics.com https://www.googletagmanager.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "frame-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://tableau.com https://*.tableau.com",
-      "connect-src 'self' https://api.web3forms.com https://*.resend.com https://*.supabase.co https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://api.mixpanel.com https://api-eu.mixpanel.com https://api-js.mixpanel.com",
+      "connect-src 'self' https://api.web3forms.com https://*.resend.com https://*.supabase.co https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://api.mixpanel.com https://api-eu.mixpanel.com https://api-js.mixpanel.com https://www.facebook.com https://connect.facebook.net https://www.googletagmanager.com",
       "worker-src 'self' blob:",
       "frame-ancestors 'self'",
       "base-uri 'self'",
@@ -46,6 +46,13 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  webpack(config, { dev, isServer }) {
+    // Next 15 includes the development overlay through the segment explorer.
+    if (!dev && !isServer) {
+      config.resolve.alias['next/dist/compiled/next-devtools$'] = false;
+    }
+    return config;
+  },
   trailingSlash: false,
   skipTrailingSlashRedirect: true,
   poweredByHeader: false,
@@ -163,6 +170,12 @@ const nextConfig = {
             key: 'Cache-Control',
             value: 'public, max-age=86400, stale-while-revalidate=604800',
           },
+        ],
+      },
+      {
+        source: '/fonts/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=604800' },
         ],
       },
       {

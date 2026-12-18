@@ -114,7 +114,7 @@ export default function RedesignSolution({ copy, lang, isAr }: SolutionProps) {
   const rtl = isAr;
 
   return (
-    <section className={s.section}>
+    <section className={`${s.section} ${s.solution}`}>
       <div className={s.wrap}>
         <div className={s.top}>
           <div>

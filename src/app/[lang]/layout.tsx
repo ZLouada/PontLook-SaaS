@@ -18,7 +18,6 @@ import { getMarketContent } from '@/i18n/markets';
 import { getSeoCopy } from '@/lib/seo/pages';
 import { getNavbarResourcesCard } from '@/lib/payload/resources';
 import { DictionaryProvider } from '@/components/providers/DictionaryProvider';
-import FramerMotionProvider from '@/components/shared/FramerMotionProvider';
 
 
 export const viewport: Viewport = {
@@ -211,7 +210,17 @@ export default async function RootLayout({
   return (
     <html lang={htmlLang} dir={dir} style={htmlStyle}>
       <head>
+        <link
+          rel="preload"
+          href={isAr ? '/fonts/cairo-arabic.woff2' : '/fonts/poppins-700-latin.woff2'}
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
 
+        {!isAr && (
+          <link rel="preload" href="/fonts/poppins-800-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -220,12 +229,12 @@ export default async function RootLayout({
         />
       </head>
       <body className="bg-black text-neutral-300 font-sans antialiased selection:bg-[#FF5500]/20 selection:text-[#FF5500]">
-        <DictionaryProvider dictionary={dictionary}>
-          <FramerMotionProvider>
-            <Navbar lang={lang} resourcesCard={resourcesCard} />
-            <main className="min-h-screen">{children}</main>
-            <Footer lang={lang} />
-          </FramerMotionProvider>
+        <DictionaryProvider dictionary={{ nav: dictionary.nav, contact: dictionary.contact }}>
+          <div style={{ display: 'contents' }} data-home-island="Navbar">
+            <Navbar nav={dictionary.nav} lang={lang} resourcesCard={resourcesCard} />
+          </div>
+          <main className="min-h-screen">{children}</main>
+          <Footer lang={lang} />
         </DictionaryProvider>
         {process.env.NODE_ENV === 'production' ? (
           <MixpanelProvider locale={lang} />

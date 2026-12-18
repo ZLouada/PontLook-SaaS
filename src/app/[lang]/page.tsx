@@ -1,3 +1,5 @@
+import HomeIsland from '@/components/home/HomeIsland';
+import { getNavbarResourcesCard } from '@/lib/payload/resources';
 import type { Metadata } from 'next';
 import RedesignHero from '@/components/home/redesign/Hero';
 import RedesignTrust from '@/components/home/redesign/Trust';
@@ -95,7 +97,7 @@ export default async function HomePage({
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const isAr = isArabicLocale(lang);
-  const dict = await getDictionary(lang);
+  const [dict, resourcesCard] = await Promise.all([getDictionary(lang), getNavbarResourcesCard(lang)]);
   const market = getMarketContent(lang);
   const trustBar = withMarketRegulators(dict.trustBar, market.proof.regulators);
 
@@ -128,7 +130,11 @@ export default async function HomePage({
   };
 
   return (
-    <div className={s.page}>
+    <div
+      className={s.page}
+      data-home-styles={JSON.stringify(s)}
+      data-home-nav={JSON.stringify({ lang, nav: dict.nav, resourcesCard })}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
@@ -138,24 +144,36 @@ export default async function HomePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <RedesignHero
-        lang={lang}
-        lead={market.hero.headlineLead}
-        accent={market.hero.headlineAccent}
-        subtitle={market.hero.subtitle}
-        buyerCta={dict.hero.btn_buyer}
-        providerCta={dict.hero.btn_provider}
-      />
+      <HomeIsland name="Hero">
+        <RedesignHero
+          lang={lang}
+          lead={market.hero.headlineLead}
+          accent={market.hero.headlineAccent}
+          subtitle={market.hero.subtitle}
+          buyerCta={dict.hero.btn_buyer}
+          providerCta={dict.hero.btn_provider}
+        />
+      </HomeIsland>
       {/* Everything below the dark hero is light, so the navbar switches theme. */}
       <div data-nav-light="true" data-nav-theme="light">
-        <RedesignTrust copy={trustBar} lang={lang} isAr={isAr} />
-        <RedesignProblem copy={dict.problem} lang={lang} />
-        <RedesignSolution copy={dict.solution} lang={lang} isAr={isAr} />
-        <RedesignProcess copy={dict.process} isAr={isAr} />
-        <RedesignQuality copy={dict.verification} />
+        <HomeIsland name="Trust">
+          <RedesignTrust copy={trustBar} lang={lang} isAr={isAr} />
+        </HomeIsland>
+        <HomeIsland name="Problem">
+          <RedesignProblem copy={dict.problem} lang={lang} />
+        </HomeIsland>
+        <HomeIsland name="Solution">
+          <RedesignSolution copy={dict.solution} lang={lang} isAr={isAr} />
+        </HomeIsland>
+        <HomeIsland name="Process">
+          <RedesignProcess copy={dict.process} isAr={isAr} />
+        </HomeIsland>
+        <HomeIsland name="Quality">
+          <RedesignQuality copy={dict.verification} />
+        </HomeIsland>
         <MarketProof content={market} />
         <RedesignAudiences twoSided={dict.twoSided} lang={lang} isAr={isAr} />
-        <div className="bg-white">
+        <div className={`bg-white ${s.faq}`}>
           <MarketFaq content={market} lang={lang} />
         </div>
       </div>

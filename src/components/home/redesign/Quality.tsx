@@ -51,10 +51,13 @@ export default function RedesignQuality({ copy }: QualityProps) {
       setPill({ start: buttonRect.left - segRect.left, width: buttonRect.width });
     };
 
-    measure();
-    window.addEventListener('resize', measure);
-    document.fonts?.ready.then(measure).catch(() => {});
-    return () => window.removeEventListener('resize', measure);
+    // ResizeObserver waits for layout and also catches web font changes.
+    const observer = new ResizeObserver(measure);
+    observer.observe(seg);
+    for (const button of segBtnRefs.current) {
+      if (button) observer.observe(button);
+    }
+    return () => observer.disconnect();
   }, [decision]);
 
   const clearTimers = useCallback(() => {
@@ -116,12 +119,12 @@ export default function RedesignQuality({ copy }: QualityProps) {
   }, [run, clearTimers]);
 
   return (
-    <section className={s.section}>
+    <section className={`${s.section} ${s.quality}`}>
       <div className={`${s.wrap} ${s.qg}`}>
         <div>
           <div className={s.mono}>{copy.eyebrow}</div>
           <div className={s.head}>
-            <div className={s.h2}>{copy.heading}</div>
+            <h2 className={s.h2}>{copy.heading}</h2>
           </div>
           <p className={s.sub2}>{copy.subheading}</p>
           <ol className={s.items}>

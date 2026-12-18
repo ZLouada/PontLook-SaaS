@@ -433,7 +433,7 @@
 }
 
 .liquid-glass-top-dark {
-  background: rgba(0, 0, 0, 0.50) !important;
+  background: rgba(0, 0, 0, 0.68) !important;
   backdrop-filter: blur(24px) saturate(190%) contrast(105%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(190%) contrast(105%) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -837,3 +837,15 @@
     transition: none;
   }}
 
+@media screen {
+  footer[data-nav-dark] {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 960px;
+  }
+
+  @media (max-width: 640px) {
+    footer[data-nav-dark] {
+      contain-intrinsic-block-size: auto 1460px;
+    }
+  }
+}

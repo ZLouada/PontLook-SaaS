@@ -47,7 +47,7 @@ export default function RedesignAudiences({ twoSided, lang, isAr }: AudiencesPro
   const providerHref = `/${lang}/for-providers#provider-application-form`;
 
   return (
-    <section className={s.section} style={{ paddingTop: 20 }}>
+    <section className={`${s.section} ${s.audiences}`} style={{ paddingTop: 20 }}>
       <div className={s.wrap}>
         <div className={s.two}>
           <div className={s.aud}>

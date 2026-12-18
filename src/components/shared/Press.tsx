@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { m, useReducedMotion } from 'framer-motion';
+import { motion as m, useReducedMotion } from 'framer-motion';
 import { useCoarsePointer, haptic } from '@/lib/useDevice';
 
 export interface PressProps {

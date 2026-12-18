@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { m } from 'framer-motion';
+import { motion as m } from 'framer-motion';
 import {
   Clock,
   MailCheck,

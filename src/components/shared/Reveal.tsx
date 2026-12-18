@@ -1,6 +1,6 @@
 'use client';
 
-import { m, useReducedMotion } from 'framer-motion';
+import { motion as m, useReducedMotion } from 'framer-motion';
 import { dur, ease, viewportOnce } from '@/lib/motion';
 
 type Props = {

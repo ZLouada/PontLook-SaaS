@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { m, useReducedMotion } from 'framer-motion';
+import { motion as m, useReducedMotion } from 'framer-motion';
 import { dur, ease } from '@/lib/motion';
 
 export type SignalTone = 'inherit' | 'emerald' | 'amber' | 'violet' | 'cyan' | 'white' | 'accent' | 'orange' | 'neutral' | 'black';

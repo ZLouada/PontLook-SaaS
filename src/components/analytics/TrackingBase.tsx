@@ -4,7 +4,7 @@
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 import { GoogleTagManager } from '@next/third-parties/google';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { inferMarket, trackContactClick, trackServiceView, trackStaticPdfDownload } from '@/lib/analytics';
 
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || '';
@@ -27,7 +27,11 @@ export default function TrackingBase() {
   const lastGaPath = useRef<string | null>(pathname);
   const lastPixelPath = useRef<string | null>(pathname);
   const lastServiceViewPath = useRef<string | null>(null);
-  const allowed = typeof window !== 'undefined' && hasAnalyticsConsent();
+  const [allowed, setAllowed] = useState(false);
+
+  useEffect(() => {
+    setAllowed(hasAnalyticsConsent());
+  }, [pathname]);
 
   useEffect(() => {
     if (!allowed) return;
@@ -153,10 +157,10 @@ export default function TrackingBase() {
       {gtmId ? <GoogleTagManager gtmId={gtmId} /> : null}
       {gaId ? (
         <>
-          <Script id="ga4-base" src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+          <Script id="ga4-base" src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="lazyOnload" />
           <Script
             id="ga4-init"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
             dangerouslySetInnerHTML={{
               __html: `window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${gaId}',{send_page_view:true,page_location:location.origin+location.pathname,page_path:location.pathname});`,
             }}
@@ -167,7 +171,7 @@ export default function TrackingBase() {
         <>
           <Script
             id="meta-pixel"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
             dangerouslySetInnerHTML={{
               __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixelId}');fbq('track','PageView');`,
             }}

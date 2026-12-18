@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState, useCallback } from 'react';
-import { m, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
+import { motion as m, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 import { useFinePointer, useCoarsePointer } from '@/lib/useDevice';
 
 export interface CardTilt3DProps {

@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { Dictionary } from '@/i18n/dictionaries/en';
+import { observeScroll } from './observeScroll';
 import s from './HomeRedesign.module.css';
 
 type ProblemCopy = Dictionary['problem'];
@@ -78,33 +79,21 @@ interface ProblemProps {
 export default function RedesignProblem({ copy, lang }: ProblemProps) {
   const pinRef = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState(0);
-  const stages = useMemo(buildStages, []);
+  const [stages, setStages] = useState<CardPos[][]>();
 
   useEffect(() => {
     const pin = pinRef.current;
     if (!pin) return;
 
-    let frame = 0;
-    const update = () => {
-      frame = 0;
+    const section = pin.closest('section');
+    if (!section) return;
+    return observeScroll(section, () => {
+      setStages(current => current ?? buildStages());
       const rect = pin.getBoundingClientRect();
       const span = pin.offsetHeight - window.innerHeight;
       const progress = span > 0 ? Math.max(0, Math.min(0.999, -rect.top / span)) : 0;
       setStage(Math.floor(progress * 4));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
+    });
   }, []);
 
   const states = copy.items.map((item, index) => ({
@@ -115,13 +104,13 @@ export default function RedesignProblem({ copy, lang }: ProblemProps) {
   }));
 
   return (
-    <section className={s.soft}>
+    <section className={`${s.soft} ${s.problem}`}>
       <div className={s.wrap} style={{ paddingTop: 110 }}>
         <div className={s.head}>
           <div className={s.mono}>{copy.eyebrow}</div>
-          <div className={s.h2}>
+          <h2 className={s.h2}>
             {copy.headingLead} <span className={s.o}>{copy.headingAccent}</span>
-          </div>
+          </h2>
           <p className={s.leadText}>{copy.subheading}</p>
         </div>
       </div>
@@ -170,8 +159,7 @@ export default function RedesignProblem({ copy, lang }: ProblemProps) {
               aria-label={copy.pontlook.visualLabel}
             >
               <div className={s.pcap}>{copy.pontlook.stages[stage]}</div>
-              {Array.from({ length: CARD_COUNT }).map((_, i) => {
-                const pos = stages[stage][i];
+              {stages?.[stage].map((pos, i) => {
                 const selected = SELECTED.includes(i);
                 const variant = i % 3;
                 return (
@@ -181,9 +169,8 @@ export default function RedesignProblem({ copy, lang }: ProblemProps) {
                       variant === 2 ? s.pcV2 : ''
                     }`}
                     style={{
-                      left: `${pos.x}%`,
-                      top: `${pos.y}%`,
-                      transform: `rotate(${pos.rot}deg) scale(${pos.sx},${pos.sy})`,
+                      // Translate relative to the card's 16% × 12% footprint.
+                      transform: `translate(${pos.x * 100 / 16}%, ${pos.y * 100 / 12}%) rotate(${pos.rot}deg) scale(${pos.sx},${pos.sy})`,
                       opacity: pos.o,
                       zIndex: pos.z,
                     }}

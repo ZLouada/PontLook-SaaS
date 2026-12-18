@@ -3,9 +3,11 @@
 import { createContext, useContext, ReactNode } from 'react';
 import type { Dictionary } from '@/i18n/dictionaries/en';
 
-const DictionaryContext = createContext<Dictionary | null>(null);
+type SharedCopy = Pick<Dictionary, 'nav' | 'contact'>;
 
-export function DictionaryProvider({ dictionary, children }: Readonly<{ dictionary?: Dictionary | null, children: ReactNode }>) {
+const DictionaryContext = createContext<SharedCopy | null>(null);
+
+export function DictionaryProvider({ dictionary, children }: Readonly<{ dictionary?: SharedCopy | null, children: ReactNode }>) {
   return (
     <DictionaryContext.Provider value={dictionary ?? null}>
       {children}
@@ -13,7 +15,7 @@ export function DictionaryProvider({ dictionary, children }: Readonly<{ dictiona
   );
 }
 
-export function useDictionary(): Dictionary {
+export function useDictionary(): SharedCopy {
   const context = useContext(DictionaryContext);
   if (!context) {
     throw new Error('useDictionary must be used within a DictionaryProvider');

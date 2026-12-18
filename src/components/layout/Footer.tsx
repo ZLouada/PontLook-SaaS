@@ -1,3 +1,4 @@
+import HomeIsland from '@/components/home/HomeIsland';
 import Link from 'next/link';
 import { Linkedin, Mail, MapPin, ShieldCheck } from '@/components/icons';
 import IconFrame from '@/components/shared/IconFrame';
@@ -43,15 +44,17 @@ export default async function Footer({ lang = 'en' }: FooterProps) {
 
         {/* Centered Floating Consultation Card Over Horizon */}
         <div className="container-site relative z-20 px-3.5 xs:px-4 sm:px-8 lg:px-12 mx-auto">
-          <FooterCtaCard
-            lang={lang}
-            cardTitle={dict.final_cta?.card_title || 'Ready to discuss your training objectives?'}
-            cardSubtitle={
-              dict.final_cta?.card_subtitle ||
-              'Speak with the PontLook team to explore provider matching for your organisation or discuss joining the provider network.'
-            }
-            btnCall={dict.final_cta?.btn_call || (lang === 'ar' ? 'احجز استشارة' : 'Book a consultation')}
-          />
+          <HomeIsland name="FooterCtaCard">
+            <FooterCtaCard
+              lang={lang}
+              cardTitle={dict.final_cta?.card_title || 'Ready to discuss your training objectives?'}
+              cardSubtitle={
+                dict.final_cta?.card_subtitle ||
+                'Speak with the PontLook team to explore provider matching for your organisation or discuss joining the provider network.'
+              }
+              btnCall={dict.final_cta?.btn_call || (lang === 'ar' ? 'احجز استشارة' : 'Book a consultation')}
+            />
+          </HomeIsland>
         </div>
       </div>
 

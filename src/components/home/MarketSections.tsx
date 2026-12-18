@@ -15,15 +15,15 @@ export function MarketProof({ content }: MarketSectionProps) {
       <div className="mx-auto max-w-[1120px] px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FF6A1A]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#B44200]">
               {content.proof.eyebrow}
             </p>
-            <div
+            <h2
               id="market-proof-heading"
               className="mt-5 max-w-[15em] font-heading text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-[#0A0A0B] md:text-5xl"
             >
               {content.proof.heading}
-            </div>
+            </h2>
             <p className="mt-5 max-w-[34em] text-[16px] leading-relaxed text-[#5B5B66]">
               {content.proof.body}
             </p>
@@ -52,7 +52,7 @@ export function MarketProof({ content }: MarketSectionProps) {
                     index === content.proof.points.length - 1 ? 'border-b' : ''
                   }`}
                 >
-                  <span className="font-mono text-xs font-semibold tracking-[0.06em] text-[#FF6A1A]">
+                  <span className="font-mono text-xs font-semibold tracking-[0.06em] text-[#B44200]">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <div>
@@ -83,7 +83,7 @@ export function MarketFaq({ content, lang }: MarketFaqProps) {
   return (
     <section className="bg-[#F6F6F8] py-20 md:py-28" aria-labelledby="market-faq-heading">
       <div className="mx-auto max-w-[1120px] px-6">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FF6A1A]">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#B44200]">
           {content.faq.eyebrow}
         </p>
         <h2
@@ -120,12 +120,12 @@ export function MarketFaq({ content, lang }: MarketFaqProps) {
 
         <Link
           href={`/${lang}/faq`}
-          className="group mt-9 inline-flex items-center gap-2 font-heading text-base font-semibold tracking-tight text-[#0A0A0B] transition-colors hover:text-[#FF6A1A]"
+          className="group mt-9 inline-flex items-center gap-2 font-heading text-base font-semibold tracking-tight text-[#0A0A0B] transition-colors hover:text-[#B44200]"
         >
           <span>{content.faq.moreLabel}</span>
           <ArrowRight
             size={16}
-            className="shrink-0 text-[#FF6A1A] transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+            className="shrink-0 text-[#B44200] transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
           />
         </Link>
       </div>

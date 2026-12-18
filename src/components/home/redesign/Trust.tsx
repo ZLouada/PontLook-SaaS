@@ -129,6 +129,7 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
   const [auto, setAuto] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const hoverRef = useRef(false);
+  const buttons = useRef<Array<HTMLButtonElement | null>>([]);
   const visibleRef = useRef(false);
 
   const d = copy[audience === 'co' ? 'buyer' : 'provider'];
@@ -155,8 +156,8 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
     io.observe(section);
 
     const timer = window.setInterval(() => {
-      if (hoverRef.current || !visibleRef.current) return;
-      setActive((current) => (current + 1) % 4);
+      if (hoverRef.current || !visibleRef.current || section.contains(document.activeElement)) return;
+      setActive((current) => (current + 1) % panels.length);
       setAuto(false);
       window.setTimeout(() => setAuto(true), 30);
     }, 5400);
@@ -165,7 +166,7 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
       io.disconnect();
       window.clearInterval(timer);
     };
-  }, []);
+  }, [panels.length]);
 
   const href =
     audience === 'co'
@@ -190,9 +191,9 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
         <div className={s.top}>
           <div>
             <div className={s.mono}>{d.eyebrow}</div>
-            <div className={s.h2}>
+            <h2 className={s.h2}>
               {d.headingLead} <span className={s.o}>{d.headingAccent}</span>
-            </div>
+            </h2>
             <p className={s.leadText}>{d.intro}</p>
           </div>
 
@@ -231,33 +232,37 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
               <div
                 key={panel.title}
                 role="listitem"
-                tabIndex={0}
-                aria-expanded={on}
                 className={`${s.tp} ${on ? s.tpOn : ''}`}
-                onClick={() => {
-                  setActive(i);
-                  setAuto(false);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setActive(i);
-                    setAuto(false);
-                  } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    setActive((i + 1) % panels.length);
-                  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    setActive((i + panels.length - 1) % panels.length);
-                  }
-                }}
               >
                 <div className={s.tph}>
                   <span className={s.tn}>{String(i + 1).padStart(2, '0')}</span>
                   <span className={s.tm} aria-hidden="true" />
                 </div>
-                <h3 className={s.tpH3}>{panel.title}</h3>
-                <div className={s.tbd}>
+                <h3 className={s.tpH3}>
+                  <button
+                    ref={(node) => { buttons.current[i] = node; }}
+                    type="button"
+                    aria-expanded={on}
+                    aria-controls={`trust-panel-${i}`}
+                    onClick={() => {
+                      setActive(i);
+                      setAuto(false);
+                    }}
+                    onKeyDown={(event) => {
+                      const next = event.key === 'ArrowDown' || event.key === (isAr ? 'ArrowLeft' : 'ArrowRight');
+                      const prev = event.key === 'ArrowUp' || event.key === (isAr ? 'ArrowRight' : 'ArrowLeft');
+                      if (!next && !prev) return;
+                      event.preventDefault();
+                      const index = (i + (next ? 1 : -1) + panels.length) % panels.length;
+                      buttons.current[index]?.focus();
+                      setActive(index);
+                      setAuto(false);
+                    }}
+                  >
+                    {panel.title}
+                  </button>
+                </h3>
+                <div className={s.tbd} id={`trust-panel-${i}`} aria-hidden={!on}>
                   <p className={s.tbdP}>{panel.desc}</p>
                   <PanelVisual visual={panel.visual} />
                 </div>

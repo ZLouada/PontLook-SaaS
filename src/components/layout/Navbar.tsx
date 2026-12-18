@@ -22,7 +22,7 @@ import {
   Calendar,
   Folder,
 } from '@/components/icons';
-import { useDictionary } from '@/components/providers/DictionaryProvider';
+import type { Dictionary } from '@/i18n/dictionaries/en';
 import {
   Locale,
   locales,
@@ -54,11 +54,12 @@ export interface NavbarResourcesCardData {
 }
 
 interface NavbarProps {
+  nav: Dictionary['nav'];
   lang: Locale;
   resourcesCard?: NavbarResourcesCardData | null;
 }
 
-export default function Navbar({ lang, resourcesCard }: Readonly<NavbarProps>) {
+export default function Navbar({ lang, resourcesCard, nav }: Readonly<NavbarProps>) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<DropdownKey>(null);
@@ -67,7 +68,7 @@ export default function Navbar({ lang, resourcesCard }: Readonly<NavbarProps>) {
   const headerRef = useRef<HTMLElement>(null);
   const dropdownTimerRef = useRef<NodeJS.Timeout | null>(null);
   const pathname = usePathname() || `/${lang}`;
-  const dict = useDictionary();
+  const dict = { nav };
   const isForProviders = pathname?.includes('/for-providers') || pathname?.endsWith('/providers');
   const isRtl = isArabicLocale(lang);
   const oppositeLang = getOppositeLanguageLocale(lang);
@@ -149,7 +150,15 @@ export default function Navbar({ lang, resourcesCard }: Readonly<NavbarProps>) {
 
     // Watch for dynamic DOM insertions (e.g. deferred client components replacing SSR fallbacks).
     if (typeof MutationObserver !== 'undefined') {
-      mutationObserver = new MutationObserver(refreshThemeElements);
+      // Canvas mounts and text updates don't change the navbar theme.
+      const selector = '[data-nav-light="true"], [data-nav-theme]';
+      const affectsTheme = (node: Node) =>
+        node instanceof Element && (node.matches(selector) || node.querySelector(selector));
+      mutationObserver = new MutationObserver((changes) => {
+        if (changes.some(({ addedNodes, removedNodes }) =>
+          Array.from(addedNodes).some(affectsTheme) || Array.from(removedNodes).some(affectsTheme)
+        )) refreshThemeElements();
+      });
       mutationObserver.observe(document.body, { childList: true, subtree: true });
     }
 

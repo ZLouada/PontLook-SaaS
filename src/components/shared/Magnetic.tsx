@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useRef, useCallback, useEffect, useState } from 'react';
-import { m, useMotionValue, useSpring } from 'framer-motion';
+import React, { useRef, useEffect } from 'react';
+import { spring } from './spring';
 
 export interface MagneticProps {
   children: React.ReactNode;
@@ -24,90 +24,41 @@ export default function Magnetic({
   activeDistance = 60,
   disabled = false,
 }: MagneticProps) {
-  const [isDesktopPointer, setIsDesktopPointer] = useState(false);
-
-  useEffect(() => {
-    setIsDesktopPointer(
-      window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    );
-  }, []);
-
-  if (disabled || !isDesktopPointer) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <MagneticDesktop
-      className={className}
-      strength={strength}
-      activeDistance={activeDistance}
-    >
-      {children}
-    </MagneticDesktop>
-  );
-}
-
-/** Inner component that only mounts on desktop — springs only exist here. */
-function MagneticDesktop({
-  children,
-  className,
-  strength,
-  activeDistance,
-}: {
-  children: React.ReactNode;
-  className: string;
-  strength: number;
-  activeDistance: number;
-}) {
   const ref = useRef<HTMLDivElement>(null);
-
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-
-  const springConfig = { stiffness: 350, damping: 25, mass: 0.5 };
-  const smoothX = useSpring(rawX, springConfig);
-  const smoothY = useSpring(rawY, springConfig);
-
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!ref.current) return;
-      const rect = ref.current.getBoundingClientRect();
-
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-
-      const deltaX = e.clientX - centerX;
-      const deltaY = e.clientY - centerY;
-      const distance = Math.hypot(deltaX, deltaY);
-
-      if (distance < rect.width / 2 + activeDistance) {
-        rawX.set(deltaX * strength);
-        rawY.set(deltaY * strength);
-      } else {
-        rawX.set(0);
-        rawY.set(0);
-      }
-    },
-    [strength, activeDistance, rawX, rawY]
-  );
-
-  const handleMouseLeave = useCallback(() => {
-    rawX.set(0);
-    rawY.set(0);
-  }, [rawX, rawY]);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || disabled) return;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const x = spring(350, 25, 0.5, value => node.style.setProperty('--pull-x', `${value}px`));
+    const y = spring(350, 25, 0.5, value => node.style.setProperty('--pull-y', `${value}px`));
+    const reset = () => {
+      x.to(0);
+      y.to(0);
+    };
+    const move = (event: MouseEvent) => {
+      if (!fine.matches) return;
+      const rect = node.getBoundingClientRect();
+      const dx = event.clientX - rect.left - rect.width / 2;
+      const dy = event.clientY - rect.top - rect.height / 2;
+      if (Math.hypot(dx, dy) >= rect.width / 2 + activeDistance) return reset();
+      x.to(dx * strength);
+      y.to(dy * strength);
+    };
+    node.addEventListener('mousemove', move);
+    node.addEventListener('mouseleave', reset);
+    return () => {
+      node.removeEventListener('mousemove', move);
+      node.removeEventListener('mouseleave', reset);
+      x.stop();
+      y.stop();
+      node.style.removeProperty('--pull-x');
+      node.style.removeProperty('--pull-y');
+    };
+  }, [strength, activeDistance, disabled]);
 
   return (
-    <m.div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        x: smoothX,
-        y: smoothY,
-      }}
-      className={`transform-gpu will-change-transform ${className}`}
-    >
+    <div ref={ref} className={className} style={{ translate: 'var(--pull-x, 0px) var(--pull-y, 0px)' }}>
       {children}
-    </m.div>
+    </div>
   );
 }

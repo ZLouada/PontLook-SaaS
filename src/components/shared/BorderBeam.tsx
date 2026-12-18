@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { useReducedMotion } from 'framer-motion';
 
 interface BorderBeamProps {
   className?: string;
@@ -28,12 +27,6 @@ export default function BorderBeam({
   colorTo = '#4D7CFF',
   delay = 0,
 }: BorderBeamProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return null;
-  }
-
   return (
     <div
       style={
@@ -47,7 +40,7 @@ export default function BorderBeam({
           '--delay': `-${delay}s`,
         } as React.CSSProperties
       }
-      className={`pointer-events-none absolute inset-0 rounded-[inherit] [border:calc(var(--border-width)*1px)_solid_transparent] ![mask-clip:padding-box,border-box] ![mask-composite:intersect] [mask-image:linear-gradient(transparent,transparent),linear-gradient(#000,#000)] ${className}`}
+      className={`motion-reduce:hidden pointer-events-none absolute inset-0 rounded-[inherit] [border:calc(var(--border-width)*1px)_solid_transparent] ![mask-clip:padding-box,border-box] ![mask-composite:intersect] [mask-image:linear-gradient(transparent,transparent),linear-gradient(#000,#000)] ${className}`}
       aria-hidden="true"
     >
       <div

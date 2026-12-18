@@ -1,6 +1,6 @@
 'use client';
 
-import mixpanel from 'mixpanel-browser';
+type MixpanelClient = typeof import('mixpanel-browser').default;
 
 export type Market = 'sa' | 'ae' | 'global';
 export type FunnelSide = 'side_a_buyer' | 'side_b_provider' | 'general_contact';
@@ -63,7 +63,7 @@ export interface PontLookLeadProfile {
   accreditation?: string;
 }
 
-let isMixpanelInitialized = false;
+let mixpanel: MixpanelClient | undefined;
 
 const isProduction = () => process.env.NODE_ENV === 'production';
 const isBrowser = () => typeof window !== 'undefined';
@@ -173,7 +173,7 @@ function fireMeta(eventName: string, params: Record<string, unknown>, custom = f
 }
 
 function trackMixpanel(eventName: string, params: Record<string, unknown>): void {
-  if (!isBrowser() || !isProduction() || !hasAnalyticsConsent() || !isMixpanelInitialized) return;
+  if (!isBrowser() || !isProduction() || !hasAnalyticsConsent() || !mixpanel) return;
   try {
     mixpanel.track(eventName, sanitizeTrackingParams(params));
   } catch (error) {
@@ -404,21 +404,23 @@ export function trackNewsletterSignup(params: {
  * Initialise Mixpanel once and update locale super-properties. Autocapture remains
  * disabled to protect Smoothness V1 and avoid unreviewed DOM collection.
  */
-export function initMixpanelClient(locale: string): void {
+export async function initMixpanelClient(locale: string): Promise<void> {
   if (!isBrowser() || !isProduction() || !hasAnalyticsConsent()) return;
   const token = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN?.trim();
   if (!token) return;
 
   try {
-    if (!isMixpanelInitialized) {
-      mixpanel.init(token, {
+    const { default: client } = await import('mixpanel-browser');
+    if (!hasAnalyticsConsent()) return;
+    if (!mixpanel) {
+      client.init(token, {
         api_host: process.env.NEXT_PUBLIC_MIXPANEL_API_HOST?.trim() || 'https://api.mixpanel.com',
         track_pageview: false,
         persistence: 'localStorage',
         autocapture: false,
         ignore_dnt: false,
       });
-      isMixpanelInitialized = true;
+      mixpanel = client;
     }
     mixpanel.register({ locale, base_language: locale.startsWith('ar') ? 'ar' : 'en' });
   } catch (error) {
@@ -475,7 +477,7 @@ export function trackPontLookEvent(payload: PontLookAnalyticsEvent): void {
 
 /** No raw identifier is forwarded to analytics; segmentation remains anonymous. */
 export function identifyPontLookLead(profile: PontLookLeadProfile): void {
-  if (!isBrowser() || !isProduction() || !hasAnalyticsConsent() || !isMixpanelInitialized) return;
+  if (!isBrowser() || !isProduction() || !hasAnalyticsConsent() || !mixpanel) return;
   try {
     mixpanel.people.set({
       role: profile.role,
