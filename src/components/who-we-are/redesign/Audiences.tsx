@@ -1,12 +1,35 @@
 import Image from 'next/image';
-import { Check } from '@/components/icons';
+import TrackedLink from '@/components/home/TrackedLink';
+import { ArrowRight, Check } from '@/components/icons';
 import type { AboutCopy } from './shared';
 import s from './WhoRedesign.module.css';
 
-export default function Audiences({ copy }: { copy: AboutCopy['audiences'] }) {
+export default function Audiences({
+  copy,
+  lang,
+  cta,
+}: {
+  copy: AboutCopy['audiences'];
+  lang: string;
+  cta: AboutCopy['cta'];
+}) {
   const routes = [
-    { panel: copy.company, art: '/images/find-training/bridge-f90855b-720.webp', width: 720, height: 576 },
-    { panel: copy.provider, art: '/images/providers/gateway.webp', width: 1254, height: 1254 },
+    {
+      panel: copy.company,
+      label: cta.companyCta,
+      href: `/${lang}/find-training#request-form`,
+      art: '/images/find-training/bridge-f90855b-720.webp',
+      width: 720,
+      height: 576,
+    },
+    {
+      panel: copy.provider,
+      label: cta.providerCta,
+      href: `/${lang}/for-providers#provider-application-form`,
+      art: '/images/providers/gateway.webp',
+      width: 1254,
+      height: 1254,
+    },
   ];
   return (
     <section className={`${s.wrap} ${s.audiences}`} id="who-we-serve">
@@ -18,7 +41,7 @@ export default function Audiences({ copy }: { copy: AboutCopy['audiences'] }) {
         {copy.headingAccent}
       </h2>
       <div className={s.paths}>
-        {routes.map(({ panel, art, width, height }) => (
+        {routes.map(({ panel, label, href, art, width, height }) => (
           <article key={art} data-rv="">
             <div className={s.route}>
               <div className={s.crop}>
@@ -35,6 +58,16 @@ export default function Audiences({ copy }: { copy: AboutCopy['audiences'] }) {
                 </li>
               ))}
             </ul>
+            <TrackedLink
+              href={href}
+              locale={lang}
+              section="who_we_are_audiences"
+              label={label}
+              className={s.primary}
+            >
+              {label}
+              <ArrowRight size={18} aria-hidden />
+            </TrackedLink>
           </article>
         ))}
       </div>

@@ -67,7 +67,7 @@ export default async function WhoWeArePage({ params }: { params: Promise<{ lang:
       <WhoRedesignManifesto copy={copy.why} />
       <WhoRedesignIsIsNot copy={copy.role} lang={lang} isAr={isAr} />
       <WhoRedesignProcess copy={copy.process} isAr={isAr} />
-      <WhoRedesignAudiences copy={copy.audiences} />
+      <WhoRedesignAudiences copy={copy.audiences} lang={lang} cta={copy.cta} />
       <Fees lang={lang} isAr={isAr} heading={seo.h2[3]} copy={copy.cta} />
     </div>
   );
