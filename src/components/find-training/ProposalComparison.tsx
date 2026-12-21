@@ -6,7 +6,6 @@ import { ArrowRight, Scale } from '@/components/icons';
 type Props = {
   ar: boolean;
   summary: { label: string; value: string }[];
-  questions: string[];
 };
 
 type Offer = { name: string; quote: string; ratings: number[] };
@@ -25,7 +24,7 @@ export function weightedScore(ratings: number[], weights: number[]) {
   return Math.round((20 * ratings.reduce((sum, r, i) => sum + r * weights[i], 0)) / total);
 }
 
-export function ProposalComparison({ ar, summary, questions }: Props) {
+export function ProposalComparison({ ar, summary }: Props) {
   const t = (en: string, arabic: string) => (ar ? arabic : en);
   const criteria = [
     t('Fit with your goals', 'ملاءمة الأهداف'),
@@ -217,14 +216,6 @@ export function ProposalComparison({ ar, summary, questions }: Props) {
             {t('Print or save as PDF', 'طباعة أو حفظ PDF')}
             <ArrowRight size={17} aria-hidden />
           </button>
-        </div>
-        <div className="ft-print-only">
-          <h3>{t('Questions for providers', 'أسئلة للمزودين')}</h3>
-          <ol>
-            {questions.map((q) => (
-              <li key={q}>{q}</li>
-            ))}
-          </ol>
         </div>
       </div>
     </div>

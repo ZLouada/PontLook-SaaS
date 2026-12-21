@@ -11,7 +11,6 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
-  Download,
   FileText,
   Handshake,
   Layers,
@@ -38,7 +37,6 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
   const t = (en: string, arabic: string) => (ar ? arabic : en);
   const [brief, setBrief] = useState(emptyBrief);
   const [stage, setStage] = useState(0);
-  const [checked, setChecked] = useState<number[]>([]);
   const example = presets.findIndex(
     ([topic, mode, city, group]) =>
       brief.topic === topic &&
@@ -89,49 +87,12 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
         ? field.placeholder
         : field.options.find((o) => o.id === brief[field.key])?.label || undecided,
   }));
-  const questions = [
-    topic
-      ? t(topic[3], topic[4])
-      : t(
-          'What will our team be able to do by the end of the programme?',
-          'ماذا سيتمكن فريقنا من إنجازه بنهاية البرنامج؟'
-        ),
-    t(
-      'Which registrations or accreditations apply to our programme, and can we review them?',
-      'ما التراخيص والاعتمادات المتعلقة بالبرنامج وهل يمكننا مراجعتها؟'
-    ),
-    t(
-      'Who will teach the sessions? Can you share an example of their work with a similar team?',
-      'من سيقدم الجلسات؟ هل يمكنكم مشاركة مثال من عمله مع فريق مماثل؟'
-    ),
-    virtual
-      ? t(
-          'How will you facilitate breakout groups and check participation online?',
-          'كيف ستديرون مجموعات العمل وتتابعون المشاركة عبر الإنترنت؟'
-        )
-      : t(
-          'Can you confirm trainer availability, venue requirements and travel costs for our location?',
-          'هل يمكنكم تأكيد توافر المدرب وتجهيزات القاعة وتكاليف السفر إلى موقعنا؟'
-        ),
-  ];
-  const download = () => {
-    const body = [
-      'PontLook · ' + t('Training brief', 'ملخص التدريب'),
-      '',
-      ...summary.map((r) => r.label + ' — ' + r.value),
-      '',
-      t('Questions for providers', 'أسئلة لمزودي التدريب'),
-      ...questions.map(
-        (q, i) => `[${checked.includes(i) ? 'x' : ' '}] ${q}\n${t('Notes', 'ملاحظات')} ____________________\n`
-      ),
-    ].join('\n');
-    const url = URL.createObjectURL(new Blob(['\ufeff', body], { type: 'text/plain;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'PontLook-Training-Brief-' + lang + '.txt';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
+  const conversationPrompt = topic
+    ? t(topic[3], topic[4])
+    : t(
+        'What will our team be able to do by the end of the programme?',
+        'ماذا سيتمكن فريقنا من إنجازه بنهاية البرنامج؟'
+      );
 
   const cta = (label: string) => (
     <Link className="ft-action" prefetch={false} href={request}>
@@ -205,8 +166,6 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
                   onChange={(e) => {
                     const value = e.target.value;
                     setBrief((prev) => ({ ...prev, [key]: value }));
-
-                    setChecked([]);
                   }}
                 >
                   <option value="">{placeholder}</option>
@@ -230,7 +189,6 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
                 aria-pressed={example === i}
                 onClick={() => {
                   setBrief({ topic: id, mode, city, group });
-                  setChecked([]);
                 }}
               >
                 {
@@ -248,7 +206,6 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
                 type="button"
                 onClick={() => {
                   setBrief(emptyBrief);
-                  setChecked([]);
                 }}
               >
                 {t('Reset', 'مسح')}
@@ -342,13 +299,11 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
               ) : (
                 <div className="ft-quote">
                   <span aria-hidden>“</span>
-                  <p>{questions[0]}</p>
+                  <p>{conversationPrompt}</p>
                 </div>
               )}
               <a href={stage === 0 ? '#training-brief' : '#evaluation'}>
-                {stage === 0
-                  ? t('Edit brief', 'تعديل الطلب')
-                  : t('View comparison checklist', 'عرض قائمة المقارنة')}
+                {stage === 0 ? t('Edit brief', 'تعديل الطلب') : t('See evaluation criteria', 'عرض معايير التقييم')}
                 <ArrowRight size={17} aria-hidden />
               </a>
             </div>
@@ -361,6 +316,8 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
           <p className="ft-label">{t('Provider screening', 'مراجعة مزودي التدريب')}</p>
           <h2>{seo.h2[2]}</h2>
           <p>{copy.receive.intro}</p>
+        </div>
+        <div>
           <div className="ft-criteria">
             {copy.receive.items.map((item, i) => (
               <details key={item.title} open={i === 0}>
@@ -374,38 +331,7 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
           </div>
           <p className="ft-small">{copy.receive.note}</p>
         </div>
-        <div className="ft-list">
-          <div className="ft-list-top">
-            <FileText size={26} aria-hidden />
-            <span aria-live="polite">
-              {checked.length} / {questions.length}
-            </span>
-          </div>
-          <h3>{t('Questions to ask providers', 'أسئلة لمزودي التدريب')}</h3>
-          <p>
-            {t(
-              'Check off each answer as you compare proposals. Download your brief to keep a copy.',
-              'ضع علامة عند حصولك على كل إجابة أثناء مقارنة العروض. نزّل الملخص للاحتفاظ بنسخة.'
-            )}
-          </p>
-          {questions.map((q, i) => (
-            <label key={q}>
-              <input
-                type="checkbox"
-                checked={checked.includes(i)}
-                onChange={() =>
-                  setChecked((prev) => (prev.includes(i) ? prev.filter((n) => n !== i) : [...prev, i]))
-                }
-              />
-              <span>{q}</span>
-            </label>
-          ))}
-          <button type="button" className="ft-download" onClick={download}>
-            <Download size={17} aria-hidden />
-            {t('Download brief & checklist', 'تنزيل الملخص وقائمة المقارنة')}
-          </button>
-        </div>
-        <ProposalComparison ar={ar} summary={summary} questions={questions} />
+        <ProposalComparison ar={ar} summary={summary} />
       </section>
 
       <section className="ft-fees">
