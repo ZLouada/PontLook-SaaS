@@ -20,7 +20,7 @@ import {
   Step4Contact,
   Step5Confirmation,
 } from '@/components/wizard/steps';
-import { formatSelectedDomains } from '@/components/wizard/trainingDomains';
+import { TRAINING_CATEGORIES, formatSelectedDomains } from '@/components/wizard/trainingDomains';
 import { useFunnelAnalytics } from '@/hooks/useFunnelAnalytics';
 import {
   identifyPontLookLead,
@@ -49,7 +49,7 @@ export interface MultiStepFunnelProps {
 
 export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiStepFunnelProps) {
   const searchParams = useSearchParams();
-  const lang = (initialLang === 'ar' ? 'ar' : 'en') as FunnelLocale;
+  const lang = (initialLang.startsWith('ar') ? 'ar' : 'en') as FunnelLocale;
   const dict = useMemo(() => getFunnelDictionary(lang), [lang]);
   const isRtl = dict.dir === 'rtl';
 
@@ -94,7 +94,17 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
 
     const prefilledData: WizardData = { ...savedData };
 
-    if (queryTopic) {
+    // A landing-page brief carries stable wizard IDs, independent of the UI language.
+    const briefTopic = searchParams?.get('specialty');
+    const briefCategory = TRAINING_CATEGORIES.find((category) =>
+      category.subDomains.some((sub) => sub.id === briefTopic)
+    );
+    if (briefCategory && briefTopic) {
+      prefilledData.domains = [briefCategory.id, briefTopic];
+      prefilledData.selectedDomains = { categories: [briefCategory.id], subDomains: [briefTopic] };
+      prefilledData.otherDomainText = '';
+      savedStep = 1;
+    } else if (queryTopic) {
       const q = queryTopic.toLowerCase();
       if (q.includes('lead') || q.includes('exec') || q.includes('manage')) {
         prefilledData.domains = Array.from(
@@ -158,7 +168,9 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
 
     if (queryCohort) {
       const c = queryCohort.toLowerCase();
-      if (c.includes('1') || c.includes('exec')) prefilledData.cohortSize = '1_5_execs';
+      const exactSize = COHORT_SIZES.find((size) => size.id === c);
+      if (exactSize) prefilledData.cohortSize = exactSize.id;
+      else if (c.includes('1') || c.includes('exec')) prefilledData.cohortSize = '1_5_execs';
       else if (c.includes('6') || c.includes('team')) prefilledData.cohortSize = '6_20_team';
       else if (c.includes('21') || c.includes('dept')) prefilledData.cohortSize = '21_50_dept';
       else if (c.includes('50') || c.includes('enterprise')) prefilledData.cohortSize = '50_plus_enterprise';
@@ -180,6 +192,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
       else if (l.includes('bi')) prefilledData.language = 'bilingual';
     }
 
+    if (searchParams?.get('brief') === '1') savedStep = 1;
     setFormData(prefilledData);
     setCurrentStep(savedStep);
     setHydrated(true);

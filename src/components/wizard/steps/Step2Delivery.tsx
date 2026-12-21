@@ -17,18 +17,7 @@ import type { FunnelDictionary, FunnelLocale } from '@/lib/i18n';
 import { FieldGroup, Question, Options } from '@/components/funnel/IntakeControls';
 import { fieldLabel, inputNormal } from '@/components/funnel/formStyles';
 
-const CITY_LABELS_AR: Record<string, string> = {
-  Riyadh: 'الرياض',
-  Dubai: 'دبي',
-  'Abu Dhabi': 'أبوظبي',
-  Doha: 'الدوحة',
-  Jeddah: 'جدة',
-  'Kuwait City': 'مدينة الكويت',
-  Manama: 'المنامة',
-  Muscat: 'مسقط',
-  'Dammam / Khobar': 'الدمام / الخبر',
-  'Other GCC Location': 'موقع خليجي آخر',
-};
+import { CITY_LABELS_AR } from '../cities';
 
 type Step2Props = {
   data: WizardData;

@@ -12,18 +12,7 @@ export const GCC_COUNTRIES = [
   { code: 'OTHER', name: 'Other Region', dialCode: '+' },
 ] as const;
 
-export const GCC_CITIES = [
-  'Riyadh',
-  'Dubai',
-  'Abu Dhabi',
-  'Doha',
-  'Jeddah',
-  'Kuwait City',
-  'Manama',
-  'Muscat',
-  'Dammam / Khobar',
-  'Other GCC Location',
-] as const;
+export { GCC_CITIES } from './cities';
 
 export interface TrainingDomainItem {
   id: string;
