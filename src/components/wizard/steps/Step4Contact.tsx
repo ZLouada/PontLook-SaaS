@@ -1,12 +1,12 @@
 'use client';
 
 import React from 'react';
-import { useForm } from 'react-hook-form';
+import WorkEmailField from '@/components/funnel/WorkEmailField';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@/lib/zodResolver';
 import {
   User,
   Briefcase,
-  Mail,
   Building2,
   Lock,
   ChevronDown,
@@ -39,9 +39,10 @@ type Step4Props = {
   onNext: (values: Step4Data, e?: React.BaseSyntheticEvent | React.MouseEvent | React.FormEvent) => void;
   onBack: (e?: React.MouseEvent) => void;
   isSubmitting?: boolean;
+  submissionError?: string | null;
 };
 
-export default function Step4Contact({ data, lang, dict, onNext, onBack, isSubmitting }: Step4Props) {
+export default function Step4Contact({ data, lang, dict, onNext, onBack, isSubmitting, submissionError }: Step4Props) {
   const isAr = lang === 'ar';
   const initialCountry = data.country || 'Saudi Arabia';
   const matchedCountry = GCC_COUNTRIES.find((c) => c.name === initialCountry);
@@ -49,6 +50,7 @@ export default function Step4Contact({ data, lang, dict, onNext, onBack, isSubmi
 
   const {
     register,
+    control,
     handleSubmit,
     setValue,
     watch,
@@ -80,7 +82,7 @@ export default function Step4Contact({ data, lang, dict, onNext, onBack, isSubmi
   };
 
   return (
-    <form
+    <form noValidate
       onSubmit={(e) => {
         e.preventDefault();
         handleSubmit((vals) => onNext(vals, e))(e);
@@ -120,15 +122,12 @@ export default function Step4Contact({ data, lang, dict, onNext, onBack, isSubmi
           optionalLabel={dict.step3.kpiOptional}
         />
 
-        <FormTextField
-          label={dict.step4.emailLabel}
-          type="email"
-          placeholder={dict.step4.emailPlaceholder}
-          autoComplete="email"
-          hint={dict.step4.emailHint}
-          icon={<Mail size={18} />}
-          registration={register('workEmail')}
-          error={errors.workEmail}
+        <Controller
+          name="workEmail"
+          control={control}
+          render={({ field }) => (
+            <WorkEmailField {...field} id="workEmail" isAr={isAr} showError={!!errors.workEmail} />
+          )}
         />
 
         <FormTextField
@@ -204,6 +203,12 @@ export default function Step4Contact({ data, lang, dict, onNext, onBack, isSubmi
           </div>
         </div>
       </div>
+
+      {submissionError && (
+        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+          {submissionError}
+        </p>
+      )}
 
       <StepNavigation
         onBack={onBack}

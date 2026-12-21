@@ -44,7 +44,7 @@ export function checkBubble(selected: boolean, extra = '') {
 }
 
 export const primaryButton =
-  'inline-flex items-center justify-center gap-2 rounded-full bg-[#FF5C00] px-7 py-3.5 min-h-[48px] font-sans text-sm font-semibold tracking-tight text-white shadow-lg shadow-orange-500/20 transition-all hover:bg-[#E65200] active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60 touch-manipulation';
+  'inline-flex items-center justify-center gap-2 rounded-full bg-[#FF5C00] px-7 py-3.5 min-h-[48px] font-sans text-sm font-semibold tracking-tight text-[#0B0B0C] shadow-md shadow-orange-500/15 transition-all hover:bg-[#FF762B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C2410C] active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60 touch-manipulation';
 
 export const secondaryButton =
   'inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3.5 min-h-[48px] font-sans text-sm font-semibold tracking-tight text-[#0B0B0C] transition-all hover:border-[#0B0B0C] hover:bg-[#FAFAF8] active:scale-[0.99] touch-manipulation';

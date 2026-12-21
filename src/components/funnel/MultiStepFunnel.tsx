@@ -3,7 +3,6 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion as m } from 'framer-motion';
-import { Clock, ShieldCheck } from '@/components/icons';
 import {
   STORAGE_KEY,
   type WizardData,
@@ -25,7 +24,8 @@ import { formatSelectedDomains } from '@/components/wizard/trainingDomains';
 import { useFunnelAnalytics } from '@/hooks/useFunnelAnalytics';
 import { identifyPontLookLead, inferMarket, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
 import { getFunnelDictionary, type FunnelLocale } from '@/lib/i18n';
-import { submitWeb3Form } from '@/lib/web3forms';
+import { submitIntake } from '@/actions/submitIntake';
+import IntakeProgress from '@/components/funnel/IntakeProgress';
 import TrustBadges from './TrustBadges';
 import { formCard } from '@/components/funnel/formStyles';
 
@@ -262,46 +262,29 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
       .filter(Boolean)
       .join('\n');
 
-    const web3formsPayload = {
-      access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '8b61988b-d8e3-414b-a843-5ea273292bb5',
-      from_name: 'PontLook Lead Engine',
-      subject: `New Training Request from PontLook (${finalData.organizationName || finalData.fullName || 'Company'})`,
+    const intakePayload = {
       form_type: 'Corporate Training Request',
-      name: finalData.fullName || 'N/A',
       full_name: finalData.fullName || 'N/A',
       email: finalData.workEmail || 'N/A',
-      business_email: finalData.workEmail || 'N/A',
-      _replyto: finalData.workEmail || undefined,
       company_name: finalData.organizationName || 'N/A',
-      organization: finalData.organizationName || 'N/A',
-      website: (finalData as any).website || 'N/A',
+      website: finalData.website || 'N/A',
       job_title: finalData.jobTitle || 'N/A',
       country: finalData.country || 'N/A',
       phone: fullPhoneNumber,
-      phone_number: fullPhoneNumber,
-      training_domains: domainNames,
       specialties: domainNames,
       delivery_mode: deliveryModeName,
       city: finalData.city || 'N/A',
       language: finalData.language || 'bilingual',
       customization: finalData.customization || 'tailored',
       cohort_size: cohortLabel,
-      headcount_tier: cohortLabel,
-      headcount: cohortLabel,
       timeline: timelineLabel,
       budget: budgetLabel,
-      budget_tier: budgetLabel,
-      challenges: formattedMessage,
-      challenge_notes: formattedMessage,
-      description: formattedMessage,
       message: formattedMessage,
       _gotcha: finalData._gotcha || '',
-      submitted_at: new Date().toISOString(),
     };
 
     try {
-      // Direct browser dispatch to Web3Forms (sends the request to PontLook admin)
-      const result = await submitWeb3Form(web3formsPayload);
+      const result = await submitIntake(intakePayload);
 
       if (result.success) {
         try {
@@ -340,52 +323,10 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
           cohort_size_band: finalData.cohortSize || undefined,
         });
       } else {
-        const errMessage = result.message || 'Submission failed. Please verify your details and try again.';
-        console.error('Submission failed:', errMessage);
-        setSubmissionError(errMessage);
+        setSubmissionError(isRtl ? 'تعذر إرسال الطلب. يرجى التحقق من البيانات والمحاولة مرة أخرى.' : 'Submission failed. Please verify your details and try again.');
       }
-    } catch (err) {
-      console.error('Submission network error:', err);
-      // Fallback: retry Web3Forms directly
-      try {
-        const retryResult = await submitWeb3Form(web3formsPayload);
-        if (retryResult.success) {
-          sessionStorage.removeItem(STORAGE_KEY);
-          markLeadCaptured();
-          trackLeadSuccess({
-            form_name: 'company_intake',
-            form_id: 'company-intake-form',
-            lead_type: 'training_request',
-            lead_source: 'website_company_intake',
-            locale: initialLang,
-            market: inferMarket(finalData.country || initialLang),
-            funnel_side: 'side_a_buyer',
-            dedupe_key: `company_retry:${initialLang}:${Date.now()}`,
-          });
-          setIsSubmitted(true);
-          if (finalData.workEmail) {
-            identifyPontLookLead({
-              email: finalData.workEmail,
-              role: 'company',
-              locale: initialLang,
-              market: finalData.country,
-              companyName: finalData.organizationName,
-            });
-          }
-          trackPontLookEvent({
-            action: 'company_request_submitted',
-            locale: initialLang,
-            market: finalData.country,
-            training_domain: domainNames && domainNames !== 'N/A' ? domainNames : undefined,
-            cohort_size_band: finalData.cohortSize || undefined,
-          });
-          return;
-        }
-      } catch {
-        // ignore
-      }
-      const netErrorMsg = 'Network error. Please check your connection and try again.';
-      setSubmissionError(netErrorMsg);
+    } catch {
+      setSubmissionError(isRtl ? 'تعذر الاتصال. تحقق من اتصالك وحاول مرة أخرى.' : 'Network error. Please check your connection and try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -425,78 +366,14 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
       className={`w-full space-y-4 sm:space-y-5 ${className}`}
       dir={dict.dir}
     >
-      <div className={`${formCard} p-4 sm:p-6`}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FF5C00] font-sans text-xs font-bold text-white">
-              {currentStep}
-            </span>
-            <span className="shrink-0 font-sans text-xs font-semibold uppercase tracking-[0.06em] text-[#C2410C]">
-              {dict.scaffolding.stepOf
-                .replace('{current}', String(currentStep))
-                .replace('{total}', '4')}
-            </span>
-            <span className="truncate font-heading text-sm font-semibold text-[#0B0B0C]">
-              {lang === 'ar'
-                ? STEP_TITLES[currentStep - 1]?.titleAr
-                : STEP_TITLES[currentStep - 1]?.titleEn}
-            </span>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-neutral-600">
-              <Clock size={13} className="shrink-0 text-neutral-400" />
-              <span>{dict.scaffolding.estimatedTime}</span>
-            </span>
-            <span className="hidden items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 font-sans text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200 sm:inline-flex">
-              <ShieldCheck size={12} />
-              <span>{dict.scaffolding.autoSaving}</span>
-            </span>
-          </div>
-        </div>
-
-        <div className="mt-4 grid grid-cols-4 gap-2">
-          {STEP_TITLES.map((def) => {
-            const isCompleted = def.step < currentStep;
-            const isCurrent = def.step === currentStep;
-
-            return (
-              <div key={def.step} className="space-y-1.5">
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
-                  <div
-                    className={`h-full rounded-full transition-all duration-300 ${
-                      isCompleted || isCurrent ? 'bg-[#FF5C00]' : 'bg-transparent'
-                    }`}
-                    style={{ width: isCompleted || isCurrent ? '100%' : '0%' }}
-                  />
-                </div>
-                <span
-                  className={`hidden font-sans text-[11px] font-semibold sm:block ${
-                    isCurrent
-                      ? 'text-[#0B0B0C]'
-                      : isCompleted
-                        ? 'text-neutral-600'
-                        : 'text-neutral-400'
-                  }`}
-                >
-                  {lang === 'ar' ? def.titleAr : def.titleEn}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+      <IntakeProgress
+        step={currentStep}
+        labels={STEP_TITLES.map(meta => isRtl ? meta.titleAr : meta.titleEn)}
+        isAr={isRtl}
+        savingLabel={dict.scaffolding.autoSaving}
+      />
 
       <div className={`${formCard} p-4 sm:p-8 md:p-10`}>
-        {submissionError && (
-          <div
-            className="mb-6 rounded-2xl border border-rose-200 bg-rose-50 p-4 font-sans text-sm font-medium text-rose-700"
-            role="alert"
-          >
-            {submissionError}
-          </div>
-        )}
-
         <AnimatePresence mode="wait">
           <m.div
             key={currentStep}
@@ -541,6 +418,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
                 dict={dict}
                 onNext={handleAdvance}
                 onBack={handleBack}
+                submissionError={submissionError}
                 isSubmitting={isSubmitting}
               />
             )}

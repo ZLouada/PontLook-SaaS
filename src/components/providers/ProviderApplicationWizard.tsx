@@ -1,12 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
+import WorkEmailField from '@/components/funnel/WorkEmailField';
+import { workEmailSchema } from '@/lib/workEmail';
 import Link from 'next/link';
 import {
   ArrowRight,
   ArrowLeft,
   Phone,
-  Mail,
   Check,
   Video,
   MapPin,
@@ -18,7 +19,8 @@ import {
 import { Seal } from '@/components/shared/Signal';
 import CountryFlag from '@/components/shared/CountryFlag';
 import { identifyPontLookLead, inferMarket, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
-import { submitWeb3Form } from '@/lib/web3forms';
+import { submitIntake } from '@/actions/submitIntake';
+import IntakeProgress from '@/components/funnel/IntakeProgress';
 import {
   formCard,
   eyebrowClass,
@@ -157,6 +159,8 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [emailAttempted, setEmailAttempted] = useState(false);
+  const emailRef = React.useRef<HTMLInputElement>(null);
   const [applicationRef, setApplicationRef] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -292,8 +296,9 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
     e.preventDefault();
     setErrorMessage('');
 
-    if (!formData.businessEmail.trim() || !formData.businessEmail.includes('@')) {
-      setErrorMessage(isAr ? 'يرجى إدخال بريد عمل رسمي صحيح' : 'Please enter a valid work email address');
+    setEmailAttempted(true);
+    if (!workEmailSchema.safeParse(formData.businessEmail).success) {
+      emailRef.current?.focus();
       return;
     }
 
@@ -324,9 +329,6 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
     setApplicationRef(ref);
 
     const payload = {
-      access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '8b61988b-d8e3-414b-a843-5ea273292bb5',
-      from_name: 'PontLook Provider Qualification Desk',
-      subject: `New Provider Application: ${formData.companyName} (${formData.fullName}) · ${ref}`,
       form_type: 'Training Provider Partnership Application',
       company_name: formData.companyName,
       website: formData.website || 'N/A',
@@ -338,22 +340,20 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
       markets: formData.markets.join(', '),
       cohort_scale: formData.cohortScale,
       differentiators: formData.differentiators || 'None specified',
-      business_email: formData.businessEmail,
-      email: formData.businessEmail,
+      email: formData.businessEmail.trim(),
       phone: formData.phone,
       referral_source: formData.referralSource,
       reference_code: ref,
-      submitted_at: new Date().toISOString(),
       _gotcha: formData._gotcha,
     };
 
     try {
-      const result = await submitWeb3Form(payload);
+      const result = await submitIntake(payload);
 
       if (result.success) {
         setIsSubmitted(true);
         identifyPontLookLead({
-          email: formData.businessEmail,
+          email: formData.businessEmail.trim(),
           role: 'provider',
           locale: lang,
           market: formData.markets.join(', ') || undefined,
@@ -377,7 +377,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
         });
         window.scrollTo({ top: 100, behavior: 'smooth' });
       } else {
-        const msg = result.message || (isAr ? 'تعذر إرسال الطلب. يرجى التحقق من البيانات والمحاولة مرة أخرى.' : 'Submission failed. Please verify your details and try again.');
+        const msg = isAr ? 'تعذر إرسال الطلب. يرجى التحقق من البيانات والمحاولة مرة أخرى.' : 'Submission failed. Please verify your details and try again.';
         setErrorMessage(msg);
       }
     } catch (err) {
@@ -503,36 +503,12 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
         </span>
       </div>
 
-      {/* Stepper */}
-      <div className="mb-6 grid grid-cols-4 gap-2">
-        {STEP_META.map((meta, index) => {
-          const stepNumber = index + 1;
-          const isComplete = stepNumber < step;
-          const isCurrent = stepNumber === step;
-          return (
-            <div key={meta.en} className="space-y-1.5">
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
-                <div
-                  className={`h-full rounded-full transition-all duration-300 ${
-                    isComplete || isCurrent ? 'bg-[#FF5C00]' : 'bg-transparent'
-                  }`}
-                  style={{ width: isComplete || isCurrent ? '100%' : '0%' }}
-                />
-              </div>
-              <span
-                className={`hidden font-sans text-[11px] font-semibold sm:block ${
-                  isCurrent ? 'text-[#0B0B0C]' : isComplete ? 'text-neutral-600' : 'text-neutral-400'
-                }`}
-              >
-                {isAr ? meta.ar : meta.en}
-              </span>
-            </div>
-          );
-        })}
+      <div className="mb-5">
+        <IntakeProgress step={step} labels={STEP_META.map(meta => isAr ? meta.ar : meta.en)} isAr={isAr} />
       </div>
 
       {/* Main Card Container */}
-      <div id="provider-application-form" className={`${formCard} p-5 sm:p-10`}>
+      <form noValidate onSubmit={step === 4 ? handleSubmit : handleNext} id="provider-application-form" className={`${formCard} p-5 sm:p-10`}>
         {/* Step 1: Organization & Identity */}
         {step === 1 && (
           <div>
@@ -557,7 +533,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                   <span className="text-rose-500">*</span>
                 </label>
                 <input
-                  id="provider-company"
+                  id="provider-company" autoComplete="organization"
                   type="text"
                   required
                   value={formData.companyName}
@@ -574,7 +550,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                   {isAr ? 'الموقع الإلكتروني أو الملف التعريفي' : 'Website or Portfolio Link'}
                 </label>
                 <input
-                  id="provider-website"
+                  id="provider-website" autoComplete="url" inputMode="url"
                   type="text"
                   value={formData.website}
                   onChange={(e) => setFormData({ ...formData, website: e.target.value })}
@@ -594,7 +570,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                       <User size={18} />
                     </div>
                     <input
-                      id="provider-fullname"
+                      id="provider-fullname" autoComplete="name" maxLength={200}
                       type="text"
                       required
                       value={formData.fullName}
@@ -615,7 +591,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                       <Briefcase size={18} />
                     </div>
                     <input
-                      id="provider-role"
+                      id="provider-role" autoComplete="organization-title"
                       type="text"
                       required
                       value={formData.role}
@@ -882,26 +858,14 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
             </div>
 
             <div className="space-y-5">
-              <div>
-                <label htmlFor="provider-email" className={`${fieldLabel} mb-2`}>
-                  {isAr ? 'البريد الإلكتروني الرسمي للعمل' : 'Official Work Email'}{' '}
-                  <span className="text-rose-500">*</span>
-                </label>
-                <div className="relative">
-                  <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4 text-neutral-400">
-                    <Mail size={18} />
-                  </div>
-                  <input
-                    id="provider-email"
-                    type="email"
-                    required
-                    value={formData.businessEmail}
-                    onChange={(e) => setFormData({ ...formData, businessEmail: e.target.value })}
-                    placeholder="partner@institution.com"
-                    className={`${inputNormal} ps-11`}
-                  />
-                </div>
-              </div>
+              <WorkEmailField
+                ref={emailRef}
+                id="provider-email"
+                isAr={isAr}
+                value={formData.businessEmail}
+                showError={emailAttempted}
+                onChange={businessEmail => setFormData({ ...formData, businessEmail })}
+              />
 
               <div>
                 <label htmlFor="provider-phone" className={`${fieldLabel} mb-2`}>
@@ -913,7 +877,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                     <Phone size={18} />
                   </div>
                   <input
-                    id="provider-phone"
+                    id="provider-phone" autoComplete="tel"
                     type="tel"
                     required
                     value={formData.phone}
@@ -989,8 +953,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
 
               {step < 4 ? (
                 <button
-                  type="button"
-                  onClick={handleNext}
+                  type="submit"
                   className={`${primaryButton} w-full sm:w-auto sm:min-w-[160px]`}
                 >
                   <span>{isAr ? 'المتابعة' : 'Continue'}</span>
@@ -998,8 +961,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
                 </button>
               ) : (
                 <button
-                  type="button"
-                  onClick={handleSubmit}
+                  type="submit"
                   disabled={isSubmitting}
                   className={`${primaryButton} w-full sm:w-auto sm:min-w-[220px]`}
                 >
@@ -1018,7 +980,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
             </div>
           </div>
         </div>
-      </div>
+      </form>
 
       {/* Trust Micro-Badges at the bottom */}
       <div className="mt-6 grid grid-cols-1 gap-3 text-center sm:mt-8 sm:grid-cols-3">

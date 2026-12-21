@@ -1,3 +1,4 @@
+import { workEmailSchema } from '@/lib/workEmail';
 import { z } from 'zod';
 export * from './trainingDomains';
 
@@ -160,35 +161,6 @@ export const BUDGET_BANDS = [
   { id: 'pending_guidance', label: 'Budget Pending Approval / Need Guidance', labelAr: 'الميزانية قيد الاعتماد / أحتاج إرشاداً', sublabel: 'Benchmark market rates with PontLook team', sublabelAr: 'نراجع معكم متوسطات السوق مع فريق PontLook' },
 ] as const;
 
-// Consumer email domains to reject in Step 4
-const CONSUMER_EMAIL_DOMAINS = [
-  'gmail.com',
-  'yahoo.com',
-  'hotmail.com',
-  'outlook.com',
-  'icloud.com',
-  'aol.com',
-  'protonmail.com',
-  'proton.me',
-  'zoho.com',
-  'mail.com',
-  'live.com',
-  'msn.com',
-  'yandex.com',
-  'yandex.ru',
-  'gmx.com',
-  'gmx.net',
-  'fastmail.com',
-  'inbox.com',
-];
-
-export function isCorporateEmail(email: string): boolean {
-  if (!email || !email.includes('@')) return false;
-  const domain = email.split('@')[1]?.toLowerCase().trim();
-  if (!domain) return false;
-  return !CONSUMER_EMAIL_DOMAINS.includes(domain);
-}
-
 // Validation schemas
 export const step1DomainSchema = z
   .object({
@@ -286,11 +258,7 @@ export const step4ContactSchema = z.object({
     .max(120, 'Job title is too long.')
     .optional()
     .or(z.literal('')),
-  workEmail: z
-    .string()
-    .trim()
-    .min(3, 'Please enter your work email.')
-    .email('Please enter a valid email address.'),
+  workEmail: workEmailSchema,
   organizationName: z
     .string()
     .trim()
