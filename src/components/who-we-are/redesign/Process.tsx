@@ -83,23 +83,114 @@ function Constellation({ active }: { active: number }) {
   );
 }
 
+const TEXT = {
+  en: {
+    brief: 'The brief',
+    fields: [
+      ['Training objective', 92],
+      ['Target audience', 78],
+      ['Delivery preferences', 64],
+      ['Accreditation requirements', 86],
+    ],
+    field: 'The provider field',
+    fieldCaption: 'Relevant providers are identified for the market and cohort.',
+    fit: 'Fit against the brief',
+    scope: 'Scope',
+    credentials: 'Credentials',
+    delivery: 'Delivery',
+    fits: 'Fits',
+    partial: 'Partial',
+    intro: 'The introduction',
+    company: 'Company',
+    provider: 'Provider',
+    introCaption: 'A direct introduction, so both sides can review proposals and move forward.',
+    scroll: 'Scroll to move through the process',
+  },
+  ar: {
+    brief: 'الموجز',
+    fields: [
+      ['هدف التدريب', 92],
+      ['الجمهور المستهدف', 78],
+      ['تفضيلات التنفيذ', 64],
+      ['متطلبات الاعتماد', 86],
+    ],
+    field: 'مجال المزودين',
+    fieldCaption: 'يتم تحديد المزودين المناسبين للسوق والمجموعة.',
+    fit: 'الملاءمة مع الموجز',
+    scope: 'النطاق',
+    credentials: 'المؤهلات',
+    delivery: 'التنفيذ',
+    fits: 'مناسب',
+    partial: 'جزئي',
+    intro: 'التعريف',
+    company: 'الشركة',
+    provider: 'المزود',
+    introCaption: 'تعريف مباشر، حتى يراجع الطرفان العروض والمضي قدماً.',
+    scroll: 'مرّر للتنقل خلال العملية',
+  },
+} as const;
+
 export default function Process({ copy, isAr }: { copy: AboutCopy['process']; isAr: boolean }) {
   const shell = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
-  const examples = isAr
-    ? [
-        'مثال تطبيقي · ١٨ مديراً جديداً يحتاجون إلى التدريب على تقديم الملاحظات بالعربية.',
-        'نبحث عن جهات لديها خبرة في تدريب المديرين الجدد باللغة العربية.',
-        'نراجع خبرة المدرّب وخطته لإتاحة التدريب العملي لكل مدير.',
-        'يلتقي فريق الموارد البشرية بالمزوّدين المناسبين لمناقشة البرنامج والعرض.',
-      ]
-    : [
-        'Example brief · 18 new managers need to practise giving feedback in Arabic.',
-        'We look for firms that have coached first-time managers in Arabic.',
-        'We review the trainer’s background and how each manager will get time to practise.',
-        'The HR team meets suitable providers to discuss the workshop and the proposal.',
-      ];
+  const t = isAr ? TEXT.ar : TEXT.en;
+  const panels = [
+    <div key="brief">
+      <strong>{t.brief}</strong>
+      <div className={s.terms}>
+        {t.fields.map(([name, width]) => (
+          <span key={name}>
+            {name}
+            <i style={{ width: width + '%' }} />
+          </span>
+        ))}
+      </div>
+    </div>,
+    <div key="search">
+      <strong>{t.field}</strong>
+      {t.fieldCaption}
+    </div>,
+    <div key="fit">
+      <strong>{t.fit}</strong>
+      <table className={s.matrix}>
+        <thead>
+          <tr>
+            <th />
+            <th>{t.scope}</th>
+            <th>{t.credentials}</th>
+            <th>{t.delivery}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            [90, 84, 92],
+            [48, 70, 36],
+            [82, 94, 80],
+          ].map((values, i) => (
+            <tr key={i}>
+              <th>
+                Provider {['A', 'B', 'C'][i]} <small>{i === 1 ? t.partial : t.fits}</small>
+              </th>
+              {values.map((v) => (
+                <td key={v}>
+                  <i style={{ width: v + '%' }} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>,
+    <div key="intro">
+      <strong>{t.intro}</strong>
+      <div>
+        {t.company} · {t.provider}
+      </div>
+      {t.introCaption}
+      <div>{copy.note}</div>
+    </div>,
+  ];
   useEffect(() => {
     const outer = shell.current,
       inner = pin.current;
@@ -108,22 +199,36 @@ export default function Process({ copy, isAr }: { copy: AboutCopy['process']; is
     const update = () => {
       frame = 0;
       const box = outer.getBoundingClientRect();
-      const travel = box.height - inner.offsetHeight;
+      const view = inner.getBoundingClientRect();
+      const travel = box.height - view.height;
       if (travel <= 0) {
         setIndex(0);
         return;
       }
-      setIndex(Math.max(0, Math.min(copy.steps.length - 1, Math.floor((-box.top / travel) * copy.steps.length))));
+      setIndex(
+        Math.max(
+          0,
+          Math.min(copy.steps.length - 1, Math.floor(((view.top - box.top) / travel) * copy.steps.length))
+        )
+      );
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    const resize = new ResizeObserver(schedule);
+    const measure = () => {
+      // Centre the sticky section below the navbar, or let its heading scroll past on short screens.
+      const space = window.innerHeight - inner.offsetHeight;
+      inner.style.top = Math.min(space, space / 2 + 36) + 'px';
+      schedule();
+    };
+    const resize = new ResizeObserver(measure);
     resize.observe(outer);
     resize.observe(inner);
     window.addEventListener('scroll', schedule, { passive: true });
-    schedule();
+    window.addEventListener('resize', measure);
+    measure();
     return () => {
+      window.removeEventListener('resize', measure);
       resize.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
@@ -132,9 +237,14 @@ export default function Process({ copy, isAr }: { copy: AboutCopy['process']; is
   return (
     <section className={s.process} id="how-we-work" ref={shell} data-nav-theme="dark">
       <div className={`${s.wrap} ${s.pin}`} ref={pin}>
-        <div>
-          <p className={s.label}>{isAr ? 'من الطلب إلى اللقاء' : 'From brief to introduction'}</p>
+        <div className={s.processIntro}>
+          <p className={s.label}>{copy.eyebrow}</p>
           <h2>{copy.heading}</h2>
+          <p>{copy.intro}</p>
+        </div>
+        <Constellation active={index} />
+        <div className={s.progress}>
+          <small className={s.hint}>{t.scroll}</small>
           <div className={s.rail} aria-hidden>
             {copy.steps.map(({ title }, i) => (
               <span key={title} data-on={i <= index}>
@@ -142,17 +252,18 @@ export default function Process({ copy, isAr }: { copy: AboutCopy['process']; is
               </span>
             ))}
           </div>
-          <ol>
-            {copy.steps.map(({ title, body }, i) => (
-              <li key={title} aria-current={index === i ? 'step' : undefined}>
+        </div>
+        <ol>
+          {copy.steps.map(({ title, body }, i) => (
+            <li key={title} aria-current={index === i ? 'step' : undefined}>
+              <div>
                 <h3>{title}</h3>
                 <p>{body}</p>
-                <p className={s.scenario}>{examples[i]}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <Constellation active={index} />
+              </div>
+              <div className={s.scenario}>{panels[i]}</div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

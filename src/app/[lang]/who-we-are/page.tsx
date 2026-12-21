@@ -64,10 +64,10 @@ export default async function WhoWeArePage({ params }: { params: Promise<{ lang:
     <div data-who-page data-nav-theme="light" dir={isAr ? 'rtl' : 'ltr'} className={s.page}>
       <RevealOnScroll />
       <WhoRedesignHero lang={lang} copy={copy.hero} isAr={isAr} />
-      <WhoRedesignManifesto copy={copy.why} isAr={isAr} />
-      <WhoRedesignIsIsNot heading={seo.h2[0]} lang={lang} isAr={isAr} />
+      <WhoRedesignManifesto copy={copy.why} />
+      <WhoRedesignIsIsNot copy={copy.role} lang={lang} isAr={isAr} />
       <WhoRedesignProcess copy={copy.process} isAr={isAr} />
-      <WhoRedesignAudiences copy={copy.audiences} heading={seo.h2[1]} lang={lang} isAr={isAr} />
+      <WhoRedesignAudiences copy={copy.audiences} />
       <Fees lang={lang} isAr={isAr} heading={seo.h2[3]} copy={copy.cta} />
     </div>
   );
