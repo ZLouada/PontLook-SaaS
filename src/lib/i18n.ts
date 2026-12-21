@@ -118,9 +118,9 @@ export const FUNNEL_DICTIONARIES: Record<FunnelLocale, FunnelDictionary> = {
       step4Short: 'Contact',
     },
     step1: {
-      title: 'What training domains do you need?',
-      subtitle: 'Select all target capabilities for your enterprise cohort. We’ll match specialized GCC providers to your requirement.',
-      searchPlaceholder: 'Search topics, capabilities, or certifications e.g. "PMP", "Vision 2030", "Generative AI", "NEBOSH", "ISO", "Leadership"...',
+      title: 'What does your team need to learn?',
+      subtitle: 'Choose one or more areas. Open the topics to narrow your selection.',
+      searchPlaceholder: 'Search topics or certifications',
       selectedBadge: (count) => `${count} ${count === 1 ? 'domain' : 'domains'} selected`,
       otherSpecifyTitle: 'Specify Custom Training Topic or Industry Certification',
       otherSpecifySubtitle: 'Provide the exact framework, technical skill, or business objective you need covered:',
@@ -219,8 +219,8 @@ export const FUNNEL_DICTIONARIES: Record<FunnelLocale, FunnelDictionary> = {
     },
     step1: {
       title: 'ما هي مجالات التدريب المطلوبة؟',
-      subtitle: 'حدد مجالات تطوير الكفاءات المطلوبة لمنشأتك. نطابقك مع مزودي تدريب متخصصين في الخليج وفق احتياجك.',
-      searchPlaceholder: 'ابحث عن المواضيع أو الكفاءات أو الشهادات مثل "PMP" أو "رؤية 2030" أو "الذكاء الاصطناعي" أو "NEBOSH" أو "ISO" أو "القيادة"...',
+      subtitle: 'اختر مجالاً أو أكثر. افتح التخصصات لتحديد احتياجك بدقة.',
+      searchPlaceholder: 'ابحث عن موضوع أو شهادة',
       selectedBadge: (count) => `تم اختيار ${count} ${count === 1 ? 'مجال' : 'مجالات'}`,
       otherSpecifyTitle: 'حدد موضوع التدريب أو الشهادة المهنية التخصصية',
       otherSpecifySubtitle: 'أدخل المهارة أو الإطار المهني المطلوب تغطيته بدقة:',

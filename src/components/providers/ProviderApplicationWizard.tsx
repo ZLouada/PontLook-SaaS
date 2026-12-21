@@ -4,30 +4,26 @@ import React, { useState } from 'react';
 import WorkEmailField from '@/components/funnel/WorkEmailField';
 import { workEmailSchema } from '@/lib/workEmail';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  ArrowLeft,
-  Phone,
-  Check,
-  Video,
-  MapPin,
-  Layers,
-  Building2,
-  User,
-  Briefcase,
-} from '@/components/icons';
+import { ArrowRight, Video, MapPin, Layers } from '@/components/icons';
 import { Seal } from '@/components/shared/Signal';
 import CountryFlag from '@/components/shared/CountryFlag';
-import { identifyPontLookLead, inferMarket, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
+import {
+  identifyPontLookLead,
+  inferMarket,
+  markLeadCaptured,
+  trackLeadSuccess,
+  trackPontLookEvent,
+} from '@/lib/analytics';
 import { submitIntake } from '@/actions/submitIntake';
+import { Question, Choice, FieldGroup, Options } from '@/components/funnel/IntakeControls';
+import { StepNavigation } from '@/components/wizard/fields';
 import IntakeProgress from '@/components/funnel/IntakeProgress';
 import {
   formCard,
-  eyebrowClass,
+  intakeShell,
+  intakePanel,
   fieldLabel,
   inputNormal,
-  choiceCard,
-  checkBubble,
   primaryButton,
   secondaryButton,
 } from '@/components/funnel/formStyles';
@@ -67,7 +63,11 @@ const DOMAINS_AR = [
 ];
 
 const DELIVERY_MODES_EN = [
-  { id: 'in_person', label: 'In Person Onsite', description: 'Delivered at client premises or a dedicated venue.' },
+  {
+    id: 'in_person',
+    label: 'In Person Onsite',
+    description: 'Delivered at client premises or a dedicated venue.',
+  },
   { id: 'virtual', label: 'Virtual Live Interactive', description: 'Live instructor-led sessions online.' },
   { id: 'blended', label: 'Blended Executive Format', description: 'Combined in-person and live online modules.' },
 ];
@@ -110,10 +110,10 @@ const MARKET_FLAG_CODES: Record<number, string[]> = {
 };
 
 const YEARS_OPTIONS_EN = [
-  { value: 'under_2', label: 'Less than 2 years' },
-  { value: '2_to_5', label: '2 to 5 years' },
-  { value: '5_to_10', label: '5 to 10 years' },
-  { value: '10_plus', label: '10+ years' },
+  { value: 'under_2', label: 'Under 2' },
+  { value: '2_to_5', label: '2–5' },
+  { value: '5_to_10', label: '5–10' },
+  { value: '10_plus', label: '10+' },
 ];
 
 const YEARS_OPTIONS_AR = [
@@ -177,7 +177,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
     deliveryModes: ['in_person'] as string[],
 
     // Step 3: Markets & Scale
-    markets: ['Saudi Arabia (Riyadh, Eastern Province, Jeddah)'] as string[],
+    markets: [isAr ? GCC_MARKETS_AR[0] : GCC_MARKETS_EN[0]],
     cohortScale: 'dept_6_20',
     differentiators: '',
 
@@ -247,9 +247,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
     if (step === 2) {
       if (formData.specialties.length === 0) {
         setErrorMessage(
-          isAr
-            ? 'يرجى اختيار تخصص تدريبي واحد على الأقل'
-            : 'Please select at least one training specialty'
+          isAr ? 'يرجى اختيار تخصص تدريبي واحد على الأقل' : 'Please select at least one training specialty'
         );
         return;
       }
@@ -265,12 +263,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
     }
 
     if (step < 4) {
-      const stepNames = [
-        'Organization & Identity',
-        'Capabilities',
-        'Markets & Scale',
-        'Contact Details',
-      ];
+      const stepNames = ['Organization & Identity', 'Capabilities', 'Markets & Scale', 'Contact Details'];
       trackPontLookEvent({
         action: 'intake_step_completed',
         locale: lang,
@@ -280,7 +273,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
       });
 
       setStep((s) => s + 1);
-      window.scrollTo({ top: 120, behavior: 'smooth' });
+      document.getElementById('provider-intake')?.scrollIntoView({ block: 'start' });
     }
   };
 
@@ -288,7 +281,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
     setErrorMessage('');
     if (step > 1) {
       setStep((s) => s - 1);
-      window.scrollTo({ top: 120, behavior: 'smooth' });
+      document.getElementById('provider-intake')?.scrollIntoView({ block: 'start' });
     }
   };
 
@@ -311,9 +304,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
 
     if (!formData.agreementConfirmed) {
       setErrorMessage(
-        isAr
-          ? 'يرجى تأكيد صحة المعلومات للمتابعة'
-          : 'Please confirm the information is accurate to proceed'
+        isAr ? 'يرجى تأكيد صحة المعلومات للمتابعة' : 'Please confirm the information is accurate to proceed'
       );
       return;
     }
@@ -377,7 +368,9 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
         });
         window.scrollTo({ top: 100, behavior: 'smooth' });
       } else {
-        const msg = isAr ? 'تعذر إرسال الطلب. يرجى التحقق من البيانات والمحاولة مرة أخرى.' : 'Submission failed. Please verify your details and try again.';
+        const msg = isAr
+          ? 'تعذر إرسال الطلب. يرجى التحقق من البيانات والمحاولة مرة أخرى.'
+          : 'Submission failed. Please verify your details and try again.';
         setErrorMessage(msg);
       }
     } catch (err) {
@@ -466,18 +459,12 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
           </div>
 
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link
-              href={`/${lang}/for-providers`}
-              className={`${primaryButton} w-full sm:w-auto`}
-            >
+            <Link href={`/${lang}/for-providers`} className={`${primaryButton} w-full sm:w-auto`}>
               <span>{isAr ? 'العودة لصفحة مزودي التدريب' : 'Return to Providers Overview'}</span>
               <ArrowRight size={16} className={isAr ? 'rotate-180' : ''} />
             </Link>
 
-            <Link
-              href={`/${lang}`}
-              className={`${secondaryButton} w-full sm:w-auto`}
-            >
+            <Link href={`/${lang}`} className={`${secondaryButton} w-full sm:w-auto`}>
               <span>{isAr ? 'الصفحة الرئيسية' : 'Homepage'}</span>
             </Link>
           </div>
@@ -486,520 +473,283 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
     );
   }
 
+  const t = (en: string, ar: string) => (isAr ? ar : en);
+  const details = [
+    [
+      'company',
+      'companyName',
+      t('Organization name', 'اسم المؤسسة'),
+      'organization',
+      t('Your company or academy', 'اسم الشركة أو الأكاديمية'),
+    ],
+    ['website', 'website', t('Website or portfolio', 'الموقع أو ملف الأعمال'), 'url', 'https://'],
+    [
+      'fullname',
+      'fullName',
+      t('Full name', 'الاسم الكامل'),
+      'name',
+      t('First and last name', 'الاسم الشخصي والعائلي'),
+    ],
+    [
+      'role',
+      'role',
+      t('Job title', 'المسمى الوظيفي'),
+      'organization-title',
+      t('e.g. Training director', 'مثلاً مدير التدريب'),
+    ],
+  ] as const;
+
+  const renderDetail = ([id, key, label, autoComplete, placeholder]: (typeof details)[number]) => (
+    <label key={key} className={fieldLabel}>
+      {label}
+      {key === 'website' && <span className="ms-2 text-xs text-neutral-500">{t('Optional', 'اختياري')}</span>}
+      <input
+        id={`provider-${id}`}
+        name={key}
+        autoComplete={autoComplete}
+        required={key !== 'website'}
+        inputMode={key === 'website' ? 'url' : 'text'}
+        maxLength={key === 'fullName' ? 200 : 5000}
+        placeholder={placeholder}
+        value={formData[key]}
+        className={`${inputNormal} mt-2 font-normal`}
+        onChange={(e) => setFormData({ ...formData, [key]: e.target.value })}
+      />
+    </label>
+  );
+
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-12" dir={isAr ? 'rtl' : 'ltr'}>
-      {/* Top Bar Navigation */}
-      <div className="mb-6 flex items-center justify-between gap-4 sm:mb-8">
-        <Link
-          href={`/${lang}/for-providers`}
-          className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-neutral-600 transition-colors hover:text-[#0B0B0C]"
-        >
-          <ArrowLeft size={15} className={isAr ? 'rotate-180' : ''} />
-          <span>{isAr ? 'العودة إلى نظرة عامة' : 'Back to Providers Overview'}</span>
-        </Link>
-
-        <span className="rounded-full border border-neutral-200 bg-white px-3 py-1 font-sans text-xs font-semibold text-neutral-600">
-          {isAr ? `الخطوة ${step} من 4` : `Step ${step} of 4`}
-        </span>
-      </div>
-
-      <div className="mb-5">
-        <IntakeProgress step={step} labels={STEP_META.map(meta => isAr ? meta.ar : meta.en)} isAr={isAr} />
-      </div>
-
-      {/* Main Card Container */}
-      <form noValidate onSubmit={step === 4 ? handleSubmit : handleNext} id="provider-application-form" className={`${formCard} p-5 sm:p-10`}>
-        {/* Step 1: Organization & Identity */}
+    <div dir={isAr ? 'rtl' : 'ltr'} id="provider-intake" className={intakeShell}>
+      <IntakeProgress
+        step={step}
+        labels={STEP_META.map((meta) => t(meta.en, meta.ar))}
+        isAr={isAr}
+        note={t('No upfront fees', 'لا رسوم مسبقة')}
+      />
+      <form
+        noValidate
+        onSubmit={step === 4 ? handleSubmit : handleNext}
+        id="provider-application-form"
+        className={`${intakePanel} space-y-7`}
+      >
         {step === 1 && (
-          <div>
-            <div className="mb-6 sm:mb-8">
-              <span className={eyebrowClass}>
-                {isAr ? 'الخطوة 1 · معلومات المنشأة' : 'Step 1 · Basic information'}
-              </span>
-              <h3 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
-                {isAr ? 'معلومات عن مؤسستكم التدريبية' : 'Tell us about your training organization'}
-              </h3>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
-                {isAr
-                  ? 'نتعاون مع مقدمي التدريب والمراكز المتخصصة في الخليج لربطهم بطلبات التدريب المؤسسي.'
-                  : 'We work with training firms and specialist centers across the GCC to connect them with corporate training requests.'}
-              </p>
-            </div>
-
-            <div className="space-y-5">
-              <div>
-                <label htmlFor="provider-company" className={`${fieldLabel} mb-2`}>
-                  {isAr ? 'اسم الشركة أو المعهد التدريبي' : 'Company or Institute Name'}{' '}
-                  <span className="text-rose-500">*</span>
-                </label>
-                <input
-                  id="provider-company" autoComplete="organization"
-                  type="text"
-                  required
-                  value={formData.companyName}
-                  onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                  placeholder={
-                    isAr ? 'مثال: أكاديمية المستقبل للتدريب والتطوير' : 'e.g. Apex Executive Academy'
-                  }
-                  className={inputNormal}
-                />
+          <>
+            <Question
+              title={t('Introduce your organization', 'عرّفنا بمؤسستكم')}
+              hint={t(
+                'Tell us who you represent and who will handle training requests.',
+                'أخبرنا عن مؤسستكم ومن سيتولى متابعة طلبات التدريب.'
+              )}
+            />
+            <FieldGroup
+              title={t('Organization', 'المؤسسة')}
+              note={t('Use the name clients know you by.', 'استخدم الاسم الذي يعرفكم به عملاؤكم.')}
+            >
+              <div className="grid gap-4 sm:grid-cols-2">{details.slice(0, 2).map(renderDetail)}</div>
+            </FieldGroup>
+            <FieldGroup
+              title={t('Primary contact', 'مسؤول التواصل')}
+              note={t('We’ll ask for your work email at the end.', 'سنطلب بريد العمل في الخطوة الأخيرة.')}
+            >
+              <div className="grid gap-4 sm:grid-cols-2">{details.slice(2).map(renderDetail)}</div>
+            </FieldGroup>
+            <FieldGroup title={t('Years in corporate training', 'سنوات التدريب المؤسسي')}>
+              <div className="grid grid-cols-2 gap-1 rounded-2xl bg-[#F4F3EF] p-1 sm:grid-cols-4">
+                {yearsOptions.map((opt) => (
+                  <button
+                    type="button"
+                    key={opt.value}
+                    aria-pressed={formData.yearsInBusiness === opt.value}
+                    onClick={() => setFormData({ ...formData, yearsInBusiness: opt.value })}
+                    className="min-h-11 rounded-xl px-2 text-sm font-medium text-neutral-600 transition-colors hover:bg-white/60 aria-pressed:bg-[#0B0B0C] aria-pressed:text-white"
+                  >
+                    {opt.label}
+                  </button>
+                ))}
               </div>
-
-              <div>
-                <label htmlFor="provider-website" className={`${fieldLabel} mb-2`}>
-                  {isAr ? 'الموقع الإلكتروني أو الملف التعريفي' : 'Website or Portfolio Link'}
-                </label>
-                <input
-                  id="provider-website" autoComplete="url" inputMode="url"
-                  type="text"
-                  value={formData.website}
-                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                  placeholder="https://..."
-                  className={inputNormal}
-                />
-              </div>
-
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="provider-fullname" className={`${fieldLabel} mb-2`}>
-                    {isAr ? 'الاسم الكامل لمسؤول التواصل' : 'Your Full Name'}{' '}
-                    <span className="text-rose-500">*</span>
-                  </label>
-                  <div className="relative">
-                    <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4 text-neutral-400">
-                      <User size={18} />
-                    </div>
-                    <input
-                      id="provider-fullname" autoComplete="name" maxLength={200}
-                      type="text"
-                      required
-                      value={formData.fullName}
-                      onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      placeholder={isAr ? 'الاسم الثلاثي' : 'e.g. Tariq Al Mansoor'}
-                      className={`${inputNormal} ps-11`}
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="provider-role" className={`${fieldLabel} mb-2`}>
-                    {isAr ? 'المسمى الوظيفي' : 'Your Job Title / Seniority'}{' '}
-                    <span className="text-rose-500">*</span>
-                  </label>
-                  <div className="relative">
-                    <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4 text-neutral-400">
-                      <Briefcase size={18} />
-                    </div>
-                    <input
-                      id="provider-role" autoComplete="organization-title"
-                      type="text"
-                      required
-                      value={formData.role}
-                      onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                      placeholder={
-                        isAr
-                          ? 'مثال: الرئيس التنفيذي، مدير تطوير الأعمال'
-                          : 'e.g. Managing Director, Head of Corporate Training'
-                      }
-                      className={`${inputNormal} ps-11`}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <span className={`${fieldLabel} mb-2 block`}>
-                  {isAr ? 'سنوات الخبرة في التدريب المؤسسي' : 'Years Operating in Enterprise Training'}
-                </span>
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  {yearsOptions.map((opt) => {
-                    const isSelected = formData.yearsInBusiness === opt.value;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => setFormData({ ...formData, yearsInBusiness: opt.value })}
-                        aria-pressed={isSelected}
-                        className={choiceCard(isSelected, 'flex items-center justify-between gap-2 px-3.5 py-3')}
-                      >
-                        <span className={`font-sans text-sm ${isSelected ? 'font-semibold text-[#0B0B0C]' : 'font-medium text-neutral-700'}`}>
-                          {opt.label}
-                        </span>
-                        <span className={checkBubble(isSelected, 'h-4 w-4')}>
-                          <Check size={10} strokeWidth={3} />
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </div>
+            </FieldGroup>
+          </>
         )}
-
-        {/* Step 2: Training Capabilities */}
         {step === 2 && (
-          <div>
-            <div className="mb-6 sm:mb-8">
-              <span className={eyebrowClass}>
-                {isAr ? 'الخطوة 2 · مجالات التدريب والتخصص' : 'Step 2 · Capabilities & focus'}
-              </span>
-              <h3 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
-                {isAr ? 'ما هي مجالات تخصصكم التدريبي؟' : 'What are your core training specialties?'}
-              </h3>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
-                {isAr
-                  ? 'حدد المجالات التي تقدم بها مؤسستكم برامج تدريبية للشركات.'
-                  : 'Select the disciplines your organisation offers for corporate training.'}
-              </p>
-            </div>
-
-            <div className="space-y-6">
-              <div>
-                <span className={`${fieldLabel} mb-3 block`}>
-                  {isAr ? 'مجالات التدريب الأساسية' : 'Core Training Disciplines'}{' '}
-                  <span className="text-rose-500">*</span>
-                </span>
-                <div className="grid gap-2.5 sm:grid-cols-2">
-                  {domains.map((dom) => {
-                    const isSelected = formData.specialties.includes(dom);
-                    return (
-                      <button
-                        key={dom}
-                        type="button"
-                        onClick={() => toggleSpecialty(dom)}
-                        aria-pressed={isSelected}
-                        className={choiceCard(isSelected, 'flex items-center justify-between gap-3 p-3.5')}
-                      >
-                        <span className={`font-sans text-sm leading-snug ${isSelected ? 'font-semibold text-[#0B0B0C]' : 'font-medium text-neutral-700'}`}>
-                          {dom}
-                        </span>
-                        <span className={checkBubble(isSelected)}>
-                          <Check size={12} strokeWidth={3} />
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+          <>
+            <Question
+              title={t('What do you teach?', 'ما مجالات تخصصكم؟')}
+              hint={t(
+                'Choose the subjects and formats you offer to corporate teams.',
+                'اختر المجالات وطرق التدريب التي تقدمونها لفرق الشركات.'
+              )}
+            />
+            <FieldGroup
+              title={t('Specialties', 'التخصصات')}
+              note={t('Choose all that apply.', 'يمكن اختيار أكثر من مجال.')}
+            >
+              <div className="grid gap-2 sm:grid-cols-2">
+                {domains.map((domain) => (
+                  <Choice
+                    key={domain}
+                    multiple
+                    selected={formData.specialties.includes(domain)}
+                    onClick={() => toggleSpecialty(domain)}
+                  >
+                    {domain}
+                  </Choice>
+                ))}
               </div>
-
-              <div>
-                <span className={`${fieldLabel} mb-3 block`}>
-                  {isAr ? 'طرق التنفيذ والتقديم' : 'Primary Delivery Formats'}{' '}
-                  <span className="text-rose-500">*</span>
-                </span>
-                <div className="grid gap-2.5 sm:grid-cols-3">
-                  {deliveryModes.map((mode) => {
-                    const isSelected = formData.deliveryModes.includes(mode.id);
-                    const Icon = DELIVERY_ICONS[mode.id] || MapPin;
-                    return (
-                      <button
-                        key={mode.id}
-                        type="button"
-                        onClick={() => toggleDeliveryMode(mode.id)}
-                        aria-pressed={isSelected}
-                        className={choiceCard(isSelected, 'flex flex-col justify-between')}
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span
-                              className={`flex h-9 w-9 items-center justify-center rounded-xl ${
-                                isSelected ? 'bg-[#FF5C00] text-white' : 'bg-[#F4F3EF] text-neutral-600'
-                              }`}
-                            >
-                              <Icon size={18} />
-                            </span>
-                            <span className={checkBubble(isSelected)}>
-                              <Check size={12} strokeWidth={3} />
-                            </span>
-                          </div>
-                          <div className="mt-3 font-sans text-sm font-semibold text-[#0B0B0C]">
-                            {mode.label}
-                          </div>
-                          <p className="mt-1 font-sans text-xs leading-relaxed text-neutral-500">
-                            {mode.description}
-                          </p>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
+            </FieldGroup>
+            <FieldGroup
+              title={t('Delivery formats', 'طرق التدريب')}
+              note={t('Select at least one.', 'اختر طريقة واحدة على الأقل.')}
+            >
+              <div className="grid gap-2">
+                {deliveryModes.map((mode) => {
+                  const Icon = DELIVERY_ICONS[mode.id];
+                  return (
+                    <Choice
+                      key={mode.id}
+                      multiple
+                      icon={<Icon size={20} className="shrink-0" />}
+                      selected={formData.deliveryModes.includes(mode.id)}
+                      onClick={() => toggleDeliveryMode(mode.id)}
+                    >
+                      {mode.label}
+                      <span className="mt-1 block text-xs font-normal text-neutral-600">{mode.description}</span>
+                    </Choice>
+                  );
+                })}
               </div>
-            </div>
-          </div>
+            </FieldGroup>
+          </>
         )}
-
-        {/* Step 3: Geographic Reach & Scale */}
         {step === 3 && (
-          <div>
-            <div className="mb-6 sm:mb-8">
-              <span className={eyebrowClass}>
-                {isAr ? 'الخطوة 3 · التغطية الجغرافية والحجم' : 'Step 3 · Geographic reach & scale'}
-              </span>
-              <h3 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
-                {isAr ? 'أين تنفذون برامجكم التدريبية؟' : 'Where do you deliver corporate programs?'}
-              </h3>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
-                {isAr
-                  ? 'يستقبل بونت لوك طلبات تدريبية مستمرة من جهات وشركات كبرى في مدن الأعمال الخليجية.'
-                  : 'PontLook receives corporate training requests across major business hubs in the GCC.'}
-              </p>
-            </div>
-
-            <div className="space-y-6">
-              <div>
-                <span className={`${fieldLabel} mb-3 block`}>
-                  {isAr ? 'الأسواق والمناطق المستهدفة' : 'Active Target GCC Markets'}{' '}
-                  <span className="text-rose-500">*</span>
-                </span>
-                <div className="space-y-2">
-                  {gccMarkets.map((mkt, mktIdx) => {
-                    const isSelected = formData.markets.includes(mkt);
-                    const flags = MARKET_FLAG_CODES[mktIdx] || [];
-                    return (
-                      <button
-                        key={mkt}
-                        type="button"
-                        onClick={() => toggleMarket(mkt)}
-                        aria-pressed={isSelected}
-                        className={choiceCard(isSelected, 'flex w-full items-center justify-between gap-3 p-3.5')}
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex shrink-0 items-center gap-1">
-                            {flags.map((code) => (
-                              <CountryFlag
-                                key={code}
-                                code={code}
-                                className="h-3.5 w-5 rounded-sm shadow-sm ring-1 ring-black/5"
-                              />
-                            ))}
-                          </div>
-                          <span className={`truncate font-sans text-sm ${isSelected ? 'font-semibold text-[#0B0B0C]' : 'font-medium text-neutral-700'}`}>
-                            {mkt}
-                          </span>
-                        </div>
-                        <span className={checkBubble(isSelected)}>
-                          <Check size={12} strokeWidth={3} />
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+          <>
+            <Question
+              title={t('Where can you deliver training?', 'أين يمكنكم تقديم التدريب؟')}
+              hint={t(
+                'Choose your markets and the group size you usually teach.',
+                'حدد الأسواق التي تعملون فيها والحجم المعتاد للمجموعات.'
+              )}
+            />
+            <FieldGroup
+              title={t('GCC markets', 'أسواق الخليج')}
+              note={t('Choose all that apply.', 'يمكن اختيار أكثر من سوق.')}
+            >
+              <div className="grid gap-2">
+                {gccMarkets.map((market, i) => (
+                  <Choice
+                    key={market}
+                    multiple
+                    selected={formData.markets.includes(market)}
+                    onClick={() => toggleMarket(market)}
+                    icon={
+                      <span className="flex gap-1">
+                        {MARKET_FLAG_CODES[i].map((code) => (
+                          <CountryFlag key={code} code={code} className="h-4 w-6 rounded-sm" />
+                        ))}
+                      </span>
+                    }
+                  >
+                    {market}
+                  </Choice>
+                ))}
               </div>
-
-              <div>
-                <span className={`${fieldLabel} mb-3 block`}>
-                  {isAr ? 'الحجم النموذجي للمجموعات التدريبية' : 'Typical Cohort Engagement Scale'}
-                </span>
-                <div className="grid gap-2.5 sm:grid-cols-2">
-                  {cohortOptions.map((opt) => {
-                    const isSelected = formData.cohortScale === opt.value;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => setFormData({ ...formData, cohortScale: opt.value })}
-                        aria-pressed={isSelected}
-                        className={choiceCard(isSelected, 'flex flex-col justify-between')}
-                      >
-                        <div>
-                          <div className="flex items-start justify-between gap-2">
-                            <span className="font-sans text-sm font-semibold text-[#0B0B0C]">{opt.label}</span>
-                            <span className={checkBubble(isSelected)}>
-                              <Check size={12} strokeWidth={3} />
-                            </span>
-                          </div>
-                          <p className="mt-1 font-sans text-xs leading-relaxed text-neutral-500">
-                            {opt.sublabel}
-                          </p>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="provider-differentiators" className={`${fieldLabel} mb-2`}>
-                  {isAr ? 'أبرز الاعتمادات أو العملاء السابقين' : 'Notable Accreditations or Past Clients'}
-                </label>
+            </FieldGroup>
+            <FieldGroup title={t('Typical group size', 'حجم المجموعة المعتاد')}>
+              <Options
+                items={cohortOptions.map((o) => ({ id: o.value, label: o.label, hint: o.sublabel }))}
+                value={formData.cohortScale}
+                onSelect={(cohortScale) => setFormData({ ...formData, cohortScale })}
+              />
+            </FieldGroup>
+            <FieldGroup title={t('Credentials', 'الاعتمادات')} note={t('Optional', 'اختياري')}>
+              <label className={fieldLabel}>
+                {t('Accreditations or past clients', 'أبرز الاعتمادات أو العملاء السابقين')}
                 <textarea
-                  id="provider-differentiators"
                   rows={3}
+                  className={`${inputNormal} mt-2 font-normal`}
+                  maxLength={5000}
                   value={formData.differentiators}
                   onChange={(e) => setFormData({ ...formData, differentiators: e.target.value })}
-                  placeholder={
-                    isAr
-                      ? 'مثال: شهادات مهنية، خبرة قطاعية، أو عملاء مؤسسيون سابقون...'
-                      : 'e.g. professional certifications, sector experience, or past corporate clients...'
-                  }
-                  className={`${inputNormal} resize-y`}
                 />
-              </div>
-            </div>
-          </div>
+              </label>
+            </FieldGroup>
+          </>
         )}
-
-        {/* Step 4: Contact & Verification */}
         {step === 4 && (
-          <div>
-            <div className="mb-6 sm:mb-8">
-              <span className={eyebrowClass}>
-                {isAr ? 'الخطوة 4 · بيانات التواصل' : 'Step 4 · Contact details'}
-              </span>
-              <h3 className="mt-3 font-heading text-2xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-3xl">
-                {isAr ? 'كيف يمكننا التواصل معكم؟' : 'How can we contact you?'}
-              </h3>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
-                {isAr
-                  ? 'سيتواصل فريقنا معكم لمناقشة الخطوات التالية بعد مراجعة طلبكم.'
-                  : 'Our team will contact you to discuss next steps after reviewing your application.'}
-              </p>
-            </div>
-
-            <div className="space-y-5">
-              <WorkEmailField
-                ref={emailRef}
-                id="provider-email"
-                isAr={isAr}
-                value={formData.businessEmail}
-                showError={emailAttempted}
-                onChange={businessEmail => setFormData({ ...formData, businessEmail })}
-              />
-
-              <div>
-                <label htmlFor="provider-phone" className={`${fieldLabel} mb-2`}>
-                  {isAr ? 'رقم الهاتف المباشر أو الواتساب' : 'Direct Phone or WhatsApp with Country Code'}{' '}
-                  <span className="text-rose-500">*</span>
-                </label>
-                <div className="relative">
-                  <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4 text-neutral-400">
-                    <Phone size={18} />
-                  </div>
+          <>
+            <Question
+              title={t('How can we reach you?', 'كيف نتواصل معكم؟')}
+              hint={t('We’ll contact you after reviewing your application.', 'سنتواصل معكم بعد مراجعة طلبكم.')}
+            />
+            <FieldGroup title={t('Contact details', 'بيانات التواصل')}>
+              <div className="grid gap-5">
+                <WorkEmailField
+                  ref={emailRef}
+                  id="provider-email"
+                  isAr={isAr}
+                  value={formData.businessEmail}
+                  showError={emailAttempted}
+                  onChange={(businessEmail) => setFormData({ ...formData, businessEmail })}
+                />
+                <label className={fieldLabel}>
+                  {t('Phone or WhatsApp with country code', 'الهاتف أو واتساب مع رمز الدولة')}
                   <input
-                    id="provider-phone" autoComplete="tel"
+                    id="provider-phone"
+                    autoComplete="tel"
                     type="tel"
+                    dir="ltr"
                     required
+                    placeholder="+966 50 123 4567"
+                    className={`${inputNormal} mt-2 font-normal`}
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="+966 50 123 4567"
-                    className={`${inputNormal} ps-11`}
                   />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="provider-referral" className={`${fieldLabel} mb-2`}>
-                  {isAr ? 'كيف سمعتم عن بونت لوك؟' : 'How did you hear about PontLook?'}
                 </label>
+              </div>
+            </FieldGroup>
+            <FieldGroup title={t('One last detail', 'معلومة أخيرة')}>
+              <label className={fieldLabel}>
+                {t('How did you hear about PontLook?', 'كيف سمعتم عن بونت لوك؟')}
                 <select
                   id="provider-referral"
                   value={formData.referralSource}
                   onChange={(e) => setFormData({ ...formData, referralSource: e.target.value })}
-                  className={`${inputNormal} appearance-none`}
+                  className={`${inputNormal} mt-2 font-normal`}
                 >
-                  {referralOptions.map((opt, idx) => (
-                    <option key={REFERRAL_KEYS[idx] || opt} value={REFERRAL_KEYS[idx] || opt} className="bg-white text-[#0B0B0C]">
+                  {referralOptions.map((opt, i) => (
+                    <option key={opt} value={REFERRAL_KEYS[i]}>
                       {opt}
                     </option>
                   ))}
                 </select>
-              </div>
-
-              {/* Agreement Checkbox */}
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
-                <label className="flex cursor-pointer items-start gap-3">
-                  <input
-                    type="checkbox"
-                    checked={formData.agreementConfirmed}
-                    onChange={(e) => setFormData({ ...formData, agreementConfirmed: e.target.checked })}
-                    className="mt-0.5 h-5 w-5 shrink-0 rounded border-neutral-300 accent-[#FF5C00]"
-                  />
-                  <span className="select-none font-sans text-sm leading-relaxed text-neutral-700">
-                    {isAr
-                      ? 'أؤكد أن المعلومات المقدمة صحيحة وأن مؤسستنا قادرة على تقديم برامج التدريب المؤسسي.'
-                      : 'I confirm that the information provided is accurate and that our organisation can deliver corporate training programs.'}
-                  </span>
-                </label>
-              </div>
-            </div>
-          </div>
+              </label>
+            </FieldGroup>
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-[#FAFAF8] p-4 text-sm leading-relaxed">
+              <input
+                type="checkbox"
+                className="mt-0.5 size-5 shrink-0 accent-[#FF5C00]"
+                checked={formData.agreementConfirmed}
+                onChange={(e) => setFormData({ ...formData, agreementConfirmed: e.target.checked })}
+              />
+              {t(
+                'I confirm that the information provided is accurate and that our organisation can deliver corporate training programs.',
+                'أؤكد أن المعلومات المقدمة صحيحة وأن مؤسستنا قادرة على تقديم برامج التدريب المؤسسي.'
+              )}
+            </label>
+          </>
         )}
-
-        {/* Error Notification */}
         {errorMessage && (
-          <div className="mt-5 rounded-2xl border border-rose-200 bg-rose-50 p-4 font-sans text-sm font-medium text-rose-700" role="alert">
+          <p role="alert" className="rounded-xl bg-rose-50 p-4 text-sm text-rose-700">
             {errorMessage}
-          </div>
+          </p>
         )}
-
-        {/* Actions Bar: sticky on mobile */}
-        <div className="mt-8 border-t border-neutral-200 pt-5 sm:mt-10 sm:pt-6">
-          <div className="sticky bottom-0 z-20 -mx-5 border-t border-neutral-200 bg-white/95 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
-            <div className="flex flex-col-reverse items-center justify-between gap-3 sm:flex-row">
-              {step > 1 ? (
-                <button
-                  type="button"
-                  onClick={handleBack}
-                  disabled={isSubmitting}
-                  className={`${secondaryButton} w-full px-5 sm:w-auto`}
-                >
-                  <ArrowLeft size={16} className={isAr ? 'rotate-180' : ''} />
-                  <span>{isAr ? 'السابق' : 'Previous'}</span>
-                </button>
-              ) : (
-                <div className="hidden sm:block" />
-              )}
-
-              {step < 4 ? (
-                <button
-                  type="submit"
-                  className={`${primaryButton} w-full sm:w-auto sm:min-w-[160px]`}
-                >
-                  <span>{isAr ? 'المتابعة' : 'Continue'}</span>
-                  <ArrowRight size={16} className={isAr ? 'rotate-180' : ''} />
-                </button>
-              ) : (
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className={`${primaryButton} w-full sm:w-auto sm:min-w-[220px]`}
-                >
-                  <span>
-                    {isSubmitting
-                      ? isAr
-                        ? 'جارٍ التقديم...'
-                        : 'Submitting...'
-                      : isAr
-                        ? 'إرسال طلب الانضمام للشراكة'
-                        : 'Submit Partner Application'}
-                  </span>
-                  <ArrowRight size={16} className={isAr ? 'rotate-180' : ''} />
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
+        <StepNavigation
+          onBack={step > 1 ? handleBack : undefined}
+          backLabel={t('Back', 'السابق')}
+          nextLabel={step === 4 ? t('Submit application', 'إرسال الطلب') : t('Continue', 'متابعة')}
+          submittingLabel={t('Submitting…', 'جارٍ الإرسال…')}
+          isSubmitting={isSubmitting}
+        />
       </form>
-
-      {/* Trust Micro-Badges at the bottom */}
-      <div className="mt-6 grid grid-cols-1 gap-3 text-center sm:mt-8 sm:grid-cols-3">
-        <div className="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-sm">
-          <div className="font-sans text-xs font-semibold text-neutral-700">
-            {isAr ? 'بدون رسوم اشتراك' : 'No Subscription Fee'}
-          </div>
-        </div>
-        <div className="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-sm">
-          <div className="font-sans text-xs font-semibold text-neutral-700">
-            {isAr ? 'طلبات تدريب مؤسسية' : 'Corporate training requests'}
-          </div>
-        </div>
-        <div className="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-sm">
-          <div className="font-sans text-xs font-semibold text-neutral-700">
-            {isAr ? 'رد عبر البريد أو واتساب' : 'Email or WhatsApp Follow-up'}
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

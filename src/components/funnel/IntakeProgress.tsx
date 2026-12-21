@@ -1,40 +1,54 @@
-import { Check, Mail, ShieldCheck } from '@/components/icons';
-import { formCard } from './formStyles';
+import { Check, Mail } from '@/components/icons';
 
 type Props = {
   step: number;
   labels: string[];
   isAr: boolean;
-  savingLabel?: string;
+  note?: string;
 };
 
-export default function IntakeProgress({ step, labels, isAr, savingLabel }: Props) {
+export default function IntakeProgress({ step, labels, isAr, note }: Props) {
   return (
-    <div className={`${formCard} overflow-hidden`}>
-      <ol className="flex items-start px-2 py-4 sm:py-5" aria-label={isAr ? 'خطوات الطلب' : 'Application progress'}>
+    <div className="mb-8 sm:mb-11">
+      <ol aria-label={isAr ? 'خطوات الطلب' : 'Application progress'} className="grid grid-cols-4 gap-1.5 sm:gap-3">
         {labels.map((label, index) => {
-          const current = index + 1 === step;
-          const complete = index + 1 < step;
+          const active = step === index + 1;
+          const done = step > index + 1;
           return (
-            <li key={label} aria-current={current ? 'step' : undefined}
-              className="relative flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
-              {index > 0 && <span aria-hidden className={`absolute end-1/2 top-4 h-0.5 w-full ${index < step ? 'bg-[#FF5C00]' : 'bg-neutral-200'}`} />}
-              <span className={`relative grid h-8 w-8 place-items-center rounded-full text-sm font-bold ring-4 ring-white ${
-                current ? 'bg-[#191919] text-white' : complete ? 'bg-[#FF5C00] text-white' : 'bg-neutral-100 text-neutral-600'
-              }`}>
-                {complete ? <Check size={16} aria-label={isAr ? 'مكتمل' : 'Complete'} /> : index + 1}
-              </span>
-              <span className={`px-1 text-[11px] font-semibold leading-tight sm:text-sm ${current ? 'text-[#C2410C]' : 'text-neutral-600'}`}>{label}</span>
+            <li key={label} aria-current={active ? 'step' : undefined} className="min-w-0">
+              <div className="flex items-center gap-2 pb-3">
+                <span
+                  className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold tabular-nums ${done ? 'bg-[#FF5C00] text-black' : active ? 'bg-[#0B0B0C] text-white' : 'bg-[#F4F3EF] text-neutral-600'}`}
+                >
+                  {done ? <Check size={15} aria-label={isAr ? 'مكتمل' : 'Completed'} /> : index + 1}
+                </span>
+                <span
+                  className={`sr-only text-sm sm:not-sr-only ${active ? 'font-bold' : 'font-medium text-neutral-600'}`}
+                >
+                  {label}
+                </span>
+              </div>
+              <div
+                className={`h-1 rounded-full transition-colors ${active || done ? 'bg-[#FF5C00]' : 'bg-neutral-200'}`}
+              />
             </li>
           );
         })}
       </ol>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-orange-100 bg-[#FFF8F3] px-4 py-3 text-xs font-medium text-neutral-700 sm:px-6">
-        <span className="flex items-center gap-2">
-          <Mail size={16} className="shrink-0 text-[#C2410C]" />
-          {isAr ? 'ستحتاج إلى بريد العمل في الخطوة الأخيرة.' : 'You’ll need your work email for the last step.'}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-600">
+        <span aria-live="polite" className="font-semibold text-neutral-800 sm:sr-only">
+          {labels[step - 1]}
         </span>
-        {savingLabel && <span className="flex items-center gap-1 text-emerald-800"><ShieldCheck size={14} />{savingLabel}</span>}
+        <span className="flex items-center gap-1.5">
+          <Mail size={14} />
+          {isAr ? 'بريد العمل مطلوب' : 'Work email required'}
+        </span>
+        {note && (
+          <span className="hidden items-center gap-1.5 sm:flex">
+            <span className="size-1.5 rounded-full bg-[#FF5C00]" />
+            {note}
+          </span>
+        )}
       </div>
     </div>
   );

@@ -20,7 +20,7 @@ export function TrustBadges({ isAr = false }: { isAr?: boolean }) {
 
   return (
     <div className="w-full font-sans">
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-center text-xs text-neutral-600 shadow-sm">
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 text-center text-xs text-neutral-600">
         <div className="flex items-center gap-1.5 font-semibold text-neutral-800">
           <BadgeCheck size={15} className="shrink-0 text-[#FF5C00]" />
           <span>{notes[0]}</span>

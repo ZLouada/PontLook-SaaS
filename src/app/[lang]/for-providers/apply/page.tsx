@@ -126,7 +126,7 @@ export default async function ProviderApplyPage({
     <div
       data-nav-light="true"
       data-nav-theme="light"
-      className="relative min-h-screen overflow-x-clip bg-[#F8F7F4] pb-16 pt-24 text-[#0B0B0C] sm:pt-28"
+      className="relative min-h-screen overflow-x-clip bg-white pb-16 pt-24 text-[#0B0B0C] sm:pt-28"
     >
       {/* Search Engine & Rich Snippets Structured Data */}
       <script
@@ -138,35 +138,30 @@ export default async function ProviderApplyPage({
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="mb-6 flex items-center justify-between gap-4 sm:mb-8">
+      <div className="mx-auto max-w-[928px] px-4 sm:px-6">
+        <header className="mb-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 sm:mb-10">
           <Link
             href={`/${lang}/for-providers`}
             className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-neutral-600 transition-colors hover:text-[#0B0B0C]"
           >
             <ArrowLeft size={15} className="rtl:-scale-x-100" />
-            <span>{isAr ? 'العودة إلى صفحة مزودي التدريب' : 'Back to For Providers'}</span>
+            <span>{isAr ? 'العودة إلى صفحة مزودي التدريب' : 'For providers'}</span>
           </Link>
-        </div>
+          <h1 className="font-heading text-sm font-semibold text-[#0B0B0C]">{seo.h1}</h1>
+        </header>
 
-        <header className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#FFF1E8] px-3.5 py-1.5 font-sans text-xs font-semibold text-[#C2410C]">
-            <span>{isAr ? 'لمزودي التدريب' : 'For training providers'}</span>
-          </span>
+        <ProviderApplicationWizard lang={lang} isAr={isAr} />
 
-          <h1 className="text-balance font-heading text-3xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-4xl md:text-5xl">
-            {seo.h1}
-          </h1>
-
-          <p className="mt-4 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
+        <div className="mt-8 border-t border-neutral-200 pt-6">
+          <p className="max-w-2xl font-sans text-sm leading-relaxed text-neutral-600">
             {isAr
               ? 'شاركنا معلومات مؤسستكم ومجالات التدريب التي تقدمونها. لا توجد رسوم مسبقة، وتُستحق رسوم PontLook على المزود فقط بعد إتمام صفقة.'
               : 'Share your organisation’s details and the training areas you deliver. There are no upfront fees; PontLook’s provider-side fee applies only after a deal closes.'}
           </p>
-        </header>
+        </div>
 
         {/* Approved H2 sections covering the form */}
-        <div className="mb-8 grid gap-4 sm:grid-cols-2">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {summary.map((item) => (
             <section
               key={item.title}
@@ -179,8 +174,6 @@ export default async function ProviderApplyPage({
             </section>
           ))}
         </div>
-
-        <ProviderApplicationWizard lang={lang} isAr={isAr} />
 
         <section className="mt-12 rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">

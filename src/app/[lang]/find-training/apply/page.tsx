@@ -119,43 +119,40 @@ export default async function FindTrainingApplyPage({
     <div
       data-nav-light="true"
       data-nav-theme="light"
-      className="relative min-h-screen overflow-x-clip bg-[#F8F7F4] pb-16 pt-24 text-[#0B0B0C] sm:pt-28"
+      className="relative min-h-screen overflow-x-clip bg-white pb-16 pt-24 text-[#0B0B0C] sm:pt-28"
     >
       <div
         className="pointer-events-none absolute -top-24 start-1/2 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#FF5C00]/[0.06] blur-3xl"
         aria-hidden="true"
       />
 
-      <div className="container-site mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="mb-6 flex items-center justify-between gap-4 sm:mb-8">
+      <div className="mx-auto max-w-[928px] px-4 sm:px-6">
+        <header className="mb-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 sm:mb-10">
           <Link
             href={`/${lang}/find-training`}
             className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-neutral-600 transition-colors hover:text-[#0B0B0C]"
           >
             <ArrowLeft size={15} className="rtl:-scale-x-100" />
-            <span>{isAr ? 'العودة إلى صفحة العثور على التدريب' : 'Back to Find Training'}</span>
+            <span>{isAr ? 'العودة إلى صفحة العثور على التدريب' : 'Find training'}</span>
           </Link>
-        </div>
+          <h1 className="font-heading text-sm font-semibold text-[#0B0B0C]">{seo.h1}</h1>
+        </header>
 
-        <header className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#FFF1E8] px-3.5 py-1.5 font-sans text-xs font-semibold text-[#C2410C]">
-            <Building2 size={14} />
-            <span>{isAr ? 'نموذج الطلب' : 'Request form'}</span>
-          </span>
+        {/* Form */}
+        <Suspense fallback={<FunnelLoadingFallback />}>
+          <MultiStepFunnel initialLang={lang} />
+        </Suspense>
 
-          <h1 className="text-balance font-heading text-3xl font-bold leading-[1.1] tracking-tight text-[#0B0B0C] sm:text-4xl md:text-5xl">
-            {seo.h1}
-          </h1>
-
-          <p className="mt-4 font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
+        <div className="mt-8 border-t border-neutral-200 pt-6">
+          <p className="max-w-2xl font-sans text-sm leading-relaxed text-neutral-600">
             {isAr
               ? 'يغطي النموذج أدناه بيانات مؤسستك واحتياجها التدريبي وبيانات التواصل. نراجع الطلب ثم نبحث عن مزودين قد يناسبون احتياجك.'
               : 'The form below covers your organisation, training need and contact details. We review the request and look for providers that may fit your requirement.'}
           </p>
-        </header>
+        </div>
 
         {/* Approved H2 summary sections in order */}
-        <div className="mb-8 grid gap-4 sm:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {summary.map((item, index) => {
             const Icon = summaryIcons[index];
             return (
@@ -174,11 +171,6 @@ export default async function FindTrainingApplyPage({
             );
           })}
         </div>
-
-        {/* Form */}
-        <Suspense fallback={<FunnelLoadingFallback />}>
-          <MultiStepFunnel initialLang={lang} />
-        </Suspense>
 
         {/* Approved H2 4: What happens after you submit */}
         <section className="mt-12 rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8">

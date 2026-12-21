@@ -22,17 +22,23 @@ import {
 } from '@/components/wizard/steps';
 import { formatSelectedDomains } from '@/components/wizard/trainingDomains';
 import { useFunnelAnalytics } from '@/hooks/useFunnelAnalytics';
-import { identifyPontLookLead, inferMarket, markLeadCaptured, trackLeadSuccess, trackPontLookEvent } from '@/lib/analytics';
+import {
+  identifyPontLookLead,
+  inferMarket,
+  markLeadCaptured,
+  trackLeadSuccess,
+  trackPontLookEvent,
+} from '@/lib/analytics';
 import { getFunnelDictionary, type FunnelLocale } from '@/lib/i18n';
 import { submitIntake } from '@/actions/submitIntake';
 import IntakeProgress from '@/components/funnel/IntakeProgress';
 import TrustBadges from './TrustBadges';
-import { formCard } from '@/components/funnel/formStyles';
+import { formCard, intakePanel, intakeShell } from '@/components/funnel/formStyles';
 
 const STEP_TITLES = [
-  { step: 1, key: 'step1Short', titleEn: 'Training Scope', titleAr: 'المجال' },
-  { step: 2, key: 'step2Short', titleEn: 'Delivery & Region', titleAr: 'أسلوب التنفيذ' },
-  { step: 3, key: 'step3Short', titleEn: 'Cohort & Budget', titleAr: 'المجموعة والميزانية' },
+  { step: 1, key: 'step1Short', titleEn: 'Training topic', titleAr: 'المجال' },
+  { step: 2, key: 'step2Short', titleEn: 'Delivery', titleAr: 'أسلوب التنفيذ' },
+  { step: 3, key: 'step3Short', titleEn: 'Group & budget', titleAr: 'المجموعة والميزانية' },
   { step: 4, key: 'step4Short', titleEn: 'Contact', titleAr: 'التواصل' },
 ];
 
@@ -50,6 +56,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
   const [currentStep, setCurrentStep] = useState<number>(1);
   const [formData, setFormData] = useState<WizardData>({});
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [drafts, setDrafts] = useState<Record<number, WizardData>>({});
   const [hydrated, setHydrated] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
@@ -76,8 +83,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
           savedStep = parsed.step;
         }
       }
-    } catch {
-      }
+    } catch {}
 
     const queryTopic = searchParams?.get('topic') || searchParams?.get('domain');
     const queryCity = searchParams?.get('city');
@@ -91,23 +97,45 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
     if (queryTopic) {
       const q = queryTopic.toLowerCase();
       if (q.includes('lead') || q.includes('exec') || q.includes('manage')) {
-        prefilledData.domains = Array.from(new Set([...(prefilledData.domains || []), 'soft-skills', 'leadership-management']));
+        prefilledData.domains = Array.from(
+          new Set([...(prefilledData.domains || []), 'soft-skills', 'leadership-management'])
+        );
         prefilledData.selectedDomains = { categories: ['soft-skills'], subDomains: ['leadership-management'] };
       } else if (q.includes('sale') || q.includes('negotiat') || q.includes('commercial')) {
-        prefilledData.domains = Array.from(new Set([...(prefilledData.domains || []), 'soft-skills', 'sales-customer-service']));
+        prefilledData.domains = Array.from(
+          new Set([...(prefilledData.domains || []), 'soft-skills', 'sales-customer-service'])
+        );
         prefilledData.selectedDomains = { categories: ['soft-skills'], subDomains: ['sales-customer-service'] };
       } else if (q.includes('ai') || q.includes('data') || q.includes('tech') || q.includes('digital')) {
-        prefilledData.domains = Array.from(new Set([...(prefilledData.domains || []), 'hard-skills', 'technology-digital']));
+        prefilledData.domains = Array.from(
+          new Set([...(prefilledData.domains || []), 'hard-skills', 'technology-digital'])
+        );
         prefilledData.selectedDomains = { categories: ['hard-skills'], subDomains: ['technology-digital'] };
-      } else if (q.includes('qhse') || q.includes('safety') || q.includes('iso') || q.includes('risk') || q.includes('compliance') || q.includes('governance')) {
-        prefilledData.domains = Array.from(new Set([...(prefilledData.domains || []), 'qhse', 'occupational-safety']));
+      } else if (
+        q.includes('qhse') ||
+        q.includes('safety') ||
+        q.includes('iso') ||
+        q.includes('risk') ||
+        q.includes('compliance') ||
+        q.includes('governance')
+      ) {
+        prefilledData.domains = Array.from(
+          new Set([...(prefilledData.domains || []), 'qhse', 'occupational-safety'])
+        );
         prefilledData.selectedDomains = { categories: ['qhse'], subDomains: ['occupational-safety'] };
       } else if (q.includes('pmp') || q.includes('agile') || q.includes('project') || q.includes('scrum')) {
-        prefilledData.domains = Array.from(new Set([...(prefilledData.domains || []), 'hard-skills', 'business-management']));
+        prefilledData.domains = Array.from(
+          new Set([...(prefilledData.domains || []), 'hard-skills', 'business-management'])
+        );
         prefilledData.selectedDomains = { categories: ['hard-skills'], subDomains: ['business-management'] };
       } else if (q.includes('innovat') || q.includes('design think') || q.includes('teamwork')) {
-        prefilledData.domains = Array.from(new Set([...(prefilledData.domains || []), 'collaborative-innovative', 'design-thinking-creativity']));
-        prefilledData.selectedDomains = { categories: ['collaborative-innovative'], subDomains: ['design-thinking-creativity'] };
+        prefilledData.domains = Array.from(
+          new Set([...(prefilledData.domains || []), 'collaborative-innovative', 'design-thinking-creativity'])
+        );
+        prefilledData.selectedDomains = {
+          categories: ['collaborative-innovative'],
+          subDomains: ['design-thinking-creativity'],
+        };
       } else {
         prefilledData.domains = Array.from(new Set([...(prefilledData.domains || []), 'other']));
         prefilledData.otherDomainText = queryTopic;
@@ -158,7 +186,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
 
     // Sync telemetry state
     analyticsRef.current.syncState(savedStep, prefilledData);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const persistSession = (step: number, data: WizardData) => {
@@ -171,11 +199,13 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
           updatedAt: Date.now(),
         })
       );
-    } catch {
-      }
+    } catch {}
   };
 
-  const handleAdvance = async (stepValues: object, e?: React.BaseSyntheticEvent | React.MouseEvent | React.FormEvent) => {
+  const handleAdvance = async (
+    stepValues: object,
+    e?: React.BaseSyntheticEvent | React.MouseEvent | React.FormEvent
+  ) => {
     if (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -184,6 +214,11 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
     setSubmissionError(null);
     const updatedData: WizardData = { ...formData, ...stepValues };
     setFormData(updatedData);
+    setDrafts((previous) => {
+      const next = { ...previous };
+      delete next[currentStep];
+      return next;
+    });
 
     const stepNames = ['Training Scope', 'Delivery & Region', 'Cohort & Budget', 'Contact Details'];
     const stepName = stepNames[currentStep - 1] || `Step ${currentStep}`;
@@ -202,18 +237,18 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
       persistSession(next, updatedData);
       analytics.syncState(next, updatedData);
 
-        if (typeof window !== 'undefined') {
+      if (typeof window !== 'undefined') {
         const wizardContainer = document.getElementById('company-intake-form');
         if (wizardContainer) {
           wizardContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
     } else {
-        await handleIntakeSubmission(updatedData);
+      await handleIntakeSubmission(updatedData);
     }
   };
 
-  const handleBack = (e?: React.MouseEvent) => {
+  const handleBack = (e?: React.MouseEvent, draft?: WizardData) => {
     if (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -222,6 +257,8 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
     const prev = Math.max(1, currentStep - 1);
     analytics.trackStepBack(currentStep, prev);
     setCurrentStep(prev);
+    // Keep unfinished answers in memory when navigating back.
+    if (draft) setDrafts((previous) => ({ ...previous, [currentStep]: draft }));
     persistSession(prev, formData);
     analytics.syncState(prev, formData);
     if (typeof window !== 'undefined') {
@@ -241,17 +278,17 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
     const cohortLabel =
       COHORT_SIZES.find((c) => c.id === finalData.cohortSize)?.label || finalData.cohortSize || 'N/A';
 
-    const timelineLabel =
-      TIMELINES.find((t) => t.id === finalData.timeline)?.label || finalData.timeline || 'N/A';
+    const timelineLabel = TIMELINES.find((t) => t.id === finalData.timeline)?.label || finalData.timeline || 'N/A';
 
     const budgetLabel =
       BUDGET_BANDS.find((b) => b.id === finalData.budgetBand)?.label || finalData.budgetBand || 'N/A';
 
     const fullPhoneNumber = `${finalData.phoneCountryCode || ''} ${finalData.phoneNumber || ''}`.trim() || 'N/A';
 
+    const hostCity = finalData.deliveryMode === 'virtual' ? undefined : finalData.city;
     const formattedMessage = [
       `Training Scope: ${domainNames}`,
-      `Delivery Mode: ${deliveryModeName} ${finalData.city ? `(${finalData.city})` : ''}`,
+      `Delivery Mode: ${deliveryModeName} ${hostCity ? `(${hostCity})` : ''}`,
       `Preferred Language: ${finalData.language || 'bilingual'}`,
       `Customization: ${finalData.customization === 'tailored' ? 'Tailored Cohort' : 'Standard Courseware'}`,
       `Cohort Size: ${cohortLabel}`,
@@ -273,7 +310,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
       phone: fullPhoneNumber,
       specialties: domainNames,
       delivery_mode: deliveryModeName,
-      city: finalData.city || 'N/A',
+      city: hostCity || 'N/A',
       language: finalData.language || 'bilingual',
       customization: finalData.customization || 'tailored',
       cohort_size: cohortLabel,
@@ -323,10 +360,18 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
           cohort_size_band: finalData.cohortSize || undefined,
         });
       } else {
-        setSubmissionError(isRtl ? 'تعذر إرسال الطلب. يرجى التحقق من البيانات والمحاولة مرة أخرى.' : 'Submission failed. Please verify your details and try again.');
+        setSubmissionError(
+          isRtl
+            ? 'تعذر إرسال الطلب. يرجى التحقق من البيانات والمحاولة مرة أخرى.'
+            : 'Submission failed. Please verify your details and try again.'
+        );
       }
     } catch {
-      setSubmissionError(isRtl ? 'تعذر الاتصال. تحقق من اتصالك وحاول مرة أخرى.' : 'Network error. Please check your connection and try again.');
+      setSubmissionError(
+        isRtl
+          ? 'تعذر الاتصال. تحقق من اتصالك وحاول مرة أخرى.'
+          : 'Network error. Please check your connection and try again.'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -361,69 +406,67 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
   }
 
   return (
-    <div
-      id="company-intake-form"
-      className={`w-full space-y-4 sm:space-y-5 ${className}`}
-      dir={dict.dir}
-    >
-      <IntakeProgress
-        step={currentStep}
-        labels={STEP_TITLES.map(meta => isRtl ? meta.titleAr : meta.titleEn)}
-        isAr={isRtl}
-        savingLabel={dict.scaffolding.autoSaving}
-      />
+    <div className={`w-full space-y-5 ${className}`} dir={dict.dir}>
+      <div id="company-intake-form" className={intakeShell}>
+        <IntakeProgress
+          step={currentStep}
+          labels={STEP_TITLES.map((meta) => (isRtl ? meta.titleAr : meta.titleEn))}
+          isAr={isRtl}
+          note={isRtl ? 'مجاني للشركات' : 'Free for companies'}
+        />
 
-      <div className={`${formCard} p-4 sm:p-8 md:p-10`}>
-        <AnimatePresence mode="wait">
-          <m.div
-            key={currentStep}
-            initial={{ opacity: 0, x: isRtl ? -16 : 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: isRtl ? 16 : -16 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-          >
-            {currentStep === 1 && (
-              <Step1Domain
-                data={formData}
-                lang={lang}
-                dict={dict}
-                onNext={handleAdvance}
-                isSubmitting={isSubmitting}
-              />
-            )}
-            {currentStep === 2 && (
-              <Step2Delivery
-                data={formData}
-                lang={lang}
-                dict={dict}
-                onNext={handleAdvance}
-                onBack={handleBack}
-                isSubmitting={isSubmitting}
-              />
-            )}
-            {currentStep === 3 && (
-              <Step3CohortBudget
-                data={formData}
-                lang={lang}
-                dict={dict}
-                onNext={handleAdvance}
-                onBack={handleBack}
-                isSubmitting={isSubmitting}
-              />
-            )}
-            {currentStep === 4 && (
-              <Step4Contact
-                data={formData}
-                lang={lang}
-                dict={dict}
-                onNext={handleAdvance}
-                onBack={handleBack}
-                submissionError={submissionError}
-                isSubmitting={isSubmitting}
-              />
-            )}
-          </m.div>
-        </AnimatePresence>
+        <div className={intakePanel}>
+          <AnimatePresence mode="wait">
+            <m.div
+              key={currentStep}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.12, ease: 'easeOut' }}
+            >
+              {currentStep === 1 && (
+                <Step1Domain
+                  data={{ ...formData, ...drafts[currentStep] }}
+                  lang={lang}
+                  dict={dict}
+                  onNext={handleAdvance}
+                  isSubmitting={isSubmitting}
+                />
+              )}
+              {currentStep === 2 && (
+                <Step2Delivery
+                  data={{ ...formData, ...drafts[currentStep] }}
+                  lang={lang}
+                  dict={dict}
+                  onNext={handleAdvance}
+                  onBack={handleBack}
+                  isSubmitting={isSubmitting}
+                />
+              )}
+              {currentStep === 3 && (
+                <Step3CohortBudget
+                  data={{ ...formData, ...drafts[currentStep] }}
+                  lang={lang}
+                  dict={dict}
+                  onNext={handleAdvance}
+                  onBack={handleBack}
+                  isSubmitting={isSubmitting}
+                />
+              )}
+              {currentStep === 4 && (
+                <Step4Contact
+                  data={{ ...formData, ...drafts[currentStep] }}
+                  lang={lang}
+                  dict={dict}
+                  onNext={handleAdvance}
+                  onBack={handleBack}
+                  submissionError={submissionError}
+                  isSubmitting={isSubmitting}
+                />
+              )}
+            </m.div>
+          </AnimatePresence>
+        </div>
       </div>
 
       <TrustBadges isAr={lang === 'ar'} />

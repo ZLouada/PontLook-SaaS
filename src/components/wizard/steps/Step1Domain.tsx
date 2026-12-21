@@ -27,7 +27,8 @@ import {
 } from '../schemas';
 import { StepNavigation } from '../fields';
 import type { FunnelDictionary, FunnelLocale } from '@/lib/i18n';
-import { eyebrowClass, inputNormal } from '@/components/funnel/formStyles';
+import { Question } from '@/components/funnel/IntakeControls';
+import { inputNormal } from '@/components/funnel/formStyles';
 
 const ICON_MAP: Record<string, LucideIcon> = {
   Users,
@@ -131,7 +132,7 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
     handleSubmit,
     setValue,
     register,
-    formState: { errors },
+    formState: { errors, submitCount },
   } = useForm<Step1Data>({
     resolver: zodResolver(step1DomainSchema),
     defaultValues: {
@@ -158,62 +159,45 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
       },
     });
 
-    setValue('domains', combined, { shouldValidate: true });
-    setValue('selectedDomains', selectedDomainsPayload as any, { shouldValidate: true });
-  }, [selectedCategories, selectedSubDomains, isOtherOpen, setValue]);
+    setValue('domains', combined, { shouldValidate: submitCount > 0 });
+    setValue('selectedDomains', selectedDomainsPayload as any, { shouldValidate: submitCount > 0 });
+  }, [selectedCategories, selectedSubDomains, isOtherOpen, setValue, submitCount]);
 
-  useEffect(() => {
-    if (!searchQuery.trim()) return;
-    const q = searchQuery.toLowerCase().trim();
+  // Only expand matches within a topic or tag. Clearing search restores the compact list.
+  const handleSearch = (query: string) => {
+    setSearchQuery(query);
+    const term = query.trim().toLowerCase();
+    setExpandedCategories(
+      term
+        ? TRAINING_CATEGORIES.filter((category) =>
+            category.subDomains.some((sub) =>
+              [sub.title, ...sub.tags].some((text) => text.toLowerCase().includes(term))
+            )
+          ).map((category) => category.id)
+        : []
+    );
+  };
 
-    const matchedIds = TRAINING_CATEGORIES.filter((cat) => {
-      if (
-        cat.title.toLowerCase().includes(q) ||
-        cat.shortDescription.toLowerCase().includes(q) ||
-        cat.targetBuyers.toLowerCase().includes(q)
-      ) {
-        return true;
-      }
-      return cat.subDomains.some(
-        (sub) =>
-          sub.title.toLowerCase().includes(q) ||
-          sub.tags.some((tag) => tag.toLowerCase().includes(q))
-      );
-    }).map((c) => c.id);
-
-    if (matchedIds.length > 0) {
-      setExpandedCategories((prev) => Array.from(new Set([...prev, ...matchedIds])));
+  const toggleCategory = (category: TrainingCategory, active: boolean) => {
+    if (!active) {
+      setSelectedCategories((prev) => [...prev, category.id]);
+      return;
     }
-  }, [searchQuery]);
-
-  const toggleCategory = (categoryId: string) => {
-    setSelectedCategories((prev) => {
-      const isSelected = prev.includes(categoryId);
-      if (isSelected) {
-        return prev.filter((id) => id !== categoryId);
-      } else {
-        setExpandedCategories((exp) =>
-          exp.includes(categoryId) ? exp : [...exp, categoryId]
-        );
-        return [...prev, categoryId];
-      }
-    });
+    const children = new Set(category.subDomains.flatMap((sub) => [sub.id, ...sub.tags]));
+    setSelectedCategories((prev) => prev.filter((id) => id !== category.id));
+    setSelectedSubDomains((prev) => prev.filter((id) => !children.has(id)));
   };
 
   const toggleAccordion = (categoryId: string) => {
     setExpandedCategories((prev) =>
-      prev.includes(categoryId)
-        ? prev.filter((id) => id !== categoryId)
-        : [...prev, categoryId]
+      prev.includes(categoryId) ? prev.filter((id) => id !== categoryId) : [...prev, categoryId]
     );
   };
 
   const toggleSubDomain = (subDomainId: string, parentCategoryId: string) => {
     setSelectedSubDomains((prev) => {
       const isSelected = prev.includes(subDomainId);
-      const next = isSelected
-        ? prev.filter((id) => id !== subDomainId)
-        : [...prev, subDomainId];
+      const next = isSelected ? prev.filter((id) => id !== subDomainId) : [...prev, subDomainId];
 
       if (!isSelected && !selectedCategories.includes(parentCategoryId)) {
         setSelectedCategories((cats) => [...cats, parentCategoryId]);
@@ -258,15 +242,13 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
     const q = searchQuery.toLowerCase().trim();
 
     return TRAINING_CATEGORIES.filter((cat) => {
-      const matchesTitle = cat.title.toLowerCase().includes(q);
-      const matchesDesc = cat.shortDescription.toLowerCase().includes(q);
+      const matchesTitle = cat.title.toLowerCase().includes(q) || cat.titleAr?.includes(q);
+      const matchesDesc = cat.shortDescription.toLowerCase().includes(q) || cat.shortDescriptionAr?.includes(q);
       const matchesBadge = cat.badge.toLowerCase().includes(q);
       const matchesBuyers = cat.targetBuyers.toLowerCase().includes(q);
 
       const matchesSubDomains = cat.subDomains.some(
-        (sub) =>
-          sub.title.toLowerCase().includes(q) ||
-          sub.tags.some((tag) => tag.toLowerCase().includes(q))
+        (sub) => sub.title.toLowerCase().includes(q) || sub.tags.some((tag) => tag.toLowerCase().includes(q))
       );
 
       return matchesTitle || matchesDesc || matchesBadge || matchesBuyers || matchesSubDomains;
@@ -274,9 +256,8 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
   }, [searchQuery]);
 
   const selectedCount = useMemo(() => {
-    const uniqueItems = new Set([...selectedCategories, ...selectedSubDomains]);
-    return uniqueItems.size;
-  }, [selectedCategories, selectedSubDomains]);
+    return selectedCategories.length + Number(isOtherOpen);
+  }, [selectedCategories, isOtherOpen]);
 
   const suggestions = isAr ? SUGGESTED_OTHER_TOPICS_AR : SUGGESTED_OTHER_TOPICS;
 
@@ -290,36 +271,15 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
       noValidate
       className="space-y-6"
     >
-      <div>
-        <span className={eyebrowClass}>
-          {isAr ? 'الخطوة 1 · نطاق التدريب' : 'Step 1 · Training scope'}
-        </span>
-        <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h3 className="font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
-              {dict.step1.title}
-            </h3>
-            <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
-              {dict.step1.subtitle}
-            </p>
-          </div>
-          {selectedCount > 0 && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1E8] px-3.5 py-1.5 font-sans text-xs font-semibold text-[#C2410C]">
-              <Layers size={14} />
-              {dict.step1.selectedBadge(selectedCount)}
-            </span>
-          )}
-        </div>
-      </div>
-
-      <div className="relative">
+      <Question title={dict.step1.title} hint={dict.step1.subtitle} />
+      <div className="relative mx-auto max-w-lg">
         <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4 text-neutral-400">
           <Search size={18} />
         </div>
         <input
           type="text"
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          onChange={(e) => handleSearch(e.target.value)}
           placeholder={dict.step1.searchPlaceholder}
           aria-label={isAr ? 'ابحث في مجالات التدريب' : 'Search training domains'}
           className={`${inputNormal} ps-11 pe-10`}
@@ -330,7 +290,7 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
-              setSearchQuery('');
+              handleSearch('');
             }}
             className="absolute inset-y-0 end-0 flex items-center pe-3.5 text-neutral-400 hover:text-[#0B0B0C]"
             aria-label={isAr ? 'مسح البحث' : 'Clear search'}
@@ -341,7 +301,7 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
       </div>
 
       <div className="space-y-4">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
           {filteredCategories.map((category) => {
             const isCategorySelected = selectedCategories.includes(category.id);
             const isExpanded = expandedCategories.includes(category.id);
@@ -353,119 +313,71 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
 
             const isCardActive = isCategorySelected || hasSubSelected;
             const catTitle = isAr && category.titleAr ? category.titleAr : category.title;
-            const catDesc = isAr && category.shortDescriptionAr ? category.shortDescriptionAr : category.shortDescription;
-            const catBadge = isAr && category.badgeAr ? category.badgeAr : category.badge;
+            const catDesc =
+              isAr && category.shortDescriptionAr ? category.shortDescriptionAr : category.shortDescription;
 
             return (
               <div
                 key={category.id}
-                className={`overflow-hidden rounded-2xl border bg-white transition-all duration-200 ${
+                className={`group flex min-w-0 flex-col overflow-hidden rounded-2xl border transition-colors ${isExpanded ? 'sm:col-span-full' : ''} ${
                   isCardActive
-                    ? 'border-[#FF5C00] shadow-[0_10px_30px_-18px_rgba(255,92,0,0.55)]'
-                    : 'border-neutral-200 hover:border-neutral-400'
+                    ? 'border-[#FF5C00] bg-[#FFF8F3] ring-1 ring-inset ring-[#FF5C00]'
+                    : 'border-neutral-200 bg-white hover:border-neutral-400'
                 }`}
               >
-                <div className="p-4 sm:p-5">
-                  <div
-                    onClick={() => toggleCategory(category.id)}
-                    className="cursor-pointer select-none"
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        toggleCategory(category.id);
-                      }
-                    }}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex min-w-0 items-center gap-3">
-                        <div
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
-                            isCardActive
-                              ? 'border-[#FFD9C2] bg-[#FFF1E8] text-[#FF5C00]'
-                              : 'border-neutral-200 bg-[#F4F3EF] text-neutral-600'
-                          }`}
-                        >
-                          <IconComponent size={22} />
-                        </div>
-                        <span className="inline-flex rounded-full bg-[#F4F3EF] px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-neutral-600">
-                          {catBadge}
-                        </span>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          toggleCategory(category.id);
-                        }}
-                        aria-label={`${catTitle}`}
-                        aria-pressed={isCardActive}
-                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all ${
-                          isCardActive
-                            ? 'border-[#FF5C00] bg-[#FF5C00] text-white'
-                            : 'border-neutral-300 bg-white text-transparent hover:border-[#FF5C00]'
-                        }`}
-                      >
-                        <Check size={15} strokeWidth={3} />
-                      </button>
-                    </div>
-
-                    <div className="mt-3.5">
-                      <h3 className="font-heading text-base font-semibold text-[#0B0B0C]">
-                        {catTitle}
-                      </h3>
-                      <p className="mt-1 font-sans text-sm leading-relaxed text-neutral-600">
-                        {catDesc}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Card bottom actions */}
-                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-neutral-100 pt-3">
+                <button
+                  type="button"
+                  onClick={() => toggleCategory(category, isCardActive)}
+                  aria-pressed={isCardActive}
+                  className="flex w-full flex-1 items-start gap-3 px-4 pt-5 text-start focus-visible:outline-offset-[-3px] sm:gap-4 sm:px-5"
+                >
+                  <span className="relative isolate grid size-12 shrink-0 place-items-center">
                     <span
-                      className={`inline-flex items-center gap-1.5 font-sans text-xs font-semibold ${
-                        isCardActive ? 'text-[#C2410C]' : 'text-neutral-500'
+                      aria-hidden
+                      className={`absolute inset-0 -z-10 bg-[#FFF1E8] transition-transform motion-safe:group-hover:rotate-6 ${
+                        category.icon === 'Users'
+                          ? 'rounded-full'
+                          : category.icon === 'Cpu'
+                            ? 'rotate-12 rounded-xl'
+                            : category.icon === 'ShieldCheck'
+                              ? 'rounded-b-full rounded-t-lg'
+                              : 'rounded-ss-full rounded-ee-full'
                       }`}
-                    >
-                      {isCardActive ? (
-                        <>
-                          <Check size={13} strokeWidth={3} className="shrink-0" />
-                          <span>{isAr ? 'تم اختيار المجال' : 'Category selected'}</span>
-                        </>
-                      ) : (
-                        <span>{isAr ? 'اضغط للاختيار' : 'Tap to select'}</span>
-                      )}
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        toggleAccordion(category.id);
-                      }}
-                      aria-expanded={isExpanded}
-                      className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-neutral-700 transition-colors hover:text-[#FF5C00]"
-                    >
-                      <span>
-                        {isExpanded
-                          ? isAr ? 'إخفاء التخصصات' : 'Hide capabilities'
-                          : isAr
-                            ? `عرض التخصصات (${category.subDomains.length})`
-                            : `View capabilities (${category.subDomains.length})`}
-                      </span>
-                      {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-                    </button>
-                  </div>
-                </div>
+                    />
+                    <span aria-hidden className="absolute end-0 top-0 -z-10 size-5 rounded-full bg-[#FF5C00]" />
+                    <IconComponent size={28} strokeWidth={1.7} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-heading text-lg font-semibold leading-tight">{catTitle}</span>
+                    <span className="mt-1.5 block text-sm leading-relaxed text-neutral-600">{catDesc}</span>
+                  </span>
+                  <span
+                    className={`grid size-5 shrink-0 place-items-center rounded-md border ${isCardActive ? 'border-[#FF5C00] bg-[#FF5C00] text-black' : 'border-neutral-300 bg-white text-transparent'}`}
+                  >
+                    <Check size={14} strokeWidth={3} />
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toggleAccordion(category.id)}
+                  aria-expanded={isExpanded}
+                  aria-label={`${catTitle} · ${isAr ? 'التخصصات' : 'Topics'}`}
+                  className="flex min-h-12 items-center gap-1.5 ps-[76px] text-xs font-semibold text-[#A93800] hover:underline focus-visible:outline-offset-[-3px] sm:ps-[84px]"
+                >
+                  {isExpanded
+                    ? isAr
+                      ? 'إخفاء التخصصات'
+                      : 'Hide topics'
+                    : isAr
+                      ? `عرض التخصصات (${category.subDomains.length})`
+                      : `Explore ${category.subDomains.length} topics`}
+                  {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                </button>
 
                 {isExpanded && (
                   <div className="space-y-3 border-t border-neutral-200 bg-[#FAFAF8] p-4 sm:p-5">
                     <div className="flex items-center justify-between gap-3 text-xs text-neutral-500">
-                      <span>{isAr ? 'تخصصات فرعية ووسوم مهارات:' : 'Specific subdomains & capability tags:'}</span>
+                      <span>{isAr ? 'المواضيع والمهارات' : 'Topics and skills'}</span>
                       <button
                         type="button"
                         onClick={(e) => {
@@ -476,8 +388,12 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
                         className="font-sans text-xs font-semibold text-[#C2410C] hover:underline"
                       >
                         {areAllSubDomainsSelected(category)
-                          ? isAr ? 'إلغاء تحديد الكل' : 'Deselect all'
-                          : isAr ? 'تحديد الكل' : 'Select all'}
+                          ? isAr
+                            ? 'إلغاء تحديد الكل'
+                            : 'Deselect all'
+                          : isAr
+                            ? 'تحديد الكل'
+                            : 'Select all'}
                       </button>
                     </div>
 
@@ -487,7 +403,9 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
                         const isQueryMatched =
                           searchQuery &&
                           (subDomain.title.toLowerCase().includes(searchQuery.toLowerCase().trim()) ||
-                            subDomain.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase().trim())));
+                            subDomain.tags.some((t) =>
+                              t.toLowerCase().includes(searchQuery.toLowerCase().trim())
+                            ));
 
                         return (
                           <div
@@ -507,6 +425,7 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
                                 e.stopPropagation();
                                 toggleSubDomain(subDomain.id, category.id);
                               }}
+                              aria-pressed={isSubSelected}
                               className="flex min-h-[36px] w-full items-center gap-2.5 text-start group/sub touch-manipulation"
                             >
                               <span
@@ -538,6 +457,7 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
                                       e.stopPropagation();
                                       toggleTag(tag, category.id);
                                     }}
+                                    aria-pressed={isTagSelected}
                                     className={`inline-flex min-h-[34px] items-center rounded-lg px-3 py-1.5 font-sans text-xs font-medium transition-all touch-manipulation ${
                                       isTagSelected
                                         ? 'bg-[#FF5C00] text-white shadow-sm'
@@ -567,9 +487,7 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
             <p className="font-sans text-sm font-semibold text-[#0B0B0C]">
               {dict.step1.noResultsTitle(searchQuery)}
             </p>
-            <p className="mt-1 font-sans text-sm text-neutral-600">
-              {dict.step1.noResultsSubtitle}
-            </p>
+            <p className="mt-1 font-sans text-sm text-neutral-600">{dict.step1.noResultsSubtitle}</p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
               <button
                 type="button"
@@ -578,7 +496,7 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
                   e.stopPropagation();
                   setIsOtherOpen(true);
                   setValue('otherDomainText', searchQuery, { shouldValidate: true });
-                  setSearchQuery('');
+                  handleSearch('');
                 }}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5C00] px-4 py-2.5 font-sans text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#E65200] active:scale-95 touch-manipulation"
               >
@@ -590,7 +508,7 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  setSearchQuery('');
+                  handleSearch('');
                 }}
                 className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-4 py-2.5 font-sans text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-500 active:scale-95 touch-manipulation"
               >
@@ -607,7 +525,11 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
         )}
       </div>
 
-      <div className="pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="flex items-center gap-2 text-sm font-semibold" aria-live="polite">
+          <Layers size={16} className="text-[#C2410C]" />
+          {dict.step1.selectedBadge(selectedCount)}
+        </span>
         {!isOtherOpen ? (
           <button
             type="button"
@@ -619,14 +541,10 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
             className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-neutral-600 transition-colors hover:text-[#FF5C00]"
           >
             <Sliders size={15} />
-            <span>
-              {isAr
-                ? 'تحتاج إطاراً مخصصاً أو شهادة متخصصة غير مدرجة أعلاه؟'
-                : 'Need a custom framework, niche certification, or specialized skill not listed above?'}
-            </span>
+            <span>{isAr ? 'أضف موضوعاً غير مدرج' : 'Add a topic that isn’t listed'}</span>
           </button>
         ) : (
-          <div className="rounded-2xl border border-neutral-200 bg-[#FAFAF8] p-5">
+          <div className="w-full rounded-2xl border border-neutral-200 bg-[#FAFAF8] p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Sliders size={18} className="shrink-0 text-[#FF5C00]" />
@@ -667,7 +585,9 @@ export default function Step1Domain({ data, lang, dict, onNext, isSubmitting }: 
             </div>
 
             <div className="mt-3.5 flex flex-wrap items-center gap-2">
-              <span className="font-sans text-xs font-medium text-neutral-500">{dict.step1.otherSuggestionsLabel}</span>
+              <span className="font-sans text-xs font-medium text-neutral-500">
+                {dict.step1.otherSuggestionsLabel}
+              </span>
               {suggestions.map((topic) => (
                 <button
                   key={topic}

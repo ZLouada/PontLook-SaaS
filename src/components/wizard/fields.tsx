@@ -5,7 +5,13 @@ import type { FieldError, UseFormRegisterReturn } from 'react-hook-form';
 import { ChevronRight, ArrowLeft, ArrowRight, Loader2, ShieldCheck } from '@/components/icons';
 import { GCC_COUNTRIES } from './schemas';
 import CountryFlag from '@/components/shared/CountryFlag';
-import { inputNormal, inputError, fieldLabel, primaryButton, secondaryButton } from '@/components/funnel/formStyles';
+import {
+  inputNormal,
+  inputError,
+  fieldLabel,
+  primaryButton,
+  secondaryButton,
+} from '@/components/funnel/formStyles';
 
 type BaseProps = {
   label: string;
@@ -43,9 +49,7 @@ export function FormTextField({
         <label htmlFor={id} className={fieldLabel}>
           {label}
         </label>
-        {optional && (
-          <span className="font-sans text-xs font-medium text-neutral-400">{optionalLabel}</span>
-        )}
+        {optional && <span className="font-sans text-xs font-medium text-neutral-400">{optionalLabel}</span>}
       </div>
 
       <div className="relative">
@@ -73,7 +77,11 @@ export function FormTextField({
       )}
 
       {hasError && (
-        <p id={`${id}-error`} className="mt-1.5 flex items-center gap-1.5 font-sans text-xs font-medium text-rose-600" role="alert">
+        <p
+          id={`${id}-error`}
+          className="mt-1.5 flex items-center gap-1.5 font-sans text-xs font-medium text-rose-600"
+          role="alert"
+        >
           <span>{error?.message}</span>
         </p>
       )}
@@ -104,9 +112,7 @@ export function FormSelectField({
         <label htmlFor={id} className={fieldLabel}>
           {label}
         </label>
-        {optional && (
-          <span className="font-sans text-xs font-medium text-neutral-400">{optionalLabel}</span>
-        )}
+        {optional && <span className="font-sans text-xs font-medium text-neutral-400">{optionalLabel}</span>}
       </div>
 
       <div className="relative">
@@ -117,7 +123,9 @@ export function FormSelectField({
           className={`${hasError ? inputError : inputNormal} appearance-none pe-10`}
           {...registration}
         >
-          <option value="" className="bg-white text-[#0B0B0C]">{placeholder}</option>
+          <option value="" className="bg-white text-[#0B0B0C]">
+            {placeholder}
+          </option>
           {options.map((opt) => {
             const isObj = typeof opt === 'object';
             const val = isObj ? opt.value : opt;
@@ -156,6 +164,7 @@ export function PhoneInputWithCountry({
   phoneError,
   codeError,
   hint,
+  dialLabel = 'Country dial code',
   selectedDialCode,
 }: {
   label: string;
@@ -164,6 +173,7 @@ export function PhoneInputWithCountry({
   phoneError?: FieldError;
   codeError?: FieldError;
   hint?: string;
+  dialLabel?: string;
   selectedDialCode?: string;
 }) {
   const phoneId = phoneRegistration.name;
@@ -179,13 +189,17 @@ export function PhoneInputWithCountry({
       </div>
 
       <div className="flex gap-2">
-        <div className="relative w-[132px] shrink-0 sm:w-[160px]">
+        <div dir="ltr" className="relative w-[120px] shrink-0 sm:w-[160px]">
           <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
-            <CountryFlag code={activeCountry.code} className="w-5 h-3.5 rounded-sm shadow-sm ring-1 ring-black/5" />
+            <CountryFlag
+              code={activeCountry.code}
+              className="w-5 h-3.5 rounded-sm shadow-sm ring-1 ring-black/5"
+            />
           </div>
           <select
             id={codeRegistration.name}
-            aria-label="Country dial code"
+            aria-label={dialLabel}
+            dir="ltr"
             className={`${inputNormal} appearance-none ps-10 pe-7`}
             {...codeRegistration}
           >
@@ -204,6 +218,8 @@ export function PhoneInputWithCountry({
           <input
             id={phoneId}
             type="tel"
+            dir="ltr"
+            autoComplete="tel-national"
             placeholder="50 123 4567"
             aria-invalid={hasError}
             aria-describedby={hasError ? `${phoneId}-error` : hint ? `${phoneId}-hint` : undefined}
@@ -234,7 +250,6 @@ export function StepNavigation({
   nextLabel = 'Continue',
   backLabel = 'Back',
   submittingLabel = 'Verifying & Submitting...',
-  isFinalStep = false,
   trustMessage,
 }: {
   onBack?: (e?: React.MouseEvent) => void;
@@ -242,57 +257,44 @@ export function StepNavigation({
   nextLabel?: string;
   backLabel?: string;
   submittingLabel?: string;
-  isFinalStep?: boolean;
   trustMessage?: string;
 }) {
   return (
-    <div className="mt-8 border-t border-neutral-200 pt-5 sm:mt-10 sm:pt-6">
-      {trustMessage && (
-        <div className="mb-4 flex items-center justify-center gap-2 font-sans text-xs font-medium text-neutral-600">
-          <ShieldCheck size={14} className="shrink-0 text-emerald-600" />
-          <span className="text-center">{trustMessage}</span>
-        </div>
+    <footer className="sticky bottom-0 z-20 flex items-center gap-3 border-t border-neutral-200 bg-white/95 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:py-5">
+      {onBack && (
+        <button
+          type="button"
+          disabled={isSubmitting}
+          onClick={onBack}
+          className={`${secondaryButton} shrink-0 max-sm:px-3`}
+        >
+          <ArrowLeft size={17} className="rtl:rotate-180" />
+          <span className="max-sm:sr-only">{backLabel}</span>
+        </button>
       )}
-
-      {/* Sticky action bar on mobile, standard layout on desktop */}
-      <div className="sticky bottom-0 z-20 -mx-4 border-t border-neutral-200 bg-white/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none">
-        <div className="flex flex-col-reverse items-center justify-between gap-2.5 sm:flex-row sm:gap-3">
-          {onBack ? (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onBack(e);
-              }}
-              className={`${secondaryButton} w-full px-5 py-3 text-sm sm:w-auto`}
-            >
-              <ArrowLeft size={16} className="shrink-0 rtl:rotate-180" />
-              <span>{backLabel}</span>
-            </button>
-          ) : (
-            <div className="hidden sm:block" />
-          )}
-
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className={`${primaryButton} w-full sm:w-auto sm:min-w-[180px] ${isFinalStep ? '' : ''}`}
-          >
-            {isSubmitting ? (
-              <>
-                <Loader2 size={18} className="shrink-0 animate-spin" />
-                <span>{submittingLabel}</span>
-              </>
-            ) : (
-              <>
-                <span>{nextLabel}</span>
-                <ArrowRight size={16} className="shrink-0 rtl:rotate-180" />
-              </>
-            )}
-          </button>
-        </div>
-      </div>
-    </div>
+      {trustMessage && (
+        <span className="hidden max-w-sm items-center gap-2 text-xs leading-relaxed text-neutral-600 md:flex">
+          <ShieldCheck size={17} className="shrink-0" />
+          {trustMessage}
+        </span>
+      )}
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className={`${primaryButton} ms-auto w-full sm:w-auto sm:min-w-44 max-sm:px-3`}
+      >
+        {isSubmitting ? (
+          <>
+            <Loader2 size={17} className="animate-spin" />
+            {submittingLabel}
+          </>
+        ) : (
+          <>
+            {nextLabel}
+            <ArrowRight size={17} className="shrink-0 rtl:rotate-180" />
+          </>
+        )}
+      </button>
+    </footer>
   );
 }
