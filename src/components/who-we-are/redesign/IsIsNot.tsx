@@ -1,93 +1,73 @@
-import type { Dictionary } from '@/i18n/dictionaries/en';
-import TrackedLink from '@/components/home/TrackedLink';
 import s from './WhoRedesign.module.css';
-import { Arrow, CheckIcon, CrossIcon, WordReveal } from './shared';
+import type { LocaleProps } from './shared';
+import TrackedLink from '@/components/home/TrackedLink';
+import { ArrowRight } from '@/components/icons';
 
-type RoleCopy = Dictionary['pages']['whoWeAre']['role'];
-
-interface IsIsNotProps {
-  copy: RoleCopy;
-  lang: string;
-  isAr: boolean;
-}
-
-/** Split a paragraph of full sentences into list items, newest-locale safe. */
-function toPoints(body: string): string[] {
-  const parts = body
-    .split(/(?<=[.!?])\s+/)
-    .map((part) => part.trim())
-    .filter(Boolean);
-  return parts.length > 1 ? parts : [body];
-}
-
-export default function WhoRedesignIsIsNot({ copy, lang, isAr }: IsIsNotProps) {
-  const isPoints = toPoints(copy.is.body);
-  const isNotPoints = toPoints(copy.isNot.body);
-
+export default function Role({ heading, lang, isAr }: LocaleProps & { heading: string }) {
+  const t = (en: string, ar: string) => (isAr ? ar : en);
+  const entries = [
+    [
+      t('PontLook', 'بونت لوك'),
+      t('Finds the right people to talk to', 'نبحث عن الشركاء المناسبين'),
+      t(
+        'We clarify the brief, research providers and review their credentials and delivery capacity. We arrange introductions directly. We never sell lists of contacts.',
+        'نوضّح الطلب ونبحث عن المزوّدين ونراجع مؤهلاتهم وقدرتهم على التنفيذ. نرتّب التواصل المباشر ولا نبيع قوائم جهات الاتصال.'
+      ),
+    ],
+    [
+      t('Your company', 'شركتك'),
+      t('Chooses the training partner', 'تختار شريك التدريب'),
+      t(
+        'You compare proposals, meet the trainers and make the final choice. You agree on the scope, pricing and contract directly with your chosen provider.',
+        'تقارن العروض وتقابل المدرّبين وتتخذ القرار النهائي. تتفق على نطاق العمل والسعر والعقد مباشرةً مع المزوّد الذي تختاره.'
+      ),
+    ],
+    [
+      t('The provider', 'مزوّد التدريب'),
+      t('Designs and delivers the programme', 'يصمّم البرنامج ويقدّمه'),
+      t(
+        'The training firm proposes the approach, assigns the trainers and delivers the sessions. Our role ends at the introduction.',
+        'تقترح جهة التدريب المنهج وتختار المدرّبين وتقدّم الجلسات. وينتهي دورنا عند ترتيب التعارف.'
+      ),
+    ],
+  ];
   return (
-    <section className={s.section} style={{ paddingTop: 30 }}>
-      <div className={s.wrap}>
-        <div className={`${s.head} ${s.rv}`} data-rv>
-          <div className={s.mono}>{copy.eyebrow}</div>
-          <div className={s.h2} aria-label={copy.heading}>
-            <WordReveal text={copy.heading} />
-          </div>
-          <p>{copy.intro}</p>
+    <section className={s.role} id="our-role">
+      <div className={`${s.wrap} ${s.roleGrid}`}>
+        <div data-rv="">
+          <p className={s.label}>{t('Our role', 'دورنا')}</p>
+          <h2>{heading}</h2>
+          <p>
+            {t(
+              'We’re a corporate training matchmaking agency. Our team manages the search and the introduction for both sides.',
+              'نحن وكالة متخصصة في الربط بين الشركات ومزوّدي التدريب المؤسسي. يدير فريقنا عملية البحث والتعارف للطرفين.'
+            )}
+          </p>
+          <TrackedLink
+            section="who_we_are_role"
+            label={t('Talk to us', 'تواصل معنا')}
+            href={`/${lang}/contact`}
+            locale={lang}
+            className={s.inline}
+          >
+            {t('Talk to us', 'تواصل معنا')}
+            <ArrowRight size={18} aria-hidden />
+          </TrackedLink>
         </div>
-
-        <div className={`${s.duo} ${s.rv}`} data-rv>
-          <div className={`${s.half} ${s.halfIs}`}>
-            <span className={s.gw} aria-hidden="true">
-              {isAr ? 'هي' : 'Is'}
-            </span>
-            <span className={s.pill}>{copy.is.label}</span>
-            <h3>{copy.is.title}</h3>
-            <ul>
-              {isPoints.map((point) => (
-                <li key={point}>
-                  <CheckIcon />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-            <TrackedLink
-              href={`/${lang}/find-training#request-form`}
-              locale={lang}
-              label={copy.is.cta}
-              section="who_we_are_role"
-              className={s.go}
-            >
-              {copy.is.cta}
-              <Arrow />
-            </TrackedLink>
-          </div>
-
-          <div className={`${s.half} ${s.halfNo}`}>
-            <span className={s.gw} aria-hidden="true">
-              {isAr ? 'ليست' : 'Not'}
-            </span>
-            <span className={s.pill}>{copy.isNot.label}</span>
-            <h3>{copy.isNot.title}</h3>
-            <ul>
-              {isNotPoints.map((point) => (
-                <li key={point}>
-                  <CrossIcon />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-            <TrackedLink
-              href={`/${lang}/for-providers#provider-application-form`}
-              locale={lang}
-              label={copy.isNot.cta}
-              section="who_we_are_role"
-              className={s.go}
-            >
-              {copy.isNot.cta}
-              <Arrow />
-            </TrackedLink>
-          </div>
-        </div>
+        <ol className={s.roles}>
+          {entries.map(([name, title, desc], i) => (
+            <li data-rv="" key={title}>
+              <span className={s.number} aria-hidden>
+                0{i + 1}
+              </span>
+              <div>
+                <p>{name}</p>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

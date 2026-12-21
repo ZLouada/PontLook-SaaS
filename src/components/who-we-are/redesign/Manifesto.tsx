@@ -1,126 +1,41 @@
-'use client';
-
-import { useEffect, useRef } from 'react';
-import type { Dictionary } from '@/i18n/dictionaries/en';
+import type { AboutCopy } from './shared';
 import s from './WhoRedesign.module.css';
-import { WordReveal } from './shared';
 
-type WhyCopy = Dictionary['pages']['whoWeAre']['why'];
-
-interface ManifestoProps {
-  copy: WhyCopy;
-}
-
-export default function WhoRedesignManifesto({ copy }: ManifestoProps) {
-  const bodyRef = useRef<HTMLParagraphElement>(null);
-  const pathRef = useRef<SVGPathElement>(null);
-
-  const words = copy.body.split(/\s+/).filter(Boolean);
-  const markIndex = copy.note.indexOf('PontLook');
-  const quoteLead = markIndex > 0 ? copy.note.slice(0, markIndex) : '';
-  const quoteMark = markIndex > 0 ? copy.note.slice(markIndex) : copy.note;
-
-  useEffect(() => {
-    const body = bodyRef.current;
-    const path = pathRef.current;
-    if (!body || !path) return;
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const spans = Array.from(body.querySelectorAll<HTMLElement>('[data-word]'));
-    let frame = 0;
-
-    if (reducedMotion) {
-      spans.forEach((span) => span.classList.add(s.lit));
-    }
-
-    const clamp = (value: number, min: number, max: number) =>
-      Math.max(min, Math.min(max, value));
-
-    const wave = (progress: number) => {
-      let d = '';
-      for (let x = 0; x <= 600; x += 8) {
-        const y =
-          40 +
-          (1 - progress) * (Math.sin(x * 0.045 + x * x * 0.00018) * 26 + Math.sin(x * 0.14) * 11);
-        d += `${x ? 'L' : 'M'}${x} ${y.toFixed(1)}`;
-      }
-      path.setAttribute('d', d);
-    };
-
-    const update = () => {
-      frame = 0;
-
-      const rect = body.getBoundingClientRect();
-      const progress = clamp(
-        (window.innerHeight * 0.8 - rect.top) / (rect.height + window.innerHeight * 0.25),
-        0,
-        1
-      );
-
-      if (!reducedMotion) {
-        const lit = Math.round(progress * spans.length);
-        spans.forEach((span, index) => span.classList.toggle(s.lit, index < lit));
-      }
-
-      const waveRect = path.ownerSVGElement?.getBoundingClientRect();
-      if (waveRect) {
-        const waveProgress = clamp(
-          (window.innerHeight * 0.95 - waveRect.top) / (window.innerHeight * 0.5),
-          0,
-          1
-        );
-        wave(waveProgress);
-      }
-    };
-
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-
+export default function Manifesto({ copy, isAr }: { copy: AboutCopy['why']; isAr: boolean }) {
+  const t = (en: string, ar: string) => (isAr ? ar : en);
   return (
-    <section className={s.section}>
-      <div className={s.wrap}>
-        <div className={`${s.head} ${s.rv}`} data-rv>
-          <div className={s.mono}>{copy.eyebrow}</div>
-          <h2 className={s.h2} aria-label={copy.heading}>
-            <WordReveal text={copy.heading} />
-          </h2>
+    <section className={`${s.wrap} ${s.manifest}`} id="purpose">
+      <div data-rv="">
+        <p className={s.label}>{t(copy.eyebrow, 'لماذا أسّسنا بونت لوك')}</p>
+      </div>
+      <div>
+        <h2 data-rv="">
+          {t(
+            'A course title can hide a world of difference.',
+            'قد يحمل برنامجان الاسم نفسه وتختلف التجربة تماماً.'
+          )}
+        </h2>
+        <p className={s.statement} data-rv="">
+          {t(
+            'Take “leadership training”. A new manager needs to practise giving difficult feedback. A director may need to guide a team through a merger. ',
+            'خذ تدريب القيادة مثالاً. يحتاج المدير الجديد إلى التدرّب على تقديم ملاحظات صعبة، بينما قد يحتاج مدير تنفيذي إلى قيادة فريقه خلال عملية اندماج. '
+          )}
+          <strong>{t('Would you send them to the same workshop?', 'هل ترسلهما إلى الورشة نفسها؟')}</strong>
+        </p>
+        <div className={s.columns} data-rv="">
+          <p>
+            {t(
+              'HR teams spend weeks comparing proposals that answer different questions. Training firms spend that same time preparing proposals without knowing what the team needs.',
+              'تقضي فرق الموارد البشرية أسابيع في مقارنة عروض تتناول أهدافاً مختلفة. ويقضي مزوّدو التدريب وقتاً مماثلاً في إعداد عروض قبل أن تتّضح حاجة الفريق.'
+            )}
+          </p>
+          <p>
+            {t(
+              'We built PontLook to start that conversation earlier. We ask what people need to do differently at work, then look for providers with experience teaching exactly that.',
+              'أسّسنا بونت لوك لبدء هذا الحوار مبكراً. نسأل عمّا يحتاج الفريق إلى تغييره في عمله اليومي، ثم نبحث عن مزوّدين لديهم خبرة في تدريب الفرق على تلك المهارات.'
+            )}
+          </p>
         </div>
-
-        <p className={s.mtx} ref={bodyRef} aria-label={copy.body}>
-          {words.map((word, index) => (
-            <span key={`${word}-${index}`} data-word className={s.mw}>
-              {word}{' '}
-            </span>
-          ))}
-        </p>
-
-        <p className={`${s.pq} ${s.rv}`} data-rv>
-          {quoteLead}
-          <span>{quoteMark}</span>
-        </p>
-
-        <svg className={s.fr} viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">
-          <path
-            ref={pathRef}
-            fill="none"
-            stroke="#FF6A1A"
-            strokeWidth="3"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
       </div>
     </section>
   );

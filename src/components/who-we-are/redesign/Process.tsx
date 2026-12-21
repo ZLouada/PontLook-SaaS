@@ -1,239 +1,159 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
-import type { Dictionary } from '@/i18n/dictionaries/en';
+import type { AboutCopy } from './shared';
 import s from './WhoRedesign.module.css';
-import { WordReveal } from './shared';
 
-type ProcessCopy = Dictionary['pages']['whoWeAre']['process'];
+// The same points move from a target to a field of providers, then into
+// three groups and finally two joined rings. No canvas render loop.
+const round = (n: number) => Math.round(n * 100) / 100;
+const points = Array.from({ length: 216 }, (_, i) => {
+  const band = Math.floor(i / 36),
+    angle = ((i % 36) * Math.PI) / 18 + band * 0.08;
+  const orbit = (a: number, r: number, cx = 0, cy = 0) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  const sector = i % 3;
+  const centre = orbit((sector * 2 * Math.PI) / 3 - Math.PI / 2, 123);
+  const ring = Math.floor(i / 72);
+  const sign = i % 2 === 0 ? 1 : -1;
+  const phi = ((i % 72) * Math.PI) / 36;
+  return [
+    orbit(angle, 44 + band * 30),
+    [((i % 18) - 8.5) * 24, (Math.floor(i / 18) - 5.5) * 27],
+    orbit((Math.floor(i / 3) * Math.PI) / 12, 31 + ring * 21, centre[0], centre[1]),
+    orbit(phi, 104 + ring * 14, sign * 78),
+  ].map(([x, y]) => `translate(${round(x)}px,${round(y)}px)`);
+});
 
-interface ProcessProps {
-  copy: ProcessCopy;
-  isAr: boolean;
+function Constellation({ active }: { active: number }) {
+  return (
+    <svg viewBox="-260 -245 520 490" aria-hidden="true" className={s.constellation}>
+      <g className={s.guides} key={active}>
+        {active === 0 && (
+          <>
+            <circle r="212" />
+            <circle r="112" />
+            <path d="M-237 0H237M0-237V237" />
+          </>
+        )}
+        {active === 1 && (
+          <>
+            <path d="M-224-171H224V171H-224Z M0-193V193M-245 0H245" />
+            <rect x="-110" y="-70" width="220" height="140" rx="8" />
+          </>
+        )}
+        {active === 2 && (
+          <>
+            <path d="M0-123 106 61H-106Z" />
+            {[
+              [0, -123],
+              [106, 61],
+              [-106, 61],
+            ].map(([x, y]) => (
+              <circle key={x} cx={x} cy={y} r="90" />
+            ))}
+          </>
+        )}
+        {active === 3 && (
+          <>
+            <circle cx="-78" r="147" />
+            <circle cx="78" r="147" />
+            <path d="M-232 0H232" />
+          </>
+        )}
+      </g>
+      {points.map((positions, i) => {
+        const lit = [
+          i < 72,
+          Math.abs((i % 18) - 8.5) < 5 && Math.abs(Math.floor(i / 18) - 5.5) < 3,
+          i % 3 === 0,
+          i % 2 === 0,
+        ][active];
+        return (
+          <circle
+            key={i}
+            r={lit ? 4.6 : 2.75}
+            className={s.particle}
+            fill={lit ? '#ff6a1a' : '#e1d9cc'}
+            opacity={lit ? 1 : 0.48}
+            style={{ transform: positions[active], transitionDelay: `${(i % 18) * 13}ms` }}
+          />
+        );
+      })}
+    </svg>
+  );
 }
 
-const HITS = [3, 9, 12, 18, 22, 27];
-
-const TEXT = {
-  en: {
-    brief: 'The brief',
-    fields: [
-      ['Training objective', 92],
-      ['Target audience', 78],
-      ['Delivery preferences', 64],
-      ['Accreditation requirements', 86],
-    ],
-    field: 'The provider field',
-    fieldCaption: 'Relevant providers are identified for the market and cohort.',
-    fit: 'Fit against the brief',
-    scope: 'Scope',
-    credentials: 'Credentials',
-    delivery: 'Delivery',
-    fits: 'Fits',
-    partial: 'Partial',
-    intro: 'The introduction',
-    company: 'Company',
-    provider: 'Provider',
-    introCaption:
-      'A direct introduction, so both sides can review proposals and move forward.',
-    scroll: 'Scroll to move through the process',
-  },
-  ar: {
-    brief: 'الموجز',
-    fields: [
-      ['هدف التدريب', 92],
-      ['الجمهور المستهدف', 78],
-      ['تفضيلات التنفيذ', 64],
-      ['متطلبات الاعتماد', 86],
-    ],
-    field: 'مجال المزودين',
-    fieldCaption: 'يتم تحديد المزودين المناسبين للسوق والمجموعة.',
-    fit: 'الملاءمة مع الموجز',
-    scope: 'النطاق',
-    credentials: 'المؤهلات',
-    delivery: 'التنفيذ',
-    fits: 'مناسب',
-    partial: 'جزئي',
-    intro: 'التعريف',
-    company: 'الشركة',
-    provider: 'المزود',
-    introCaption: 'تعريف مباشر، حتى يراجع الطرفان العروض والمضي قدماً.',
-    scroll: 'مرّر للتنقل خلال العملية',
-  },
-} as const;
-
-export default function WhoRedesignProcess({ copy, isAr }: ProcessProps) {
-  const hzRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const fillRef = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(0);
-  const t = isAr ? TEXT.ar : TEXT.en;
-
+export default function Process({ copy, isAr }: { copy: AboutCopy['process']; isAr: boolean }) {
+  const shell = useRef<HTMLElement>(null);
+  const pin = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const examples = isAr
+    ? [
+        'مثال تطبيقي · ١٨ مديراً جديداً يحتاجون إلى التدريب على تقديم الملاحظات بالعربية.',
+        'نبحث عن جهات لديها خبرة في تدريب المديرين الجدد باللغة العربية.',
+        'نراجع خبرة المدرّب وخطته لإتاحة التدريب العملي لكل مدير.',
+        'يلتقي فريق الموارد البشرية بالمزوّدين المناسبين لمناقشة البرنامج والعرض.',
+      ]
+    : [
+        'Example brief · 18 new managers need to practise giving feedback in Arabic.',
+        'We look for firms that have coached first-time managers in Arabic.',
+        'We review the trainer’s background and how each manager will get time to practise.',
+        'The HR team meets suitable providers to discuss the workshop and the proposal.',
+      ];
   useEffect(() => {
-    const hz = hzRef.current;
-    const track = trackRef.current;
-    if (!hz || !track) return;
-
-    const direction = isAr ? 1 : -1;
-
-    const clamp = (value: number, min: number, max: number) =>
-      Math.max(min, Math.min(max, value));
-
+    const outer = shell.current,
+      inner = pin.current;
+    if (!outer || !inner || !window.ResizeObserver) return;
     let frame = 0;
     const update = () => {
       frame = 0;
-      const rect = hz.getBoundingClientRect();
-      const span = hz.offsetHeight - window.innerHeight;
-      const progress = span > 0 ? clamp(-rect.top / span, 0, 1) : 0;
-
-      track.style.transform = `translate3d(${
-        direction * progress * 3 * window.innerWidth
-      }px,0,0)`;
-      if (fillRef.current) fillRef.current.style.width = `${progress * 100}%`;
-
-      const index = Math.min(3, Math.round(progress * 3));
-      setActive((current) => (current === index ? current : index));
+      const box = outer.getBoundingClientRect();
+      const travel = box.height - inner.offsetHeight;
+      if (travel <= 0) {
+        setIndex(0);
+        return;
+      }
+      setIndex(Math.max(0, Math.min(copy.steps.length - 1, Math.floor((-box.top / travel) * copy.steps.length))));
     };
-
-    const onScroll = () => {
+    const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-
+    const resize = new ResizeObserver(schedule);
+    resize.observe(outer);
+    resize.observe(inner);
+    window.addEventListener('scroll', schedule, { passive: true });
+    schedule();
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) cancelAnimationFrame(frame);
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
     };
-  }, [isAr]);
-
-  const panels = [
-    // 01 Diagnose
-    <div className={s.sc} key="brief">
-      <div className={s.sct}>{t.brief}</div>
-      {t.fields.map(([label, width], index) => (
-        <div className={s.fld} key={label}>
-          <span>{label}</span>
-          <u style={{ '--w': `${width}%`, '--i': index } as CSSProperties} />
-        </div>
-      ))}
-    </div>,
-    // 02 Search
-    <div className={s.sc} key="field">
-      <div className={s.sct}>{t.field}</div>
-      <div className={s.dots}>
-        {Array.from({ length: 32 }).map((_, index) => {
-          const hit = HITS.indexOf(index);
-          return (
-            <div
-              key={index}
-              className={`${s.dt} ${hit > -1 ? s.dtHit : ''}`}
-              style={{ '--i': hit > -1 ? hit : 0 } as CSSProperties}
-            />
-          );
-        })}
-        <div className={s.ring} />
-      </div>
-      <p className={s.cap2}>{t.fieldCaption}</p>
-    </div>,
-    // 03 Evaluate
-    <div className={s.sc} key="fit">
-      <div className={s.sct}>{t.fit}</div>
-      {[
-        { name: 'Provider A', status: t.fits, fit: true, widths: [90, 84, 92], base: 0 },
-        { name: 'Provider B', status: t.partial, fit: false, widths: [48, 70, 36], base: 1 },
-        { name: 'Provider C', status: t.fits, fit: true, widths: [82, 94, 80], base: 2 },
-      ].map((provider) => (
-        <div
-          key={provider.name}
-          className={`${s.pr3} ${provider.fit ? s.pr3Fit : s.pr3Dim}`}
-        >
-          <div className={s.nmx}>
-            {provider.name}
-            <em>{provider.status}</em>
-          </div>
-          {[t.scope, t.credentials, t.delivery].map((label, index) => (
-            <div key={label}>
-              <small>{label}</small>
-              <u
-                style={
-                  {
-                    '--w': `${provider.widths[index]}%`,
-                    '--i': provider.base + index,
-                  } as CSSProperties
-                }
-              />
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>,
-    // 04 Match
-    <div className={s.sc} key="intro">
-      <div className={s.sct}>{t.intro}</div>
-      <div className={s.mt}>
-        <div className={s.mc}>
-          <b>{t.company}</b>
-          <s />
-          <s />
-        </div>
-        <div className={s.lnk} />
-        <div className={`${s.mc} ${s.mcPv}`}>
-          <b>{t.provider}</b>
-          <s />
-          <s />
-        </div>
-      </div>
-      <p className={s.cap2}>{t.introCaption}</p>
-      <div className={s.endp}>{copy.note}</div>
-    </div>,
-  ];
-
+  }, [copy.steps.length]);
   return (
-    <>
-      <section className={s.section} style={{ paddingBottom: 50 }}>
-        <div className={s.wrap}>
-          <div className={`${s.head} ${s.rv}`} data-rv>
-            <div className={s.mono}>{copy.eyebrow}</div>
-            <h2 className={s.h2} aria-label={copy.heading}>
-              <WordReveal text={copy.heading} />
-            </h2>
-            <p>{copy.intro}</p>
-          </div>
-        </div>
-      </section>
-
-      <div className={s.hz} ref={hzRef}>
-        <div className={s.hzs}>
-          <div className={s.hzh}>
-            <span>{t.scroll}</span>
-            <span dir="ltr">
-              <b>{String(active + 1).padStart(2, '0')}</b> / 04
-            </span>
-          </div>
-
-          <div className={s.trk} ref={trackRef}>
-            {copy.steps.map((step, index) => (
-              <div className={`${s.pn} ${active === index ? s.pnOn : ''}`} key={step.title}>
-                <div className={s.pt}>
-                  <div className={s.nm}>{String(index + 1).padStart(2, '0')}</div>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </div>
-                <div className={s.vis}>{panels[index]}</div>
-              </div>
+    <section className={s.process} id="how-we-work" ref={shell} data-nav-theme="dark">
+      <div className={`${s.wrap} ${s.pin}`} ref={pin}>
+        <div>
+          <p className={s.label}>{isAr ? 'من الطلب إلى اللقاء' : 'From brief to introduction'}</p>
+          <h2>{copy.heading}</h2>
+          <div className={s.rail} aria-hidden>
+            {copy.steps.map(({ title }, i) => (
+              <span key={title} data-on={i <= index}>
+                0{i + 1}
+              </span>
             ))}
           </div>
-
-          <div className={s.hzp}>
-            <i ref={fillRef} />
-          </div>
+          <ol>
+            {copy.steps.map(({ title, body }, i) => (
+              <li key={title} aria-current={index === i ? 'step' : undefined}>
+                <h3>{title}</h3>
+                <p>{body}</p>
+                <p className={s.scenario}>{examples[i]}</p>
+              </li>
+            ))}
+          </ol>
         </div>
+        <Constellation active={index} />
       </div>
-    </>
+    </section>
   );
 }

@@ -1,193 +1,67 @@
-'use client';
-
-import { useEffect, useRef, useState } from 'react';
-import type { Dictionary } from '@/i18n/dictionaries/en';
+import Image from 'next/image';
 import TrackedLink from '@/components/home/TrackedLink';
+import { ArrowUpRight } from '@/components/icons';
+import type { LocaleProps, AboutCopy } from './shared';
 import s from './WhoRedesign.module.css';
-import { Arrow, WordReveal } from './shared';
 
-type AudiencesCopy = Dictionary['pages']['whoWeAre']['audiences'];
-
-interface AudiencesProps {
-  copy: AudiencesCopy;
-  cta: Dictionary['pages']['whoWeAre']['cta'];
-  lang: string;
-  isAr: boolean;
-  marqueeText: string;
-}
-
-type Row = { label: string; value: string };
-
-function parseRows(body: string, labels: readonly string[]): Row[] {
-  const indices = labels.map((label) => body.indexOf(label));
-  if (indices.some((index) => index < 0)) return [{ label: '', value: body }];
-
-  return labels.map((label, index) => {
-    const start = indices[index] + label.length;
-    const end = index + 1 < labels.length ? indices[index + 1] : body.length;
-    return {
-      label,
-      value: body.slice(start, end).replace(/^[:\s]+/, '').trim(),
-    };
-  });
-}
-
-export default function WhoRedesignAudiences({
-  copy,
-  cta,
+export default function Audiences({
   lang,
   isAr,
-  marqueeText,
-}: AudiencesProps) {
-  const [audience, setAudience] = useState<'co' | 'pr'>('co');
-  const [switching, setSwitching] = useState(false);
-  const timerRef = useRef<number | null>(null);
-
-  const labels = isAr
-    ? (['ما تحصل عليه', 'ما تكلفته', 'لماذا ينجح'] as const)
-    : (['What you receive', 'What it costs', 'Why it works'] as const);
-
-  const panel = audience === 'pr' ? copy.provider : copy.company;
-  const heading =
-    audience === 'pr' ? copy.provider.heading : copy.company.heading;
-  const chips = audience === 'pr' ? copy.provider.tags : [];
-  const rows = parseRows(panel.body, labels);
-
-  const select = (next: 'co' | 'pr') => {
-    if (next === audience) return;
-    setSwitching(true);
-    if (timerRef.current) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => {
-      setAudience(next);
-      setSwitching(false);
-    }, 320);
-  };
-
-  useEffect(
-    () => () => {
-      if (timerRef.current) window.clearTimeout(timerRef.current);
+  heading,
+  copy,
+}: LocaleProps & { heading: string; copy: AboutCopy['audiences'] }) {
+  const t = (en: string, ar: string) => (isAr ? ar : en);
+  const routes = [
+    {
+      name: t('For companies', 'للشركات'),
+      title: t('Find a training partner', 'ابحث عن شريك تدريب'),
+      desc: t(
+        'Bring us a training need, even if the brief is still taking shape. We’ll help define it and introduce you to relevant providers, free of charge.',
+        'شاركنا احتياجك حتى إن لم تكتمل تفاصيله بعد. نساعدك على تحديده ونعرّفك بالمزوّدين المناسبين مجاناً.'
+      ),
+      url: 'find-training',
+      art: '/images/find-training/bridge-f90855b-720.webp',
+      width: 720,
+      height: 576,
     },
-    []
-  );
-
+    {
+      name: copy.provider.label,
+      title: t('Join the network', 'انضم إلى الشبكة'),
+      desc: t(
+        'Show us what your trainers teach and where you can deliver it. Review the company’s brief before deciding whether to meet.',
+        'عرّفنا بخبرات مدرّبيك والأسواق التي تخدمها. اطّلع على طلب الشركة قبل أن تقرّر إن كان اللقاء مناسباً.'
+      ),
+      url: 'for-providers',
+      art: '/images/providers/gateway.webp',
+      width: 1254,
+      height: 1254,
+    },
+  ];
   return (
-    <section className={s.section}>
-      <div className={s.wrap}>
-        <div className={`${s.head} ${s.rv}`} data-rv>
-          <div className={s.mono}>{copy.eyebrow}</div>
-          <h2 className={s.h2} aria-label={`${copy.headingLead}${copy.headingAccent}`}>
-            <WordReveal text={copy.headingLead} />
-            <span className={s.o}>
-              <WordReveal text={copy.headingAccent} start={copy.headingLead.split(/\s+/).filter(Boolean).length} />
-            </span>
-          </h2>
-        </div>
-
-        <div className={s.tsw} role="tablist" aria-label={copy.eyebrow}>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={audience === 'co'}
-            className={audience === 'co' ? s.on : ''}
-            onClick={() => select('co')}
-          >
-            {isAr ? 'الشركات' : 'Companies'}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={audience === 'pr'}
-            className={audience === 'pr' ? s.on : ''}
-            onClick={() => select('pr')}
-          >
-            {isAr ? 'المزودون' : 'Providers'}
-          </button>
-        </div>
-
-        <div
-          className={`${s.apan} ${audience === 'pr' ? s.apanPr : ''} ${
-            switching ? s.apanSw : ''
-          } ${s.rv}`}
-          data-rv
-        >
-          <div className={s.ac}>
-            <small>{panel.label}</small>
-            <h3>{heading}</h3>
-            {chips.length > 0 ? (
-              <div className={s.chips}>
-                {chips.map((chip) => (
-                  <span key={chip}>{chip}</span>
-                ))}
-              </div>
-            ) : null}
-          </div>
-
-          <dl className={s.ac}>
-            {rows.map((row) => (
-              <div key={row.label || row.value}>
-                <dt>{row.label}</dt>
-                <dd>{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className={`${s.flow} ${s.rv}`} data-rv>
-          <div className={s.fn}>
-            <b>{copy.flow.company}</b>
-            <span>{copy.flow.companyNote}</span>
-          </div>
-          <div className={s.fk}>
-            <em>{copy.flow.free}</em>
-          </div>
-          <div className={`${s.fn} ${s.fnM2}`}>
-            <b>{copy.flow.centre}</b>
-            <span>{copy.flow.centreNote}</span>
-          </div>
-          <div className={s.fk}>
-            <em>{copy.flow.fee}</em>
-          </div>
-          <div className={s.fn}>
-            <b>{copy.flow.provider}</b>
-            <span>{copy.flow.providerNote}</span>
-          </div>
-        </div>
-
-        <div className={s.mq} aria-hidden="true">
-          <div>
-            {Array.from({ length: 12 }).map((_, index) => (
-              <span key={index}>{marqueeText}</span>
-            ))}
-          </div>
-        </div>
-
-        <div className={`${s.next} ${s.rv}`} data-rv>
-          <div className={s.nextTitle}>{cta.ctaHeading}</div>
-          <div className={s.cta}>
+    <section className={`${s.wrap} ${s.audiences}`} id="who-we-serve">
+      <h2 data-rv="">{heading}</h2>
+      <div className={s.paths}>
+        {routes.map((route) => (
+          <article key={route.url} data-rv="">
             <TrackedLink
-              href={`/${lang}/find-training#request-form`}
               locale={lang}
-              label={cta.companyCta}
-              section="who_we_are_next"
-              className={`${s.btn} ${s.btnK}`}
+              href={`/${lang}/${route.url}`}
+              label={route.title}
+              section="who_we_are_audiences"
+              className={s.route}
             >
-              {cta.companyCta}
-              <Arrow />
+              <div className={s.crop}>
+                <Image src={route.art} width={route.width} height={route.height} alt="" unoptimized />
+              </div>
+              <p className={s.label}>{route.name}</p>
+              <h3>
+                {route.title}
+                <ArrowUpRight size={25} aria-hidden />
+              </h3>
             </TrackedLink>
-            <TrackedLink
-              href={`/${lang}/for-providers#provider-application-form`}
-              locale={lang}
-              label={cta.providerCta}
-              section="who_we_are_next"
-              className={`${s.btn} ${s.btnW}`}
-            >
-              {cta.providerCta}
-            </TrackedLink>
-          </div>
-          <div className={s.ghost} aria-hidden="true">
-            PontLook
-          </div>
-        </div>
+            <p>{route.desc}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
