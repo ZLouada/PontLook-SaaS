@@ -1,28 +1,25 @@
 'use client';
 
-import Link from 'next/link';
+import { Check } from '@/components/icons';
 import { useState } from 'react';
 import styles from './ProvidersPage.module.css';
 
 const fitCopy = {
   en: {
-    eyebrow: 'Who should apply',
-    heading: 'Check how you fit',
     instructions: 'Select each statement that describes your organisation.',
-    apply: 'Apply as a provider',
     selected: (count: number) => `${count} of 3 selected`,
     complete: 'Your organisation matches all three criteria.',
     criteria: [
-      ['Corporate training organisations', 'We have training programmes and trainers who can deliver them to companies.'],
+      [
+        'Corporate training organisations',
+        'We have training programmes and trainers who can deliver them to companies.',
+      ],
       ['Clear focus and expertise', 'We specialise in one or more areas of corporate training.'],
       ['Delivery capacity in the GCC', 'We can deliver face to face, virtually, or through a blend of both.'],
     ],
   },
   ar: {
-    eyebrow: 'من يناسبه التسجيل؟',
-    heading: 'تحقّق من ملاءمة مؤسستك',
     instructions: 'اختر كل عبارة تنطبق على مؤسستك.',
-    apply: 'قدّم كمزود تدريب',
     selected: (count: number) => `تم اختيار ${count} من 3`,
     complete: 'تنطبق المعايير الثلاثة على مؤسستك.',
     criteria: [
@@ -33,44 +30,48 @@ const fitCopy = {
   },
 };
 
-export default function ProvidersFit({ isAr, lang }: { isAr: boolean; lang: string }) {
+export default function ProvidersFit({ isAr, heading }: { isAr: boolean; heading: string }) {
   const [selected, setSelected] = useState<number[]>([]);
   const copy = isAr ? fitCopy.ar : fitCopy.en;
-
   return (
     <section id="who-should-apply" className={styles.fitSection}>
-      <div className={styles.wrap}>
-        <p className={styles.eyebrow}>{copy.eyebrow}</p>
-        <h2 className={styles.heading}>{copy.heading}</h2>
-        <p className={styles.lead}>{copy.instructions}</p>
-        <div className={styles.fitCards}>
-          {copy.criteria.map(([title, description], index) => (
+      <div className={`${styles.wrap} ${styles.fitGrid}`} data-reveal="">
+        <div>
+          <p className={styles.eyebrow}>{isAr ? 'تقييم ذاتي' : 'Provider self-check'}</p>
+          <h2>{heading}</h2>
+          <p className={styles.lead}>{copy.instructions}</p>
+          <p>
+            {isAr
+              ? 'نركّز على السعودية والإمارات، ونراجع الطلبات من باقي دول الخليج بحسب توفّر المزوّدين.'
+              : 'Our focus is Saudi Arabia and the UAE. We review requests elsewhere in the GCC based on provider availability.'}
+          </p>
+        </div>
+        <div>
+          {copy.criteria.map(([title, description], i) => (
             <button
               key={title}
-              type="button"
               className={styles.fitCard}
-              aria-pressed={selected.includes(index)}
-              onClick={() => setSelected((items) => items.includes(index)
-                ? items.filter((item) => item !== index)
-                : [...items, index])}
+              type="button"
+              aria-pressed={selected.includes(i)}
+              onClick={() =>
+                setSelected((list) => (list.includes(i) ? list.filter((n) => n !== i) : [...list, i]))
+              }
             >
-              <span className={styles.index} aria-hidden="true">0{index + 1}</span>
-              <span className={styles.fitCheck} aria-hidden="true">✓</span>
-              <strong>{title}</strong>
-              <span className={styles.fitDescription}>{description}</span>
+              <span className={styles.fitCheck}>
+                <Check size={18} aria-hidden />
+              </span>
+              <span>
+                <strong>{title}</strong>
+                {description}
+              </span>
             </button>
           ))}
-        </div>
-        <div className={styles.fitResult}>
-          <div>
-            <p role="status"><strong>{copy.selected(selected.length)}</strong>
-              {selected.length === copy.criteria.length && <> · {copy.complete}</>}
-            </p>
+          <div className={styles.result}>
             <progress max={copy.criteria.length} value={selected.length} aria-label={copy.instructions} />
+            <p role="status">
+              {selected.length === copy.criteria.length ? copy.complete : copy.selected(selected.length)}
+            </p>
           </div>
-          <Link className={styles.button} href={`/${lang}/for-providers/apply`}>
-            {copy.apply}<span aria-hidden="true">{isAr ? '←' : '→'}</span>
-          </Link>
         </div>
       </div>
     </section>

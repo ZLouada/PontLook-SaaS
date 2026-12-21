@@ -1,188 +1,218 @@
 'use client';
-
-import { getSeoCopy } from '@/lib/seo/pages';
-import { useEffect, useRef, useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { ArrowRight } from '@/components/icons';
 import ProviderHelix from './ProviderHelix';
 import styles from './ProvidersPage.module.css';
 
-interface ProvidersDnaProps {
-  isAr?: boolean;
-}
+const briefs = {
+  en: [
+    [
+      'Digital skills',
+      'Riyadh',
+      'Cross-functional teams',
+      'Blended',
+      'Help teams turn a weekly spreadsheet into a dashboard they can use in Monday’s meeting.',
+    ],
+    [
+      'Employee onboarding',
+      'Abu Dhabi',
+      'New hires',
+      'In person',
+      'Give new hires a chance to practise their first client handover before they take a live account.',
+    ],
+    [
+      'Compliance training',
+      'Jeddah',
+      'Operations staff',
+      'Virtual',
+      'Teach shift leaders how to spot a reporting issue and escalate it to the right person.',
+    ],
+    [
+      'Customer service',
+      'Dubai',
+      'Frontline teams',
+      'Blended',
+      'Rehearse difficult refund conversations using examples from the company’s service desk.',
+    ],
+  ],
+  ar: [
+    [
+      'المهارات الرقمية',
+      'الرياض',
+      'فرق من إدارات مختلفة',
+      'مدمج',
+      'تدريب الفرق على تحويل جدول البيانات الأسبوعي إلى لوحة مؤشرات تُستخدم في اجتماع الإثنين.',
+    ],
+    [
+      'تأهيل الموظفين',
+      'أبوظبي',
+      'الموظفون الجدد',
+      'حضوري',
+      'تدريب الموظفين الجدد على تسلّم ملف عميل قبل تولّي أول حساب فعلي.',
+    ],
+    [
+      'التدريب على الامتثال',
+      'جدة',
+      'فرق العمليات',
+      'عن بُعد',
+      'تدريب مشرفي الورديات على اكتشاف الأخطاء في التقارير وإحالتها إلى المسؤول المختص.',
+    ],
+    [
+      'خدمة العملاء',
+      'دبي',
+      'فرق خدمة العملاء',
+      'مدمج',
+      'محاكاة محادثات صعبة حول استرداد المبالغ باستخدام أمثلة من مركز خدمة العملاء.',
+    ],
+  ],
+};
+const chapters = {
+  en: [
+    [
+      'The company shares a brief',
+      'We clarify what the team needs to learn, who will attend, where the training will happen and when it needs to start.',
+    ],
+    [
+      'We review the fit',
+      'We compare the brief with your trainers’ credentials, relevant accreditations, sector experience and capacity to deliver.',
+    ],
+    [
+      'You decide whether to meet',
+      'You see the training objective, audience, format, location and decision-maker involvement. If the opportunity fits, we arrange an introduction.',
+    ],
+    [
+      'You agree the terms',
+      'You discuss the programme and pricing directly with the company. The company signs with you and pays you for the training.',
+    ],
+  ],
+  ar: [
+    ['تشارك الشركة طلب التدريب', 'نحدّد ما يحتاج الفريق إلى تعلّمه، والفئة المستهدفة، ومكان التدريب وموعد بدئه.'],
+    [
+      'نراجع مدى التوافق',
+      'نقارن الطلب بمؤهلات مدرّبيك والاعتمادات ذات الصلة وخبرتك في القطاع وقدرتك على التنفيذ.',
+    ],
+    [
+      'أنت تقرّر إن كان اللقاء مناسباً',
+      'تطّلع على الهدف والفئة وطريقة التقديم والموقع ومدى مشاركة صاحب القرار. إذا ناسبتك الفرصة، نرتّب لقاءً مع الشركة.',
+    ],
+    [
+      'تتفق مع الشركة مباشرةً',
+      'تناقش البرنامج والأسعار مع الشركة، وهي تتعاقد معك وتدفع لك مقابل التدريب مباشرةً.',
+    ],
+  ],
+};
 
-interface Phase {
-  num: string;
-  title: string;
-  desc: string;
-  chips: string[];
-}
-
-const PHASES_EN: Phase[] = [
-  {
-    num: '01',
-    title: 'Defined Demand',
-    desc: 'Companies with active corporate training requirements. We clarify the training objective, audience, format, location, and timeline before any provider is suggested.',
-    chips: ['Objective', 'Audience', 'Format', 'Location', 'Timeline'],
-  },
-  {
-    num: '02',
-    title: 'Understood Need',
-    desc: 'We compare accreditation, trainer credentials, sector experience, and delivery capacity against the requirement.',
-    chips: ['Accreditation', 'Trainer credentials', 'Sector experience', 'Delivery capacity'],
-  },
-  {
-    num: '03',
-    title: 'Decision-Maker',
-    desc: 'We introduce providers whose expertise matches the need. You see the topic, audience, format, location, and decision-maker involvement before you engage.',
-    chips: ['Topic', 'Audience', 'Format', 'Location', 'Decision-maker'],
-  },
-  {
-    num: '04',
-    title: 'Commercial Terms',
-    desc: 'The company contracts and pays the provider directly. PontLook’s provider-side fee is triggered only when a deal with an introduced company is closed.',
-    chips: ['No joining fee', 'No monthly retainer', 'Fee only after a deal'],
-  },
-];
-
-const PHASES_AR: Phase[] = [
-  {
-    num: '01',
-    title: 'الطلب المحدد',
-    desc: 'شركات لديها احتياجات تدريب مؤسسي فعلية. نوضح هدف التدريب والجمهور والأسلوب والموقع والجدول الزمني قبل اقتراح أي مزود.',
-    chips: ['الهدف', 'الجمهور', 'الأسلوب', 'الموقع', 'الجدول'],
-  },
-  {
-    num: '02',
-    title: 'الاحتياج المفهوم',
-    desc: 'نقارن الاعتماد ومؤهلات المدربين والخبرة القطاعية والقدرة على التنفيذ مع الاحتياج.',
-    chips: ['الاعتماد', 'مؤهلات المدربين', 'الخبرة القطاعية', 'القدرة على التنفيذ'],
-  },
-  {
-    num: '03',
-    title: 'صانع القرار',
-    desc: 'نقدّم مزودين تتوافق خبراتهم مع الاحتياج. ترى الموضوع والجمهور والأسلوب والموقع ومشاركة صانع القرار قبل أن تبدأ.',
-    chips: ['الموضوع', 'الجمهور', 'الأسلوب', 'الموقع', 'صانع القرار'],
-  },
-  {
-    num: '04',
-    title: 'الشروط التجارية',
-    desc: 'تتعاقد الشركة مع المزود وتدفع له مباشرة. رسوم PontLook على المزود تُستحق فقط عند إغلاق صفقة مع شركة تم التقديم إليها.',
-    chips: ['بدون رسوم انضمام', 'بدون اشتراك شهري', 'الرسوم فقط بعد الصفقة'],
-  },
-];
-
-export default function ProvidersDna({ isAr = false }: ProvidersDnaProps) {
-  const pinRef = useRef<HTMLDivElement>(null);
+export default function ProvidersDna({ isAr, heading }: { isAr: boolean; heading: string }) {
+  const t = (en: string, ar: string) => (isAr ? ar : en);
+  const rows = briefs[isAr ? 'ar' : 'en'];
+  const phases = chapters[isAr ? 'ar' : 'en'];
+  const [index, setIndex] = useState(0);
+  const [topic, city, team, format, goal] = rows[index];
   const [active, setActive] = useState(0);
-  const phases = isAr ? PHASES_AR : PHASES_EN;
-  const current = phases[active] ?? phases[0];
-  const seo = getSeoCopy('for-providers', isAr ? 'ar' : 'en');
-  const details = isAr
-    ? ['الموضوع', 'الجمهور', 'الأسلوب', 'الموقع', 'مشاركة صانع القرار']
-    : ['Topic', 'Audience', 'Format', 'Location', 'Decision maker involvement'];
-
+  const pin = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const pin = pinRef.current;
-    if (!pin) return;
-
+    const track = pin.current,
+      panel = stage.current;
+    if (!track || !panel) return;
     let frame = 0;
-
     const update = () => {
       frame = 0;
-      const rect = pin.getBoundingClientRect();
-      const travel = Math.max(1, pin.offsetHeight - window.innerHeight);
-      const progress = Math.max(0, Math.min(0.999, -rect.top / travel));
-      setActive(Math.min(3, Math.floor(progress * 4)));
+      const rect = track.getBoundingClientRect();
+      const room = rect.height - panel.offsetHeight;
+      if (room <= 0) return;
+      setActive(Math.max(0, Math.min(phases.length - 1, Math.floor((-rect.top / room) * phases.length))));
     };
-
-    const onScroll = () => {
+    const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-
+    const resize = new ResizeObserver(schedule);
+    resize.observe(track);
+    resize.observe(panel);
+    window.addEventListener('scroll', schedule, { passive: true });
+    schedule();
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) cancelAnimationFrame(frame);
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener('scroll', schedule);
     };
-  }, []);
+  }, [phases.length]);
 
   return (
     <>
-      <section id="dna" className={styles.dnaIntro}>
-        <div className={`${styles.wrap} ${styles.dnaGrid}`}>
-          <div>
-            <p className={styles.eyebrow}>
-              {isAr ? 'تفاصيل كل فرصة' : 'The DNA of every opportunity'}
-            </p>
-            <h2 className={styles.heading}>{seo.h2[0]}</h2>
-            <p className={styles.lead}>
-              {isAr
-                ? 'نراجع كل احتياج تدريبي مؤسسي، ونقيّم المزودين المناسبين، ونرتّب تقديمات ذات صلة.'
-                : 'We review each corporate training requirement, evaluate suitable providers, and arrange relevant introductions.'}
-            </p>
+      <section id="dna" className={`${styles.wrap} ${styles.spread}`} data-reveal="">
+        <div>
+          <p className={styles.eyebrow}>{t('Before you commit', 'قبل اتخاذ القرار')}</p>
+          <h2>{t('Know what the company needs.', 'اعرف احتياج الشركة أولاً.')}</h2>
+          <p className={styles.lead}>
+            {t(
+              'Decide whether a project suits your trainers before spending time on a proposal. Explore four examples of what a company might ask for.',
+              'تحقّق من ملاءمة المشروع لمدرّبيك قبل إعداد العرض. استعرض أربعة أمثلة لطلبات الشركات.'
+            )}
+          </p>
+          <div className={styles.controls}>
+            {[-1, 1].map((dir) => (
+              <button
+                type="button"
+                key={dir}
+                onClick={() => setIndex((i) => (i + dir + rows.length) % rows.length)}
+                aria-controls="provider-brief"
+                aria-label={dir < 0 ? t('Previous example', 'المثال السابق') : t('Next example', 'المثال التالي')}
+              >
+                <ArrowRight size={20} aria-hidden />
+              </button>
+            ))}
+            <bdi dir="ltr">
+              0{index + 1} / 0{rows.length}
+            </bdi>
           </div>
-          <div className={styles.spec}>
-            <h3>{isAr ? 'ما تعرفه قبل بدء التواصل' : 'Before you engage, you see'}</h3>
+        </div>
+        <div className={styles.sheet} id="provider-brief" aria-live="polite" aria-atomic="true">
+          <p className={styles.example}>{t('Illustrative training brief', 'مثال توضيحي لطلب تدريب')}</p>
+          <div key={index} className={styles.contents}>
+            <h3>{topic}</h3>
+            <p>{goal}</p>
+            <dl>
+              {[
+                [t('Location', 'الموقع'), city],
+                [t('Audience', 'الفئة'), team],
+                [t('Format', 'التنفيذ'), format],
+                [t('Decision maker', 'صاحب القرار'), t('Involved', 'مشارك')],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section id="pin" ref={pin} className={styles.story} data-nav-theme="dark">
+        <div ref={stage} className={`${styles.wrap} ${styles.sticky}`}>
+          <div>
+            <p className={styles.eyebrow}>{t('How matching works', 'آلية المطابقة')}</p>
+            <h2>{heading}</h2>
+            <div className={styles.meter} aria-hidden>
+              {phases.map(([name], i) => (
+                <span key={name} data-lit={i <= active} />
+              ))}
+            </div>
             <ol>
-              {details.map((detail, index) => (
-                <li key={detail}>
-                  <span className={styles.index} aria-hidden="true">0{index + 1}</span>
-                  <strong>{detail}</strong>
-                  <span className={styles.specCheck} aria-hidden="true">✓</span>
+              {phases.map(([name, desc], i) => (
+                <li key={name} aria-current={i === active ? 'step' : undefined}>
+                  <h3>
+                    <bdi dir="ltr">0{i + 1}</bdi>
+                    {name}
+                  </h3>
+                  <p>{desc}</p>
                 </li>
               ))}
             </ol>
           </div>
+          <ProviderHelix active={active} />
         </div>
       </section>
-
-      <div ref={pinRef} id="pin" data-nav-theme="dark" className={`${styles.dnaPanel} relative h-[480vh]`}>
-        <div className="sticky top-0 grid h-[100svh] grid-cols-2 items-center gap-5 pb-5 pt-[70px] max-[860px]:grid-cols-1 max-[860px]:grid-rows-[38%_62%] max-[860px]:gap-0 max-[860px]:pt-[76px]">
-          <div className="flex h-full flex-col justify-center pe-6 ps-[max(24px,calc((100vw_-_1120px)/2_+_24px))] max-[860px]:order-last max-[860px]:px-5">
-            <div
-              key={`num-${active}`}
-              className="story-fade mb-5 font-heading text-[clamp(90px,15vw,220px)] font-extrabold leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,106,26,0.7)] max-[860px]:mb-2 max-[860px]:text-[56px]"
-            >
-              {current.num}
-            </div>
-            <div key={`copy-${active}`} className="story-fade">
-              <h3 className="mb-3 font-heading text-[clamp(26px,3.2vw,40px)] font-semibold leading-[1.1] tracking-tight text-white max-[860px]:mb-1.5 max-[860px]:text-[22px]">
-                {current.title}
-              </h3>
-              <p className="max-w-[26em] text-[17px] leading-[1.7] max-[860px]:text-[13.5px]">
-                {current.desc}
-              </p>
-              <div className="mt-[18px] flex flex-wrap gap-2 max-[860px]:mt-3">
-                {current.chips.map((chip) => (
-                  <span
-                    key={chip}
-                    className="whitespace-nowrap rounded-full border border-white/[0.12] px-[15px] py-[7px] text-[13px] text-white"
-                  >
-                    {chip}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="mt-[26px] flex gap-2 max-[860px]:mt-4" aria-hidden="true">
-              {phases.map((phase, index) => (
-                <span
-                  key={phase.num}
-                  className={`h-[3px] max-w-[72px] flex-1 rounded-full transition-colors duration-300 ${
-                    index <= active ? 'bg-[#FF6A1A]' : 'bg-white/[0.12]'
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div className="relative h-full min-h-0 max-[860px]:order-first">
-            <ProviderHelix active={active} isAr={isAr} />
-          </div>
-        </div>
-      </div>
     </>
   );
 }

@@ -1,55 +1,35 @@
-import { getSeoCopy } from '@/lib/seo/pages';
 import ProviderFeeTimeline from './ProviderFeeTimeline';
 import styles from './ProvidersPage.module.css';
 
-const modelCopy = {
-  en: {
-    eyebrow: 'The model',
-    terms: [
-      ['No upfront or monthly fees', 'There is no joining fee and no monthly retainer to remain in the network.'],
-      ['Pay only after a deal is closed', 'PontLook’s provider-side fee is due only when you close a deal with a company we introduced.'],
-      ['Built for the GCC', 'Focused on Saudi Arabia and the UAE, with wider GCC requests reviewed based on provider availability.'],
-    ],
-    feeLabel: 'Where the fee applies',
-    feeTitle: 'Nothing is charged until the deal closes.',
-    stages: ['Apply', 'Introduction', 'Proposal', 'Deal closed', 'Fee'],
-  },
-  ar: {
-    eyebrow: 'نموذج العمل',
-    terms: [
-      ['لا رسوم مقدمة أو شهرية', 'لا رسوم للانضمام ولا اشتراك شهري للبقاء في الشبكة.'],
-      ['الدفع بعد إتمام الصفقة فقط', 'تُستحق رسوم PontLook على المزود عند إتمام صفقة مع شركة عرّفناك بها.'],
-      ['مصمم لدول الخليج', 'نركز على السعودية والإمارات، ونراجع طلبات بقية دول الخليج حسب توفر المزودين.'],
-    ],
-    feeLabel: 'متى تُستحق الرسوم؟',
-    feeTitle: 'لا تُستحق أي رسوم إلا بعد إتمام الصفقة.',
-    stages: ['التقديم', 'التعريف', 'العرض', 'إتمام الصفقة', 'الرسوم'],
-  },
-};
-
-export default function ProvidersModel({ isAr }: { isAr: boolean }) {
-  const copy = isAr ? modelCopy.ar : modelCopy.en;
-  const { h2 } = getSeoCopy('for-providers', isAr ? 'ar' : 'en');
-
+export default function ProvidersModel({ isAr, heading }: { isAr: boolean; heading: string }) {
+  const t = (en: string, ar: string) => (isAr ? ar : en);
+  const stages = isAr
+    ? ['التقديم', 'التعارف', 'العرض', 'إتمام الصفقة', 'استحقاق الرسوم']
+    : ['Application', 'Introduction', 'Proposal', 'Deal closes', 'Fee due'];
   return (
-    <section id="model" className={styles.section}>
-      <div className={styles.wrap}>
-        <p className={styles.eyebrow}>{copy.eyebrow}</p>
-        <h2 className={styles.heading}>{h2[1]}</h2>
-        <ol className={styles.terms}>
-          {copy.terms.map(([title, description], index) => (
-            <li key={title}>
-              <span className={styles.index} aria-hidden="true">0{index + 1}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </li>
-          ))}
-        </ol>
-        <div id="fee" className={styles.fee}>
-          <p className={styles.eyebrow}>{copy.feeLabel}</p>
-          <h3>{copy.feeTitle}</h3>
-          <ProviderFeeTimeline stages={copy.stages} label={copy.feeLabel} />
+    <section id="model" className={`${styles.wrap} ${styles.model}`} data-reveal="">
+      <div className={styles.priceGrid}>
+        <div>
+          <p className={styles.eyebrow}>{t('Provider fees', 'رسوم المزوّد')}</p>
+          <h2>{heading}</h2>
         </div>
+        <div>
+          <p className={styles.lead}>
+            {t(
+              'There’s no fee to join and no monthly retainer. You owe PontLook a fee only when you close a deal with a company we introduced.',
+              'لا رسوم للانضمام ولا اشتراك شهري. تستحق رسوم بونت لوك فقط عند إتمام صفقة مع شركة عرّفناك بها.'
+            )}
+          </p>
+          <p>
+            {t(
+              'The company contracts with you and pays you directly for the training.',
+              'تتعاقد الشركة معك وتدفع لك مقابل التدريب مباشرةً.'
+            )}
+          </p>
+        </div>
+      </div>
+      <div id="fee">
+        <ProviderFeeTimeline stages={stages} label={t('When a fee applies', 'متى تستحق الرسوم')} />
       </div>
     </section>
   );
