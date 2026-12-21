@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Dictionary } from '@/i18n';
 import type { SeoCopy } from '@/lib/seo/pages';
 import { isArabicLocale, type Locale } from '@/i18n/config';
@@ -33,11 +33,134 @@ export type TrainingProps = {
 
 const icons = [Target, ShieldCheck, Handshake, FileText];
 
+// Each bundle narrows at a step, with its centre aligned to the button above it.
+const strands = Array.from({ length: 25 }, (_, i) => {
+  const offset = (i - 12) / 12;
+  const bend = Math.sin(offset * Math.PI) * 48;
+  return [
+    `M0 ${74 + offset * 62} Q94 ${74 + bend} 200 74`,
+    `C320 ${74 - offset * 116} 442 ${74 + bend} 600 74`,
+    `C750 ${74 - bend} 895 ${74 + offset * 116} 1000 74`,
+    `Q1110 ${74 - bend} 1200 ${74 - offset * 62}`,
+  ].join(' ');
+});
+
+function MatchingFlow({ stage }: { stage: number }) {
+  const graphic = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const node = graphic.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      node.classList.add('ft-flow-ready');
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          node.classList.add('ft-flow-ready');
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.6 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <svg
+      ref={graphic}
+      className="ft-flow"
+      aria-hidden="true"
+      viewBox="0 0 1200 148"
+      preserveAspectRatio="none"
+      fill="none"
+    >
+      <defs>
+        <linearGradient id="ft-filaments" gradientUnits="userSpaceOnUse" x2="1200">
+          <stop stopColor="#ff5c00" stopOpacity="0" />
+          <stop offset=".16" stopColor="#ff5c00" />
+          <stop offset=".5" stopColor="#ff9a50" />
+          <stop offset=".84" stopColor="#ff5c00" />
+          <stop offset="1" stopColor="#ff5c00" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#ft-filaments)" strokeWidth=".85" opacity=".65">
+        {strands.map((d) => (
+          <path d={d} key={d} vectorEffect="non-scaling-stroke" />
+        ))}
+      </g>
+      <g key={stage} className="ft-trace-lines" stroke="#ffb276" strokeWidth="1.5">
+        {[2, 8, 16, 22].map((i, n) => (
+          <path
+            key={i}
+            d={strands[i]}
+            pathLength="100"
+            strokeDasharray="6 104"
+            strokeDashoffset="6"
+            style={{ animationDelay: `${n * 0.12}s` }}
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+function useMatchingStage(count: number) {
+  const section = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const [stage, setStage] = useState(0);
+
+  useEffect(() => {
+    const track = section.current;
+    const pinned = panel.current;
+    if (!track || !pinned) return;
+
+    let frame = 0;
+    let previous = -1;
+    const update = () => {
+      frame = 0;
+      const bounds = track.getBoundingClientRect();
+      const view = pinned.getBoundingClientRect();
+      // Read actual sticky travel, including the first and last resting positions.
+      const travel = bounds.height - view.height;
+      if (travel <= 0) return;
+      const progress = (view.top - bounds.top) / travel;
+      const next = Math.min(count - 1, Math.max(0, Math.floor(progress * count)));
+      if (previous !== next) {
+        previous = next;
+        setStage(next);
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const measure = () => {
+      // On smaller screens let the heading pass before holding the timeline.
+      pinned.style.top = Math.min(0, window.innerHeight - pinned.offsetHeight) + 'px';
+      schedule();
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(pinned);
+    observer.observe(track);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', measure);
+      cancelAnimationFrame(frame);
+    };
+  }, [count]);
+
+  return { section, panel, stage };
+}
+
 export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
   const ar = isArabicLocale(lang);
   const t = (en: string, arabic: string) => (ar ? arabic : en);
   const [brief, setBrief] = useState(emptyBrief);
-  const [stage, setStage] = useState(0);
+  const { section, panel, stage } = useMatchingStage(copy.after.steps.length);
   const example = presets.findIndex(
     ([topic, mode, city, group]) =>
       brief.topic === topic &&
@@ -247,67 +370,78 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
         </Link>
       </section>
 
-      <section className="ft-process" data-nav-theme="dark" id="how">
-        <div className="ft-wrap ft-split">
-          <div>
-            <p className="ft-label">{t('How matching works', 'آلية المطابقة')}</p>
-            <h2>{seo.h2[1]}</h2>
+      <section
+        ref={section}
+        className="ft-process"
+        data-nav-theme="dark"
+        id="how"
+        aria-labelledby="ft-matching-title"
+      >
+        <div ref={panel} className="ft-wrap ft-pin">
+          <p className="ft-label">{t('How matching works', 'آلية المطابقة')}</p>
+          <h2 id="ft-matching-title">{seo.h2[1]}</h2>
+          <div className="ft-track">
+            <MatchingFlow stage={stage} />
             <ol>
               {copy.after.steps.map((step, i) => (
-                <li key={step.title}>
-                  <button
-                    type="button"
-                    aria-pressed={i === stage}
-                    aria-controls="ft-stage"
-                    onClick={() => setStage(i)}
-                  >
-                    <span>0{i + 1}</span>
-                    {step.title}
-                    <ArrowRight size={18} aria-hidden />
-                  </button>
-                  {stage === i && <p>{step.desc}</p>}
+                <li key={step.title} aria-current={i === stage ? 'step' : undefined}>
+                  <span className="ft-stop" dir="ltr">
+                    0{i + 1}
+                  </span>
+                  <span className="ft-stop-title">{step.title}</span>
+                  <span className="ft-stop-short">
+                    {[t('Brief', 'الطلب'), t('Review', 'المراجعة'), t('Meeting', 'اللقاء')][i]}
+                  </span>
                 </li>
               ))}
             </ol>
           </div>
-          <div className="ft-stage" id="ft-stage" aria-live="polite">
-            <div className="ft-paper" key={stage}>
-              <div className="ft-letterhead">
-                <strong>
-                  PontLook<span>.</span>
-                </strong>
-                <span>0{stage + 1} / 03</span>
-              </div>
-              <h3>{stageTitle[stage]}</h3>
-              {stage === 0 ? (
-                <dl>
-                  {summary.map((row) => (
-                    <div key={row.label}>
-                      <dt>{row.label}</dt>
-                      <dd>{row.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : stage === 1 ? (
-                <ul>
-                  {copy.receive.items.map((item) => (
-                    <li key={item.title}>
-                      <ShieldCheck size={18} aria-hidden />
-                      {item.title}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <div className="ft-quote">
-                  <span aria-hidden>“</span>
-                  <p>{conversationPrompt}</p>
+          <div id="ft-stage" aria-live="polite" aria-atomic="true">
+            {copy.after.steps.map((step, i) => (
+              <div className="ft-stage" key={step.title} data-current={i === stage}>
+                <div className="ft-step-copy">
+                  <h3>{stageTitle[i]}</h3>
+                  <p>{step.desc}</p>
+                  {i === 2 ? (
+                    <Link href={request} prefetch={false}>
+                      {t('Request an introduction', 'اطلب التواصل مع مزوّد')}
+                      <ArrowUpRight size={17} aria-hidden />
+                    </Link>
+                  ) : (
+                    <a href={i === 0 ? '#training-brief' : '#evaluation'}>
+                      {i === 0
+                        ? t('Edit brief', 'تعديل الطلب')
+                        : t('See evaluation criteria', 'عرض معايير التقييم')}
+                      <ArrowRight size={17} aria-hidden />
+                    </a>
+                  )}
                 </div>
-              )}
-              <a href={stage === 0 ? '#training-brief' : '#evaluation'}>
-                {stage === 0 ? t('Edit brief', 'تعديل الطلب') : t('See evaluation criteria', 'عرض معايير التقييم')}
-                <ArrowRight size={17} aria-hidden />
-              </a>
-            </div>
+                {i === 0 ? (
+                  <dl>
+                    {summary.map((row) => (
+                      <div key={row.label}>
+                        <dt>{row.label}</dt>
+                        <dd>{row.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : i === 1 ? (
+                  <ul>
+                    {copy.receive.items.map((item) => (
+                      <li key={item.title}>
+                        <ShieldCheck size={21} aria-hidden />
+                        {item.title}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <blockquote className="ft-quote">
+                    <span aria-hidden>“</span>
+                    <p>{conversationPrompt}</p>
+                  </blockquote>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>
