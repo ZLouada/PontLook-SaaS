@@ -22,6 +22,7 @@ import {
 import { GCC_CITIES, CITY_LABELS_AR } from '@/components/wizard/cities';
 import { emptyBrief, formats, groups, presets, requestUrl, topics } from './brief';
 import { ProposalComparison } from './ProposalComparison';
+import { Screening } from './Screening';
 import './training.css';
 
 export type TrainingProps = {
@@ -311,26 +312,8 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
         </div>
       </section>
 
-      <section id="evaluation" className="ft-wrap ft-split ft-evaluation">
-        <div>
-          <p className="ft-label">{t('Provider screening', 'مراجعة مزودي التدريب')}</p>
-          <h2>{seo.h2[2]}</h2>
-          <p>{copy.receive.intro}</p>
-        </div>
-        <div>
-          <div className="ft-criteria">
-            {copy.receive.items.map((item, i) => (
-              <details key={item.title} open={i === 0}>
-                <summary>
-                  {item.title}
-                  <ChevronDown size={18} aria-hidden />
-                </summary>
-                <p>{item.desc}</p>
-              </details>
-            ))}
-          </div>
-          <p className="ft-small">{copy.receive.note}</p>
-        </div>
+      <section id="evaluation" className="ft-wrap ft-evaluation">
+        <Screening ar={ar} receive={copy.receive} heading={seo.h2[2]} />
         <ProposalComparison ar={ar} summary={summary} />
       </section>
 
