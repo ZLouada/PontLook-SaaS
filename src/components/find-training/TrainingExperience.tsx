@@ -22,6 +22,7 @@ import {
 } from '@/components/icons';
 import { GCC_CITIES, CITY_LABELS_AR } from '@/components/wizard/cities';
 import { emptyBrief, formats, groups, presets, requestUrl, topics } from './brief';
+import { ProposalComparison } from './ProposalComparison';
 import './training.css';
 
 export type TrainingProps = {
@@ -146,16 +147,29 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
   return (
     <div className="ft" dir={ar ? 'rtl' : 'ltr'} data-nav-theme="light" data-nav-light="true">
       <section className="ft-hero" aria-labelledby="ft-title">
-        <div className="ft-backdrop">
-          <Image
-            src="/images/find-training/gulf-bridge.webp"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover rtl:-scale-x-100"
+        {/* Each candidate is encoded once from the original render. Avoid a second lossy pass. */}
+        <picture className="ft-backdrop">
+          <source
+            media="(min-width: 1051px)"
+            type="image/webp"
+            srcSet="/images/find-training/bridge-1080.webp 1080w, /images/find-training/bridge-1402.webp 1402w"
+            sizes="(min-width: 1321px) 700px, 53vw"
           />
-        </div>
+          <source
+            type="image/webp"
+            srcSet="/images/find-training/bridge-720.webp 720w, /images/find-training/bridge-1080.webp 1080w, /images/find-training/bridge-1402.webp 1402w"
+            sizes="(max-width: 620px) 100vw, (max-width: 740px) 620px, 53vw"
+          />
+          <Image
+            src="/images/find-training/bridge-1402.webp"
+            width={1402}
+            height={1122}
+            alt=""
+            unoptimized
+            loading="eager"
+            fetchPriority="high"
+          />
+        </picture>
         <div className="ft-wrap ft-intro">
           <p className="ft-label">{t('Corporate training · GCC', 'التدريب المؤسسي · الخليج')}</p>
           <h1 id="ft-title">{seo.h1}</h1>
@@ -391,6 +405,7 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
             {t('Download brief & checklist', 'تنزيل الملخص وقائمة المقارنة')}
           </button>
         </div>
+        <ProposalComparison ar={ar} summary={summary} questions={questions} />
       </section>
 
       <section className="ft-fees">
