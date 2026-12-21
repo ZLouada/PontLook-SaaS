@@ -21,7 +21,6 @@ import {
 } from '@/components/icons';
 import { GCC_CITIES, CITY_LABELS_AR } from '@/components/wizard/cities';
 import { emptyBrief, formats, groups, presets, requestUrl, topics } from './brief';
-import { ProposalComparison } from './ProposalComparison';
 import { Screening } from './Screening';
 import './training.css';
 
@@ -448,7 +447,6 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
 
       <section id="evaluation" className="ft-wrap ft-evaluation">
         <Screening ar={ar} receive={copy.receive} heading={seo.h2[2]} />
-        <ProposalComparison ar={ar} summary={summary} />
       </section>
 
       <section className="ft-fees">
