@@ -236,16 +236,16 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
           <source
             media="(min-width: 1051px)"
             type="image/webp"
-            srcSet="/images/find-training/bridge-1080.webp 1080w, /images/find-training/bridge-1402.webp 1402w"
+            srcSet="/images/find-training/bridge-f90855b-1080.webp 1080w, /images/find-training/bridge-f90855b-1402.webp 1402w"
             sizes="(min-width: 1321px) 700px, 53vw"
           />
           <source
             type="image/webp"
-            srcSet="/images/find-training/bridge-720.webp 720w, /images/find-training/bridge-1080.webp 1080w, /images/find-training/bridge-1402.webp 1402w"
+            srcSet="/images/find-training/bridge-f90855b-720.webp 720w, /images/find-training/bridge-f90855b-1080.webp 1080w, /images/find-training/bridge-f90855b-1402.webp 1402w"
             sizes="(max-width: 620px) 100vw, (max-width: 740px) 620px, 53vw"
           />
           <Image
-            src="/images/find-training/bridge-1402.webp"
+            src="/images/find-training/bridge-f90855b-1402.webp"
             width={1402}
             height={1122}
             alt=""
