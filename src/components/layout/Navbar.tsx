@@ -280,11 +280,11 @@ export default function Navbar({ lang, resourcesCard, nav }: Readonly<NavbarProp
             <div className="relative h-7 w-7 xs:h-8 xs:w-8 shrink-0 flex items-center justify-center">
               <Image
                 src={
-                  isLightSection
-                    ? '/images/brand/pontlook-icon-black.png'
-                    : isForProviders
+                  isForProviders
                     ? '/images/brand/pontlook-icon-orange.png'
-                    : '/images/brand/pontlook-icon-white.png'
+                    : isLightSection
+                      ? '/images/brand/pontlook-icon-black.png'
+                      : '/images/brand/pontlook-icon-white.png'
                 }
                 alt="PontLook"
                 width={32}
@@ -296,11 +296,11 @@ export default function Navbar({ lang, resourcesCard, nav }: Readonly<NavbarProp
 
             <span
               className={`font-heading font-extrabold tracking-tight text-lg xs:text-xl whitespace-nowrap overflow-hidden select-none transition-colors duration-300 ${
-                isLightSection
-                  ? 'text-neutral-950'
-                  : isForProviders
+                isForProviders
                   ? 'text-[#FF5C00]'
-                  : 'text-white'
+                  : isLightSection
+                    ? 'text-neutral-950'
+                    : 'text-white'
               }`}
             >
               PontLook

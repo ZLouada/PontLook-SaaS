@@ -96,30 +96,22 @@ export default async function ResourcesPage({
   return (
     <div className="min-h-screen bg-white text-neutral-900 transition-colors duration-200">
       {/* 1. Resources hub hero */}
-      <section className="relative w-full overflow-hidden rounded-b-[2.5rem] border-b border-neutral-900 bg-[#070707] pt-20 pb-10 text-white shadow-2xl selection:bg-[#FF5500]/30 selection:text-white sm:rounded-b-[3.5rem] sm:pt-24 sm:pb-12 lg:rounded-b-[48px] lg:pt-32 lg:pb-8">
-        <div
-          className="pointer-events-none absolute inset-0 z-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 60% 70% at 72% 20%, rgba(255, 85, 0, 0.13) 0%, rgba(255, 85, 0, 0.03) 45%, transparent 75%)',
-          }}
-        />
-
+      <section data-nav-theme="light" className="bg-[#F8F7F4] pt-28 sm:pt-32 lg:pt-36">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <HeroFeaturedDeck cards={hubHero.deck} lang={lang}>
             <>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400 sm:text-[11px]">
-                <span className="flex items-center gap-2 text-[#FF5500]">
-                  <span className="inline-block h-1.5 w-1.5 bg-[#FF5500]" />
+              <div className="text-xs font-bold uppercase tracking-[0.12em] rtl:tracking-normal">
+                <span className="flex items-center gap-3">
+                  <span className="inline-block h-0.5 w-10 bg-[#FF5C00]" />
                   {isAr ? 'الموارد' : 'Resources'}
                 </span>
               </div>
 
-              <h1 className="mt-5 max-w-[14em] text-balance font-heading text-[clamp(36px,6.6vw,66px)] font-extrabold leading-[1.04] tracking-[-0.035em] rtl:leading-[1.3] text-white">
+              <h1 className="mt-5 max-w-[14em] text-balance font-heading text-[clamp(36px,4.6vw,64px)] font-extrabold leading-[1.04] tracking-[-0.035em] rtl:leading-[1.3] text-neutral-950">
                 {seo.h1}
               </h1>
 
-              <p className="mt-5 max-w-[32em] text-[15px] leading-[1.7] text-slate-300 sm:text-[17px]">
+              <p className="mt-5 max-w-[32em] text-[15px] leading-[1.7] text-neutral-600 sm:text-[17px]">
                 {isAr
                   ? 'مقالات ونماذج وفعاليات وحلقات بودكاست لفرق الموارد البشرية والتطوير العاملين على التدريب المؤسسي وتنمية القوى العاملة.'
                   : 'Articles, downloads, events and podcasts for HR and L&D teams working on corporate training and workforce development.'}
@@ -128,7 +120,7 @@ export default async function ResourcesPage({
               <div className="mt-7 flex flex-wrap items-center gap-3 [&>a]:justify-center max-sm:[&>a]:w-full">
                 <Link
                   href={`/${lang}/resources/blog`}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-[#FF5500] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_40px_-14px_rgba(255,85,0,0.8)] transition-all hover:bg-white hover:text-[#0A0A0B]"
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-neutral-950 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#FF5C00] hover:text-neutral-950"
                 >
                   <span>{isAr ? 'تصفح المقالات' : 'Browse articles'}</span>
                   <span
@@ -140,7 +132,7 @@ export default async function ResourcesPage({
                 </Link>
                 <Link
                   href={`/${lang}/find-training`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/50"
+                  className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-6 py-3 text-sm font-semibold transition-colors hover:border-neutral-950"
                 >
                   {isAr ? 'اطلب مطابقة تدريبية' : 'Request a training match'}
                 </Link>
@@ -157,12 +149,12 @@ export default async function ResourcesPage({
         className="relative mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16 lg:px-8"
       >
         {/* Blog articles */}
-        <section id="browse-blog-articles" className="mb-20 scroll-mt-28 sm:mb-24" aria-labelledby="hub-blog-articles">
-          <div className="mb-8 flex flex-col gap-4 border-b border-neutral-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <section id="browse-blog-articles" className="mb-14 scroll-mt-28 sm:mb-20" aria-labelledby="hub-blog-articles">
+          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <h2
                 id="hub-blog-articles"
-                className="font-heading text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl"
+                className="font-heading text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl"
               >
                 {seo.h2[0]}
               </h2>
@@ -174,7 +166,7 @@ export default async function ResourcesPage({
             </div>
             <Link
               href={`/${lang}/resources/blog`}
-              className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-[#FF5C00] hover:text-[#C2410C]"
+              className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-neutral-950 underline decoration-[#FF5C00] decoration-2 underline-offset-[6px] hover:text-[#A43C00]"
             >
               <span>{isAr ? 'كافة المقالات' : 'View all articles'}</span>
               <ArrowRight size={14} className="rtl:rotate-180" aria-hidden="true" />
@@ -184,7 +176,7 @@ export default async function ResourcesPage({
           {spotlight ? (
             <Link
               href={spotlight.link}
-              className="group mb-8 grid overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm transition-all hover:border-neutral-400 hover:shadow-xl lg:grid-cols-12"
+              className="group mb-8 grid overflow-hidden rounded-2xl bg-[#F8F7F4] transition-colors hover:bg-[#FFF1E8] lg:grid-cols-12"
             >
               {spotlight.image && (
                 <div className="relative min-h-[220px] bg-neutral-100 lg:col-span-6">
@@ -209,7 +201,7 @@ export default async function ResourcesPage({
                     </span>
                     {spotlight.date && <span>{spotlight.date}</span>}
                   </div>
-                  <h3 className="font-heading text-2xl font-bold tracking-tight text-neutral-950 group-hover:text-[#FF5C00] sm:text-3xl">
+                  <h3 className="font-heading text-2xl font-bold tracking-tight text-neutral-950 group-hover:text-[#A43C00] sm:text-3xl">
                     {spotlight.title}
                   </h3>
                   {spotlight.excerpt && (
@@ -218,7 +210,7 @@ export default async function ResourcesPage({
                     </p>
                   )}
                 </div>
-                <span className="mt-6 inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-neutral-900 group-hover:text-[#FF5C00]">
+                <span className="mt-6 inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-neutral-900 group-hover:text-[#A43C00]">
                   {spotlight.cta || (isAr ? 'قراءة المقال' : 'Read article')}
                   <ArrowRight size={15} className="rtl:rotate-180" aria-hidden="true" />
                 </span>
@@ -232,10 +224,10 @@ export default async function ResourcesPage({
                 <Link
                   key={article.id}
                   href={`/${lang}/resources/blog/${article.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm transition-all hover:border-neutral-400 hover:shadow-lg"
+                  className="group flex flex-col gap-4 border-t border-neutral-200 pt-5 transition-colors hover:border-[#FF5C00]"
                 >
                   {article.image && (
-                    <div className="relative aspect-[16/9] bg-neutral-100">
+                    <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-neutral-100">
                       <ResourceImage
                         src={article.image}
                         alt={article.imageAlt || article.title}
@@ -245,11 +237,11 @@ export default async function ResourcesPage({
                       />
                     </div>
                   )}
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <span className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[#FF5C00]">
+                  <div className="flex flex-1 flex-col">
+                    <span className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#A43C00] rtl:tracking-normal">
                       {article.category || (isAr ? 'مقال' : 'Article')}
                     </span>
-                    <h3 className="font-heading text-lg font-bold leading-snug tracking-tight text-neutral-950 group-hover:text-[#FF5C00]">
+                    <h3 className="font-heading text-lg font-bold leading-snug tracking-tight text-neutral-950 group-hover:text-[#A43C00]">
                       {article.title}
                     </h3>
                     {article.excerpt && (
@@ -262,7 +254,7 @@ export default async function ResourcesPage({
               ))}
             </div>
           ) : !spotlight ? (
-            <p className="rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 p-8 text-center font-sans text-sm text-neutral-600">
+            <p className="border-t border-neutral-200 pt-5 font-sans text-sm text-neutral-600">
               {isAr
                 ? 'ستُنشر المقالات هنا عند توفرها.'
                 : 'Articles will be listed here when published.'}
@@ -271,12 +263,12 @@ export default async function ResourcesPage({
         </section>
 
         {/* Downloads */}
-        <section id="browse-downloads" className="mb-20 scroll-mt-28 sm:mb-24" aria-labelledby="hub-downloads">
-          <div className="mb-8 flex flex-col gap-4 border-b border-neutral-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <section id="browse-downloads" className="mb-14 scroll-mt-28 sm:mb-20" aria-labelledby="hub-downloads">
+          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <h2
                 id="hub-downloads"
-                className="font-heading text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl"
+                className="font-heading text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl"
               >
                 {seo.h2[1]}
               </h2>
@@ -288,7 +280,7 @@ export default async function ResourcesPage({
             </div>
             <Link
               href={`/${lang}/resources/downloads`}
-              className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-[#FF5C00] hover:text-[#C2410C]"
+              className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-neutral-950 underline decoration-[#FF5C00] decoration-2 underline-offset-[6px] hover:text-[#A43C00]"
             >
               <span>{isAr ? 'كافة التحميلات' : 'View all downloads'}</span>
               <Download size={14} aria-hidden="true" />
@@ -298,12 +290,12 @@ export default async function ResourcesPage({
         </section>
 
         {/* Events */}
-        <section id="browse-events" className="mb-20 scroll-mt-28 sm:mb-24" aria-labelledby="hub-events">
-          <div className="mb-8 flex flex-col gap-4 border-b border-neutral-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <section id="browse-events" className="mb-14 scroll-mt-28 sm:mb-20" aria-labelledby="hub-events">
+          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <h2
                 id="hub-events"
-                className="font-heading text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl"
+                className="font-heading text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl"
               >
                 {seo.h2[2]}
               </h2>
@@ -315,7 +307,7 @@ export default async function ResourcesPage({
             </div>
             <Link
               href={`/${lang}/resources/events`}
-              className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-[#FF5C00] hover:text-[#C2410C]"
+              className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-neutral-950 underline decoration-[#FF5C00] decoration-2 underline-offset-[6px] hover:text-[#A43C00]"
             >
               <span>{isAr ? 'كافة الفعاليات' : 'View all events'}</span>
               <Calendar size={14} aria-hidden="true" />
@@ -329,7 +321,7 @@ export default async function ResourcesPage({
                 return (
                   <div
                     key={evt.id}
-                    className="flex flex-col justify-between rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm"
+                    className="flex flex-col justify-between border-t border-neutral-200 pt-5"
                   >
                     <div>
                       <div className="mb-4 flex flex-wrap items-center gap-2 font-mono text-[11px] text-neutral-500">
@@ -367,7 +359,7 @@ export default async function ResourcesPage({
               })}
             </div>
           ) : (
-            <p className="rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 p-8 text-center font-sans text-sm text-neutral-600">
+            <p className="border-t border-neutral-200 pt-5 font-sans text-sm text-neutral-600">
               {isAr
                 ? 'لا توجد فعاليات قادمة مدرجة حالياً. راجع صفحة الفعاليات للتفاصيل الحالية.'
                 : 'No upcoming events are listed at the moment. Check the events page for current details.'}
@@ -376,12 +368,12 @@ export default async function ResourcesPage({
         </section>
 
         {/* Podcasts */}
-        <section id="browse-podcasts" className="mb-20 scroll-mt-28 sm:mb-24" aria-labelledby="hub-podcasts">
-          <div className="mb-8 flex flex-col gap-4 border-b border-neutral-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <section id="browse-podcasts" className="mb-14 scroll-mt-28 sm:mb-20" aria-labelledby="hub-podcasts">
+          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <h2
                 id="hub-podcasts"
-                className="font-heading text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl"
+                className="font-heading text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl"
               >
                 {seo.h2[3]}
               </h2>
@@ -393,7 +385,7 @@ export default async function ResourcesPage({
             </div>
             <Link
               href={`/${lang}/resources/podcasts`}
-              className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-[#FF5C00] hover:text-[#C2410C]"
+              className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-neutral-950 underline decoration-[#FF5C00] decoration-2 underline-offset-[6px] hover:text-[#A43C00]"
             >
               <span>{isAr ? 'كافة الحلقات' : 'View all podcasts'}</span>
               <Headphones size={14} aria-hidden="true" />
@@ -406,7 +398,7 @@ export default async function ResourcesPage({
                 <Link
                   key={ep.id}
                   href={`/${lang}/resources/podcasts`}
-                  className="group flex flex-col rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition-all hover:border-neutral-400 hover:shadow-lg"
+                  className="group flex flex-col border-t border-neutral-200 pt-5 transition-colors hover:border-[#FF5C00]"
                 >
                   <div className="mb-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
                     {ep.tag && (
@@ -416,7 +408,7 @@ export default async function ResourcesPage({
                     )}
                     {ep.duration && <span>{ep.duration}</span>}
                   </div>
-                  <h3 className="font-heading text-lg font-bold leading-snug tracking-tight text-neutral-950 group-hover:text-[#FF5C00]">
+                  <h3 className="font-heading text-lg font-bold leading-snug tracking-tight text-neutral-950 group-hover:text-[#A43C00]">
                     {ep.title}
                   </h3>
                   {ep.desc && (
@@ -428,7 +420,7 @@ export default async function ResourcesPage({
               ))}
             </div>
           ) : (
-            <p className="rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 p-8 text-center font-sans text-sm text-neutral-600">
+            <p className="border-t border-neutral-200 pt-5 font-sans text-sm text-neutral-600">
               {isAr
                 ? 'ستُدرج الحلقات هنا عند نشرها.'
                 : 'Podcast episodes will be listed here when published.'}
@@ -438,7 +430,7 @@ export default async function ResourcesPage({
 
         {/* Find training for your company */}
         <section
-          className="mb-16 rounded-[2rem] border border-neutral-200 bg-neutral-50 p-8 text-center sm:p-12"
+          className="mb-12 rounded-3xl bg-[#F8F7F4] p-8 text-center sm:p-12"
           aria-labelledby="hub-find-training"
         >
           <h2
