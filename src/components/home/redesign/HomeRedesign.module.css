@@ -204,24 +204,24 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: 100svh;
+  min-height: 86svh;
   display: grid;
   align-items: center;
-  padding: clamp(7rem, 9vw, 11rem) 0 clamp(2rem, 4vw, 5rem);
+  padding: clamp(6.75rem, 7.5vw, 8rem) 0 clamp(2rem, 3vw, 3.5rem);
   border-radius: 0 0 clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px);
 }
 .hero .wrap {
   position: relative;
-  width: min(91%, 1820px);
+  width: min(90%, 1540px);
   min-width: 0;
 }
 .heroCopy {
-  width: 68%;
+  width: 60%;
 }
 .heroH1 {
   margin: 0;
   font:
-    700 clamp(3rem, 6.65vw, 8.3rem)/0.99 var(--font-heading),
+    700 clamp(2.6rem, 5vw, 5.4rem)/1.04 var(--font-heading),
     system-ui,
     sans-serif;
   letter-spacing: -0.062em;
@@ -265,10 +265,10 @@
   margin-inline-end: 5px;
 }
 .orbit {
-  width: 92%;
+  width: 70%;
   aspect-ratio: 1;
   position: absolute;
-  inset-inline-start: 42%;
+  inset-inline-start: 48%;
   top: 50%;
   translate: 0 -50%;
   pointer-events: none;
@@ -348,12 +348,12 @@
   inset: 0;
 }
 .heroFoot {
-  margin-top: clamp(24px, 2.5vw, 50px);
+  margin-top: clamp(18px, 1.6vw, 28px);
   width: 55%;
 }
 .heroSub {
   margin: 0;
-  font-size: clamp(1rem, 1.32vw, 1.4rem);
+  font-size: clamp(1rem, 1.22vw, 1.2rem);
   line-height: 1.55;
   color: #ccc;
   max-width: 54ch;
@@ -362,7 +362,7 @@
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  margin-top: clamp(24px, 2.4vw, 44px);
+  margin-top: clamp(20px, 1.8vw, 32px);
 }
 .heroCta .btn {
   padding: clamp(1rem, 1.3vw, 1.3rem) clamp(1.125rem, 1.5vw, 1.7rem);
@@ -423,7 +423,8 @@
 }
 @media (max-width: 800px) {
   .hero {
-    padding: 7rem 0 1.5rem;
+    min-height: auto;
+    padding: 6.25rem 0 1.5rem;
   }
   .hero .wrap {
     width: calc(100% - 40px);
@@ -434,7 +435,7 @@
     width: 100%;
   }
   .heroH1 {
-    font-size: clamp(2rem, 11.35vw, 5rem);
+    font-size: clamp(1.875rem, 8.8vw, 3.6rem);
     max-width: 13em;
     margin: auto;
   }
@@ -446,12 +447,12 @@
   .orbit:dir(rtl) {
     position: relative;
     inset: auto;
-    width: min(127vw, 680px);
+    width: min(90vw, 430px);
     left: auto;
     translate: none;
     animation: none;
     mask-image: linear-gradient(transparent, black 19%, black 79%, transparent);
-    margin-block: -3% -10%;
+    margin-block: 0 -3%;
   }
   .heroGrid {
     display: grid;
