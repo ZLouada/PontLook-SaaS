@@ -8,7 +8,7 @@ import RedesignSolution from '@/components/home/redesign/Solution';
 import RedesignProcess from '@/components/home/redesign/Process';
 import RedesignQuality from '@/components/home/redesign/Quality';
 import RedesignAudiences from '@/components/home/redesign/Audiences';
-import { MarketProof, MarketFaq } from '@/components/home/MarketSections';
+import { MarketProof } from '@/components/home/MarketSections';
 import s from '@/components/home/redesign/HomeRedesign.module.css';
 import { Locale, i18n, getHtmlLang, isArabicLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
@@ -115,20 +115,6 @@ export default async function HomePage({
     areaServed: market.areaServed.map((name) => ({ '@type': 'Country', name })),
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    '@id': `${canonical}#faqpage`,
-    mainEntity: market.faq.items.map((item) => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.a,
-      },
-    })),
-  };
-
   return (
     <div
       className={s.page}
@@ -138,10 +124,6 @@ export default async function HomePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       <HomeIsland name="Hero">
@@ -154,7 +136,6 @@ export default async function HomePage({
           providerCta={dict.hero.btn_provider}
         />
       </HomeIsland>
-      {/* Everything below the dark hero is light, so the navbar switches theme. */}
       <div data-nav-light="true" data-nav-theme="light">
         <HomeIsland name="Trust">
           <RedesignTrust copy={trustBar} lang={lang} isAr={isAr} />
@@ -173,9 +154,6 @@ export default async function HomePage({
         </HomeIsland>
         <MarketProof content={market} />
         <RedesignAudiences twoSided={dict.twoSided} lang={lang} isAr={isAr} />
-        <div className={`bg-white ${s.faq}`}>
-          <MarketFaq content={market} lang={lang} />
-        </div>
       </div>
     </div>
   );

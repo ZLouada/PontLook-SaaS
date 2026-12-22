@@ -88,11 +88,13 @@ export default function RedesignProblem({ copy, lang }: ProblemProps) {
     const section = pin.closest('section');
     if (!section) return;
     return observeScroll(section, () => {
-      setStages(current => current ?? buildStages());
-      const rect = pin.getBoundingClientRect();
-      const span = pin.offsetHeight - window.innerHeight;
-      const progress = span > 0 ? Math.max(0, Math.min(0.999, -rect.top / span)) : 0;
-      setStage(Math.floor(progress * 4));
+      setStages((current) => current ?? buildStages());
+      const rows = Array.from(pin.querySelectorAll<HTMLElement>('[data-stage]'));
+      const current = rows.reduce(
+        (index, row, i) => (row.getBoundingClientRect().top < window.innerHeight * 0.58 ? i : index),
+        0
+      );
+      setStage(current);
     });
   }, []);
 
@@ -104,8 +106,8 @@ export default function RedesignProblem({ copy, lang }: ProblemProps) {
   }));
 
   return (
-    <section className={`${s.soft} ${s.problem}`}>
-      <div className={s.wrap} style={{ paddingTop: 110 }}>
+    <section className={`${s.section} ${s.soft} ${s.problem}`}>
+      <div className={s.wrap}>
         <div className={s.head}>
           <div className={s.mono}>{copy.eyebrow}</div>
           <h2 className={s.h2}>
@@ -115,77 +117,64 @@ export default function RedesignProblem({ copy, lang }: ProblemProps) {
         </div>
       </div>
 
-      <div className={s.ppin} ref={pinRef}>
+      <div className={s.wrap} ref={pinRef}>
         <div className={s.pstk}>
-          <div className={s.wrap} style={{ display: 'contents' }}>
-            <div className={s.ptx}>
-              {states.map((state, index) => (
-                <div key={state.title} className={`${s.pst} ${stage === index ? s.pstOn : ''}`}>
-                  <div className={s.pstN}>{state.n}</div>
-                  <h3 className={`${s.h3} ${s.pstH3}`}>{state.title}</h3>
-                  <p className={s.pstP}>{state.desc}</p>
-                </div>
-              ))}
-
-              <div className={`${s.pst} ${stage === states.length ? s.pstOn : ''}`}>
-                <div className={s.pstN}>{copy.pontlook.eyebrow}</div>
-                <h3 className={`${s.h3} ${s.pstH3}`}>{copy.pontlook.title}</h3>
-                <p className={`${s.pstP} ${s.pstLead}`}>{copy.pontlook.desc}</p>
-                <div>
-                  <Link
-                    href={`/${lang}/find-training#request-form`}
-                    className={`${s.btn} ${s.btnP}`}
-                    style={{ marginTop: 26 }}
-                  >
-                    {copy.pontlook.cta}
-                  </Link>
-                  <Link href={`/${lang}/who-we-are`} className={s.lnk}>
-                    {copy.pontlook.howItWorks}
-                  </Link>
-                </div>
+          <div className={s.ptx}>
+            {states.map((state, index) => (
+              <div key={state.title} data-stage="" className={`${s.pst} ${stage === index ? s.pstOn : ''}`}>
+                <div className={s.pstN}>{state.n}</div>
+                <h3 className={`${s.h3} ${s.pstH3}`}>{state.title}</h3>
+                <p className={s.pstP}>{state.desc}</p>
               </div>
+            ))}
 
-              <div className={s.ptk}>
-                {[0, 1, 2, 3].map((index) => (
-                  <i key={index} className={index <= stage ? s.on : ''} />
-                ))}
+            <div data-stage="" className={`${s.pst} ${stage === states.length ? s.pstOn : ''}`}>
+              <div className={s.pstN}>{copy.pontlook.eyebrow}</div>
+              <h3 className={`${s.h3} ${s.pstH3}`}>{copy.pontlook.title}</h3>
+              <p className={`${s.pstP} ${s.pstLead}`}>{copy.pontlook.desc}</p>
+              <div>
+                <Link
+                  href={`/${lang}/find-training#request-form`}
+                  className={`${s.btn} ${s.btnP}`}
+                  style={{ marginTop: 26 }}
+                >
+                  {copy.pontlook.cta}
+                </Link>
+                <Link href={`/${lang}/who-we-are`} className={s.lnk}>
+                  {copy.pontlook.howItWorks}
+                </Link>
               </div>
             </div>
+          </div>
 
-            <div
-              className={s.pstage}
-              data-s={stage}
-              role="img"
-              aria-label={copy.pontlook.visualLabel}
-            >
-              <div className={s.pcap}>{copy.pontlook.stages[stage]}</div>
-              {stages?.[stage].map((pos, i) => {
-                const selected = SELECTED.includes(i);
-                const variant = i % 3;
-                return (
-                  <div
-                    key={i}
-                    className={`${s.pc} ${selected ? s.pcSel : ''} ${variant === 1 ? s.pcV1 : ''} ${
-                      variant === 2 ? s.pcV2 : ''
-                    }`}
-                    style={{
-                      // Translate relative to the card's 16% × 12% footprint.
-                      transform: `translate(${pos.x * 100 / 16}%, ${pos.y * 100 / 12}%) rotate(${pos.rot}deg) scale(${pos.sx},${pos.sy})`,
-                      opacity: pos.o,
-                      zIndex: pos.z,
-                    }}
-                  >
-                    <u />
-                    <div className={s.pcT}>
-                      <s />
-                      <s />
-                    </div>
-                    <em>{CURRENCIES[i % 5]}</em>
-                    <b>?</b>
+          <div className={s.pstage} data-s={stage} role="img" aria-label={copy.pontlook.visualLabel}>
+            <div className={s.pcap}>{copy.pontlook.stages[stage]}</div>
+            {stages?.[stage].map((pos, i) => {
+              const selected = SELECTED.includes(i);
+              const variant = i % 3;
+              return (
+                <div
+                  key={i}
+                  className={`${s.pc} ${selected ? s.pcSel : ''} ${variant === 1 ? s.pcV1 : ''} ${
+                    variant === 2 ? s.pcV2 : ''
+                  }`}
+                  style={{
+                    // Translate relative to the card's 16% × 12% footprint.
+                    transform: `translate(${(pos.x * 100) / 16}%, ${(pos.y * 100) / 12}%) rotate(${pos.rot}deg) scale(${pos.sx},${pos.sy})`,
+                    opacity: pos.o,
+                    zIndex: pos.z,
+                  }}
+                >
+                  <u />
+                  <div className={s.pcT}>
+                    <s />
+                    <s />
                   </div>
-                );
-              })}
-            </div>
+                  <em>{CURRENCIES[i % 5]}</em>
+                  <b>?</b>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

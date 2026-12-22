@@ -33,14 +33,14 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
     const x = k * Math.sin(lon - l0);
     const y = Math.sin(lat);
     const z = k * Math.cos(lon - l0);
-    return [x, y * 0.92 + z * 0.39, -0.39 * y + z * 0.92];
+    return [x, y * 0.96 - z * 0.28, 0.28 * y + z * 0.96];
   };
 
   const buildPoints = (mask: Uint8Array) => {
     const xs: number[] = [];
     const ys: number[] = [];
     const zs: number[] = [];
-    const step = 0.7;
+    const step = 1.38;
 
     for (let lat = -86; lat <= 86; lat += step) {
       const n = Math.round((360 * Math.cos(lat * DEG)) / step);
@@ -68,10 +68,10 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
 
   const size = (nextWidth: number, dpr: number) => {
     width = nextWidth;
-    radius = Math.min(width * 0.78, 820);
-    height = Math.round(radius * 0.62 + 30);
+    radius = width * 0.375;
+    height = width;
     centerX = width / 2;
-    centerY = height + radius * 0.38;
+    centerY = height / 2;
 
     canvas.width = width * dpr;
     canvas.height = height * dpr;
@@ -87,6 +87,33 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
 
     ctx.clearRect(0, 0, width, height);
 
+    // Draw the far half first so the planet occludes the orbital path.
+    const orbit = (start: number) => {
+      ctx.beginPath();
+      ctx.ellipse(centerX, centerY, width * 0.506, width * 0.135, -0.47, start, start + Math.PI);
+      ctx.strokeStyle = start ? 'rgba(255,106,26,.45)' : 'rgba(255,132,64,.86)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      const phase = (t / 4200 + 0.62) % (2 * Math.PI);
+      if (phase >= start && phase < start + Math.PI) {
+        const x = width * 0.506 * Math.cos(phase);
+        const y = width * 0.135 * Math.sin(phase);
+        ctx.beginPath();
+        ctx.arc(
+          centerX + x * Math.cos(0.47) + y * Math.sin(0.47),
+          centerY - x * Math.sin(0.47) + y * Math.cos(0.47),
+          3,
+          0,
+          Math.PI * 2
+        );
+        ctx.fillStyle = '#ff8c44';
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#ff6a1a';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    };
+    orbit(Math.PI);
     const glow = ctx.createRadialGradient(
       centerX,
       centerY - radius * 0.9,
@@ -95,32 +122,58 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
       centerY,
       radius
     );
-    glow.addColorStop(0, 'rgba(255,255,255,.16)');
-    glow.addColorStop(0.45, 'rgba(255,255,255,.03)');
+    glow.addColorStop(0, '#393735');
+    glow.addColorStop(0.45, '#181818');
     glow.addColorStop(1, '#000');
     ctx.fillStyle = glow;
     ctx.beginPath();
     ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
     ctx.fill();
 
+    // Project the graticule with the same tilt and rotation as the land.
+    ctx.beginPath();
+    const trace = (fixed: number, meridian: boolean) => {
+      let visible = false;
+      const limit = meridian ? 90 : 180;
+      for (let angle = -limit; angle <= limit; angle += 3) {
+        const [x, y, depth] = projectCity(
+          (meridian ? angle : fixed) * DEG,
+          (meridian ? fixed : angle) * DEG,
+          l0
+        );
+        if (depth > 0) {
+          if (visible) ctx.lineTo(centerX + x * radius, centerY - y * radius);
+          else ctx.moveTo(centerX + x * radius, centerY - y * radius);
+        }
+        visible = depth > 0;
+      }
+    };
+    for (let lon = -180; lon < 180; lon += 20) trace(lon, true);
+    for (let lat = -80; lat <= 80; lat += 20) trace(lat, false);
+    ctx.lineWidth = 0.7;
+    ctx.strokeStyle = 'rgba(255,255,255,.105)';
+    ctx.stroke();
+
+    const dot = Math.max(1.1, radius * 0.008);
     ctx.fillStyle = '#fff';
     for (let i = 0; i < pointCount; i++) {
       const x = xPoints[i] * cosL - zPoints[i] * sinL;
       const z = zPoints[i] * cosL + xPoints[i] * sinL;
-      const y = yPoints[i] * 0.92 + z * 0.39;
-      const depth = -0.39 * yPoints[i] + z * 0.92;
+      const y = yPoints[i] * 0.96 - z * 0.28;
+      const depth = 0.28 * yPoints[i] + z * 0.96;
 
-      if (depth > 0 && y > 0.3) {
-        ctx.globalAlpha = 0.1 + 0.8 * Math.pow(depth, 0.7) * (0.35 + 0.65 * y);
-        ctx.fillRect(centerX + x * radius, centerY - y * radius, 1.7, 1.7);
+      if (depth > 0) {
+        ctx.globalAlpha = 0.1 + 0.84 * Math.pow(depth, 0.68) * (0.72 + 0.28 * y);
+        ctx.fillRect(centerX + x * radius, centerY - y * radius, dot, dot);
       }
     }
     ctx.globalAlpha = 1;
 
-    const rim = ctx.createLinearGradient(0, centerY - radius, 0, centerY - radius * 0.45);
+    const rim = ctx.createLinearGradient(0, centerY - radius, 0, centerY + radius);
     rim.addColorStop(0, 'rgba(255,255,255,.95)');
-    rim.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.lineWidth = 2;
+    rim.addColorStop(0.48, 'rgba(255,255,255,.14)');
+    rim.addColorStop(1, '#ff6a1a');
+    ctx.lineWidth = 1.25;
     ctx.strokeStyle = rim;
     ctx.shadowColor = 'rgba(255,140,60,.65)';
     ctx.shadowBlur = 46;
@@ -128,6 +181,8 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
     ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
     ctx.stroke();
     ctx.shadowBlur = 0;
+
+    orbit(0);
 
     const cityPoints = CITIES.map((city) => {
       const p = projectCity(city[1] * DEG, city[2] * DEG, l0);
@@ -146,13 +201,16 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
       [0, 1],
       [0, 2],
       [0, 3],
+      [0, 4],
+      [0, 5],
     ].forEach(([a, b]) => {
       const from = cityPoints[a];
       const to = cityPoints[b];
       if (from.depth > 0 && to.depth > 0) {
         ctx.beginPath();
         ctx.moveTo(from.x, from.y);
-        ctx.lineTo(to.x, to.y);
+        const lift = Math.hypot(to.x - from.x, to.y - from.y) * 0.6;
+        ctx.quadraticCurveTo((from.x + to.x) / 2, (from.y + to.y) / 2 - lift, to.x, to.y);
         ctx.stroke();
       }
     });
@@ -164,29 +222,30 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
 
       ctx.fillStyle = '#FF6A1A';
       ctx.beginPath();
-      ctx.arc(city.x, city.y, 3.4, 0, Math.PI * 2);
+      ctx.arc(city.x, city.y, 2.5, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.strokeStyle = `rgba(255,106,26,${0.75 * (1 - pulse)})`;
       ctx.beginPath();
-      ctx.arc(city.x, city.y, 3 + pulse * 16, 0, Math.PI * 2);
+      ctx.arc(city.x, city.y, 3 + pulse * 10, 0, Math.PI * 2);
       ctx.stroke();
 
       if (city.showLabel) {
         ctx.fillStyle = 'rgba(255,255,255,.85)';
         ctx.font = '500 12px Inter, system-ui, sans-serif';
-        // Separate closely spaced labels at phone widths.
-        const compact = radius < 500;
-        ctx.textAlign = compact && index === 1 ? 'right' : 'left';
-        const dx = compact && index === 1 ? -9 : 11;
-        const dy = compact && index === 0 ? 23 : -9;
+        ctx.textAlign = index === 1 ? 'right' : 'left';
+        const dx = index === 1 ? -10 : 10;
+        const dy = index === 0 ? 28 : -13;
+        ctx.strokeStyle = '#101010';
+        ctx.lineWidth = 3;
+        ctx.strokeText(city.label, city.x + dx, city.y + dy);
         ctx.fillText(city.label, city.x + dx, city.y + dy);
       }
     });
   };
 
   if (typeof DecompressionStream !== 'undefined') {
-    const bytes = Uint8Array.from(atob(EARTH_LAND_DATA), ch => ch.charCodeAt(0));
+    const bytes = Uint8Array.from(atob(EARTH_LAND_DATA), (ch) => ch.charCodeAt(0));
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
     buildPoints(new Uint8Array(await new Response(stream).arrayBuffer()));
   }

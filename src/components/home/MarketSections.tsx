@@ -1,5 +1,3 @@
-import Link from 'next/link';
-import { ArrowRight } from '@/components/icons';
 import type { MarketContent } from '@/i18n/markets';
 
 interface MarketSectionProps {
@@ -8,11 +6,8 @@ interface MarketSectionProps {
 
 export function MarketProof({ content }: MarketSectionProps) {
   return (
-    <section
-      className="border-t border-[#E7E7EC] bg-white py-20 md:py-28"
-      aria-labelledby="market-proof-heading"
-    >
-      <div className="mx-auto max-w-[1120px] px-6">
+    <section className="bg-[#F8F7F4] py-16 md:py-24" aria-labelledby="market-proof-heading">
+      <div className="mx-auto max-w-[1280px] w-[88%]">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#B44200]">
@@ -27,7 +22,7 @@ export function MarketProof({ content }: MarketSectionProps) {
             <p className="mt-5 max-w-[34em] text-[16px] leading-relaxed text-[#5B5B66]">
               {content.proof.body}
             </p>
-            <p className="mt-6 inline-flex rounded-full bg-[#F6F6F8] px-4 py-2 text-[14px] font-medium leading-snug text-[#0A0A0B]">
+            <p className="mt-6 inline-flex border-s-2 border-[#FF6A1A] ps-4 py-1 text-[14px] font-medium leading-snug text-[#0A0A0B]">
               {content.proof.niche}
             </p>
           </div>
@@ -37,7 +32,7 @@ export function MarketProof({ content }: MarketSectionProps) {
               {content.proof.regulators.map((regulator) => (
                 <li
                   key={regulator}
-                  className="rounded-full border border-[#E7E7EC] px-4 py-1.5 font-mono text-xs font-semibold tracking-[0.04em] text-[#0A0A0B]"
+                  className="rounded-full bg-white border border-[#E7E7EC] px-4 py-1.5 font-mono text-xs font-semibold tracking-[0.04em] text-[#0A0A0B]"
                 >
                   {regulator}
                 </li>
@@ -70,64 +65,6 @@ export function MarketProof({ content }: MarketSectionProps) {
             </p>
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-interface MarketFaqProps extends MarketSectionProps {
-  lang: string;
-}
-
-export function MarketFaq({ content, lang }: MarketFaqProps) {
-  return (
-    <section className="bg-[#F6F6F8] py-20 md:py-28" aria-labelledby="market-faq-heading">
-      <div className="mx-auto max-w-[1120px] px-6">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#B44200]">
-          {content.faq.eyebrow}
-        </p>
-        <h2
-          id="market-faq-heading"
-          className="mt-5 max-w-[16em] font-heading text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-[#0A0A0B] md:text-5xl"
-        >
-          {content.faq.heading}
-        </h2>
-        <p className="mt-4 max-w-[34em] text-[16px] leading-relaxed text-[#5B5B66]">
-          {content.faq.intro}
-        </p>
-
-        <div className="mt-10 space-y-3">
-          {content.faq.items.map((item) => (
-            <details
-              key={item.q}
-              className="group rounded-2xl border border-[#E7E7EC] bg-white transition-colors open:border-[#0A0A0B]/30"
-            >
-              <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A1A]/40 sm:p-6 [&::-webkit-details-marker]:hidden">
-                <h3 className="font-heading text-base font-semibold leading-snug tracking-tight text-[#0A0A0B] sm:text-lg">
-                  {item.q}
-                </h3>
-                <span
-                  aria-hidden="true"
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#E7E7EC] text-[#0A0A0B] transition-transform duration-200 group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="px-5 pb-6 text-[15px] leading-relaxed text-[#5B5B66] sm:px-6">{item.a}</p>
-            </details>
-          ))}
-        </div>
-
-        <Link
-          href={`/${lang}/faq`}
-          className="group mt-9 inline-flex items-center gap-2 font-heading text-base font-semibold tracking-tight text-[#0A0A0B] transition-colors hover:text-[#B44200]"
-        >
-          <span>{content.faq.moreLabel}</span>
-          <ArrowRight
-            size={16}
-            className="shrink-0 text-[#B44200] transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
-          />
-        </Link>
       </div>
     </section>
   );

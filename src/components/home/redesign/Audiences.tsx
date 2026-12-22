@@ -51,9 +51,6 @@ export default function RedesignAudiences({ twoSided, lang, isAr }: AudiencesPro
       <div className={s.wrap}>
         <div className={s.two}>
           <div className={s.aud}>
-            <span className={s.audBg} aria-hidden="true">
-              01
-            </span>
             <div className={s.mono}>{isAr ? 'للشركات' : 'For companies'}</div>
             <h2>{twoSided.buyerHeading}</h2>
             <p>{twoSided.buyerBody}</p>
@@ -63,9 +60,6 @@ export default function RedesignAudiences({ twoSided, lang, isAr }: AudiencesPro
           </div>
 
           <div className={`${s.aud} ${s.audDk}`}>
-            <span className={s.audBg} aria-hidden="true">
-              02
-            </span>
             <div className={s.mono}>{isAr ? 'لمزودي التدريب' : 'For providers'}</div>
             <h2>{twoSided.providerHeading}</h2>
             <p>{twoSided.providerBody}</p>
@@ -75,21 +69,21 @@ export default function RedesignAudiences({ twoSided, lang, isAr }: AudiencesPro
           </div>
         </div>
 
-        <div className={s.head} style={{ marginTop: 100 }}>
-          <div className={s.h2}>{explore.title}</div>
-        </div>
+        <div className={s.explore}>
+          <h2 className={s.h2}>{explore.title}</h2>
 
-        <div className={s.ex}>
-          {explore.items.map((item) => (
-            <Link key={item.path} href={`/${lang}/${item.path}`}>
-              {item.label}
-              <span>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </span>
-            </Link>
-          ))}
+          <div className={s.ex}>
+            {explore.items.map((item) => (
+              <Link key={item.path} href={`/${lang}/${item.path}`}>
+                {item.label}
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

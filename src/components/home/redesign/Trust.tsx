@@ -136,10 +136,6 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
   const panels = d.panels;
 
   useEffect(() => {
-    setActive(0);
-  }, [audience]);
-
-  useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -177,7 +173,7 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
     <section
       ref={sectionRef}
       id="trust"
-      className={`${s.section} ${auto ? s.auto : ''}`}
+      className={`${s.section} ${s.trust} ${auto ? s.auto : ''}`}
       onMouseEnter={() => {
         hoverRef.current = true;
         setAuto(false);
@@ -209,7 +205,10 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
               role="tab"
               aria-selected={audience === 'co'}
               className={s.segBtn}
-              onClick={() => setAudience('co')}
+              onClick={() => {
+                setActive(0);
+                setAudience('co');
+              }}
             >
               {tabs.co}
             </button>
@@ -218,60 +217,67 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
               role="tab"
               aria-selected={audience === 'pr'}
               className={s.segBtn}
-              onClick={() => setAudience('pr')}
+              onClick={() => {
+                setActive(0);
+                setAudience('pr');
+              }}
             >
               {tabs.pr}
             </button>
           </div>
         </div>
 
-        <div className={s.tpn} role="list">
-          {panels.map((panel, i) => {
-            const on = active === i;
-            return (
-              <div
-                key={panel.title}
-                role="listitem"
-                className={`${s.tp} ${on ? s.tpOn : ''}`}
-              >
-                <div className={s.tph}>
-                  <span className={s.tn}>{String(i + 1).padStart(2, '0')}</span>
-                  <span className={s.tm} aria-hidden="true" />
+        <div className={s.trustBody}>
+          <div className={s.tpn} role="list">
+            {panels.map((panel, i) => {
+              const on = active === i;
+              return (
+                <div key={panel.title} role="listitem" className={`${s.tp} ${on ? s.tpOn : ''}`}>
+                  <div className={s.tph}>
+                    <span className={s.tn}>{String(i + 1).padStart(2, '0')}</span>
+                    <span className={s.tm} aria-hidden="true" />
+                  </div>
+                  <h3 className={s.tpH3}>
+                    <button
+                      ref={(node) => {
+                        buttons.current[i] = node;
+                      }}
+                      type="button"
+                      aria-expanded={on}
+                      aria-controls={`trust-panel-${i}`}
+                      onClick={() => {
+                        setActive(i);
+                        setAuto(false);
+                      }}
+                      onKeyDown={(event) => {
+                        const next =
+                          event.key === 'ArrowDown' || event.key === (isAr ? 'ArrowLeft' : 'ArrowRight');
+                        const prev =
+                          event.key === 'ArrowUp' || event.key === (isAr ? 'ArrowRight' : 'ArrowLeft');
+                        if (!next && !prev) return;
+                        event.preventDefault();
+                        const index = (i + (next ? 1 : -1) + panels.length) % panels.length;
+                        buttons.current[index]?.focus();
+                        setActive(index);
+                        setAuto(false);
+                      }}
+                    >
+                      {panel.title}
+                    </button>
+                  </h3>
+                  <div className={s.tbd} id={`trust-panel-${i}`} aria-hidden={!on}>
+                    <p className={s.tbdP}>{panel.desc}</p>
+                  </div>
+                  <i className={s.tpg} />
                 </div>
-                <h3 className={s.tpH3}>
-                  <button
-                    ref={(node) => { buttons.current[i] = node; }}
-                    type="button"
-                    aria-expanded={on}
-                    aria-controls={`trust-panel-${i}`}
-                    onClick={() => {
-                      setActive(i);
-                      setAuto(false);
-                    }}
-                    onKeyDown={(event) => {
-                      const next = event.key === 'ArrowDown' || event.key === (isAr ? 'ArrowLeft' : 'ArrowRight');
-                      const prev = event.key === 'ArrowUp' || event.key === (isAr ? 'ArrowRight' : 'ArrowLeft');
-                      if (!next && !prev) return;
-                      event.preventDefault();
-                      const index = (i + (next ? 1 : -1) + panels.length) % panels.length;
-                      buttons.current[index]?.focus();
-                      setActive(index);
-                      setAuto(false);
-                    }}
-                  >
-                    {panel.title}
-                  </button>
-                </h3>
-                <div className={s.tbd} id={`trust-panel-${i}`} aria-hidden={!on}>
-                  <p className={s.tbdP}>{panel.desc}</p>
-                  <PanelVisual visual={panel.visual} />
-                </div>
-                <i className={s.tpg} />
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
 
+          <div className={s.showcase} key={panels[active].title}>
+            <PanelVisual visual={panels[active].visual} />
+          </div>
+        </div>
         <div className={s.tft}>
           <span>
             <b>{d.footerLead}</b> {d.footerText}

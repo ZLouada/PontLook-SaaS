@@ -51,13 +51,13 @@ export default function RedesignProcess({ copy, isAr }: ProcessProps) {
       const rect = node.getBoundingClientRect();
       const trigger = window.innerHeight * 0.62;
       const p = Math.max(0, Math.min(1, (trigger - rect.top) / Math.max(rect.height, 1)));
-      if (lineRef.current) lineRef.current.style.width = `${p * 84}%`;
-      setActiveCount(Math.floor(p * 4 + 0.65));
+      if (lineRef.current) lineRef.current.style.width = `${p * 100}%`;
+      setActiveCount(Math.floor(p * copy.steps.length + 1));
     });
-  }, []);
+  }, [copy.steps.length]);
 
   return (
-    <section className={`${s.section} ${s.soft} ${s.process}`}>
+    <section data-nav-theme="dark" className={`${s.section} ${s.process}`}>
       <div className={s.wrap}>
         <div className={s.head}>
           <div className={s.mono}>{isAr ? EYEBROW.ar : EYEBROW.en}</div>

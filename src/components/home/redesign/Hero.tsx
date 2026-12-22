@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { ArrowUpRight, ArrowDown } from '@/components/icons';
 import { trackPontLookEvent } from '@/lib/analytics';
 import s from './HomeRedesign.module.css';
 
@@ -39,7 +40,7 @@ export default function RedesignHero({
 
     const update = () => {
       const width = host.clientWidth;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2, 1920 / (width || 1));
       const playing = visible && !document.hidden && !motion.matches;
       worker?.postMessage({ width, dpr, playing });
       fallback?.size(width, dpr);
@@ -80,53 +81,67 @@ export default function RedesignHero({
   const providerHref = `/${lang}/for-providers#provider-application-form`;
 
   return (
-    <section className={s.hero} id="hero">
-      <div ref={globeRef} className={s.globe} aria-hidden="true" />
+    <section className={s.hero} id="hero" data-nav-theme="dark">
+      <div className={s.wrap}>
+        <div className={s.heroGrid}>
+          <div className={s.heroCopy}>
+            <span className={s.signature} aria-hidden="true">
+              PontLook
+            </span>
+            <h1 className={s.heroH1}>
+              {lead}
+              {accent ? <span className={s.o}> {accent}</span> : null}
+            </h1>
+          </div>
+          <div className={s.orbit} aria-hidden="true">
+            <div className={s.globe} ref={globeRef} />
+          </div>
+        </div>
+        <div className={s.heroFoot}>
+          <p className={s.heroSub}>{subtitle}</p>
+          <div className={s.heroCta}>
+            <Link
+              href={buyerHref}
+              prefetch={false}
+              onClick={() =>
+                trackPontLookEvent({
+                  action: 'cta_clicked',
+                  locale: lang,
+                  cta_label: buyerCta,
+                  destination: buyerHref,
+                  source_section: 'hero',
+                })
+              }
+              className={`${s.btn} ${s.btnP}`}
+            >
+              {buyerCta} <ArrowUpRight size={17} aria-hidden />
+            </Link>
+            <Link
+              href={providerHref}
+              prefetch={false}
+              onClick={() =>
+                trackPontLookEvent({
+                  action: 'cta_clicked',
+                  locale: lang,
+                  cta_label: providerCta,
+                  destination: providerHref,
+                  source_section: 'hero',
+                })
+              }
+              className={`${s.btn} ${s.btnG}`}
+            >
+              {providerCta} <ArrowUpRight size={17} aria-hidden />
+            </Link>
+          </div>
+        </div>
 
-      <h1 className={s.heroH1}>
-        {lead}
-        {accent ? <span className={s.o}> {accent}</span> : null}
-      </h1>
-
-      <p className={s.heroSub}>{subtitle}</p>
-
-      <div className={s.heroCta}>
-        <Link
-          href={buyerHref}
-          prefetch={false}
-          onClick={() =>
-            trackPontLookEvent({
-              action: 'cta_clicked',
-              locale: lang,
-              cta_label: buyerCta,
-              destination: buyerHref,
-              source_section: 'hero',
-            })
-          }
-          className={`${s.btn} ${s.btnP}`}
+        <a
+          className={s.scrollCue}
+          href="#trust"
+          aria-label={lang.startsWith('ar') ? 'انتقل إلى القسم التالي' : 'Scroll to next section'}
         >
-          {buyerCta}
-        </Link>
-        <Link
-          href={providerHref}
-          prefetch={false}
-          onClick={() =>
-            trackPontLookEvent({
-              action: 'cta_clicked',
-              locale: lang,
-              cta_label: providerCta,
-              destination: providerHref,
-              source_section: 'hero',
-            })
-          }
-          className={`${s.btn} ${s.btnG}`}
-        >
-          {providerCta}
-        </Link>
-      </div>
-
-      <div className={s.mark} aria-hidden="true">
-        PontLook
+          <ArrowDown size={18} aria-hidden />
+        </a>
       </div>
     </section>
   );
