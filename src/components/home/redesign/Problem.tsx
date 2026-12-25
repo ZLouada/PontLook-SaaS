@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { Dictionary } from '@/i18n/dictionaries/en';
-import { observeScroll } from './observeScroll';
+import { observeScroll } from '@/components/home/redesign/observeScroll';
 import s from './HomeRedesign.module.css';
 
 type ProblemCopy = Dictionary['problem'];
@@ -87,11 +87,16 @@ export default function RedesignProblem({ copy, lang }: ProblemProps) {
 
     const section = pin.closest('section');
     if (!section) return;
+    const rows = Array.from(pin.querySelectorAll<HTMLElement>('[data-stage]'));
     return observeScroll(section, () => {
       setStages((current) => current ?? buildStages());
-      const rows = Array.from(pin.querySelectorAll<HTMLElement>('[data-stage]'));
+
       const current = rows.reduce(
-        (index, row, i) => (row.getBoundingClientRect().top < window.innerHeight * 0.58 ? i : index),
+        (index, row, i) =>
+          row.getBoundingClientRect().top <
+          window.innerHeight * (window.innerWidth <= 800 ? 0.66 : 0.55)
+            ? i
+            : index,
         0
       );
       setStage(current);
@@ -102,7 +107,6 @@ export default function RedesignProblem({ copy, lang }: ProblemProps) {
     n: `0${index + 1} / 0${copy.items.length}`,
     title: item.title,
     desc: item.desc,
-    pontlook: false,
   }));
 
   return (
@@ -121,7 +125,11 @@ export default function RedesignProblem({ copy, lang }: ProblemProps) {
         <div className={s.pstk}>
           <div className={s.ptx}>
             {states.map((state, index) => (
-              <div key={state.title} data-stage="" className={`${s.pst} ${stage === index ? s.pstOn : ''}`}>
+              <div
+                key={state.title}
+                data-stage=""
+                className={`${s.pst} ${stage === index ? s.pstOn : ''}`}
+              >
                 <div className={s.pstN}>{state.n}</div>
                 <h3 className={`${s.h3} ${s.pstH3}`}>{state.title}</h3>
                 <p className={s.pstP}>{state.desc}</p>
@@ -147,7 +155,12 @@ export default function RedesignProblem({ copy, lang }: ProblemProps) {
             </div>
           </div>
 
-          <div className={s.pstage} data-s={stage} role="img" aria-label={copy.pontlook.visualLabel}>
+          <div
+            className={s.pstage}
+            data-s={stage}
+            role="img"
+            aria-label={copy.pontlook.visualLabel}
+          >
             <div className={s.pcap}>{copy.pontlook.stages[stage]}</div>
             {stages?.[stage].map((pos, i) => {
               const selected = SELECTED.includes(i);
@@ -161,6 +174,7 @@ export default function RedesignProblem({ copy, lang }: ProblemProps) {
                   style={{
                     // Translate relative to the card's 16% × 12% footprint.
                     transform: `translate(${(pos.x * 100) / 16}%, ${(pos.y * 100) / 12}%) rotate(${pos.rot}deg) scale(${pos.sx},${pos.sy})`,
+                    transitionDelay: (i % 5) * 28 + Math.floor(i / 5) * 14 + 'ms',
                     opacity: pos.o,
                     zIndex: pos.z,
                   }}

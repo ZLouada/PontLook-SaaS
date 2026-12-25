@@ -2,88 +2,73 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Dictionary } from '@/i18n/dictionaries/en';
-import { observeScroll } from './observeScroll';
+import { observeScroll } from '@/components/home/redesign/observeScroll';
+import { createMatchingField } from './matchingField';
+import { useMotionPaused } from './useHomeMotion';
 import s from './HomeRedesign.module.css';
 
-type ProcessCopy = Dictionary['process'];
-
-const STEP_ICONS = [
-  <>
-    <path d="M7 3h7l4 4v14H7z" />
-    <path d="M14 3v4h4M10 12h5M10 16h5" />
-  </>,
-  <>
-    <circle cx="11" cy="11" r="6.5" />
-    <path d="m20 20-4.2-4.2" />
-  </>,
-  <>
-    <path d="M5 12l5 5 9-10" />
-    <path d="M4 5h6M4 19h6" />
-  </>,
-  <>
-    <circle cx="9" cy="12" r="5.5" />
-    <circle cx="15" cy="12" r="5.5" />
-  </>,
-];
-
-const EYEBROW = {
-  en: 'The process',
-  ar: 'العملية',
-} as const;
-
 interface ProcessProps {
-  copy: ProcessCopy;
+  copy: Dictionary['process'];
   isAr: boolean;
 }
 
 export default function RedesignProcess({ copy, isAr }: ProcessProps) {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const lineRef = useRef<HTMLDivElement>(null);
-  const [activeCount, setActiveCount] = useState(0);
+  const paused = useMotionPaused();
+  const track = useRef<HTMLOListElement>(null);
+  const artwork = useRef<HTMLCanvasElement>(null);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const node = wrapRef.current;
-    if (!node) return;
-
-    const section = node.closest('section');
-    if (!section) return;
-    return observeScroll(section, () => {
-      const rect = node.getBoundingClientRect();
-      const trigger = window.innerHeight * 0.62;
-      const p = Math.max(0, Math.min(1, (trigger - rect.top) / Math.max(rect.height, 1)));
-      if (lineRef.current) lineRef.current.style.width = `${p * 100}%`;
-      setActiveCount(Math.floor(p * copy.steps.length + 1));
+    const list = track.current;
+    const canvas = artwork.current;
+    const section = list?.closest('section');
+    if (!list || !canvas || !section) return;
+    const field = createMatchingField(canvas, paused);
+    const steps = Array.from(list.children);
+    const stop = observeScroll(section, () => {
+      const focus = window.innerHeight * (window.innerWidth <= 900 ? 0.68 : 0.56);
+      let current = 0;
+      for (const [i, step] of steps.entries()) {
+        if (step.getBoundingClientRect().top <= focus) current = i;
+      }
+      setActive(current);
+      field?.move(current);
     });
-  }, [copy.steps.length]);
+    return () => {
+      stop();
+      field?.dispose();
+    };
+  }, [copy.steps.length, paused]);
 
   return (
-    <section data-nav-theme="dark" className={`${s.section} ${s.process}`}>
+    <section
+      data-nav-theme="dark"
+      className={`${s.section} ${s.process}`}
+      aria-labelledby="matching-title"
+    >
       <div className={s.wrap}>
         <div className={s.head}>
-          <div className={s.mono}>{isAr ? EYEBROW.ar : EYEBROW.en}</div>
-          <h2 className={s.h2}>{copy.heading}</h2>
+          <div className={s.mono}>{isAr ? 'العملية' : 'The process'}</div>
+          <h2 className={s.h2} id="matching-title">
+            {copy.heading}
+          </h2>
+          <div className={s.field} aria-hidden="true">
+            <canvas ref={artwork} />
+          </div>
         </div>
-
-        <div className={s.fsr} ref={wrapRef}>
-          <div className={s.fl} ref={lineRef} />
-          {copy.steps.map((step, i) => {
-            const active = i < activeCount;
-            return (
-              <div key={step.title} className={`${s.fst} ${active ? s.fstAct : ''}`}>
-                <div className={s.fstNb}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    {STEP_ICONS[i % STEP_ICONS.length]}
-                  </svg>
-                </div>
-                <div className={s.fstCd}>
-                  <small>{String(i + 1).padStart(2, '0')}</small>
-                  <h3>{step.title}</h3>
-                  <p>{step.desc}</p>
-                </div>
+        <ol className={s.fsr} ref={track}>
+          {copy.steps.map((step, i) => (
+            <li key={step.title} className={s.fst} data-active={i === active}>
+              <span className={s.stepNum} aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
               </div>
-            );
-          })}
-        </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

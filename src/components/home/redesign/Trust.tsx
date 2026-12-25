@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { Dictionary, TrustBarPanel } from '@/i18n/dictionaries/en';
+import { useMotionPaused } from './useHomeMotion';
 import s from './HomeRedesign.module.css';
 
 type Audience = 'co' | 'pr';
@@ -123,6 +124,7 @@ interface TrustProps {
 }
 
 export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
+  const paused = useMotionPaused();
   const tabs = isAr ? TABS.ar : TABS.en;
   const [audience, setAudience] = useState<Audience>('co');
   const [active, setActive] = useState(0);
@@ -138,31 +140,26 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
-
+    if (paused) return;
     const io = new IntersectionObserver(
-      (entries) => {
-        visibleRef.current = entries[0].isIntersecting;
-        if (entries[0].isIntersecting) setAuto(true);
-        else setAuto(false);
+      ([entry]) => {
+        visibleRef.current = entry.isIntersecting;
+        setAuto(entry.isIntersecting && !hoverRef.current);
       },
-      { threshold: 0.25 }
+      { threshold: 0.15 }
     );
     io.observe(section);
+    return () => io.disconnect();
+  }, [paused]);
 
-    const timer = window.setInterval(() => {
-      if (hoverRef.current || !visibleRef.current || section.contains(document.activeElement)) return;
+  useEffect(() => {
+    if (paused || !auto) return;
+    const timer = window.setTimeout(() => {
+      if (!visibleRef.current || hoverRef.current) return;
       setActive((current) => (current + 1) % panels.length);
-      setAuto(false);
-      window.setTimeout(() => setAuto(true), 30);
     }, 5400);
-
-    return () => {
-      io.disconnect();
-      window.clearInterval(timer);
-    };
-  }, [panels.length]);
+    return () => window.clearTimeout(timer);
+  }, [auto, paused, active, panels.length, audience]);
 
   const href =
     audience === 'co'
@@ -174,13 +171,14 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
       ref={sectionRef}
       id="trust"
       className={`${s.section} ${s.trust} ${auto ? s.auto : ''}`}
-      onMouseEnter={() => {
-        hoverRef.current = true;
-        setAuto(false);
-      }}
-      onMouseLeave={() => {
-        hoverRef.current = false;
-        setAuto(true);
+      onFocus={() => setAuto(false)}
+      onBlur={(event) => {
+        if (
+          !event.currentTarget.contains(event.relatedTarget) &&
+          !hoverRef.current &&
+          visibleRef.current
+        )
+          setAuto(true);
       }}
     >
       <div className={s.wrap}>
@@ -228,7 +226,19 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
         </div>
 
         <div className={s.trustBody}>
-          <div className={s.tpn} role="list">
+          <div
+            className={s.tpn}
+            role="list"
+            onMouseEnter={() => {
+              hoverRef.current = true;
+              setAuto(false);
+            }}
+            onMouseLeave={() => {
+              hoverRef.current = false;
+              if (visibleRef.current && !sectionRef.current?.contains(document.activeElement))
+                setAuto(true);
+            }}
+          >
             {panels.map((panel, i) => {
               const on = active === i;
               return (
@@ -251,9 +261,11 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
                       }}
                       onKeyDown={(event) => {
                         const next =
-                          event.key === 'ArrowDown' || event.key === (isAr ? 'ArrowLeft' : 'ArrowRight');
+                          event.key === 'ArrowDown' ||
+                          event.key === (isAr ? 'ArrowLeft' : 'ArrowRight');
                         const prev =
-                          event.key === 'ArrowUp' || event.key === (isAr ? 'ArrowRight' : 'ArrowLeft');
+                          event.key === 'ArrowUp' ||
+                          event.key === (isAr ? 'ArrowRight' : 'ArrowLeft');
                         if (!next && !prev) return;
                         event.preventDefault();
                         const index = (i + (next ? 1 : -1) + panels.length) % panels.length;
@@ -274,7 +286,7 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
             })}
           </div>
 
-          <div className={s.showcase} key={panels[active].title}>
+          <div className={s.showcase} data-panel={active} key={panels[active].title}>
             <PanelVisual visual={panels[active].visual} />
           </div>
         </div>

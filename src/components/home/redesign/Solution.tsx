@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import type { Dictionary } from '@/i18n/dictionaries/en';
 import s from './HomeRedesign.module.css';
@@ -36,8 +36,24 @@ function Comparison({
 }) {
   const [value, setValue] = useState(100);
   const matched = value >= 50;
+  const caseRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const card = caseRef.current;
+    if (!card) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        card.setAttribute('data-entered', '');
+        observer.disconnect();
+      },
+      { threshold: 0.24 }
+    );
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
   return (
     <div
+      ref={caseRef}
       className={s.caseStudy}
       data-matched={matched}
       dir={isAr ? 'rtl' : 'ltr'}
@@ -71,8 +87,8 @@ function Comparison({
         <div className={s.folder} aria-hidden={!matched}>
           <div className={s.brief}>
             <h3>{c.briefTitle}</h3>
-            {c.briefFields.map((field) => (
-              <div key={field}>
+            {c.briefFields.map((field, index) => (
+              <div key={field} style={{ '--tick': 460 + index * 90 + 'ms' } as CSSProperties}>
                 {field}
                 <span>
                   <Check />
