@@ -1,4 +1,4 @@
-import { EARTH_LAND_DATA } from '@/components/home/earthLandData';
+import { EARTH_LAND_DATA } from '../earthLandData';
 
 const DEG = Math.PI / 180;
 const LAND_WIDTH = 720;
@@ -40,7 +40,7 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
     const xs: number[] = [];
     const ys: number[] = [];
     const zs: number[] = [];
-    const step = 1.19;
+    const step = 1.38;
 
     for (let lat = -86; lat <= 86; lat += step) {
       const n = Math.round((360 * Math.cos(lat * DEG)) / step);
@@ -67,7 +67,6 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
   };
 
   const size = (nextWidth: number, dpr: number) => {
-    if (width === nextWidth && canvas.width === Math.floor(nextWidth * dpr)) return;
     width = nextWidth;
     radius = width * 0.375;
     height = width;
@@ -79,68 +78,52 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  const draw = (t: number, aim = 0) => {
+  const draw = (t: number) => {
     if (!width || !height) return;
 
-    const l0 = (49 + 13 * Math.sin(t / 5400) + 22 * aim) * DEG;
+    const l0 = (50 + 11 * Math.sin(t / 6000)) * DEG;
     const cosL = Math.cos(l0);
     const sinL = Math.sin(l0);
 
     ctx.clearRect(0, 0, width, height);
 
-    const tau = Math.PI * 2;
-    const spark = (x: number, y: number, r: number) => {
-      const light = ctx.createRadialGradient(x, y, 0, x, y, r);
-      light.addColorStop(0, '#fff7da');
-      light.addColorStop(0.16, '#ff7f29');
-      light.addColorStop(0.35, '#ff6a1a77');
-      light.addColorStop(1, '#ff6a1a00');
-      ctx.fillStyle = light;
-      ctx.fillRect(x - r, y - r, r * 2, r * 2);
-    };
-
-    // Far halves pass behind the land. The visible streak is drawn in the
-    // ellipse's own coordinate system so its tip stays on the moving track.
-    const orbit = (start: number, index: number) => {
-      const major = width * (index ? 0.47 : 0.492);
-      const minor = width * (index ? 0.122 : 0.161);
-      const phase = (t / (index ? 2950 : 2200) + (index ? 2.65 : 0.8)) % tau;
-      ctx.save();
-      ctx.translate(centerX, centerY);
-      ctx.rotate((index ? 0.31 : -0.46) + 0.06 * Math.sin(t / 4600));
+    // Draw the far half first so the planet occludes the orbital path.
+    const orbit = (start: number) => {
       ctx.beginPath();
-      ctx.ellipse(0, 0, major, minor, 0, start, start + Math.PI);
-      ctx.strokeStyle = index ? '#ffd8ba42' : '#ff7a327d';
-      ctx.lineWidth = 0.95;
+      ctx.ellipse(centerX, centerY, width * 0.506, width * 0.135, -0.47, start, start + Math.PI);
+      ctx.strokeStyle = start ? 'rgba(255,106,26,.45)' : 'rgba(255,132,64,.86)';
+      ctx.lineWidth = 1;
       ctx.stroke();
+      const phase = (t / 4200 + 0.62) % (2 * Math.PI);
       if (phase >= start && phase < start + Math.PI) {
-        for (let j = 0; j < 23; j++) {
-          const angle = phase - 0.025 * j;
-          if (angle < start) break;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, major, minor, 0, Math.max(start, angle - 0.026), angle);
-          ctx.strokeStyle = 'rgba(255,152,81,' + (1 - j / 23) + ')';
-          ctx.lineWidth = 2.25 - j * 0.07;
-          ctx.stroke();
-        }
-        spark(major * Math.cos(phase), minor * Math.sin(phase), width * 0.023);
+        const x = width * 0.506 * Math.cos(phase);
+        const y = width * 0.135 * Math.sin(phase);
+        ctx.beginPath();
+        ctx.arc(
+          centerX + x * Math.cos(0.47) + y * Math.sin(0.47),
+          centerY - x * Math.sin(0.47) + y * Math.cos(0.47),
+          3,
+          0,
+          Math.PI * 2
+        );
+        ctx.fillStyle = '#ff8c44';
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#ff6a1a';
+        ctx.fill();
+        ctx.shadowBlur = 0;
       }
-      ctx.restore();
     };
-    orbit(Math.PI, 0);
-    orbit(Math.PI, 1);
-
-    // Directional light across the limb, with a dark lower hemisphere.
+    orbit(Math.PI);
     const glow = ctx.createRadialGradient(
-      centerX - radius * 0.44,
-      centerY - radius * 0.81,
+      centerX,
+      centerY - radius * 0.9,
       radius * 0.05,
       centerX,
       centerY,
       radius
     );
-    glow.addColorStop(0, '#4d3b32');
-    glow.addColorStop(0.45, '#141414');
+    glow.addColorStop(0, '#393735');
+    glow.addColorStop(0.45, '#181818');
     glow.addColorStop(1, '#000');
     ctx.fillStyle = glow;
     ctx.beginPath();
@@ -171,17 +154,8 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
     ctx.strokeStyle = 'rgba(255,255,255,.105)';
     ctx.stroke();
 
-    const dot = Math.max(0.88, radius * 0.0075);
-    const continents = ctx.createLinearGradient(
-      centerX,
-      centerY - radius,
-      centerX + radius * 0.46,
-      centerY + radius
-    );
-    continents.addColorStop(0, '#fff2e4');
-    continents.addColorStop(0.53, '#ebe8e4');
-    continents.addColorStop(0.95, '#e87430');
-    ctx.fillStyle = continents;
+    const dot = Math.max(1.1, radius * 0.008);
+    ctx.fillStyle = '#fff';
     for (let i = 0; i < pointCount; i++) {
       const x = xPoints[i] * cosL - zPoints[i] * sinL;
       const z = zPoints[i] * cosL + xPoints[i] * sinL;
@@ -189,7 +163,7 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
       const depth = 0.28 * yPoints[i] + z * 0.96;
 
       if (depth > 0) {
-        ctx.globalAlpha = 0.09 + 0.86 * Math.sqrt(depth) * (0.73 + 0.27 * y);
+        ctx.globalAlpha = 0.1 + 0.84 * Math.pow(depth, 0.68) * (0.72 + 0.28 * y);
         ctx.fillRect(centerX + x * radius, centerY - y * radius, dot, dot);
       }
     }
@@ -201,27 +175,14 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
     rim.addColorStop(1, '#ff6a1a');
     ctx.lineWidth = 1.25;
     ctx.strokeStyle = rim;
-
+    ctx.shadowColor = 'rgba(255,140,60,.65)';
+    ctx.shadowBlur = 46;
     ctx.beginPath();
     ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
     ctx.stroke();
-    const limb = ctx.createRadialGradient(
-      centerX,
-      centerY,
-      radius * 0.85,
-      centerX,
-      centerY,
-      radius * 1.07
-    );
-    limb.addColorStop(0, '#ff6a1a00');
-    limb.addColorStop(0.6, '#ff6a1a0e');
-    limb.addColorStop(0.68, '#ffae6b55');
-    limb.addColorStop(0.75, '#ff6a1a22');
-    limb.addColorStop(1, '#ff6a1a00');
-    ctx.fillStyle = limb;
-    ctx.fillRect(0, 0, width, height);
-    orbit(0, 1);
-    orbit(0, 0);
+    ctx.shadowBlur = 0;
+
+    orbit(0);
 
     const cityPoints = CITIES.map((city) => {
       const p = projectCity(city[1] * DEG, city[2] * DEG, l0);
@@ -251,12 +212,6 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
         const lift = Math.hypot(to.x - from.x, to.y - from.y) * 0.6;
         ctx.quadraticCurveTo((from.x + to.x) / 2, (from.y + to.y) / 2 - lift, to.x, to.y);
         ctx.stroke();
-        const u = (t / 2100 + b * 0.37) % 1;
-        spark(
-          from.x + (to.x - from.x) * u,
-          from.y + (to.y - from.y) * u - 2 * lift * u * (1 - u),
-          5
-        );
       }
     });
 
@@ -276,29 +231,15 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
       ctx.stroke();
 
       if (city.showLabel) {
-        // Offset callouts from the dense cluster of Gulf cities.
-        const side = index === 1 ? -1 : 1;
-        const vertical = index === 0 ? 1 : -1;
-        const reach = Math.min(72, radius * 0.28);
-        const endX = city.x + side * reach;
-        const endY = city.y + vertical * reach * 1.13;
-        ctx.beginPath();
-        ctx.moveTo(city.x, city.y);
-        ctx.lineTo(city.x + side * reach * 0.74, endY);
-        ctx.lineTo(endX, endY);
-        ctx.strokeStyle = '#ffaa6acc';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.font =
-          '600 ' + Math.max(10, Math.min(14, width * 0.021)) + 'px Inter, system-ui, sans-serif';
-        ctx.textAlign = side === 1 ? 'left' : 'right';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#fff';
-        ctx.strokeStyle = '#141414';
+        ctx.fillStyle = 'rgba(255,255,255,.85)';
+        ctx.font = '500 12px Inter, system-ui, sans-serif';
+        ctx.textAlign = index === 1 ? 'right' : 'left';
+        const dx = index === 1 ? -10 : 10;
+        const dy = index === 0 ? 28 : -13;
+        ctx.strokeStyle = '#101010';
         ctx.lineWidth = 3;
-        ctx.strokeText(city.label, endX + side * 5, endY);
-        ctx.fillText(city.label, endX + side * 5, endY);
-        ctx.lineWidth = 1;
+        ctx.strokeText(city.label, city.x + dx, city.y + dy);
+        ctx.fillText(city.label, city.x + dx, city.y + dy);
       }
     });
   };

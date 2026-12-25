@@ -52,8 +52,6 @@ export default function RedesignHero({
     let worker: Worker | undefined;
     let fallback: Awaited<ReturnType<typeof import('./globe').createGlobe>>;
     let requestedFallback = false;
-    let frame = 0;
-    let aim = 0;
 
     const update = () => {
       const width = host.clientWidth;
@@ -98,17 +96,6 @@ export default function RedesignHero({
       void still();
     }
 
-    const point = (event: PointerEvent) => {
-      if (!visible || motionPaused() || event.pointerType === 'touch' || !worker) return;
-      aim = event.type === 'pointerleave' ? 0 : (event.clientX / window.innerWidth) * 2 - 1;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        worker?.postMessage({ aim });
-      });
-    };
-    section.addEventListener('pointermove', point);
-    section.addEventListener('pointerleave', point);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       update();
@@ -123,9 +110,6 @@ export default function RedesignHero({
       document.removeEventListener('visibilitychange', update);
       unsubscribe();
       worker?.terminate();
-      section.removeEventListener('pointermove', point);
-      section.removeEventListener('pointerleave', point);
-      cancelAnimationFrame(frame);
       host.replaceChildren();
     };
   }, []);

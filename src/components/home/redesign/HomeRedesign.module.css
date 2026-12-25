@@ -324,27 +324,25 @@
 
 .orbit {
   position: absolute;
+  width: 57%;
   aspect-ratio: 1;
+  inset-inline-start: 50%;
   top: 50%;
+  translate: 0 -47%;
   pointer-events: none;
-  width: 60%;
-  inset-inline-start: 51%;
-  translate: 0 -49%;
 }
-
 .globe {
   position: absolute;
   inset: 0;
+  filter: drop-shadow(0 12px 24px #0009);
 }
-
 .globe canvas {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+  position: absolute;
+  inset: 0;
 }
-
 .orbit::before,
 .orbit::after,
 .globe::before {
@@ -353,32 +351,23 @@
   pointer-events: none;
   border-radius: 50%;
 }
-
 .orbit::before {
   inset: -28%;
   background:
-    radial-gradient(ellipse 30% 19% at 46% 70%, #ff6a1abd, transparent 87%),
-    radial-gradient(ellipse 33% 24% at 37% 32%, #ff9a533d, transparent 76%),
-    radial-gradient(closest-side, #ffffff14, transparent);
+    radial-gradient(ellipse 43% 33% at 53% 64%, #ff6a1ab0, transparent 78%),
+    radial-gradient(closest-side, #ffffff1f, transparent);
 }
-
 .orbit::after {
   inset: 3%;
-  background: repeating-conic-gradient(#ffe9cd6e 0deg 0.22deg, transparent 0.22deg 3deg);
-  mask-image: radial-gradient(
-    closest-side,
-    transparent 96%,
-    black 96.2%,
-    black 98%,
-    transparent 98.2%
-  );
+  border: 1px solid #ffffff23;
+  outline: 1px dashed #ffffff24;
+  outline-offset: 14px;
+  mask-image: linear-gradient(90deg, transparent, black 25%);
 }
-
 .globe::before {
   inset: 12.5%;
   background: radial-gradient(circle at 50% 20%, #333, #000 75%);
 }
-
 .hero::before {
   content: '';
   position: absolute;
@@ -490,10 +479,10 @@
     animation: fill 1.1s cubic-bezier(0.2, 0.76, 0.3, 1) both;
   }
   .orbit {
-    animation: approach 1.6s cubic-bezier(0.2, 0.72, 0.25, 1) backwards;
+    animation: landing 1.4s cubic-bezier(0.2, 0.65, 0.25, 1) backwards;
   }
   .orbit::after {
-    animation: rotateGuide 100s linear infinite;
+    animation: rotateGuide 135s linear infinite;
   }
   .scrollCue svg {
     animation: nudge 2.2s ease-in-out infinite;
@@ -502,12 +491,6 @@
     from {
       opacity: 0.05;
       transform: translateY(0.42em) rotateX(-30deg);
-    }
-  }
-  @keyframes approach {
-    from {
-      opacity: 0;
-      transform: translateX(5%) scale(0.84) rotate(-7deg);
     }
   }
   @keyframes landing {
@@ -536,16 +519,6 @@
       .hero {
         view-timeline-name: --hero;
       }
-      .globe {
-        animation: earthLeave linear both;
-        animation-timeline: --hero;
-        animation-range: exit 0% exit 95%;
-      }
-      @keyframes earthLeave {
-        to {
-          transform: translateY(23%) scale(1.21) rotate(6deg);
-        }
-      }
       .heroCopy {
         animation: leaveTitle linear both;
         animation-timeline: --hero;
@@ -567,14 +540,6 @@
   }
 }
 
-@media (min-width: 821px) {
-  .orbit {
-    mask-image: linear-gradient(to right, transparent, #0006 8%, #000 16%);
-  }
-  .orbit:dir(rtl) {
-    mask-image: linear-gradient(to left, transparent, #0006 8%, #000 16%);
-  }
-}
 @media (max-width: 1050px) {
   .heroCta .btn {
     padding: 15px 14px;
@@ -602,7 +567,7 @@
   .orbit {
     position: relative;
     margin: 0 auto;
-    width: min(89vw, 410px);
+    width: min(90vw, 415px);
     inset: auto;
     translate: none;
   }
@@ -1276,10 +1241,10 @@
 
 .pstage {
   position: sticky;
-  top: max(6rem, calc((100svh - min(40vw, 540px)) / 2));
+  top: max(88px, calc((100svh + 76px - min(41vw, 70svh, 600px)) / 2));
   width: 100%;
   aspect-ratio: 1;
-  max-height: 70svh;
+  max-height: min(70svh, calc(100svh - 112px));
   border-radius: 24px;
   border: 1px solid var(--line);
   background:
@@ -1469,7 +1434,18 @@
     padding-block: 1.45rem;
   }
 }
-@media (max-height: 550px) {
+@media (min-width: 801px) {
+  .pst {
+    min-height: max(210px, 43svh);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .pst:last-child {
+    min-height: max(260px, 52svh);
+  }
+}
+@media (max-width: 800px) and (max-height: 550px) {
   .pstage {
     position: relative;
     top: 0;
@@ -2298,7 +2274,8 @@
 }
 .process .head {
   position: sticky;
-  top: max(104px, calc(50svh - 266px));
+  top: max(88px, calc(50svh - 232px));
+  align-self: start;
   min-width: 0;
 }
 .process .mono,
@@ -2348,7 +2325,7 @@
   min-width: 0;
 }
 .fst {
-  min-height: clamp(184px, 30svh, 330px);
+  min-height: max(200px, 43svh);
   display: grid;
   grid-template-columns: minmax(62px, 20%) 1fr;
   align-content: center;
@@ -2453,7 +2430,28 @@
     font-size: clamp(34px, 10vw, 62px);
   }
 }
-@media (max-height: 640px), (prefers-reduced-motion: reduce) {
+/* Keep the artwork pinned below the floating header even on short laptops. */
+@media (min-width: 901px) {
+  .fst:last-child {
+    min-height: max(236px, 52svh);
+  }
+}
+@media (min-width: 901px) and (max-height: 740px) {
+  .process .head {
+    top: 88px;
+  }
+  .process .h2 {
+    font-size: clamp(36px, min(5vw, 10svh), 68px);
+  }
+  .process .mono {
+    margin-bottom: 12px;
+  }
+  .field {
+    height: clamp(130px, 35svh, 250px);
+    margin-top: 12px;
+  }
+}
+@media (max-width: 900px) and (max-height: 640px) {
   .process .head {
     position: static;
     box-shadow: none;
