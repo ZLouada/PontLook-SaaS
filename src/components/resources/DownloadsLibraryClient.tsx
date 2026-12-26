@@ -59,6 +59,7 @@ export function DownloadsLibraryClient({
   lang,
   sectionHeadings,
 }: DownloadsLibraryClientProps) {
+  const [failedCovers, setFailedCovers] = useState<Set<string>>(() => new Set());
   const [selectedTopic, setSelectedTopic] = useState('all');
   const [selectedType, setSelectedType] = useState('all');
   const [selectedFormat, setSelectedFormat] = useState('all');
@@ -154,6 +155,8 @@ export function DownloadsLibraryClient({
   }
 
   const renderToolCard = (tool: AdaptedDownload) => {
+    const cover = tool.image;
+    const localCover = cover?.startsWith('/payload-media/');
     const downloadUrl = tool.fileUrl
       ? `/api/download?url=${encodeURIComponent(tool.fileUrl)}&filename=${encodeURIComponent(`${tool.slug || 'pontlook-toolkit'}.${tool.format.toLowerCase()}`)}`
       : `/${lang}/contact?interest=${encodeURIComponent(tool.slug || tool.id)}`;
@@ -165,9 +168,11 @@ export function DownloadsLibraryClient({
       >
         <div>
           <div className="relative aspect-[16/10] w-full bg-gradient-to-br from-neutral-100 to-neutral-200 border-b border-neutral-200 overflow-hidden">
-            {tool.image ? (
+            {cover && !failedCovers.has(cover) ? (
               <Image
-                src={tool.image}
+                src={localCover ? `${cover}${cover.includes('?') ? '&' : '?'}cover=2` : cover}
+                unoptimized={localCover}
+                onError={() => setFailedCovers(previous => new Set(previous).add(cover))}
                 alt={tool.title}
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"

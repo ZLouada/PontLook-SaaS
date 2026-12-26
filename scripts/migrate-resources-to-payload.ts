@@ -218,7 +218,6 @@ async function run() {
   console.log(`[Payload Initialized Successfully]\n`)
 
   // 1. Media Migration
-  const mediaMap = new Map<string, number | string>()
   for (const m of referencedMedia) {
     console.log(`[Media] Processing ${m.filename}...`)
     // Check if media already exists
@@ -236,7 +235,6 @@ async function run() {
     if (existing.docs.length > 0) {
       const existingId = existing.docs[0].id
       console.log(`  -> Already exists with ID ${existingId}. Reusing record.`)
-      mediaMap.set(m.filename, existingId)
     } else {
       console.log(`  -> Uploading new media record from ${m.absPath}...`)
       const created = await payload.create({
@@ -261,11 +259,9 @@ async function run() {
         overrideAccess: true,
       })
       console.log(`  -> Created media ID ${created.id}`)
-      mediaMap.set(m.filename, created.id)
     }
   }
 
-  const spotlightMediaId = mediaMap.get('executive_training_room.jpg')
 
   // 2. Articles Migration
   console.log(`\n[Articles] Migrating ${sourceArticles.length} articles...`)
@@ -302,7 +298,6 @@ async function run() {
           publishedAt,
           excerpt: art.excerptEn,
           content: contentEn,
-          featuredImage: spotlightMediaId as any,
           status: 'published',
           meta: {
             title: art.titleEn,
@@ -324,7 +319,6 @@ async function run() {
           publishedAt,
           excerpt: art.excerptEn,
           content: contentEn,
-          featuredImage: spotlightMediaId as any,
           status: 'published',
           meta: {
             title: art.titleEn,
@@ -391,7 +385,6 @@ async function run() {
           fileSize: dl.fileSize,
           description: dl.descEn,
           features: featuresEn,
-          file: spotlightMediaId as any,
           status: 'published',
         },
         overrideAccess: true,
@@ -410,7 +403,6 @@ async function run() {
           fileSize: dl.fileSize,
           description: dl.descEn,
           features: featuresEn,
-          file: spotlightMediaId as any,
           status: 'published',
         },
         overrideAccess: true,

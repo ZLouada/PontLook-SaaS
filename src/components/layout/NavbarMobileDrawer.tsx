@@ -291,7 +291,7 @@ export default function NavbarMobileDrawer({
                   >
                     <div className="relative h-24 w-full bg-neutral-900 overflow-hidden">
                       <Image
-                        src={resourcesCard.image || '/executive_training_room.jpg'}
+                        src={resourcesCard.image || '/images/brand/og-main.png'}
                         alt={resourcesCard.title || ''}
                         fill
                         sizes="320px"

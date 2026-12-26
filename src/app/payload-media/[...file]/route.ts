@@ -114,6 +114,10 @@ async function handleFileRequest(
       // fallback to raw names
     }
 
+    if (/^executive_training_room(?:-\d+x\d+)?(?:\.(?:jpe?g|webp))?$/i.test(decodedBaseName)) {
+      return new NextResponse(null, { status: 410 });
+    }
+
     const searchDirs = [
       path.join(process.cwd(), 'public', 'payload-media'),
       path.join(process.cwd(), 'public', 'media'),
@@ -163,31 +167,11 @@ async function handleFileRequest(
       if (fileBuffer && foundPath) break;
     }
 
-    // If file is not found on disk, gracefully serve fallback placeholder image
     if (!fileBuffer || !foundPath) {
-      const fallbackPaths = [
-        path.join(process.cwd(), 'public', 'payload-media', 'executive_training_room.jpg'),
-        path.join(process.cwd(), 'public', 'executive_training_room.jpg'),
-        path.join(process.cwd(), 'public', 'media', 'executive_training_room.jpg'),
-      ];
-
-      for (const fb of fallbackPaths) {
-        try {
-          const fallbackBuffer = await fs.readFile(fb);
-          return new NextResponse(new Uint8Array(fallbackBuffer), {
-            status: 200,
-            headers: {
-              'Content-Type': 'image/jpeg',
-              'Cache-Control': 'no-cache, no-store, must-revalidate',
-              'Content-Length': fallbackBuffer.length.toString(),
-            },
-          });
-        } catch {
-          // continue
-        }
-      }
-
-      return new NextResponse('File not found', { status: 404 });
+      return new NextResponse('File not found', {
+        status: 404,
+        headers: { 'Cache-Control': 'no-store' },
+      });
     }
 
     const contentType = detectMimeType(fileBuffer, foundPath);

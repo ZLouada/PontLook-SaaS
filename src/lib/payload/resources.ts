@@ -32,6 +32,12 @@ export function getLocalizedValue<T = string>(val: any, locale?: string | null, 
 
 // Helper: Extract image URL from Payload Media relation or string
 export function getMediaUrl(media: any): string | null {
+  const url = resolveMediaUrl(media)
+  if (url && /(?:^|\/)executive_training_room(?:-\d+x\d+)?\.(?:jpe?g|webp)(?:[?#]|$)/i.test(url)) return null
+  return url
+}
+
+function resolveMediaUrl(media: any): string | null {
   if (!media) return null
 
   // If already a string
@@ -1849,7 +1855,7 @@ export const getNavbarResourcesCard = cache(async (locale: Locale = 'en'): Promi
     description: isAr
       ? 'دراسة ميدانية حول تحديات استقطاب وتأهيل المهندسين في مشاريع الطاقة بالخليج'
       : 'An executive analysis on talent bottlenecks and engineering capability building across GCC infrastructure.',
-    image: '/executive_training_room.jpg',
+    image: '/images/brand/og-main.png',
     link: `/${locale}/resources/blog/renewable-energy-skills-gap`,
     linkText: isAr ? 'قراءة التقرير' : 'Read report',
   }

@@ -10,7 +10,7 @@ export interface ResourceImageProps extends Omit<ImageProps, 'src'> {
 
 export function ResourceImage({
   src,
-  fallbackSrc = '/executive_training_room.jpg',
+  fallbackSrc = '/images/brand/og-main.png',
   alt,
   onError,
   className = '',

@@ -628,7 +628,7 @@ export default function Navbar({ lang, resourcesCard, nav }: Readonly<NavbarProp
                   description: isRtl
                     ? 'دراسة ميدانية حول تحديات استقطاب وتأهيل المهندسين في مشاريع الطاقة بالخليج'
                     : 'An executive analysis on talent bottlenecks and engineering capability building',
-                  image: '/executive_training_room.jpg',
+                  image: '/images/brand/og-main.png',
                   link: `/${lang}/resources/blog/renewable-energy-skills-gap`,
                   linkText: isRtl ? 'قراءة التقرير' : 'Read report',
                 };
@@ -819,7 +819,7 @@ export default function Navbar({ lang, resourcesCard, nav }: Readonly<NavbarProp
                           >
                             <div className="relative h-28 w-full bg-neutral-900 overflow-hidden">
                               <Image
-                                src={card.image || '/executive_training_room.jpg'}
+                                src={card.image || '/images/brand/og-main.png'}
                                 alt={card.title || ''}
                                 fill
                                 sizes="320px"
