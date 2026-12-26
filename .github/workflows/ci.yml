@@ -33,7 +33,7 @@ jobs:
           cache: 'npm'
 
       - name: 3. Clean Install Dependencies
-        run: npm ci
+        run: npm ci --include=dev
 
       - name: 4. Static TypeScript Typecheck
         run: npx tsc --noEmit
