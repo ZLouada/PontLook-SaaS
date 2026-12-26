@@ -170,7 +170,7 @@ export function DownloadsLibraryClient({
           <div className="relative aspect-[16/10] w-full bg-gradient-to-br from-neutral-100 to-neutral-200 border-b border-neutral-200 overflow-hidden">
             {cover && !failedCovers.has(cover) ? (
               <Image
-                src={localCover ? `${cover}${cover.includes('?') ? '&' : '?'}cover=2` : cover}
+                src={localCover ? `${cover}${cover.includes('?') ? '&' : '?'}cover=3` : cover}
                 unoptimized={localCover}
                 onError={() => setFailedCovers(previous => new Set(previous).add(cover))}
                 alt={tool.title}

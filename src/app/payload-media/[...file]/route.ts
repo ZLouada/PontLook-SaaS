@@ -5,6 +5,14 @@ import { verifyGatedMediaToken } from '@/lib/gated-media';
 
 export const dynamic = 'force-dynamic';
 
+// Deployment backups for the four published L&D covers. Payload uploads take priority.
+const coverBackups = new Map([
+  ['pontlook-ld-01.webp', 'pontlook-ld-01.webp'],
+  ['PontLook L&D Resource Series Covers.png', 'pontlook-ld-02.webp'],
+  ['PontLook L&D Resource Series Covers (1).png', 'pontlook-ld-03.webp'],
+  ['PontLook L&D Resource Series Covers (2).png', 'pontlook-ld-04.webp'],
+]);
+
 const MIME_MAP: Record<string, string> = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -167,6 +175,13 @@ async function handleFileRequest(
       if (fileBuffer && foundPath) break;
     }
 
+    const backup = !fileBuffer && fileSegments.length === 1 && coverBackups.get(decodedBaseName);
+    if (backup) {
+      const backupPath = path.join(process.cwd(), 'public', 'images', 'downloads', backup);
+      fileBuffer = await fs.readFile(backupPath).catch(() => null);
+      foundPath = backupPath;
+    }
+
     if (!fileBuffer || !foundPath) {
       return new NextResponse('File not found', {
         status: 404,
@@ -185,13 +200,15 @@ async function handleFileRequest(
       }
     }
 
+    const cacheControl = backup ? 'no-cache' : 'public, max-age=31536000, immutable';
+
     // If HEAD request, return headers without body
     if (req.method === 'HEAD') {
       return new NextResponse(null, {
         status: 200,
         headers: {
           'Content-Type': contentType,
-          'Cache-Control': 'public, max-age=31536000, immutable',
+          'Cache-Control': cacheControl,
           'Content-Length': fileBuffer.length.toString(),
         },
       });
@@ -201,7 +218,7 @@ async function handleFileRequest(
       status: 200,
       headers: {
         'Content-Type': contentType,
-        'Cache-Control': 'public, max-age=31536000, immutable',
+        'Cache-Control': cacheControl,
         'Content-Length': fileBuffer.length.toString(),
       },
     });
