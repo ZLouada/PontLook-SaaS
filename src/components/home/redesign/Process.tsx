@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Dictionary } from '@/i18n/dictionaries/en';
-import { observeScroll } from '@/components/home/redesign/observeScroll';
+import { observeScroll } from '@/lib/observeScroll';
 import { createMatchingField } from './matchingField';
 import { useMotionPaused } from './useHomeMotion';
 import s from './HomeRedesign.module.css';

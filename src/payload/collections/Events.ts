@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { isAdmin, isEditorOrAdmin, isPublishedOrAuthenticated } from '../access'
+import { isEditorOrAdmin, isPublishedOrAuthenticated } from '../access'
 import { revalidateEventChange, revalidateEventDelete } from '../hooks/revalidate'
 import { formatSlug } from '../utilities/formatSlug'
 

@@ -14,8 +14,6 @@ import {
   Download,
   Calendar,
   Mail,
-  MapPin,
-  Cpu,
   GraduationCap,
   TrendingUp,
   ShieldCheck,

@@ -221,7 +221,7 @@
   padding-inline-end: 1.35rem;
   background: transparent;
   font-weight: 650;
-  font-size: 0.96rem;
+  font-size: 1rem;
   line-height: 1.6;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -841,7 +841,7 @@
     stroke-width: 1.55;
   }
 }
-@media (max-height: 520px) {
+@media (max-height: 520px), (prefers-reduced-motion: reduce), (scripting: none) {
   .ft-process::after {
     display: none;
   }
@@ -1059,7 +1059,14 @@
 }
 @media (max-width: 370px) {
   .ft-finder {
+    grid-template-columns: minmax(0, 1fr);
     padding: 0.6rem;
+  }
+  .ft-field:nth-child(odd) {
+    border-inline-end: 0;
+  }
+  .ft-field:nth-child(3) {
+    border-bottom: 1px solid var(--rule);
   }
   .ft-field {
     padding: 0.65rem 0.4rem;

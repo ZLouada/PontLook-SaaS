@@ -1,5 +1,7 @@
 'use client';
 
+import { observeScroll } from '@/lib/observeScroll';
+
 import { useEffect, useRef, useState } from 'react';
 import type { AboutCopy } from './shared';
 import s from './WhoRedesign.module.css';
@@ -194,10 +196,8 @@ export default function Process({ copy, isAr }: { copy: AboutCopy['process']; is
   useEffect(() => {
     const outer = shell.current,
       inner = pin.current;
-    if (!outer || !inner || !window.ResizeObserver) return;
-    let frame = 0;
+    if (!outer || !inner) return;
     const update = () => {
-      frame = 0;
       const box = outer.getBoundingClientRect();
       const view = inner.getBoundingClientRect();
       const travel = box.height - view.height;
@@ -212,27 +212,12 @@ export default function Process({ copy, isAr }: { copy: AboutCopy['process']; is
         )
       );
     };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
     const measure = () => {
       // Centre the sticky section below the navbar, or let its heading scroll past on short screens.
       const space = window.innerHeight - inner.offsetHeight;
       inner.style.top = Math.min(space, space / 2 + 36) + 'px';
-      schedule();
     };
-    const resize = new ResizeObserver(measure);
-    resize.observe(outer);
-    resize.observe(inner);
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', measure);
-    measure();
-    return () => {
-      window.removeEventListener('resize', measure);
-      resize.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
-    };
+    return observeScroll(outer, update, { panel: inner, measure });
   }, [copy.steps.length]);
   return (
     <section className={s.process} id="how-we-work" ref={shell} data-nav-theme="dark">

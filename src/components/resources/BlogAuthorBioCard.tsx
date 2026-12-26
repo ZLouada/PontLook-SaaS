@@ -19,7 +19,6 @@ interface BlogAuthorBioCardProps {
 
 export function BlogAuthorBioCard({ author, isAr = false }: BlogAuthorBioCardProps) {
   const authorName = author?.name || 'PontLook Research';
-  const authorRole = author?.role || (isAr ? 'فريق التحرير والبحوث' : 'Editorial & Intelligence Team');
   const authorBio =
     author?.bio ||
     (isAr

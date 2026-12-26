@@ -17,7 +17,6 @@ import {
   calculateKeywordDensity,
   checkKeywordInText,
   findKeywordOccurrences,
-  normalizeText,
   parseSecondaryKeywords,
 } from './KeywordAnalyzer'
 

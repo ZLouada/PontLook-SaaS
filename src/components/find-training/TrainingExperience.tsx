@@ -1,5 +1,7 @@
 'use client';
 
+import { observeScroll } from '@/lib/observeScroll';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
@@ -114,10 +116,8 @@ function useMatchingStage(count: number) {
     const pinned = panel.current;
     if (!track || !pinned) return;
 
-    let frame = 0;
     let previous = -1;
     const update = () => {
-      frame = 0;
       const bounds = track.getBoundingClientRect();
       const view = pinned.getBoundingClientRect();
       // Read actual sticky travel, including the first and last resting positions.
@@ -130,26 +130,11 @@ function useMatchingStage(count: number) {
         setStage(next);
       }
     };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
     const measure = () => {
       // On smaller screens let the heading pass before holding the timeline.
       pinned.style.top = Math.min(0, window.innerHeight - pinned.offsetHeight) + 'px';
-      schedule();
     };
-    const observer = new ResizeObserver(measure);
-    observer.observe(pinned);
-    observer.observe(track);
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', measure);
-    measure();
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', measure);
-      cancelAnimationFrame(frame);
-    };
+    return observeScroll(track, update, { panel: pinned, measure });
   }, [count]);
 
   return { section, panel, stage };
@@ -231,18 +216,11 @@ export default function TrainingExperience({ lang, copy, seo }: TrainingProps) {
   return (
     <div className="ft" dir={ar ? 'rtl' : 'ltr'} data-nav-theme="light" data-nav-light="true">
       <section className="ft-hero" aria-labelledby="ft-title">
-        {/* Each candidate is encoded once from the original render. Avoid a second lossy pass. */}
         <picture className="ft-backdrop">
-          <source
-            media="(min-width: 1051px)"
-            type="image/webp"
-            srcSet="/images/find-training/bridge-f90855b-1080.webp 1080w, /images/find-training/bridge-f90855b-1402.webp 1402w"
-            sizes="(min-width: 1321px) 700px, 53vw"
-          />
           <source
             type="image/webp"
             srcSet="/images/find-training/bridge-f90855b-720.webp 720w, /images/find-training/bridge-f90855b-1080.webp 1080w, /images/find-training/bridge-f90855b-1402.webp 1402w"
-            sizes="(max-width: 620px) 100vw, (max-width: 740px) 620px, 53vw"
+            sizes="(max-width: 620px) 100vw, (max-width: 740px) 620px, (min-width: 1321px) 700px, 53vw"
           />
           <Image
             src="/images/find-training/bridge-f90855b-1402.webp"

@@ -45,19 +45,6 @@ export type PontLookCategorySlug = (typeof PONTLOOK_CATEGORIES)[number]['value']
 
 export const DEFAULT_CATEGORY_SLUG: PontLookCategorySlug = 'leadership';
 
-export const CATEGORY_SELECT_OPTIONS = PONTLOOK_CATEGORIES.map((c) => ({
-  label: c.labelEn,
-  value: c.value,
-}));
-
-/**
- * Validates whether a given slug string matches one of the canonical 8 categories.
- */
-export function isValidCategorySlug(slug?: string | null): slug is PontLookCategorySlug {
-  if (!slug) return false;
-  return PONTLOOK_CATEGORIES.some((c) => c.value === slug);
-}
-
 /**
  * Normalizes an arbitrary category string (or legacy string) to one of the 8 canonical slugs.
  * Falls back to 'leadership' if missing or unrecognized.

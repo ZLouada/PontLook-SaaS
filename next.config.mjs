@@ -34,7 +34,7 @@ const securityHeaders = [
       "img-src 'self' data: blob: https: https://www.google-analytics.com https://www.googletagmanager.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "frame-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://tableau.com https://*.tableau.com",
-      "connect-src 'self' https://api.web3forms.com https://*.resend.com https://*.supabase.co https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://api.mixpanel.com https://api-eu.mixpanel.com https://api-js.mixpanel.com https://www.facebook.com https://connect.facebook.net https://www.googletagmanager.com",
+      "connect-src 'self' https://api.web3forms.com https://*.supabase.co https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://api.mixpanel.com https://api-eu.mixpanel.com https://api-js.mixpanel.com https://www.facebook.com https://connect.facebook.net https://www.googletagmanager.com",
       "worker-src 'self' blob:",
       "frame-ancestors 'self'",
       "base-uri 'self'",
@@ -119,7 +119,9 @@ const nextConfig = {
     ],
   },
   experimental: {
-    optimizePackageImports: ['lucide-react', 'framer-motion'],
+    webpackBuildWorker: true,
+    webpackMemoryOptimizations: true,
+    optimizePackageImports: ['framer-motion'],
   },
   async headers() {
     return [

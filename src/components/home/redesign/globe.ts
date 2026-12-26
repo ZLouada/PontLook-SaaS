@@ -67,6 +67,8 @@ export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
   };
 
   const size = (nextWidth: number, dpr: number) => {
+    // Resizing clears the backing store, even when the dimensions are unchanged.
+    if (width === nextWidth && canvas.width === Math.floor(nextWidth * dpr)) return;
     width = nextWidth;
     radius = width * 0.375;
     height = width;

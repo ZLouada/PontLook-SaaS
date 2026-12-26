@@ -171,6 +171,7 @@
   text-underline-offset: 0.35rem;
 }
 .landscape {
+  display: block;
   position: relative;
   margin-top: max(-6vw, -110px);
   mask-image: linear-gradient(transparent, #000 13%);

@@ -8,9 +8,14 @@ export default function ProvidersHero({ isAr, lang }: { isAr: boolean; lang: str
   return (
     <section id="hero">
       <div className={styles.scene}>
-        <div className={styles.art}>
-          <Image src="/images/providers/gateway.webp" width={1254} height={1254} priority unoptimized alt="" />
-        </div>
+        <picture className={styles.art}>
+          <source
+            type="image/webp"
+            srcSet="/images/providers/gateway-640.webp 640w, /images/providers/gateway-960.webp 960w, /images/providers/gateway.webp 1254w"
+            sizes="(max-width: 800px) 100vw, (max-width: 1020px) 50vw, 54vw"
+          />
+          <Image src="/images/providers/gateway.webp" width={1254} height={1254} loading="eager" fetchPriority="high" unoptimized alt="" />
+        </picture>
         <div className={styles.wrap}>
           <div className={styles.intro}>
             <p className={styles.eyebrow}>{t('For training providers', 'لمزودي التدريب')}</p>

@@ -146,46 +146,20 @@
       scroll-behavior: auto !important;
     }
     /* Looping decoration: stop it outright rather than snapping to the end frame. */
-    .marquee-track,
     .signal-ring,
-    .ken-burns,
-    .text-shimmer::before,
-    .conic-rim,
-    .rail-pulse,
-    .node-halo {
+    .text-shimmer::before {
       animation: none !important;
-    }
-    .node-halo {
-      opacity: 0 !important;
     }
     .signal-ring {
       opacity: 0 !important;
     }
-    .ken-burns {
-      transform: scale(1.05);
-    }
   }
-  /* ── Touch device tuning ──────────────────────────────────────────────
-     Looping indicators used to be switched off wholesale here, which is most of
-     why the phone read as dead next to the desktop. Pulses, pings and signal
-     rings animate only `opacity` and `transform`, so the compositor runs them
-     without repainting — they are close to free, and they are the only motion a
-     static phone screen has. Keep them, and spend the budget on containment and
-     on cheapening the handful of loops that genuinely cost something. */
   @media (pointer: coarse) {
     /* Keep each repeating indicator's paint inside its own box. */
     .signal,
     .animate-ping,
     .animate-pulse {
       contain: layout style paint;
-    }
-    /* Long translating tracks are the one expensive loop on a phone. Slow it
-       rather than stopping it: still clearly moving, fewer frames composited. */
-    .marquee-track {
-      animation-duration: calc(var(--marquee-duration, 32s) * 1.35);
-    }
-    .ken-burns {
-      animation-duration: 42s;
     }
     /* A :hover sweep fires on tap on touch and then stays stuck mid-sweep. */
     .sheen:hover::after {
@@ -222,6 +196,9 @@
     font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
     letter-spacing: -0.02em;
     line-height: 1.12;
+  }
+  main :where(h1, h2, h3, p, li, a, button) {
+    overflow-wrap: anywhere;
   }
   /* Offset must be an explicit dark value, otherwise the ring renders a white
      halo against the canvas. */
@@ -276,55 +253,6 @@
     @apply mx-auto w-full max-w-[1240px] 2xl:max-w-[1360px] px-3.5 xs:px-4 sm:px-8 lg:px-12;
   }
 
-  /* --- Vertical rhythm ---------------------------------------------------- */
-  /* Two stacked sections meet as double padding, so on a phone this is also the
-     size of the black gap between them — tightened from 56px to 48px so the
-     rhythm reads as a seam rather than a dead zone. */
-  .section {
-    @apply py-12 xs:py-14 sm:py-28 lg:py-32;
-  }
-  .section-tight {
-    @apply py-9 xs:py-11 sm:py-20;
-  }
-
-  /* --- Type scale --------------------------------------------------------- */
-  /* Mobile sizes are set as explicit rem rather than clamp(): Tailwind inlines
-     `sm:`/`lg:` variants as nested @media at the @apply position, so a plain
-     font-size declaration after it would win at every width and flatten the
-     desktop end of the ladder. */
-  .display {
-    @apply font-heading font-medium text-white tracking-[-0.035em]
-           text-[1.75rem] xs:text-[2.125rem] sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[72px] 2xl:text-[80px]
-           leading-[1.1] sm:leading-[1.06];
-  }
-  .h-section {
-    @apply font-heading font-semibold text-white tracking-[-0.03em]
-           text-[1.5rem] xs:text-[1.75rem] sm:text-3xl lg:text-[40px]
-           leading-[1.18] sm:leading-[1.15];
-  }
-  .h-card {
-    @apply font-heading font-semibold text-white tracking-[-0.02em]
-           text-lg sm:text-xl leading-snug;
-  }
-  .lead {
-    @apply text-base sm:text-lg text-neutral-400 leading-relaxed;
-  }
-
-  /* --- Mobile rails ------------------------------------------------------- */
-  /* Scroller behind src/components/shared/Rail.tsx. `overscroll-behavior-x` is
-     the important one: without it a swipe that runs off the end of the deck is
-     handed to the browser as a back-navigation gesture. */
-  .rail {
-    @apply flex snap-x snap-mandatory overflow-x-auto;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .rail::-webkit-scrollbar {
-    display: none;
-  }
-
   /* --- Surfaces ----------------------------------------------------------- */
   /* The inset top highlight is what gives dark panels an edge to catch light. */
   .surface {
@@ -334,11 +262,6 @@
       inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
       0 1px 3px 0 rgba(0, 0, 0, 0.6),
       0 12px 28px -8px rgba(0, 0, 0, 0.5);
-  }
-  .surface-inner {
-    background-color: #16171B;
-    border: 1px solid #26282D;
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
   }
 
   .btn {
@@ -350,9 +273,6 @@
 
   .card {
     @apply surface rounded-2xl sm:rounded-3xl text-white p-4 xs:p-6 sm:p-8 transition-all duration-300 hover:border-white/20;
-  }
-  .card-linear-inner {
-    @apply surface-inner rounded-xl;
   }
 
   .chip {
@@ -371,17 +291,9 @@
 }
 
 @layer utilities {
-  .scrollbar-none {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .scrollbar-none::-webkit-scrollbar {
-    display: none;
-  }
-
   /* Grows a small control's tappable box to the 44px guideline without changing
      how it looks. Needs a positioned, non-clipping element — do not put it on
-     anything that already owns its ::after (.sheen, .spotlight). */
+     anything that already owns its ::after (.sheen). */
   .tap-target {
     position: relative;
   }
@@ -396,24 +308,8 @@
   }
 
   /* Home-indicator clearance on iOS. */
-  .pt-safe {
-    padding-top: env(safe-area-inset-top, 0px);
-  }
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  .mb-safe {
-    margin-bottom: env(safe-area-inset-bottom, 0px);
-  }
-
-  /* `svh` is the small viewport — the height with mobile browser chrome shown.
-     Unlike `vh` it does not change as that chrome collapses on scroll, so a
-     full-height hero sized this way stops shifting under the user. */
-  .h-dynamic-screen {
-    height: 100svh;
-  }
-  .min-h-dynamic-screen {
-    min-height: 100svh;
   }
 }
 
@@ -447,22 +343,6 @@
   -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04) !important;
-}
-
-.liquid-glass-mobile-scrolled {
-  background: rgba(10, 11, 15, 0.85) !important;
-  backdrop-filter: blur(24px) saturate(180%) contrast(105%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) contrast(105%) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.8) !important;
-}
-
-.liquid-glass-mobile-light {
-  background: rgba(255, 255, 255, 0.80) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05) !important;
 }
 
 .liquid-glass-capsule-dark {
@@ -524,47 +404,6 @@
   100% { transform: scale(1.9); opacity: 0; }
 }
 
-/* ==========================================================================
-   Marquee — CSS-driven so hover genuinely pauses it
-   ========================================================================== */
-.marquee-track {
-  animation: marquee-x var(--marquee-duration, 32s) linear infinite;
-  will-change: transform;
-}
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee-x {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(var(--marquee-to, -33.333%), 0, 0); }
-}
-
-/* ==========================================================================
-   Hover effects
-   ========================================================================== */
-/* Pointer-tracked highlight. Coordinates arrive as CSS vars from Spotlight.tsx. */
-.spotlight:not(.sticky) {
-  position: relative;
-}
-.spotlight::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s var(--ease-out);
-  background: radial-gradient(
-    var(--spot-radius, 340px) circle at var(--spot-x, 50%) var(--spot-y, 0%),
-    rgba(255, 255, 255, 0.07),
-    transparent 62%
-  );
-}
-.spotlight[data-spot='on']::after {
-  opacity: 1;
-}
-
 /* Light sweeping across a button on hover. */
 .sheen {
   position: relative;
@@ -576,7 +415,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -60%;
+  inset-inline-start: -60%;
   width: 45%;
   z-index: -1;
   pointer-events: none;
@@ -584,36 +423,16 @@
   transform: skewX(-14deg);
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16), transparent);
 }
+.sheen:dir(rtl)::after {
+  --sheen-travel: -340%;
+}
 .sheen:hover::after {
   animation: sheen 0.85s var(--ease-out);
 }
 @keyframes sheen {
   0%   { opacity: 0; transform: translateX(0) skewX(-14deg); }
   12%  { opacity: 1; }
-  100% { opacity: 0; transform: translateX(340%) skewX(-14deg); }
-}
-
-/* Slow drift on hero imagery. */
-.ken-burns {
-  animation: ken-burns 28s var(--ease-out) infinite alternate;
-  will-change: transform;
-}
-@keyframes ken-burns {
-  from { transform: scale(1.05) translate3d(0, 0, 0); }
-  to   { transform: scale(1.13) translate3d(-1.2%, -1.4%, 0); }
-}
-
-/* ==========================================================================
-   Texture — breaks up banding across large gradient fields
-   ========================================================================== */
-.grain::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.22;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  100% { opacity: 0; transform: translateX(var(--sheen-travel, 340%)) skewX(-14deg); }
 }
 
 /* ==========================================================================
@@ -661,181 +480,6 @@
 .animate-border-beam {
   animation: border-beam var(--duration, 12s) infinite linear;
 }
-
-/* ==========================================================================
-   Console chrome — animated surfaces for the provider / buyer detail windows
-   ========================================================================== */
-
-/* A laser that orbits a card's border. The markup masks it with an inset core
-   so only a ~1px rim of the rotating cone stays visible. */
-@keyframes conic-rim {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to   { transform: translate(-50%, -50%) rotate(360deg); }
-}
-.conic-rim {
-  animation: conic-rim var(--rim-duration, 4.5s) linear infinite;
-  will-change: transform;
-}
-
-/* Signal travelling along the hairline rail that links the three cards. The
-   band is painted as a background so the motion stays off the layout path. */
-.rail-pulse {
-  background-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    transparent 42%,
-    var(--rail-color, rgba(255, 92, 0, 0.9)) 50%,
-    transparent 58%,
-    transparent 100%
-  );
-  background-size: 260% 100%;
-  background-repeat: no-repeat;
-  animation: rail-pulse var(--rail-duration, 6s) linear infinite;
-}
-@keyframes rail-pulse {
-  from { background-position: 100% 0; }
-  to   { background-position: 0% 0; }
-}
-/* Flow reads right-to-left on the Arabic layout. */
-[dir='rtl'] .rail-pulse {
-  animation-direction: reverse;
-}
-
-/* Breathing halo on an active pipeline node. */
-@keyframes node-halo {
-  0%   { transform: scale(0.85); opacity: 0.55; }
-  70%  { transform: scale(1.75); opacity: 0; }
-  100% { transform: scale(1.75); opacity: 0; }
-}
-.node-halo {
-  animation: node-halo var(--halo-duration, 2.8s) var(--ease-out) infinite;
-}
-
-/* Swift, smooth entrance for hero large typography letters */
-@keyframes in {
-  from {
-    opacity: 0.8;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* 3D Kinetic Cubes GPU keyframes */
-@keyframes kinetic-spin-slow {
-  from { transform: rotateY(0deg) rotateX(-25deg); }
-  to   { transform: rotateY(360deg) rotateX(-25deg); }
-}
-
-@keyframes kinetic-orbit-reverse {
-  from { transform: rotateY(0deg); }
-  to   { transform: rotateY(-360deg); }
-}
-
-@keyframes kinetic-float-bob {
-  0%, 100% { transform: translateY(-6px); }
-  50%      { transform: translateY(6px); }
-}
-
-@keyframes kinetic-float-bob-rev {
-  0%, 100% { transform: translateY(6px); }
-  50%      { transform: translateY(-6px); }
-}
-
-.animate-kinetic-spin {
-  animation: kinetic-spin-slow 10s linear infinite;
-}
-
-.animate-kinetic-orbit {
-  animation: kinetic-orbit-reverse 7s linear infinite;
-}
-
-.animate-kinetic-bob {
-  animation: kinetic-float-bob 3.5s ease-in-out infinite;
-}
-
-.animate-kinetic-bob-rev {
-  animation: kinetic-float-bob-rev 3.6s ease-in-out infinite;
-}
-
-@keyframes rise {
-  from {
-    transform: translate(-50%, 55%);
-  }
-  to {
-    transform: translate(-50%, 0);
-  }
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-kinetic-spin,
-  .animate-kinetic-orbit,
-  .animate-kinetic-bob,
-  .animate-kinetic-bob-rev {
-    animation: none !important;
-  }
-}
-
-/* Hide scrollbars utility across all modern and legacy browsers */
-.no-scrollbar::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-}
-.no-scrollbar {
-  -ms-overflow-style: none !important;
-  scrollbar-width: none !important;
-}
-
-@keyframes story-fade {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.story-fade {
-  animation: story-fade 0.5s var(--ease-out) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .story-fade {
-    animation: none;
-  }
-}
-
-.reveal-ready .rv {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.reveal-ready .rv.on {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal-ready .rv,
-  .reveal-ready .rv.on {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }}
 
 @media screen {
   footer[data-nav-dark] {

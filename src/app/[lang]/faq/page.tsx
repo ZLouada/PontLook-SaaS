@@ -56,7 +56,6 @@ export async function generateStaticParams() {
 export default async function FAQPage({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
-  const isAr = isArabicLocale(lang);
   const dict = await getDictionary(lang);
   const copy = dict.pages.faq;
   const seo = getSeoCopy('faq', lang);

@@ -255,7 +255,7 @@ export default function Navbar({ lang, resourcesCard, nav }: Readonly<NavbarProp
         ref={headerRef}
         className={`fixed inset-x-0 mx-auto z-50 liquid-glass-morph-header transition-all duration-300 ${
           scrolled
-            ? `top-2 xs:top-3 w-[94%] sm:w-[92%] max-w-5xl rounded-full py-2 sm:py-2.5 px-3.5 xs:px-4 sm:px-6 ${
+            ? `top-[max(0.5rem,env(safe-area-inset-top))] xs:top-[max(0.75rem,env(safe-area-inset-top))] w-[94%] sm:w-[92%] max-w-5xl rounded-full py-2 sm:py-2.5 px-3.5 xs:px-4 sm:px-6 ${
                 isLightSection ? 'liquid-glass-capsule-light' : 'liquid-glass-capsule-dark'
               }`
             : isLightSection

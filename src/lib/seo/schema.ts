@@ -1,43 +1,7 @@
 import { SITE_URL } from './metadata';
 
 /**
- * 1. Global Organization Schema
- */
-export function buildOrganizationSchema() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': `${SITE_URL}/#organization`,
-    name: 'PontLook',
-    legalName: 'Firstnestcare, LLC',
-    url: SITE_URL,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${SITE_URL}/images/brand/pontlook-logo-orange.png`,
-      caption: 'PontLook Corporate Training Matchmaking Agency',
-      width: 400,
-      height: 100,
-    },
-    image: `${SITE_URL}/images/brand/og-main.png`,
-    description:
-      'Corporate training matchmaking agency connecting companies in Saudi Arabia, the UAE, and the GCC with training providers. Free for companies; providers pay only after a deal is closed.',
-    sameAs: [
-      'https://www.linkedin.com/company/pontlook',
-      'https://twitter.com/pontlook',
-    ],
-    contactPoint: [
-      {
-        '@type': 'ContactPoint',
-        contactType: 'customer support',
-        email: 'partnerships@pontlook.com',
-        availableLanguage: ['en', 'ar'],
-      },
-    ],
-  };
-}
-
-/**
- * 4. BreadcrumbList Schema
+ * BreadcrumbList Schema
  */
 export interface BreadcrumbItem {
   name: string;
@@ -58,7 +22,7 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
 }
 
 /**
- * 5. FAQPage Schema
+ * FAQPage Schema
  */
 export function buildFAQSchema(faqs: Array<{ q: string; a: string }>) {
   return {
@@ -76,7 +40,7 @@ export function buildFAQSchema(faqs: Array<{ q: string; a: string }>) {
 }
 
 /**
- * 6. Provider Network Organization Schema
+ * Provider Network Organization Schema
  */
 export function buildProviderNetworkSchema({
   lang = 'en',
@@ -112,7 +76,7 @@ export function buildProviderNetworkSchema({
 }
 
 /**
- * 7. BlogPosting Schema
+ * BlogPosting Schema
  */
 export interface BlogPostingSchemaOptions {
   url: string;
@@ -186,4 +150,3 @@ export function buildBlogPostingSchema({
 
   return schema;
 }
-

@@ -8,7 +8,6 @@ import '../globals.css';
 import { getDictionary, Locale, locales } from '@/i18n';
 import {
   isArabicLocale,
-  getLocaleDirection,
   getHtmlLang,
   getCountryCode,
   getBaseLanguage,

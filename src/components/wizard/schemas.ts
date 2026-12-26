@@ -14,59 +14,6 @@ export const GCC_COUNTRIES = [
 
 export { GCC_CITIES } from './cities';
 
-export interface TrainingDomainItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  keywords: string[];
-  iconName: 'Crown' | 'TrendingUp' | 'Cpu' | 'ShieldAlert' | 'Kanban' | 'Sliders';
-}
-
-export const TRAINING_DOMAINS: TrainingDomainItem[] = [
-  {
-    id: 'executive_leadership',
-    title: 'Executive Leadership & Management',
-    subtitle: 'C Suite, Director Level, Strategic Alignment & Vision 2030 Leadership',
-    keywords: ['leadership', 'c-suite', 'executive', 'management', 'vision 2030', 'strategy', 'change management', 'board', 'director'],
-    iconName: 'Crown',
-  },
-  {
-    id: 'b2b_sales',
-    title: 'B2B Sales & Commercial Negotiation',
-    subtitle: 'Enterprise Account Strategy, High Stakes Deal Closing & Commercial Excellence',
-    keywords: ['sales', 'b2b', 'negotiation', 'commercial', 'account management', 'deal closing', 'enterprise sales', 'revenue'],
-    iconName: 'TrendingUp',
-  },
-  {
-    id: 'ai_data_tech',
-    title: 'AI, Data & Tech Transformation',
-    subtitle: 'Generative AI for Executives, Data Literacy & Modern Tech Capability',
-    keywords: ['ai', 'artificial intelligence', 'genai', 'generative ai', 'data', 'tech', 'digital transformation', 'analytics', 'cloud', 'python'],
-    iconName: 'Cpu',
-  },
-  {
-    id: 'grc_compliance',
-    title: 'Governance, Risk & Compliance (GRC)',
-    subtitle: 'Regional Regulatory Mandates, Board Oversight, Internal Audit & Risk Frameworks',
-    keywords: ['grc', 'governance', 'risk', 'compliance', 'audit', 'esg', 'regulatory', 'cybersecurity', 'anti-money laundering', 'aml', 'sama', 'cma'],
-    iconName: 'ShieldAlert',
-  },
-  {
-    id: 'pm_agile',
-    title: 'Project Management & Agile Delivery',
-    subtitle: 'PMP, Agile Scrum, PMO Strategy & Megaproject Execution',
-    keywords: ['pmp', 'project management', 'agile', 'scrum', 'pmo', 'megaprojects', 'prince2', 'delivery', 'kanban'],
-    iconName: 'Kanban',
-  },
-  {
-    id: 'other',
-    title: 'Other Specialized Domain',
-    subtitle: 'Custom workforce requirements, technical certifications, or niche programs',
-    keywords: ['other', 'custom', 'niche', 'certifications', 'tailored', 'specialized', 'engineering', 'finance'],
-    iconName: 'Sliders',
-  },
-];
-
 export const DELIVERY_MODES = [
   {
     id: 'in_person',

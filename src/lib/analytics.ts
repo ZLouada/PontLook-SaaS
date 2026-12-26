@@ -209,15 +209,6 @@ export function markLeadCaptured(): void {
   }
 }
 
-export function isLeadCaptured(): boolean {
-  if (!isBrowser()) return false;
-  try {
-    return localStorage.getItem('pontlook_lead_captured') === 'true';
-  } catch {
-    return false;
-  }
-}
-
 export function trackLeadSuccess(params: {
   form_name: 'contact_us' | 'company_intake' | 'provider_application' | string;
   form_id: string;
@@ -235,20 +226,6 @@ export function trackLeadSuccess(params: {
   fireGa('generate_lead', safe);
   fireMeta('Lead', safe);
   trackMixpanel('generate_lead', safe);
-}
-
-export function trackMeetingBooked(params: {
-  locale: string;
-  market?: Market;
-  booking_type: string;
-  dedupe_key: string;
-}): void {
-  if (dedupe(params.dedupe_key)) return;
-  const { dedupe_key: _dedupeKey, ...properties } = params;
-  const safe = { ...properties, market: params.market || inferMarket(params.locale), appointment_status: 'confirmed' };
-  fireGa('meeting_booked', safe);
-  fireMeta('Schedule', safe);
-  trackMixpanel('meeting_booked', safe);
 }
 
 export function trackContactClick(params: {
@@ -312,25 +289,6 @@ export function trackStaticPdfDownload(params: {
   }, true);
 }
 
-export function trackSiteSearch(params: {
-  search_term: string;
-  locale: string;
-  market?: Market;
-}): void {
-  const safe = sanitizeTrackingParams({
-    search_term: params.search_term,
-    locale: params.locale,
-    market: params.market || inferMarket(params.locale),
-  });
-  fireGa('search', safe);
-  fireMeta('Search', {
-    search_string: safe.search_term,
-    locale: safe.locale,
-    market: safe.market,
-  });
-  trackMixpanel('search', safe);
-}
-
 export function trackServiceView(params: {
   service_name: string;
   service_category: string;
@@ -346,46 +304,6 @@ export function trackServiceView(params: {
   fireGa('view_service', safe);
   fireMeta('ViewContent', safe);
   trackMixpanel('view_service', safe);
-}
-
-export function trackCtaClick(params: {
-  cta_name: string;
-  cta_location: string;
-  link_url: string;
-  link_text: string;
-  locale?: string;
-  market?: Market;
-}): void {
-  fireGa('cta_click', params);
-  fireMeta('CTA_Click', params, true);
-  trackMixpanel('cta_click', params);
-}
-
-export function trackResourceShare(params: {
-  method: string;
-  content_type: string;
-  item_id: string;
-  locale?: string;
-}): void {
-  fireGa('share', params);
-  trackMixpanel('share', params);
-}
-
-export function trackSelectContent(params: {
-  content_id: string;
-  content_type: string;
-  locale?: string;
-  service_name?: string;
-}): void {
-  fireGa('select_content', params);
-  fireMeta('ViewContent', {
-    content_name: params.service_name || params.content_id,
-    content_category: params.content_type,
-    page_type: 'content',
-    content_kind: params.content_type,
-    content_id: params.content_id,
-  });
-  trackMixpanel('select_content', params);
 }
 
 export function trackNewsletterSignup(params: {

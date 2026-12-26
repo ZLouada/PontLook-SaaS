@@ -1,4 +1,6 @@
 'use client';
+
+import { observeScroll } from '@/lib/observeScroll';
 import { useState, useEffect, useRef } from 'react';
 import { ArrowRight } from '@/components/icons';
 import ProviderHelix from './ProviderHelix';
@@ -115,27 +117,13 @@ export default function ProvidersDna({ isAr, heading }: { isAr: boolean; heading
     const track = pin.current,
       panel = stage.current;
     if (!track || !panel) return;
-    let frame = 0;
     const update = () => {
-      frame = 0;
       const rect = track.getBoundingClientRect();
       const room = rect.height - panel.offsetHeight;
       if (room <= 0) return;
       setActive(Math.max(0, Math.min(phases.length - 1, Math.floor((-rect.top / room) * phases.length))));
     };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    const resize = new ResizeObserver(schedule);
-    resize.observe(track);
-    resize.observe(panel);
-    window.addEventListener('scroll', schedule, { passive: true });
-    schedule();
-    return () => {
-      cancelAnimationFrame(frame);
-      resize.disconnect();
-      window.removeEventListener('scroll', schedule);
-    };
+    return observeScroll(track, update, { panel });
   }, [phases.length]);
 
   return (

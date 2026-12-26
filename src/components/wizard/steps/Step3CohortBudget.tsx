@@ -27,7 +27,6 @@ type Step3Props = {
 
 export default function Step3CohortBudget({ data, lang, dict, onNext, onBack, isSubmitting }: Step3Props) {
   const t = (en: string, ar: string) => (lang === 'ar' ? ar : en);
-  const isAr = lang === 'ar';
   const initialCohort =
     data.cohortSize ||
     (data.employeesToTrain

@@ -2724,7 +2724,7 @@
     sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  transform: rotate(-11deg) scale(2.2);
+  transform: rotate(-11deg) scale(1.25);
   opacity: 0;
   transition:
     transform 0.55s cubic-bezier(0.2, 1.4, 0.4, 1),
@@ -3020,6 +3020,27 @@
   .tft {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .qg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rr {
+    gap: 8px;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+  }
+  .rrTx b {
+    overflow-wrap: anywhere;
+  }
+  .seg2 {
+    max-width: 100%;
+  }
+  .seg2 button {
+    padding-inline: clamp(8px, 3vw, 16px);
+    min-height: 44px;
+  }
+  .stamp {
+    font-size: clamp(15px, 4.5vw, 21px);
+    padding-inline: 12px;
   }
   .dos,
   .dec {

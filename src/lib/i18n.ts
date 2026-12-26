@@ -81,7 +81,7 @@ export interface FunnelDictionary {
   };
   step5: {
     matchingBadge: string;
-    title: (name: string, org: string) => string;
+    title: string;
     subtitle: string;
     m1Time: string;
     m1Title: string;
@@ -120,7 +120,7 @@ export const FUNNEL_DICTIONARIES: Record<FunnelLocale, FunnelDictionary> = {
     step1: {
       title: 'What does your team need to learn?',
       subtitle: 'Choose one or more areas. Open the topics to narrow your selection.',
-      searchPlaceholder: 'Search topics or certifications',
+      searchPlaceholder: 'Topics or certifications',
       selectedBadge: (count) => `${count} ${count === 1 ? 'domain' : 'domains'} selected`,
       otherSpecifyTitle: 'Specify Custom Training Topic or Industry Certification',
       otherSpecifySubtitle: 'Provide the exact framework, technical skill, or business objective you need covered:',
@@ -183,7 +183,7 @@ export const FUNNEL_DICTIONARIES: Record<FunnelLocale, FunnelDictionary> = {
     },
     step5: {
       matchingBadge: 'Request received',
-      title: (name, org) => `Your training request has been received.`,
+      title: `Your training request has been received.`,
       subtitle: `We will review your requirements and follow up about suitable provider options.`,
       m1Time: 'Step 1 · Requirement Review',
       m1Title: 'Requirement review',
@@ -283,7 +283,7 @@ export const FUNNEL_DICTIONARIES: Record<FunnelLocale, FunnelDictionary> = {
     },
     step5: {
       matchingBadge: 'تم استلام الطلب',
-      title: (name, org) => `تم استلام طلب التدريب الخاص بك.`,
+      title: `تم استلام طلب التدريب الخاص بك.`,
       subtitle: `سنراجع متطلباتك ونتواصل معك بشأن خيارات المزودين المناسبة.`,
       m1Time: 'الخطوة الأولى · مراجعة الاحتياج',
       m1Title: 'مراجعة الاحتياج',

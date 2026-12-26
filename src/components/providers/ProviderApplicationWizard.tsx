@@ -509,6 +509,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
         autoComplete={autoComplete}
         required={key !== 'website'}
         inputMode={key === 'website' ? 'url' : 'text'}
+        dir={key === 'website' ? 'ltr' : undefined}
         maxLength={key === 'fullName' ? 200 : 5000}
         placeholder={placeholder}
         value={formData[key]}

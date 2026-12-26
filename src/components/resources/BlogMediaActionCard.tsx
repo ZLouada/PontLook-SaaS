@@ -54,7 +54,6 @@ export const BlogMediaActionCard: React.FC<BlogMediaActionCardProps> = ({
   const [currentTime, setCurrentTime] = useState<number>(0);
   const [duration, setDuration] = useState<number>(0);
   const [playbackRate, setPlaybackRate] = useState<number>(1);
-  const [isScrubbing, setIsScrubbing] = useState<boolean>(false);
 
   const playbackRates = [1, 1.25, 1.5, 2];
 
@@ -97,7 +96,7 @@ export const BlogMediaActionCard: React.FC<BlogMediaActionCardProps> = ({
   };
 
   const handleTimeUpdate = () => {
-    if (audioRef.current && !isScrubbing) {
+    if (audioRef.current) {
       setCurrentTime(audioRef.current.currentTime);
     }
   };

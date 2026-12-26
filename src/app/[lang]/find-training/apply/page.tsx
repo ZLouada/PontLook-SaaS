@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Building2, FileText, User, ArrowRight } from '@/components/icons';
+import FunnelLoadingFallback from '@/components/funnel/FunnelLoadingFallback';
 import MultiStepFunnel from '@/components/funnel/MultiStepFunnel';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
@@ -49,26 +50,6 @@ export async function generateMetadata({
 
 export async function generateStaticParams() {
   return i18n.locales.map((lang) => ({ lang }));
-}
-
-function FunnelLoadingFallback() {
-  return (
-    <div className="w-full space-y-4">
-      <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm">
-        <div className="flex animate-pulse flex-col space-y-3">
-          <div className="h-4 w-40 rounded-full bg-neutral-200" />
-          <div className="h-5 w-64 rounded-full bg-neutral-100" />
-        </div>
-      </div>
-      <div className="rounded-3xl border border-neutral-200 bg-white p-8 shadow-sm sm:p-12">
-        <div className="flex animate-pulse flex-col space-y-4">
-          <div className="h-6 w-48 rounded-full bg-neutral-200" />
-          <div className="h-4 w-72 rounded-full bg-neutral-100" />
-          <div className="mt-4 h-40 w-full rounded-2xl bg-neutral-100" />
-        </div>
-      </div>
-    </div>
-  );
 }
 
 export default async function FindTrainingApplyPage({

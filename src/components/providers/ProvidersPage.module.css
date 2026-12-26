@@ -827,7 +827,7 @@
     transform: scaleY(1);
   }
 }
-@media (max-height: 690px) and (max-width: 800px), (max-height: 570px), (prefers-reduced-motion: reduce) {
+@media (scripting: none), (max-height: 690px) and (max-width: 800px), (max-height: 570px), (prefers-reduced-motion: reduce) {
   .story::after,
   .meter {
     display: none;

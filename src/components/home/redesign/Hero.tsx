@@ -48,6 +48,8 @@ export default function RedesignHero({
 
     const section = host.closest('section');
     if (!section) return;
+    const constrained = (navigator.hardwareConcurrency || 8) <= 4 ||
+      ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
     let visible = false;
     let worker: Worker | undefined;
     let fallback: Awaited<ReturnType<typeof import('./globe').createGlobe>>;
@@ -56,9 +58,9 @@ export default function RedesignHero({
     const update = () => {
       const width = host.clientWidth;
       if (!width) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2, 1600 / width);
+      const dpr = Math.min(window.devicePixelRatio || 1, constrained ? 1.5 : 2, 1600 / width);
       const playing = visible && !document.hidden && !motionPaused();
-      worker?.postMessage({ width, dpr, playing });
+      worker?.postMessage({ width, dpr, playing, fps: constrained ? 20 : 30 });
       fallback?.size(width, dpr);
       fallback?.draw(0);
     };
@@ -101,12 +103,13 @@ export default function RedesignHero({
       update();
     });
     observer.observe(host);
-    window.addEventListener('resize', update);
+    const resize = new ResizeObserver(update);
+    resize.observe(host);
     document.addEventListener('visibilitychange', update);
     const unsubscribe = subscribeMotion(update);
     return () => {
       observer.disconnect();
-      window.removeEventListener('resize', update);
+      resize.disconnect();
       document.removeEventListener('visibilitychange', update);
       unsubscribe();
       worker?.terminate();

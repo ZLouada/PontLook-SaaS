@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { Dictionary } from '@/i18n/dictionaries/en';
-import { observeScroll } from '@/components/home/redesign/observeScroll';
+import { observeScroll } from '@/lib/observeScroll';
 import s from './HomeRedesign.module.css';
 
 type ProblemCopy = Dictionary['problem'];
@@ -88,8 +88,12 @@ export default function RedesignProblem({ copy, lang }: ProblemProps) {
     const section = pin.closest('section');
     if (!section) return;
     const rows = Array.from(pin.querySelectorAll<HTMLElement>('[data-stage]'));
+    let initialized = false;
     return observeScroll(section, () => {
-      setStages((current) => current ?? buildStages());
+      if (!initialized) {
+        setStages(buildStages());
+        initialized = true;
+      }
 
       const current = rows.reduce(
         (index, row, i) =>

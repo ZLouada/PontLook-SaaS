@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { motion as m } from 'framer-motion';
 import {
@@ -102,7 +102,7 @@ export default function Step5Confirmation({ data, lang, dict }: Step5Props) {
         </div>
 
         <h3 className="mt-5 font-heading text-2xl font-bold tracking-tight text-[#0B0B0C] sm:text-3xl">
-          {dict.step5.title(data.fullName || '', data.organizationName || '')}
+          {dict.step5.title}
         </h3>
         <p className="mx-auto mt-2 max-w-xl font-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
           {dict.step5.subtitle}

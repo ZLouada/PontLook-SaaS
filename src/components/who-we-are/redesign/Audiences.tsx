@@ -26,9 +26,9 @@ export default function Audiences({
       panel: copy.provider,
       label: cta.providerCta,
       href: `/${lang}/for-providers#provider-application-form`,
-      art: '/images/providers/gateway.webp',
-      width: 1254,
-      height: 1254,
+      art: '/images/providers/gateway-960.webp',
+      width: 960,
+      height: 960,
     },
   ];
   return (

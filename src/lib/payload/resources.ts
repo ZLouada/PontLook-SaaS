@@ -262,30 +262,6 @@ export interface AdaptedPodcast {
   audioUrl: string
 }
 
-export interface AdaptedHeroCard {
-  id: number
-  number: string
-  badgeEn: string
-  badgeAr: string
-  docTypeEn: string
-  docTypeAr: string
-  titleEn: string
-  titleAr: string
-  descEn: string
-  descAr: string
-  href: string
-  ctaEn: string
-  ctaAr: string
-  accentColor: string
-}
-
-export interface AdaptedHero {
-  title: string
-  subtitle: string
-  eyebrow?: string
-  cards?: AdaptedHeroCard[]
-}
-
 export interface AdaptedSpotlight {
   badge: string
   category: string
@@ -463,7 +439,7 @@ export async function resolveDownloadDoc(
   return null
 }
 
-// 1. Get Published Articles
+// Get Published Articles
 export const getArticles = cache(async (locale: Locale = 'en'): Promise<AdaptedArticle[]> => {
   try {
     const payload = await getPayloadClient()
@@ -568,7 +544,7 @@ export const getArticles = cache(async (locale: Locale = 'en'): Promise<AdaptedA
   }
 })
 
-// 2. Get Single Article by Slug
+// Get Single Article by Slug
 export const getArticleBySlug = cache(async (slug: string, locale: Locale = 'en'): Promise<AdaptedArticle | null> => {
   try {
     const payload = await getPayloadClient()
@@ -873,32 +849,7 @@ export const getSitemapArticles = cache(async (): Promise<SitemapArticleEntry[]>
   }
 })
 
-// 3. Get All Published Article Slugs (for generateStaticParams)
-export const getAllArticleSlugs = cache(async (): Promise<string[]> => {
-  try {
-    const payload = await getPayloadClient()
-    const result = await payload.find({
-      collection: 'articles',
-      where: {
-        status: {
-          equals: 'published',
-        },
-      },
-      limit: 100,
-      select: {
-        slug: true,
-      },
-      overrideAccess: false,
-    })
-
-    return result.docs.map((d: any) => d.slug).filter(Boolean)
-  } catch (error) {
-    console.error('[Payload Data Layer] Failed to get all article slugs:', error)
-    return []
-  }
-})
-
-// 4. Get Published Downloads
+// Get Published Downloads
 export const getDownloads = cache(async (locale: Locale = 'en'): Promise<AdaptedDownload[]> => {
   try {
     const payload = await getPayloadClient()
@@ -930,7 +881,7 @@ export const getDownloads = cache(async (locale: Locale = 'en'): Promise<Adapted
   }
 })
 
-// 5. Get Published Events (Payload collection only - no hardcoded fallbacks)
+// Get Published Events (Payload collection only - no hardcoded fallbacks)
 export const getEvents = cache(async (locale: Locale = 'en'): Promise<AdaptedEvent[]> => {
   try {
     const payload = await getPayloadClient()
@@ -984,7 +935,7 @@ export const getEvents = cache(async (locale: Locale = 'en'): Promise<AdaptedEve
   }
 })
 
-// 6. Get Published Podcasts
+// Get Published Podcasts
 export const getPodcasts = cache(async (locale: Locale = 'en'): Promise<AdaptedPodcast[]> => {
   try {
     const payload = await getPayloadClient()
@@ -1023,210 +974,7 @@ export const getPodcasts = cache(async (locale: Locale = 'en'): Promise<AdaptedP
   }
 })
 
-// 7. Get Resources Hero Global
-export const FALLBACK_HERO_CARDS: AdaptedHeroCard[] = [
-  {
-    id: 0,
-    number: 'DOC // 01',
-    badgeEn: 'Featured • 8 min read',
-    badgeAr: 'مميز • ٨ دقائق قراءة',
-    docTypeEn: 'Q2 REPORT',
-    docTypeAr: 'تقرير الربع الثاني',
-    titleEn: 'The Future of B2B Training',
-    titleAr: 'مستقبل التدريب المؤسسي B2B',
-    descEn:
-      'How GCC enterprises are shifting from broad catalog subscriptions to capability programmes focused on outcomes.',
-    descAr:
-      'كيف تتحول المنشآت في الخليج من الاشتراكات العامة إلى برامج بناء الكفاءات الموجهة بالنتائج وقابلة للقياس.',
-    href: '/resources/blog',
-    ctaEn: 'Read Brief',
-    ctaAr: 'قراءة الملخص',
-    accentColor: '#FF5C00',
-  },
-  {
-    id: 1,
-    number: 'DOC // 02',
-    badgeEn: 'Trends • 12 min read',
-    badgeAr: 'اتجاهات • ١٢ دقيقة قراءة',
-    docTypeEn: 'TREND STUDY',
-    docTypeAr: 'دراسة الاتجاهات',
-    titleEn: 'L&D Industry Trends',
-    titleAr: 'اتجاهات قطاع التدريب والتطوير',
-    descEn:
-      'Decentralized learning budgets and why AI-assisted simulation cohorts outperform traditional webinar modules.',
-    descAr:
-      'لامركزية ميزانيات التعلم ولماذا تتفوق مجموعات المحاكاة المدعومة بالذكاء الاصطناعي على الورش التقليدية.',
-    href: '/resources/blog',
-    ctaEn: 'Read Brief',
-    ctaAr: 'قراءة الملخص',
-    accentColor: '#FF5C00',
-  },
-  {
-    id: 2,
-    number: 'DOC // 03',
-    badgeEn: 'Guide • Case Study',
-    badgeAr: 'دليل • دراسة حالة',
-    docTypeEn: 'PLAYBOOK',
-    docTypeAr: 'دليل تطبيقي',
-    titleEn: 'Interactive Strategies',
-    titleAr: 'استراتيجيات تفاعلية',
-    descEn:
-      'Action blueprints for regional enterprises transitioning teams to practical labs focused on outcomes.',
-    descAr:
-      'أدلة تنفيذية للمنشآت الإقليمية لنقل الفرق إلى معامل تطبيقية ونتائج قابلة للقياس.',
-    href: '/resources/blog',
-    ctaEn: 'Read Brief',
-    ctaAr: 'قراءة الملخص',
-    accentColor: '#FF5C00',
-  },
-  {
-    id: 3,
-    number: 'DOC // 04',
-    badgeEn: 'Executive ROI • 5 min',
-    badgeAr: 'عائد الاستثمار • ٥ دقائق',
-    docTypeEn: 'FINANCE WHITEPAPER',
-    docTypeAr: 'ورقة بيضاء مالية',
-    titleEn: 'Measuring Capability ROI',
-    titleAr: 'قياس العائد على بناء القدرات',
-    descEn:
-      'Practical audit frameworks to relate specialized executive training to measurable business performance.',
-    descAr:
-      'أطر تدقيق مثبتة لربط التدريب التنفيذي المتخصص مباشرة بالأداء التشغيلي والمالي للمنشأة.',
-    href: '/resources/downloads',
-    ctaEn: 'Read Brief',
-    ctaAr: 'قراءة الملخص',
-    accentColor: '#FF5C00',
-  },
-]
-
-export const getResourcesHero = cache(async (locale: Locale = 'en'): Promise<AdaptedHero> => {
-  const isAr = getBaseLanguage(locale) === 'ar';
-  try {
-    const payload = await getPayloadClient()
-    const hero = await payload.findGlobal({
-      slug: 'resources-hero',
-      locale: toPayloadLocale(locale),
-      depth: 2,
-      overrideAccess: false,
-    })
-
-    // Helper to resolve an article relation if it's an ID
-    const resolveArticle = async (artField: any): Promise<any | null> => {
-      if (!artField) return null
-      if (typeof artField === 'object' && artField.title) return artField
-      const artId = typeof artField === 'object' ? artField.id : artField
-      if (artId) {
-        try {
-          return await payload.findByID({
-            collection: 'articles',
-            id: artId,
-            locale: toPayloadLocale(locale),
-            depth: 1,
-          })
-        } catch {
-          return null
-        }
-      }
-      return null
-    }
-
-    const assignedArticles = await Promise.all([
-      resolveArticle((hero as any)?.card1Article),
-      resolveArticle((hero as any)?.card2Article),
-      resolveArticle((hero as any)?.card3Article),
-      resolveArticle((hero as any)?.card4Article),
-    ])
-
-    // Fetch published articles if any slot is empty
-    const needsFallback = assignedArticles.some((a) => !a)
-    let extraArticles: any[] = []
-    if (needsFallback) {
-      try {
-        const assignedIds = new Set(
-          assignedArticles.filter(Boolean).map((a) => a.id)
-        )
-        const artRes = await payload.find({
-          collection: 'articles',
-          where: {
-            status: { equals: 'published' },
-          },
-          sort: '-publishedAt',
-          limit: 8,
-          locale: toPayloadLocale(locale),
-          depth: 1,
-        })
-        extraArticles = artRes.docs.filter((a) => !assignedIds.has(a.id))
-      } catch (err) {
-        console.error('[Payload Data Layer] Failed to fetch extra articles for hero:', err)
-      }
-    }
-
-    let extraIdx = 0
-    const finalCards: AdaptedHeroCard[] = []
-
-    for (let i = 0; i < 4; i++) {
-      const art = assignedArticles[i] || extraArticles[extraIdx++]
-      if (art && art.title) {
-        const num = String(i + 1).padStart(2, '0')
-        const catSlug = art.category || 'leadership'
-        const categoryLabelEn = getCategoryLabel(catSlug, 'en')
-        const categoryLabelAr = getCategoryLabel(catSlug, 'ar')
-        const readTime = art.readTime || (isAr ? '٥ دقائق قراءة' : '5 min read')
-        const titleStr = art.title || (isAr ? 'مقال تحليلي' : 'Intelligence Brief')
-        const excerptStr =
-          art.excerpt ||
-          art.meta?.description ||
-          (isAr
-            ? 'استكشف التحليل الكامل وأحدث الرؤى العملية المنشورة على PontLook.'
-            : 'Explore comprehensive insights and practical frameworks published on PontLook.')
-        const docTypeEn = ((art as any).docType || categoryLabelEn).toUpperCase()
-        const docTypeAr = (art as any).docType || categoryLabelAr
-
-        finalCards.push({
-          id: i,
-          number: `DOC // ${num}`,
-          badgeEn: `${categoryLabelEn} • ${readTime}`,
-          badgeAr: `${categoryLabelAr} • ${readTime}`,
-          docTypeEn,
-          docTypeAr,
-          titleEn: titleStr,
-          titleAr: titleStr,
-          descEn: excerptStr,
-          descAr: excerptStr,
-          href: `/resources/blog/${art.slug}`,
-          ctaEn: isAr ? 'قراءة المقال' : 'Read Article',
-          ctaAr: 'قراءة المقال',
-          accentColor: '#FF5C00',
-        })
-      } else {
-        finalCards.push(FALLBACK_HERO_CARDS[i])
-      }
-    }
-
-    return {
-      title: hero?.title || (isAr ? 'مركز موارد التدريب والتطوير' : 'L&D Resource Hub'),
-      subtitle:
-        hero?.description ||
-        (isAr
-          ? 'استكشف أحدث الرؤى العملية، واتجاهات القطاع، ومستقبل تدريب وتطوير الكفاءات المؤسسية.'
-          : 'Explore actionable insights, industry trends, and the future of enterprise training.'),
-      eyebrow: hero?.eyebrow || undefined,
-      cards: finalCards,
-    }
-  } catch (error) {
-    console.error('[Payload Data Layer] Failed to get resources hero:', error)
-    return {
-      title: isAr ? 'مركز موارد التدريب والتطوير' : 'L&D Resource Hub',
-      subtitle:
-        isAr
-          ? 'استكشف أحدث الرؤى العملية، واتجاهات القطاع، ومستقبل تدريب وتطوير الكفاءات المؤسسية.'
-          : 'Explore actionable insights, industry trends, and the future of enterprise training.',
-      cards: FALLBACK_HERO_CARDS,
-    }
-  }
-})
-
-// 8. Resources Hub Hero (curated stacked deck)
+// Resources Hub Hero (curated stacked deck)
 // ---------------------------------------------------------------------------
 export type { HeroDeckCard, HeroDeckSourceType }
 
@@ -1676,7 +1424,7 @@ export const getResourcesHubHero = cache(
   }
 )
 
-// 9. Get Resources Featured Global (with resolved relationships)
+// Get Resources Featured Global (with resolved relationships)
 export const getResourcesFeatured = cache(async (locale: Locale = 'en'): Promise<AdaptedFeatured> => {
   const isAr = getBaseLanguage(locale) === 'ar'
 
@@ -1845,7 +1593,7 @@ export const getResourcesFeatured = cache(async (locale: Locale = 'en'): Promise
   }
 })
 
-// 9. Get Navbar Resources Card Global
+// Get Navbar Resources Card Global
 export const getNavbarResourcesCard = cache(async (locale: Locale = 'en'): Promise<AdaptedNavbarResourcesCard> => {
   const isAr = getBaseLanguage(locale) === 'ar'
 
@@ -1977,5 +1725,3 @@ export const getNavbarResourcesCard = cache(async (locale: Locale = 'en'): Promi
     return defaultCard
   }
 })
-
-

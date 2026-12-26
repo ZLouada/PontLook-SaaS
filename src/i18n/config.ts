@@ -82,14 +82,3 @@ export function getOppositeLanguageLocale(locale: Locale | string): Locale {
       return 'ar';
   }
 }
-
-/**
- * Returns the detected locale if valid, or strictly defaults to 'en'.
- */
-export function getFallbackLocale(detectedLocale?: string | null): Locale {
-  if (detectedLocale && (locales as readonly string[]).includes(detectedLocale)) {
-    return detectedLocale as Locale;
-  }
-  return defaultLocale;
-}
-

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
-import { Locale, i18n, isArabicLocale } from '@/i18n/config';
+import { Locale, isArabicLocale } from '@/i18n/config';
 import { constructAlternates, SITE_URL, buildBlogPostingSchema, buildBreadcrumbSchema } from '@/lib/seo';
 import Reveal from '@/components/shared/Reveal';
 import NewsletterSubscribeForm from '@/components/resources/NewsletterSubscribeForm';
-import { ChevronRight, Mail } from '@/components/icons';
-import { getArticleBySlug, getAllArticleSlugs, getArticles, getDownloads } from '@/lib/payload/resources';
+import { Mail } from '@/components/icons';
+import { getArticleBySlug, getArticles, getDownloads } from '@/lib/payload/resources';
 import {
   RichText,
   extractHeadingsFromContent,

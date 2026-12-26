@@ -35,13 +35,12 @@ interface ResolvedMedia {
 }
 
 export const AdminMediaDownloadButton: React.FC<AdminMediaDownloadButtonProps> = (props) => {
-  const { path: fieldPath, field, targetField: explicitTarget, label: explicitLabel, kind: explicitKind } = props
+  const { path: fieldPath, field, targetField: explicitTarget, label: explicitLabel } = props
 
   // Determine configuration from props, field.admin.custom, or field.custom
   const customConfig = field?.admin?.custom || field?.custom || {}
   const targetField = explicitTarget || customConfig.targetField
   const customLabel = explicitLabel || customConfig.label
-  const mediaKind = explicitKind || customConfig.kind || 'general'
 
   // Locale context
   const localeContext = useLocale()

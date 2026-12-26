@@ -140,22 +140,32 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    if (paused) return;
+    if (paused) {
+      setAuto(false);
+      return;
+    }
+    const update = () => setAuto(
+      visibleRef.current && !document.hidden && !hoverRef.current && !section.contains(document.activeElement)
+    );
     const io = new IntersectionObserver(
       ([entry]) => {
         visibleRef.current = entry.isIntersecting;
-        setAuto(entry.isIntersecting && !hoverRef.current);
+        update();
       },
       { threshold: 0.15 }
     );
     io.observe(section);
-    return () => io.disconnect();
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', update);
+    };
   }, [paused]);
 
   useEffect(() => {
     if (paused || !auto) return;
     const timer = window.setTimeout(() => {
-      if (!visibleRef.current || hoverRef.current) return;
+      if (!visibleRef.current || document.hidden || hoverRef.current) return;
       setActive((current) => (current + 1) % panels.length);
     }, 5400);
     return () => window.clearTimeout(timer);
@@ -170,7 +180,7 @@ export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
     <section
       ref={sectionRef}
       id="trust"
-      className={`${s.section} ${s.trust} ${auto ? s.auto : ''}`}
+      className={`${s.section} ${s.trust} ${auto && !paused ? s.auto : ''}`}
       onFocus={() => setAuto(false)}
       onBlur={(event) => {
         if (

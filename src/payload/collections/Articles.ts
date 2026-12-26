@@ -4,7 +4,7 @@ import {
   EXPERIMENTAL_TableFeature,
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
-import { isAdmin, isEditorOrAdmin, isPublishedOrAuthenticated } from '../access'
+import { isEditorOrAdmin, isPublishedOrAuthenticated } from '../access'
 import { restoreFullText } from '../articles/fullText'
 import { TableauEmbed } from '../blocks/TableauEmbed'
 import { revalidateArticleChange, revalidateArticleDelete } from '../hooks/revalidate'

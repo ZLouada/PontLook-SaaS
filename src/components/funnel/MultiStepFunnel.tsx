@@ -6,7 +6,6 @@ import { AnimatePresence, motion as m } from 'framer-motion';
 import {
   STORAGE_KEY,
   type WizardData,
-  TRAINING_DOMAINS,
   DELIVERY_MODES,
   COHORT_SIZES,
   TIMELINES,
@@ -33,7 +32,8 @@ import { getFunnelDictionary, type FunnelLocale } from '@/lib/i18n';
 import { submitIntake } from '@/actions/submitIntake';
 import IntakeProgress from '@/components/funnel/IntakeProgress';
 import TrustBadges from './TrustBadges';
-import { formCard, intakePanel, intakeShell } from '@/components/funnel/formStyles';
+import FunnelLoadingFallback from './FunnelLoadingFallback';
+import { intakePanel, intakeShell } from '@/components/funnel/formStyles';
 
 const STEP_TITLES = [
   { step: 1, key: 'step1Short', titleEn: 'Training topic', titleAr: 'المجال' },
@@ -390,25 +390,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
     }
   };
 
-  if (!hydrated) {
-    return (
-      <div className="w-full space-y-4">
-        <div className={`${formCard} p-5 sm:p-6`}>
-          <div className="flex animate-pulse flex-col space-y-3">
-            <div className="h-4 w-40 rounded-full bg-neutral-200" />
-            <div className="h-5 w-64 rounded-full bg-neutral-100" />
-          </div>
-        </div>
-        <div className={`${formCard} p-6 sm:p-10`}>
-          <div className="flex animate-pulse flex-col space-y-4">
-            <div className="h-6 w-48 rounded-full bg-neutral-200" />
-            <div className="h-4 w-72 rounded-full bg-neutral-100" />
-            <div className="mt-4 h-40 w-full rounded-2xl bg-neutral-100" />
-          </div>
-        </div>
-      </div>
-    );
-  }
+  if (!hydrated) return <FunnelLoadingFallback />;
 
   if (isSubmitted) {
     return (
