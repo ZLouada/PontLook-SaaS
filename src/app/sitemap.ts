@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
-import { getSitemapArticles } from '@/lib/payload/resources';
-import { SITE_URL } from '@/lib/seo/metadata';
+import { downloadPath } from '@/lib/downloads';
+import { getDownloads, getSitemapArticles } from '@/lib/payload/resources';
+import { constructAlternates, SITE_URL } from '@/lib/seo/metadata';
 import { getResourceSearchMetadata } from '@/lib/seo/resources';
 import { getMarketContent } from '@/i18n/markets';
 import { isIndexablePath } from '@/lib/seo/pages';
@@ -44,6 +45,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: item.priority,
         alternates: languages ? { languages } : undefined,
       });
+    }
+  }
+
+  // Use the same published, file-backed collection as the download pages.
+  for (const lang of ['en', 'ar'] as const) {
+    for (const item of await getDownloads(lang)) {
+      const { canonical, languages } = constructAlternates(lang, downloadPath(item.slug));
+      routes.push({ url: canonical, alternates: { languages } });
     }
   }
 

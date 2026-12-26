@@ -106,6 +106,7 @@ export const revalidateDownloadChange: CollectionAfterChangeHook = ({ doc }) => 
     { path: '/[lang]/resources', type: 'page' },
     '/en/resources/downloads',
     '/ar/resources/downloads',
+    { path: '/[lang]/resources/downloads/[slug]', type: 'page' },
     { path: '/[lang]/resources/downloads', type: 'page' },
   ])
   return doc
@@ -118,6 +119,7 @@ export const revalidateDownloadDelete: CollectionAfterDeleteHook = ({ doc }) => 
     { path: '/[lang]/resources', type: 'page' },
     '/en/resources/downloads',
     '/ar/resources/downloads',
+    { path: '/[lang]/resources/downloads/[slug]', type: 'page' },
     { path: '/[lang]/resources/downloads', type: 'page' },
   ])
   return doc
@@ -189,6 +191,7 @@ export const revalidateMediaChange: CollectionAfterChangeHook = ({ doc }) => {
     '/ar/resources/blog',
     '/en/resources/downloads',
     '/ar/resources/downloads',
+    { path: '/[lang]/resources/downloads/[slug]', type: 'page' },
   ])
   return doc
 }
@@ -202,6 +205,7 @@ export const revalidateMediaDelete: CollectionAfterDeleteHook = ({ doc }) => {
     '/ar/resources/blog',
     '/en/resources/downloads',
     '/ar/resources/downloads',
+    { path: '/[lang]/resources/downloads/[slug]', type: 'page' },
   ])
   return doc
 }

@@ -1,6 +1,7 @@
 import 'server-only'
 
 import { cache } from 'react'
+import { downloadPath } from '@/lib/downloads'
 import { getPayload } from 'payload'
 import configPromise from '@/payload.config'
 import type { Locale } from '@/i18n/config'
@@ -910,7 +911,7 @@ export const getDownloads = cache(async (locale: Locale = 'en'): Promise<Adapted
       },
       locale: toPayloadLocale(locale),
       depth: 1,
-      limit: 100,
+      pagination: false,
       overrideAccess: false,
     })
 
@@ -921,7 +922,7 @@ export const getDownloads = cache(async (locale: Locale = 'en'): Promise<Adapted
       const gatedSource = item.isDownloadable && (
         getMediaUrl(dl.downloadFile) || /^(https?:\/\/|\/)/i.test(externalUrl || '')
       )
-      return item.title.trim() && (item.fileUrl || gatedSource) ? [item] : []
+      return item.slug && item.title.trim() && (item.fileUrl || gatedSource) ? [item] : []
     })
   } catch (error) {
     console.error('[Payload Data Layer] Failed to get downloads:', error)
@@ -1356,7 +1357,7 @@ function getCardHref(relationTo: HeroRelationTo, doc: any, locale: Locale): stri
     case 'articles':
       return doc.slug ? `${base}/blog/${doc.slug}` : `${base}/blog`
     case 'downloads':
-      return `${base}/downloads`
+      return doc.slug ? `/${locale}/${downloadPath(doc.slug)}` : `${base}/downloads`
     case 'podcasts':
       return `${base}/podcasts`
     case 'events':
@@ -1764,8 +1765,8 @@ export const getResourcesFeatured = cache(async (locale: Locale = 'en'): Promise
         date: downloadDoc.fileSize || (isAr ? 'تحميل مباشر' : 'Instant Download'),
         title: downloadDoc.title || '',
         desc: downloadDoc.description || '',
-        cta: isAr ? 'استعراض النماذج' : 'Explore Toolkits',
-        link: `/${locale}/resources/downloads`,
+        cta: isAr ? 'عرض المورد' : 'View resource',
+        link: getCardHref('downloads', downloadDoc, locale),
         isExternal: false,
         badgeColor: 'bg-[#FF5C00]/10 text-[#FF5C00] border-[#FF5C00]/25 font-bold',
       }

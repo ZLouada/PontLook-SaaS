@@ -2,6 +2,8 @@
 
 import React, { useState, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { downloadPath } from '@/lib/downloads';
 import type { AdaptedDownload, AdaptedMediaAttachment } from '@/lib/payload/resources';
 import type { GateResource } from './DownloadGateModal';
 import { formatFileBadge } from '@/utils/formatBytes';
@@ -150,6 +152,12 @@ export function EndOfPostDownloadCard({
     return null;
   }
 
+  const preview = download?.slug ? (
+    <Link className="hover:underline decoration-[#FF5C00] underline-offset-4 after:absolute after:inset-0" href={`/${lang}/${downloadPath(download.slug)}`}>
+      {title}
+    </Link>
+  ) : title;
+
   // Horizontal banner variant
   if (variant === 'banner') {
     return (
@@ -174,7 +182,7 @@ export function EndOfPostDownloadCard({
             </div>
             <div className="min-w-0">
               <b className="block font-heading text-base sm:text-lg font-bold text-[#0B0B10] tracking-tight leading-snug">
-                {title}
+                {preview}
               </b>
               <span className="block font-sans text-xs sm:text-[13px] text-[#585865] mt-0.5 leading-relaxed">
                 {displayDescription}
@@ -186,7 +194,7 @@ export function EndOfPostDownloadCard({
               type="button"
               onClick={handleDownload}
               disabled={downloadState === 'downloading' || (!fileUrl && !download?.isDownloadable && !articleSlug)}
-              className={`w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-heading font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer ${
+              className={`relative w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-heading font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer ${
                 downloadState === 'completed'
                   ? 'bg-emerald-600 text-white shadow-sm'
                   : 'bg-[#FF5A1F] hover:bg-[#C93D07] text-white shadow-sm hover:-translate-y-0.5 active:translate-y-0'
@@ -253,7 +261,7 @@ export function EndOfPostDownloadCard({
       {/* Title & Description without redundancy */}
       <div className="mb-3">
         <b className="block font-heading text-[13px] sm:text-sm font-bold text-[#0B0B10] tracking-tight leading-snug line-clamp-2">
-          {title}
+          {preview}
         </b>
         {displayDescription && (
           <p className="font-sans text-[11px] sm:text-xs text-[#4F4F5B] leading-relaxed line-clamp-2 mt-1">
@@ -267,7 +275,7 @@ export function EndOfPostDownloadCard({
         type="button"
         onClick={handleDownload}
         disabled={downloadState === 'downloading' || (!fileUrl && !download?.isDownloadable && !articleSlug)}
-        className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full font-heading font-semibold text-xs transition-all duration-150 cursor-pointer shadow-xs ${
+        className={`relative w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full font-heading font-semibold text-xs transition-all duration-150 cursor-pointer shadow-xs ${
           downloadState === 'completed'
             ? 'bg-emerald-600 text-white'
             : 'bg-[#FF5A1F] hover:bg-[#C93D07] text-white hover:-translate-y-0.5 active:translate-y-0'

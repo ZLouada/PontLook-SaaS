@@ -14,7 +14,7 @@ import {
   getPodcasts,
 } from '@/lib/payload/resources';
 import { ResourceImage } from '@/components/resources/ResourceImage';
-import { DownloadsLibraryClient } from '@/components/resources/DownloadsLibraryClient';
+import { DownloadGrid } from '@/components/resources/DownloadLibrary';
 import HeroFeaturedDeck from '@/components/resources/HeroFeaturedDeck';
 import NewsletterSubscribeForm from '@/components/resources/NewsletterSubscribeForm';
 import {
@@ -286,7 +286,7 @@ export default async function ResourcesPage({
               <Download size={14} aria-hidden="true" />
             </Link>
           </div>
-          <DownloadsLibraryClient initialToolkits={downloadsList} isAr={isAr} lang={lang} />
+          <DownloadGrid items={downloadsList} nested lang={lang} />
         </section>
 
         {/* Events */}

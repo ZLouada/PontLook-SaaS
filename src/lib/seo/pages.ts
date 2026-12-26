@@ -353,15 +353,15 @@ export const SEO_PAGES: Record<SeoPagePath, SeoPageSpec> = {
       title: 'Download Free L&D Resources, Guides & Templates',
       description:
         'Download free learning and development resources, HR templates, corporate training guides and practical tools to support employee development and workplace learning.',
-      h1: 'L&D templates, guides and workbooks',
-      h2: ['Templates', 'Guides', 'Workbooks', 'How downloads work'],
+      h1: 'L&D downloads',
+      h2: [],
     },
     ar: {
       title: 'نماذج وأدلة ودفاتر عمل للتطوير | PontLook',
       description:
         'تصفح نماذج وأدلة ودفاتر عمل للتعلم والتطوير لفرق الموارد البشرية والتدريب. تظهر شروط الوصول قبل التحميل.',
-      h1: 'نماذج وأدلة ودفاتر عمل للتطوير',
-      h2: ['النماذج', 'الأدلة', 'دفاتر العمل', 'كيف تعمل التحميلات'],
+      h1: 'تحميلات التعلّم والتطوير',
+      h2: [],
     },
   },
   'resources/events': {

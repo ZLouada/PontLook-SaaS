@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { getResourceSearchMetadata } from '@/lib/seo/resources';
 import { getSeoCopy } from '@/lib/seo/pages';
-import Reveal from '@/components/shared/Reveal';
 import { getDownloads } from '@/lib/payload/resources';
-import { DownloadsLibraryClient } from '@/components/resources/DownloadsLibraryClient';
+import { DownloadBreadcrumbs, DownloadGrid } from '@/components/resources/DownloadLibrary';
 
 export const revalidate = 60;
 
@@ -60,53 +58,23 @@ export default async function DownloadsPage({
   const isAr = isArabicLocale(lang);
   const seo = getSeoCopy('resources/downloads', lang);
 
-  const dynamicToolkits = await getDownloads(lang);
-  const sectionHeadings = seo.h2 as [string, string, string, string];
+  const downloads = await getDownloads(lang);
 
   return (
-    <div
-      data-nav-light="true"
-      data-nav-theme="light"
-      className="min-h-screen bg-white text-neutral-900 transition-colors duration-200"
-    >
-      <div className="mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-6 lg:px-8">
-        <div className="mb-14 max-w-3xl">
-          <Reveal>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100/80 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-neutral-700 sm:text-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF5C00]" />
-              <Link href={`/${lang}/resources`} className="transition-colors hover:text-black">
-                {isAr ? 'الموارد' : 'Resources'}
-              </Link>
-              <span className="text-neutral-400">/</span>
-              <span className="font-semibold text-neutral-950">
-                {isAr ? 'التحميلات' : 'Downloads'}
-              </span>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <h1 className="mb-4 font-heading text-4xl font-bold leading-[1.1] tracking-tight text-neutral-950 sm:text-5xl lg:text-6xl">
-              {seo.h1}
-            </h1>
-          </Reveal>
-
-          <Reveal delay={0.2}>
-            <p className="font-sans text-base font-normal leading-relaxed text-neutral-600 sm:text-lg">
-              {isAr
-                ? 'تصفح النماذج والأدلة ودفاتر العمل لفرق الموارد البشرية والتدريب. تظهر شروط الوصول لكل مورد قبل التحميل.'
-                : 'Browse templates, guides and workbooks for HR and training teams. Access conditions for each resource are shown before you download.'}
-            </p>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.25}>
-          <DownloadsLibraryClient
-            initialToolkits={dynamicToolkits}
-            isAr={isAr}
-            lang={lang}
-            sectionHeadings={sectionHeadings}
-          />
-        </Reveal>
+    <div data-nav-light="true" data-nav-theme="light" className="min-h-screen bg-white text-neutral-950">
+      <div className="mx-auto max-w-7xl px-4 pb-24 pt-28 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36">
+        <DownloadBreadcrumbs lang={lang} />
+        <header className="mb-9 mt-6 grid gap-5 border-b border-neutral-200 pb-8 lg:grid-cols-2 lg:items-end lg:gap-8">
+          <h1 className="font-heading text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1.08] tracking-[-0.04em] rtl:leading-snug">
+            {seo.h1}<span aria-hidden className="text-[#FF5C00]">.</span>
+          </h1>
+          <p className="max-w-lg text-base leading-relaxed text-neutral-600 sm:text-lg">
+            {isAr
+              ? 'أدوات عملية لتحديد احتياجات التدريب وإعداد الموجز وتقييم النتائج. اطّلع على محتوى كل ملف قبل تحميله.'
+              : 'Plan training, brief providers and evaluate results with practical tools for HR and L&D teams. Preview each resource before you download.'}
+          </p>
+        </header>
+        <DownloadGrid items={downloads} lang={lang} />
       </div>
     </div>
   );

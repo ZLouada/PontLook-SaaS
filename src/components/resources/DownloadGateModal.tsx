@@ -20,6 +20,7 @@ export interface GateResource {
   title: string;
   requireProEmail: boolean;
   downloadButtonLabel?: string;
+  format?: string;
   articleSlug?: string;
   mediaId?: string;
   fileUrl?: string;
@@ -118,7 +119,17 @@ export default function DownloadGateModal({
   resource,
 }: DownloadGateModalProps) {
   const isAr = getBaseLanguage(lang) === 'ar';
-  const copy = COPY[isAr ? 'ar' : 'en'];
+  const copy = { ...COPY[isAr ? 'ar' : 'en'] };
+  if (resource?.format) {
+    copy.fileBadge = resource.format;
+    copy.title = isAr ? 'تحميل المورد' : 'Download your resource';
+    copy.subtitle = isAr ? 'أدخل بريدك الإلكتروني لتحميل الملف.' : 'Enter your email to download the file.';
+    if (!resource.requireProEmail) {
+      copy.eyebrow = isAr ? 'وصول بالبريد الإلكتروني' : 'Email access';
+      copy.emailLabel = isAr ? 'البريد الإلكتروني' : 'Email address';
+      copy.trust = isAr ? 'التحميل متاح بعد إدخال البريد الإلكتروني.' : 'Your download starts after you submit your email.';
+    }
+  }
 
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
@@ -435,7 +446,7 @@ export default function DownloadGateModal({
                       required
                       className={`mt-1.5 text-start ${INPUT_CLASS}`}
                     />
-                    {showFreeWarning && (
+                    {showFreeWarning && !error && (
                       <p className="mt-1.5 text-xs leading-relaxed text-[#FF5500]">
                         {copy.freeWarning}
                       </p>
