@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Reveal from '@/components/shared/Reveal';
-import TextReveal from '@/components/shared/TextReveal';
+import s from './Faq.module.css';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
 import { constructAlternates } from '@/lib/seo';
@@ -53,12 +52,20 @@ export async function generateStaticParams() {
   return i18n.locales.map((lang) => ({ lang }));
 }
 
-export default async function FAQPage({ params }: { params: Promise<{ lang: string }> }) {
+export default async function FAQPage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
   const dict = await getDictionary(lang);
   const copy = dict.pages.faq;
-  const seo = getSeoCopy('faq', lang);
+  const isAr = isArabicLocale(lang);
+  const words = copy.title.split(' ');
+  const accent = words.pop();
+  const bubble =
+    'M0 100C0 42 53 0 126 0S252 42 252 100 199 200 126 200H108L40 230 56 184Q0 155 0 100Z';
 
   // FAQPage JSON-LD is generated 1:1 from the visible, localized Q&A text below.
   const faqSchema = {
@@ -73,7 +80,7 @@ export default async function FAQPage({ params }: { params: Promise<{ lang: stri
           '@type': 'Answer',
           text: item.a,
         },
-      }))
+      })),
     ),
   };
 
@@ -83,87 +90,78 @@ export default async function FAQPage({ params }: { params: Promise<{ lang: stri
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <section className="bg-black pt-36 pb-20 relative overflow-hidden">
-        <div className="container-site max-w-4xl relative z-10 text-center mx-auto">
-          <Reveal>
-            <span className="chip mx-auto">{copy.eyebrow}</span>
-            <TextReveal
-              as="h1"
-              onScroll={false}
-              text={seo.h1}
-              className="mt-6 font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white"
-            />
-            <p className="mt-6 font-sans text-base sm:text-lg lg:text-xl font-normal leading-relaxed text-slate-400 max-w-2xl mx-auto">
-              {copy.intro}
-            </p>
-          </Reveal>
+      <header className={s.hero} data-nav-theme="dark">
+        <div className={s.wrap}>
+          <div>
+            <p className={s.label}>{copy.eyebrow}</p>
+            <h1>
+              {words.join(' ')} <em>{accent}</em>
+            </h1>
+          </div>
+          <svg className={s.art} viewBox="0 0 390 300" aria-hidden="true">
+            <g transform="translate(110 22) rotate(-10 126 100)">
+              {Array.from({ length: 14 }, (_, i) => (
+                <path
+                  key={i}
+                  d={bubble}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  transform={`translate(${-7 * (14 - i)} ${2 * (14 - i)})`}
+                />
+              ))}
+              <path d={bubble} fill="currentColor" />
+              <path
+                d="M92 76C92 30 162 30 162 70C162 100 126 95 126 125"
+                stroke="#10100f"
+                strokeWidth="22"
+                fill="none"
+              />
+              <circle cx="126" cy="151" r="13" fill="#10100f" />
+            </g>
+          </svg>
         </div>
-      </section>
-
-      <section className="bg-black py-24 border-t border-[#26282D]" id="faq">
-        <div className="container-site max-w-3xl mx-auto">
-          {copy.categories.map((category) => (
-            <div key={category.title} className="mb-14 last:mb-0">
-              <h2 className="mb-6 font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-                {category.title}
-              </h2>
-              <div className="space-y-3.5">
-                {category.items.map((item) => (
-                  <details
-                    key={item.q}
-                    className="group relative border rounded-2xl transition-all duration-300 overflow-hidden bg-[#0F1013] border-[#26282D] hover:border-white/20 open:bg-[#131418] open:border-white/30"
-                  >
-                    <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/20 [&::-webkit-details-marker]:hidden">
-                      <h3 className="font-heading text-base sm:text-lg font-semibold tracking-tight leading-snug text-neutral-200 group-open:text-white">
-                        {item.q}
-                      </h3>
-                      <span
-                        aria-hidden="true"
-                        className="shrink-0 w-8 h-8 flex items-center justify-center rounded-full border border-white/5 bg-white/[0.03] text-neutral-500 transition-transform duration-300 group-open:rotate-180 group-open:border-white/20 group-open:bg-white/[0.12] group-open:text-white"
-                      >
-                        <svg
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      </span>
+      </header>
+      <div className={s.body} data-nav-theme="light" id="faq">
+        <div className={s.wrap}>
+          <nav className={s.index} aria-labelledby="topics">
+            <h2 id="topics" className={s.label}>
+              {isAr ? 'تصفّح حسب الموضوع' : 'Browse by topic'}
+            </h2>
+            {copy.categories.map(({ title }, i) => (
+              <a key={title} href={`#topic-${i + 1}`}>
+                {title}
+                <span aria-hidden="true">↓</span>
+              </a>
+            ))}
+            <Link href={`/${lang}/contact`} className={s.contact}>
+              {copy.contactCta}{' '}
+              <span aria-hidden="true">{isAr ? '↖' : '↗'}</span>
+            </Link>
+          </nav>
+          <div>
+            {copy.categories.map(({ title, items }, i) => (
+              <section key={title} className={s.group} id={`topic-${i + 1}`}>
+                <h2>
+                  <span aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  {title}
+                </h2>
+                {items.map(({ q, a }, j) => (
+                  <details key={q} open={i === 0 && j === 0}>
+                    <summary>
+                      {q}
+                      <span aria-hidden="true" />
                     </summary>
-                    <div className="border-t border-white/[0.04] px-5 pb-6 pt-4 sm:px-6 font-sans text-sm sm:text-base font-normal leading-relaxed text-neutral-300">
-                      {item.a}
-                    </div>
+                    <p>{a}</p>
                   </details>
                 ))}
-              </div>
-            </div>
-          ))}
-
-          <Reveal delay={0.2}>
-            <div className="mt-16 bg-[#0F1013] border border-[#26282D] p-5 xs:p-7 sm:p-10 rounded-2xl text-center shadow-sm">
-              <TextReveal
-                as="h3"
-                text={copy.stillTitle}
-                className="mb-4 font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white text-center"
-              />
-              <p className="mb-8 max-w-2xl mx-auto font-sans text-base sm:text-lg font-normal leading-relaxed text-slate-400">
-                {copy.stillBody}
-              </p>
-              <Link
-                href={`/${lang}/contact`}
-                className="btn-primary w-full sm:w-auto inline-flex items-center justify-center font-sans text-sm font-semibold tracking-tight"
-              >
-                {copy.contactCta}
-              </Link>
-            </div>
-          </Reveal>
+              </section>
+            ))}
+          </div>
         </div>
-      </section>
+      </div>
     </>
   );
 }

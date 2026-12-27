@@ -13,6 +13,7 @@ import {
   Briefcase,
   Users,
   Mail,
+  HelpCircle,
   BookOpen,
   Headphones,
   Download,
@@ -177,20 +178,26 @@ export default function NavbarMobileDrawer({
                   </div>
                 </Link>
 
-                <Link
-                  href={`/${lang}/contact`}
-                  prefetch={false}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 px-3 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-neutral-200 hover:text-white transition-all active:scale-[0.98]"
-                >
-                  <div className="h-9 w-9 rounded-xl bg-white/10 text-white border border-white/20 flex items-center justify-center shrink-0">
-                    <Mail size={17} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-sm font-heading font-semibold tracking-tight text-white">{dict.nav.contact}</div>
-                    <div className="text-[11px] font-sans text-neutral-400 truncate">{dict.nav.contact_desc}</div>
-                  </div>
-                </Link>
+                {[
+                  { path: 'contact', label: dict.nav.contact, description: dict.nav.contact_desc, Icon: Mail },
+                  { path: 'faq', label: dict.nav.faq, description: dict.nav.faq_desc, Icon: HelpCircle },
+                ].map(({ path, label, description, Icon }) => (
+                  <Link
+                    key={path}
+                    href={`/${lang}/${path}`}
+                    prefetch={false}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-3 px-3 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-neutral-200 hover:text-white transition-all active:scale-[0.98]"
+                  >
+                    <div className="h-9 w-9 rounded-xl bg-white/10 text-white border border-white/20 flex items-center justify-center shrink-0">
+                      <Icon size={17} />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm font-heading font-semibold tracking-tight text-white">{label}</div>
+                      <div className="text-[11px] font-sans text-neutral-400 truncate">{description}</div>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
 

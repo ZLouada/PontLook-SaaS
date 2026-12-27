@@ -199,7 +199,8 @@ export default async function RootLayout({
           { "@type": "SiteNavigationElement", "position": 2, "name": dictionary.nav.find_training, "url": `https://pontlook.com/${baseLang}/find-training` },
           { "@type": "SiteNavigationElement", "position": 3, "name": dictionary.nav.for_providers, "url": `https://pontlook.com/${baseLang}/for-providers` },
           { "@type": "SiteNavigationElement", "position": 4, "name": dictionary.nav.contact, "url": `https://pontlook.com/${baseLang}/contact` },
-          { "@type": "SiteNavigationElement", "position": 5, "name": dictionary.nav.resources, "url": `https://pontlook.com/${baseLang}/resources` }
+          { "@type": "SiteNavigationElement", "position": 5, "name": dictionary.nav.faq, "url": `https://pontlook.com/${lang}/faq` },
+          { "@type": "SiteNavigationElement", "position": 6, "name": dictionary.nav.resources, "url": `https://pontlook.com/${baseLang}/resources` }
         ]
       }
     ]

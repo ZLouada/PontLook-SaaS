@@ -49,6 +49,7 @@ export const en = {
     contact: "Contact",
     contact_desc: "Speak with the PontLook matchmaking team",
     lets_talk: "Let's talk",
+    faq_desc: "How matching and fees work",
     faq: "FAQ",
     search: "Search...",
     get_matched: "Request matches",

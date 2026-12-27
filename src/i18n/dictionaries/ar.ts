@@ -22,6 +22,7 @@ export const ar = {
     contact: "تواصل معنا",
     contact_desc: "تحدث مع فريق المطابقة في PontLook",
     lets_talk: "ابدأ الآن",
+    faq_desc: "آلية المطابقة والرسوم",
     faq: "الأسئلة الشائعة",
     search: "بحث...",
     get_matched: "اطلب المطابقة",

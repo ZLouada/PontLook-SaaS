@@ -16,6 +16,7 @@ import {
   Briefcase,
   Users,
   Mail,
+  HelpCircle,
   BookOpen,
   Headphones,
   Download,
@@ -241,7 +242,8 @@ export default function Navbar({ lang, resourcesCard, nav }: Readonly<NavbarProp
 
   const isAboutActive =
     pathname.includes('/who-we-are') ||
-    pathname.includes('/contact');
+    pathname.includes('/contact') ||
+    pathname.includes('/faq');
 
   const isResourcesActive =
     pathname.includes('/resources') ||
@@ -538,51 +540,57 @@ export default function Navbar({ lang, resourcesCard, nav }: Readonly<NavbarProp
                     </div>
                   </Link>
 
-                  {/* Contact */}
-                  <Link
-                    href={`/${lang}/contact`}
-                    prefetch={false}
-                    onClick={() => setActiveDropdown(null)}
-                    className={`group flex items-start gap-3 p-2.5 rounded-xl transition-all duration-200 ${
-                      isLightSection
-                        ? 'hover:bg-neutral-100/80 active:bg-neutral-200/70'
-                        : 'hover:bg-white/[0.06] active:bg-white/[0.1]'
-                    }`}
-                  >
-                    <div
-                      className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-all ${
+                  {/* Contact and FAQ */}
+                  {[
+                    { path: 'contact', label: dict.nav.contact, description: dict.nav.contact_desc, Icon: Mail },
+                    { path: 'faq', label: dict.nav.faq, description: dict.nav.faq_desc, Icon: HelpCircle },
+                  ].map(({ path, label, description, Icon }) => (
+                    <Link
+                      key={path}
+                      href={`/${lang}/${path}`}
+                      prefetch={false}
+                      onClick={() => setActiveDropdown(null)}
+                      className={`group flex items-start gap-3 p-2.5 rounded-xl transition-all duration-200 ${
                         isLightSection
-                          ? 'bg-neutral-100 text-neutral-950 border border-neutral-200 group-hover:bg-neutral-950 group-hover:text-white group-hover:border-neutral-950'
-                          : 'bg-white/10 text-white border border-white/20 group-hover:bg-white group-hover:text-black group-hover:border-white'
+                          ? 'hover:bg-neutral-100/80 active:bg-neutral-200/70'
+                          : 'hover:bg-white/[0.06] active:bg-white/[0.1]'
                       }`}
                     >
-                      <Mail size={16} />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between">
-                        <span
-                          className={`text-xs font-heading font-semibold tracking-tight transition-colors ${
-                            isLightSection
-                              ? 'text-neutral-900 group-hover:text-black'
-                              : 'text-white group-hover:text-white'
-                          }`}
-                        >
-                          {dict.nav.contact}
-                        </span>
-                        <ArrowRight
-                          size={12}
-                          className={`transition-all transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 rtl:-scale-x-100 ${
-                            isLightSection
-                              ? 'text-neutral-400 group-hover:text-black'
-                              : 'text-neutral-400 group-hover:text-white'
-                          }`}
-                        />
+                      <div
+                        className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-all ${
+                          isLightSection
+                            ? 'bg-neutral-100 text-neutral-950 border border-neutral-200 group-hover:bg-neutral-950 group-hover:text-white group-hover:border-neutral-950'
+                            : 'bg-white/10 text-white border border-white/20 group-hover:bg-white group-hover:text-black group-hover:border-white'
+                        }`}
+                      >
+                        <Icon size={16} />
                       </div>
-                      <p className="text-[11px] font-sans text-neutral-500 dark:text-neutral-400 line-clamp-1 mt-0.5 leading-normal">
-                        {dict.nav.contact_desc}
-                      </p>
-                    </div>
-                  </Link>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between">
+                          <span
+                            className={`text-xs font-heading font-semibold tracking-tight transition-colors ${
+                              isLightSection
+                                ? 'text-neutral-900 group-hover:text-black'
+                                : 'text-white group-hover:text-white'
+                            }`}
+                          >
+                            {label}
+                          </span>
+                          <ArrowRight
+                            size={12}
+                            className={`transition-all transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 rtl:-scale-x-100 ${
+                              isLightSection
+                                ? 'text-neutral-400 group-hover:text-black'
+                                : 'text-neutral-400 group-hover:text-white'
+                            }`}
+                          />
+                        </div>
+                        <p className="text-[11px] font-sans text-neutral-500 dark:text-neutral-400 line-clamp-1 mt-0.5 leading-normal">
+                          {description}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
             </li>

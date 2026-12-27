@@ -1,0 +1,259 @@
+.wrap {
+  width: min(86%, 1220px);
+  margin-inline: auto;
+  display: grid;
+}
+.hero {
+  background: #0b0b0a;
+  color: #faf8f2;
+  padding: clamp(120px, 10vw, 165px) 0 clamp(48px, 5vw, 88px);
+}
+.hero .wrap {
+  grid-template-columns: 2fr 1fr;
+  align-items: center;
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font:
+    700 13px/1.5 var(--font-sans),
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.label:before {
+  content: '';
+  width: 34px;
+  height: 3px;
+  background: #ff772e;
+}
+.hero h1 {
+  font:
+    600 min(6.7vw, 96px)/1.06 var(--font-heading),
+    sans-serif;
+  letter-spacing: -0.075em;
+  margin-top: 24px;
+  color: inherit;
+}
+.hero em {
+  display: block;
+  color: #ff772e;
+  font:
+    italic 1.27em/0.96 Georgia,
+    serif;
+  letter-spacing: -0.07em;
+}
+.hero:dir(rtl) em {
+  font: inherit;
+}
+.art {
+  width: 100%;
+  color: #ff772e;
+}
+.art:dir(rtl) {
+  transform: scaleX(-1);
+}
+.body {
+  background: #f8f6ef;
+  color: #151410;
+  padding: clamp(44px, 6vw, 96px) 0 clamp(72px, 9vw, 140px);
+  scroll-margin-top: 64px;
+}
+.body .wrap {
+  grid-template-columns: 26% 1fr;
+  gap: 9%;
+  align-items: start;
+}
+.index {
+  position: sticky;
+  top: 110px;
+}
+.index h2 {
+  margin-bottom: 22px;
+  color: inherit;
+}
+.index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #15141030;
+  padding: 15px 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+.index a:hover {
+  color: #9d3700;
+}
+.index .contact {
+  margin-top: 26px;
+  background: #141310;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 40px;
+  width: fit-content;
+  gap: 24px;
+}
+.index .contact:hover {
+  color: #ff9c63;
+}
+.contact span {
+  color: #ff772e;
+}
+.group {
+  scroll-margin-top: 100px;
+}
+.group + .group {
+  margin-top: 64px;
+}
+.group h2 {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  font:
+    600 clamp(26px, 2.65vw, 42px)/1.22 var(--font-heading),
+    sans-serif;
+  letter-spacing: -0.055em;
+  padding-bottom: 22px;
+  border-bottom: 1px solid;
+  color: inherit;
+}
+.group h2 span {
+  font: 500 16px monospace;
+  letter-spacing: 0;
+  color: #af4206;
+}
+.group details {
+  border-bottom: 1px solid #15141035;
+}
+.group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-weight: 600;
+  font-size: clamp(17px, 1.42vw, 22px);
+  letter-spacing: -0.025em;
+  cursor: pointer;
+  padding: 22px 0;
+  line-height: 1.4;
+  list-style: none;
+}
+.group summary::-webkit-details-marker {
+  display: none;
+}
+.group summary span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #15141045;
+  border-radius: 50%;
+}
+.group summary span:before,
+.group summary span:after {
+  content: '';
+  width: 14px;
+  height: 1.6px;
+  background: currentColor;
+  grid-area: 1/1;
+}
+.group summary span:after {
+  transform: rotate(90deg);
+}
+.group details[open] summary span:after {
+  display: none;
+}
+.group details[open] summary span,
+.group summary:hover span {
+  background: #ff772e;
+  border-color: #ff772e;
+}
+.group p {
+  max-width: 66ch;
+  margin-inline-end: 44px;
+  padding-bottom: 26px;
+  color: #504e47;
+  line-height: 1.75;
+  font-size: clamp(16px, 1.2vw, 19px);
+}
+.body :focus-visible {
+  outline: 2px solid #aa4006;
+  outline-offset: 4px;
+}
+.hero:dir(rtl) :is(h1, em, .label),
+.body:dir(rtl) :is(h2, summary) {
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+@media (max-width: 850px) {
+  .body .wrap {
+    display: block;
+  }
+  .index {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 44px;
+  }
+  .index h2 {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .index a {
+    border: 1px solid #15141040;
+    border-radius: 26px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  .index a span,
+  .index .contact {
+    display: none;
+  }
+  .group + .group {
+    margin-top: 46px;
+  }
+}
+@media (max-width: 620px) {
+  .wrap {
+    width: 89%;
+  }
+  .hero .wrap {
+    display: block;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: 10.7vw;
+    margin-top: 36px;
+  }
+  .art {
+    position: absolute;
+    inset-inline-end: 0;
+    top: -26px;
+    width: 23vw;
+  }
+  .label {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .label:before {
+    width: 22px;
+  }
+  .group h2 {
+    gap: 10px;
+  }
+  .group summary {
+    padding: 18px 0;
+    gap: 12px;
+  }
+  .group summary span {
+    width: 29px;
+    height: 29px;
+  }
+  .group p {
+    margin: 0;
+  }
+}
