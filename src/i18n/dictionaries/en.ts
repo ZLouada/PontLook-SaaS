@@ -98,11 +98,11 @@ export const en = {
   },
   trustBar: {
     buyer: {
-      eyebrow: "Why companies trust the matching process",
-      headingLead: "A structured process before you speak with",
-      headingAccent: "a provider.",
+      eyebrow: "Inside the matching process",
+      headingLead: "Know who’s behind the",
+      headingAccent: "training.",
       intro:
-        "A structured process, so your first conversation starts with providers that fit your brief.",
+        "We review provider details against your brief so you can start the conversation with the right questions.",
       panels: [
         {
           title: "Provider information.",
@@ -143,10 +143,10 @@ export const en = {
       cta: "Find a Training Partner"
     },
     provider: {
-      eyebrow: "Why providers trust the matching process",
-      headingLead: "A clear need before you",
-      headingAccent: "take a call.",
-      intro: "Introductions start from a defined requirement, not a cold enquiry.",
+      eyebrow: "Inside the matching process",
+      headingLead: "Know the brief before",
+      headingAccent: "the call.",
+      intro: "See what the company needs and how it fits your expertise before you speak.",
       panels: [
         {
           title: "Defined requirements.",

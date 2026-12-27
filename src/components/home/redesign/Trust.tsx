@@ -1,25 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import type { Dictionary, TrustBarPanel } from '@/i18n/dictionaries/en';
-import { useMotionPaused } from './useHomeMotion';
 import s from './HomeRedesign.module.css';
 
-type Audience = 'co' | 'pr';
-
 const TABS = {
-  en: { co: 'Find Training', pr: 'For Providers', label: 'Audience' },
-  ar: { co: 'ابحث عن تدريب', pr: 'لمزودي التدريب', label: 'الجمهور المستهدف' },
+  en: { buyer: 'Find Training', provider: 'For Providers', label: 'Audience' },
+  ar: { buyer: 'ابحث عن تدريب', provider: 'لمزودي التدريب', label: 'الجمهور المستهدف' },
 } as const;
-
-function Check({ className = s.ck }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 12l5 5 9-10" />
-    </svg>
-  );
-}
 
 function Arrow() {
   return (
@@ -30,92 +19,46 @@ function Arrow() {
 }
 
 function PanelVisual({ visual }: { visual: TrustBarPanel['visual'] }) {
-  switch (visual.type) {
-    case 'rows':
-      return (
-        <div className={s.tvz}>
-          {visual.items.map((item, i) => (
-            <div key={item} className={s.vr} style={{ '--i': i } as React.CSSProperties}>
-              <b className={s.vrB}>
-                <Check />
-              </b>
-              {item}
-            </div>
-          ))}
-        </div>
-      );
-    case 'chips':
-      return (
-        <div className={s.tvz}>
-          <div className={s.vc}>
-            {visual.items.map((item, i) => (
-              <div key={item} className={s.vk} style={{ '--i': i } as React.CSSProperties}>
-                <span>{item}</span>
-                <em className={`${s.vkEm} ${s.vkA}`}>{visual.from}</em>
-                <em className={s.vkB}>
-                  <Check /> {visual.to}
-                </em>
-              </div>
-            ))}
-          </div>
-        </div>
-      );
-    case 'doc':
-      return (
-        <div className={s.tvz}>
-          <div className={s.vd}>
-            <div className={s.vdH}>
-              <s />
-              <s />
-            </div>
-            <div className={s.vdL}>
-              <s />
-              <s />
-              <s />
-            </div>
-            <div className={s.vdT}>
-              {visual.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
-            <div className={s.seal}>
-              <Check />
-            </div>
-          </div>
-        </div>
-      );
-    case 'chat':
-      return (
-        <div className={s.tvz}>
-          <div className={s.cb} style={{ '--i': 0 } as React.CSSProperties}>
-            <small>{visual.labels[0]}</small>
-            <s />
-            <s />
-          </div>
-          <div className={`${s.cb} ${s.cbR}`} style={{ '--i': 1 } as React.CSSProperties}>
-            <small>{visual.labels[1]}</small>
-            <s />
-            <s />
-          </div>
-        </div>
-      );
-    case 'flow':
-      return (
-        <div className={s.tvz}>
-          <div className={s.vf}>
-            {visual.steps.map((step, i) => (
-              <div key={step} style={{ '--i': i } as React.CSSProperties}>
-                {step}
-              </div>
-            ))}
-          </div>
-          <div className={s.vn}>{visual.note}</div>
-        </div>
-      );
-    default:
-      return null;
-  }
+  const items =
+    visual.type === 'flow'
+      ? visual.steps
+      : visual.type === 'doc'
+        ? visual.tags
+        : visual.type === 'chat'
+          ? visual.labels
+          : visual.items;
+
+  return (
+    <ul className={s.details}>
+      {items.map((item, i) => (
+        <li key={item}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d={
+                visual.type === 'chat'
+                  ? 'M4 4h16v13H9l-5 4z'
+                  : visual.type === 'flow' && i < items.length - 1
+                    ? 'M12 3v17m-7-7 7 7 7-7'
+                    : 'M4 12l5 5L20 6'
+              }
+            />
+          </svg>
+          {item}
+        </li>
+      ))}
+      {visual.type === 'flow' && <li>{visual.note}</li>}
+    </ul>
+  );
 }
+
+// Offset the ellipses from their rotation axis to draw the woven ring.
+const halo = (
+  <svg className={s.halo} viewBox="-300 -300 600 600" fill="none" aria-hidden="true">
+    {Array.from({ length: 90 }, (_, i) => (
+      <ellipse key={i} cx="178" rx="92" ry="159" transform={`rotate(${i * 4}) skewX(-20)`} />
+    ))}
+  </svg>
+);
 
 interface TrustProps {
   copy: Dictionary['trustBar'];
@@ -124,181 +67,96 @@ interface TrustProps {
 }
 
 export default function RedesignTrust({ copy, lang, isAr }: TrustProps) {
-  const paused = useMotionPaused();
   const tabs = isAr ? TABS.ar : TABS.en;
-  const [audience, setAudience] = useState<Audience>('co');
+  const [audience, setAudience] = useState<'buyer' | 'provider'>('buyer');
   const [active, setActive] = useState(0);
-  const [auto, setAuto] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-  const hoverRef = useRef(false);
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
-  const visibleRef = useRef(false);
-
-  const d = copy[audience === 'co' ? 'buyer' : 'provider'];
-  const panels = d.panels;
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    if (paused) {
-      setAuto(false);
-      return;
-    }
-    const update = () => setAuto(
-      visibleRef.current && !document.hidden && !hoverRef.current && !section.contains(document.activeElement)
-    );
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        visibleRef.current = entry.isIntersecting;
-        update();
-      },
-      { threshold: 0.15 }
-    );
-    io.observe(section);
-    document.addEventListener('visibilitychange', update);
-    return () => {
-      io.disconnect();
-      document.removeEventListener('visibilitychange', update);
-    };
-  }, [paused]);
-
-  useEffect(() => {
-    if (paused || !auto) return;
-    const timer = window.setTimeout(() => {
-      if (!visibleRef.current || document.hidden || hoverRef.current) return;
-      setActive((current) => (current + 1) % panels.length);
-    }, 5400);
-    return () => window.clearTimeout(timer);
-  }, [auto, paused, active, panels.length, audience]);
-
+  const d = copy[audience];
+  const panel = d.panels[active];
   const href =
-    audience === 'co'
+    audience === 'buyer'
       ? `/${lang}/find-training#request-form`
       : `/${lang}/for-providers#provider-application-form`;
 
   return (
-    <section
-      ref={sectionRef}
-      id="trust"
-      className={`${s.section} ${s.trust} ${auto && !paused ? s.auto : ''}`}
-      onFocus={() => setAuto(false)}
-      onBlur={(event) => {
-        if (
-          !event.currentTarget.contains(event.relatedTarget) &&
-          !hoverRef.current &&
-          visibleRef.current
-        )
-          setAuto(true);
-      }}
-    >
+    <section id="trust" className={`${s.section} ${s.trust}`} aria-labelledby="trust-heading">
       <div className={s.wrap}>
-        <div className={s.top}>
-          <div>
+        <div className={s.spread}>
+          <div className={s.trustIntro}>
             <div className={s.mono}>{d.eyebrow}</div>
-            <h2 className={s.h2}>
-              {d.headingLead} <span className={s.o}>{d.headingAccent}</span>
+            <h2 id="trust-heading" className={s.h2}>
+              {d.headingLead} <em>{d.headingAccent}</em>
             </h2>
             <p className={s.leadText}>{d.intro}</p>
+            <div className={s.seg} role="group" aria-label={tabs.label}>
+              <i
+                className={s.segPill}
+                style={{
+                  transform: `translateX(${audience === 'buyer' ? '0' : isAr ? '-100%' : '100%'})`,
+                }}
+              />
+              {(['buyer', 'provider'] as const).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={audience === key}
+                  className={s.segBtn}
+                  onClick={() => {
+                    setActive(0);
+                    setAudience(key);
+                  }}
+                >
+                  {tabs[key]}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className={s.seg} role="tablist" aria-label={tabs.label}>
-            <i
-              className={s.segPill}
-              style={{
-                transform: `translateX(${audience === 'co' ? '0' : isAr ? '-100%' : '100%'})`,
-              }}
-            />
-            <button
-              type="button"
-              role="tab"
-              aria-selected={audience === 'co'}
-              className={s.segBtn}
-              onClick={() => {
-                setActive(0);
-                setAudience('co');
-              }}
-            >
-              {tabs.co}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={audience === 'pr'}
-              className={s.segBtn}
-              onClick={() => {
-                setActive(0);
-                setAudience('pr');
-              }}
-            >
-              {tabs.pr}
-            </button>
+          <div className={s.deck} id="trust-panel" aria-live="polite" aria-atomic="true">
+            {halo}
+            <article className={s.sheet} key={panel.title}>
+              <div className={s.folio} dir="ltr">
+                <svg viewBox="0 0 36 36" aria-hidden="true">
+                  <path d="M3 16 18 3l15 13M3 24l15-13 15 13M3 32l15-13 15 13" />
+                </svg>
+                <span>
+                  0{active + 1} / 0{d.panels.length}
+                </span>
+              </div>
+              <h3>{panel.title}</h3>
+              <p>{panel.desc}</p>
+              <PanelVisual visual={panel.visual} />
+            </article>
           </div>
         </div>
 
-        <div className={s.trustBody}>
-          <div
-            className={s.tpn}
-            role="list"
-            onMouseEnter={() => {
-              hoverRef.current = true;
-              setAuto(false);
-            }}
-            onMouseLeave={() => {
-              hoverRef.current = false;
-              if (visibleRef.current && !sectionRef.current?.contains(document.activeElement))
-                setAuto(true);
-            }}
-          >
-            {panels.map((panel, i) => {
-              const on = active === i;
-              return (
-                <div key={panel.title} role="listitem" className={`${s.tp} ${on ? s.tpOn : ''}`}>
-                  <div className={s.tph}>
-                    <span className={s.tn}>{String(i + 1).padStart(2, '0')}</span>
-                    <span className={s.tm} aria-hidden="true" />
-                  </div>
-                  <h3 className={s.tpH3}>
-                    <button
-                      ref={(node) => {
-                        buttons.current[i] = node;
-                      }}
-                      type="button"
-                      aria-expanded={on}
-                      aria-controls={`trust-panel-${i}`}
-                      onClick={() => {
-                        setActive(i);
-                        setAuto(false);
-                      }}
-                      onKeyDown={(event) => {
-                        const next =
-                          event.key === 'ArrowDown' ||
-                          event.key === (isAr ? 'ArrowLeft' : 'ArrowRight');
-                        const prev =
-                          event.key === 'ArrowUp' ||
-                          event.key === (isAr ? 'ArrowRight' : 'ArrowLeft');
-                        if (!next && !prev) return;
-                        event.preventDefault();
-                        const index = (i + (next ? 1 : -1) + panels.length) % panels.length;
-                        buttons.current[index]?.focus();
-                        setActive(index);
-                        setAuto(false);
-                      }}
-                    >
-                      {panel.title}
-                    </button>
-                  </h3>
-                  <div className={s.tbd} id={`trust-panel-${i}`} aria-hidden={!on}>
-                    <p className={s.tbdP}>{panel.desc}</p>
-                  </div>
-                  <i className={s.tpg} />
-                </div>
-              );
-            })}
-          </div>
-
-          <div className={s.showcase} data-panel={active} key={panels[active].title}>
-            <PanelVisual visual={panels[active].visual} />
-          </div>
+        <div className={s.steps} role="group" aria-label={d.eyebrow}>
+          {d.panels.map(({ title }, i) => (
+            <button
+              key={title}
+              type="button"
+              aria-pressed={i === active}
+              aria-controls="trust-panel"
+              ref={(node) => {
+                buttons.current[i] = node;
+              }}
+              onClick={() => setActive(i)}
+              onKeyDown={(event) => {
+                const next =
+                  event.key === 'ArrowDown' || event.key === (isAr ? 'ArrowLeft' : 'ArrowRight');
+                const prev =
+                  event.key === 'ArrowUp' || event.key === (isAr ? 'ArrowRight' : 'ArrowLeft');
+                if (!next && !prev) return;
+                event.preventDefault();
+                const index = (i + (next ? 1 : -1) + d.panels.length) % d.panels.length;
+                buttons.current[index]?.focus();
+                setActive(index);
+              }}
+            >
+              <span>0{i + 1}</span>
+              {title}
+            </button>
+          ))}
         </div>
         <div className={s.tft}>
           <span>
