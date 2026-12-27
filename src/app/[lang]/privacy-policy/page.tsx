@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import Reveal from '@/components/shared/Reveal';
+import LegalPage from '../_legal/LegalPage';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 import { constructAlternates } from '@/lib/seo';
 import { getSeoCopy, getPageRobots } from '@/lib/seo/pages';
@@ -49,6 +48,7 @@ export async function generateStaticParams() {
 const sections = [
   {
     title: '1. Introduction',
+    arabicTitle: 'المقدمة',
     paragraphs: [
       'Welcome to Pontlook (pontlook.com), a website owned and operated by Firstnestcare, LLC, a limited liability company registered in the State of Delaware, United States.',
       'Throughout this Privacy Policy, "Pontlook," "we," "our," and "us" refer to the Pontlook website and its legal operator, Firstnestcare, LLC. Firstnestcare, LLC is responsible for the collection and processing of personal information described in this Privacy Policy.',
@@ -56,6 +56,7 @@ const sections = [
   },
   {
     title: '2. Information We Collect',
+    arabicTitle: 'المعلومات التي نجمعها',
     paragraphs: ['We may collect the following categories of information:'],
     subsections: [
       {
@@ -77,6 +78,7 @@ const sections = [
   },
   {
     title: '3. How We Use Your Information',
+    arabicTitle: 'كيف نستخدم معلوماتك',
     paragraphs: ['We may use the information we collect for the following purposes:'],
     bullets: [
       'To operate and maintain our Website.',
@@ -93,6 +95,7 @@ const sections = [
   },
   {
     title: '4. Google Analytics',
+    arabicTitle: 'Google Analytics',
     paragraphs: [
       'We may use Google Analytics to understand how visitors interact with our Website. Google Analytics may collect pages visited, time spent on pages, browser and device information, approximate geographic information, and website interaction data. This information helps us analyze website performance and improve our services.',
     ],
@@ -100,6 +103,7 @@ const sections = [
   },
   {
     title: '5. Facebook Pixel and Advertising',
+    arabicTitle: 'Facebook Pixel والإعلانات',
     paragraphs: [
       'We may use Meta Pixel (Facebook Pixel) and related advertising technologies to measure advertising effectiveness, understand visitor interactions, create advertising audiences, deliver relevant advertisements, and measure conversions and campaign performance.',
       'These technologies may collect information about your interactions with our Website. Meta may process certain information according to its own privacy policies.',
@@ -108,11 +112,13 @@ const sections = [
   },
   {
     title: '6. Email Newsletters and Marketing Communications',
+    arabicTitle: 'النشرات البريدية والتواصل التسويقي',
     paragraphs: ['If you subscribe to our newsletter, we may use your email address to send company updates, newsletters, product or service announcements, promotional offers, and other relevant communications.'],
     after: 'You may unsubscribe from marketing emails at any time by using the unsubscribe link in our emails or by contacting contact@pontlook.com. We will continue to send essential service-related communications when necessary.',
   },
   {
     title: '7. User Accounts and Registration',
+    arabicTitle: 'حسابات المستخدمين والتسجيل',
     paragraphs: [
       'Our Website may allow users to create and manage personal accounts. When you register, we may collect your name, email address, username, and password. We use this information to create and maintain your account, authenticate your identity, provide access to account features, maintain account security, and communicate important account-related information.',
       'You are responsible for maintaining the confidentiality of your account credentials. Please contact us if you believe your account has been accessed without authorization.',
@@ -120,6 +126,7 @@ const sections = [
   },
   {
     title: '8. Contact Forms',
+    arabicTitle: 'نماذج الاتصال',
     paragraphs: [
       'When you contact us through our Website, we may collect the information you provide, including your name, email address, and message. We use this information to respond to inquiries, provide assistance, handle customer support requests, and maintain records of communications when necessary.',
       'We do not use contact form information for unrelated marketing purposes without an appropriate legal basis or consent where required.',
@@ -127,6 +134,7 @@ const sections = [
   },
   {
     title: '9. How We Share Your Information',
+    arabicTitle: 'كيف نشارك معلوماتك',
     paragraphs: ['We do not sell your personal information for monetary consideration. However, we may share certain information with trusted third parties when necessary to operate our Website and provide our services. These parties may include:'],
     bullets: [
       'Website hosting and infrastructure providers.',
@@ -140,6 +148,7 @@ const sections = [
   },
   {
     title: '10. Data Retention',
+    arabicTitle: 'الاحتفاظ بالبيانات',
     paragraphs: [
       'We retain personal information only for as long as reasonably necessary to fulfill the purposes described in this Privacy Policy, including legal, accounting, security, and operational requirements. Retention periods may vary depending on the type of information.',
       'Account information may be retained while your account remains active. Newsletter information may be retained until you unsubscribe. Contact form information may be retained as necessary to respond to and manage inquiries. Analytics information may be retained according to applicable analytics settings and provider retention policies.',
@@ -148,6 +157,7 @@ const sections = [
   },
   {
     title: '11. Data Security',
+    arabicTitle: 'أمن البيانات',
     paragraphs: [
       'We take reasonable technical and organizational measures to protect personal information against unauthorized access, alteration, disclosure, loss, or destruction.',
       'However, no internet transmission or electronic storage system can be guaranteed to be completely secure. We cannot guarantee absolute security of information transmitted through our Website.',
@@ -155,6 +165,7 @@ const sections = [
   },
   {
     title: '12. Your Privacy Rights',
+    arabicTitle: 'حقوق الخصوصية',
     paragraphs: ['Depending on your location and applicable privacy laws, you may have certain rights regarding your personal information, including:'],
     bullets: [
       'The right to request access to personal information.',
@@ -170,6 +181,7 @@ const sections = [
   },
   {
     title: '13. GDPR and International Privacy Rights',
+    arabicTitle: 'حقوق الاتحاد الأوروبي والخصوصية الدولية',
     paragraphs: [
       'If you are located in the European Economic Area (EEA), the United Kingdom, or another jurisdiction with applicable data protection laws, you may have additional rights under those laws. Personal information may be processed on the basis of your consent, performance of a contract, compliance with legal obligations, or legitimate interests where those interests do not override your rights and freedoms.',
       'Where required, you may withdraw your consent at any time. You may also have the right to lodge a complaint with your relevant data protection authority. International data transfers may occur when we or our service providers process information outside your country of residence. Where required, appropriate safeguards will be implemented.',
@@ -177,6 +189,7 @@ const sections = [
   },
   {
     title: '14. California Privacy Rights (CCPA/CPRA)',
+    arabicTitle: 'حقوق الخصوصية في كاليفورنيا',
     paragraphs: [
       'If you are a California resident covered by the California Consumer Privacy Act, as amended by the California Privacy Rights Act, you may have the right to know what categories of personal information we collect, request access, request deletion or correction, opt out of the sale or sharing of personal information where applicable, limit certain uses of sensitive personal information where applicable, and not be discriminated against for exercising your privacy rights.',
     ],
@@ -184,6 +197,7 @@ const sections = [
   },
   {
     title: "15. Children's Privacy",
+    arabicTitle: 'خصوصية الأطفال',
     paragraphs: [
       'Our Website is not intended for children under the age of 13, and we do not knowingly collect personal information from children under 13. If we become aware that we have collected personal information from a child under 13 without the required parental consent, we will take reasonable steps to delete that information.',
     ],
@@ -191,20 +205,24 @@ const sections = [
   },
   {
     title: '16. Third-Party Websites',
+    arabicTitle: 'مواقع الطرف الثالث',
     paragraphs: ['Our Website may contain links to third-party websites, services, or platforms. We are not responsible for the privacy practices, security, or content of third-party websites. We encourage visitors to review the privacy policies of any external websites they visit.'],
   },
   {
     title: '17. Do Not Track Signals',
+    arabicTitle: 'إشارات عدم التعقب',
     paragraphs: ['Some browsers offer a Do Not Track (DNT) setting. Because there is currently no universally accepted standard for responding to all DNT signals, our Website may not respond to every such signal.'],
     after: 'Where required by applicable law, we will honor recognized opt-out preference signals, including Global Privacy Control (GPC).',
   },
   {
     title: '18. Changes to This Privacy Policy',
+    arabicTitle: 'تغييرات سياسة الخصوصية',
     paragraphs: ['We reserve the right to update or modify this Privacy Policy at any time. Any changes will be published on this page with an updated "Last Updated" date.'],
     after: 'We encourage visitors to review this page periodically to stay informed about our privacy practices.',
   },
   {
     title: '19. Contact Us',
+    arabicTitle: 'اتصل بنا',
     paragraphs: ['If you have questions, concerns, or requests regarding this Privacy Policy or our handling of personal information, please contact us:'],
   },
 ];
@@ -212,90 +230,5 @@ const sections = [
 export default async function PrivacyPolicyPage({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
-  const isAr = isArabicLocale(lang);
-  const seo = getSeoCopy('privacy-policy', lang);
-
-  return (
-    <>
-      <section className="bg-black pt-36 pb-16 relative overflow-hidden border-b border-[#26282D]">
-        <div className="container-site max-w-4xl relative z-10 text-center mx-auto px-4 sm:px-6">
-          <Reveal>
-            <span className="chip mx-auto">{isAr ? 'الامتثال والخصوصية' : 'Legal & Compliance'}</span>
-            <h1 className="mt-6 font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white">
-              {seo.h1}
-            </h1>
-            <p className="mt-4 font-sans text-base sm:text-lg font-normal leading-relaxed text-slate-400 max-w-2xl mx-auto">
-              {isAr
-                ? 'تاريخ السريان: 5 ديسمبر 2026 | آخر تحديث: 5 ديسمبر 2026'
-                : 'Effective Date: December 5, 2026 | Last Updated: December 5, 2026'}
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="bg-black py-20">
-        <div className="container-site max-w-4xl mx-auto px-4 sm:px-6" dir={isAr ? 'rtl' : 'ltr'}>
-          <Reveal>
-            <div className="prose prose-invert max-w-none space-y-10 text-neutral-300 leading-relaxed font-sans">
-              {sections.map((section, index) => (
-                <div
-                  key={section.title}
-                  className={index % 4 === 0 ? 'bg-[#0F1013] p-5 xs:p-7 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#26282D]' : ''}
-                >
-                  <h2 className="font-heading text-xl sm:text-2xl font-semibold tracking-tight leading-[1.3] text-white mb-4">
-                    {isAr ? `${index + 1}. ${[
-                      'المقدمة', 'المعلومات التي نجمعها', 'كيف نستخدم معلوماتك', 'Google Analytics', 'Facebook Pixel والإعلانات',
-                      'النشرات البريدية والتواصل التسويقي', 'حسابات المستخدمين والتسجيل', 'نماذج الاتصال', 'كيف نشارك معلوماتك',
-                      'الاحتفاظ بالبيانات', 'أمن البيانات', 'حقوق الخصوصية', 'حقوق الاتحاد الأوروبي والخصوصية الدولية',
-                      'حقوق الخصوصية في كاليفورنيا', 'خصوصية الأطفال', 'مواقع الطرف الثالث', 'إشارات عدم التعقب',
-                      'تغييرات سياسة الخصوصية', 'اتصل بنا',
-                    ][index]}` : section.title}
-                  </h2>
-
-                  {section.paragraphs?.map((paragraph) => (
-                    <p key={paragraph} className="mb-4">{paragraph}</p>
-                  ))}
-
-                  {section.subsections?.map((subsection) => (
-                    <div key={subsection.title} className="mt-5">
-                      <h3 className="font-heading text-lg font-semibold text-white mb-2">
-                        {subsection.title}
-                      </h3>
-                      {subsection.paragraphs?.map((paragraph) => (
-                        <p key={paragraph} className="mb-3">{paragraph}</p>
-                      ))}
-                      {subsection.bullets && (
-                        <ul className="list-disc ps-6 space-y-2 text-neutral-400">
-                          {subsection.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-                        </ul>
-                      )}
-                      {subsection.after && <p className="mt-3 text-neutral-400">{subsection.after}</p>}
-                    </div>
-                  ))}
-
-                  {section.bullets && (
-                    <ul className="list-disc ps-6 space-y-2 text-neutral-400">
-                      {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-                    </ul>
-                  )}
-                  {section.after && <p className="mt-4 text-neutral-400">{section.after}</p>}
-                </div>
-              ))}
-
-              <div className="bg-[#0F1013] p-5 xs:p-7 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#26282D] text-neutral-400">
-                <p className="mb-1"><strong className="text-white">Company Name:</strong> Firstnestcare, LLC</p>
-                <p className="mb-1"><strong className="text-white">Website:</strong> <Link href={`/${lang}`} className="text-white underline underline-offset-4">pontlook.com</Link></p>
-                <p className="mb-1"><strong className="text-white">Email:</strong> <a href="mailto:contact@pontlook.com" className="text-white underline underline-offset-4">contact@pontlook.com</a></p>
-                <p className="mb-1"><strong className="text-white">Business Registration:</strong> Delaware, United States</p>
-                <p className="mb-1"><strong className="text-white">Delaware File Number:</strong> 10259557</p>
-                <p><strong className="text-white">Registered Business Address:</strong> 131 Continental Dr, Suite 305, Newark, Delaware 19713</p>
-              </div>
-
-              <p className="text-center text-sm text-neutral-500">© 2026 Firstnestcare, LLC. All rights reserved.</p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    </>
-  );
+  return <LegalPage lang={lang} page="privacy-policy" sections={sections} />;
 }

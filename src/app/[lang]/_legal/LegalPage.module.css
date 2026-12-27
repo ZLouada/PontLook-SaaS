@@ -1,0 +1,141 @@
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 28px;
+  color: #ccc9c2;
+  font-size: 14px;
+}
+.index {
+  position: sticky;
+  top: 90px;
+}
+.index h2 {
+  color: inherit;
+  margin-bottom: 18px;
+}
+.index details {
+  display: none;
+}
+.list {
+  max-height: calc(100dvh - 165px);
+  overflow-y: auto;
+  padding-inline: 6px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #b8afa2 transparent;
+}
+.index a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  border-bottom: 1px solid #15141030;
+  padding: 12px 0;
+  font-weight: 500;
+  line-height: 1.5;
+  font-size: 15px;
+}
+.index a:focus-visible {
+  outline-offset: -2px;
+}
+.index a:hover {
+  color: #9d3700;
+}
+.index a span {
+  color: #a33b00;
+  font: 14px monospace;
+}
+.article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.article .copy {
+  color: #45423b;
+  font-size: clamp(16px, 1.22vw, 19px);
+  line-height: 1.78;
+  margin-top: 22px;
+}
+.article .copy p {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  max-width: 70ch;
+}
+.article .copy p + p,
+.copy ul {
+  margin-top: 16px;
+}
+.copy ul {
+  list-style: disc;
+  padding-inline-start: 1.3em;
+  margin-bottom: 16px;
+}
+.copy li::marker {
+  color: #b74300;
+}
+.copy li + li {
+  margin-top: 7px;
+}
+.copy h3 {
+  color: #171511;
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.4;
+  margin: 32px 0 10px;
+}
+.article a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article a:hover {
+  color: #a33b00;
+}
+.card {
+  padding: clamp(20px, 3vw, 38px);
+  background: #fffcf7;
+  border: 1px solid #15141030;
+  border-radius: 20px;
+  margin-block: 25px;
+}
+.card p + p {
+  margin-top: 10px;
+}
+.rights {
+  font-size: 14px;
+  color: #605e59;
+}
+@media (max-width: 850px) {
+  .index {
+    position: static;
+    margin-bottom: 32px;
+  }
+  .index h2,
+  .list {
+    display: none;
+  }
+  .index details {
+    display: block;
+  }
+  .index summary {
+    cursor: pointer;
+    color: #faf8f2;
+    background: #151410;
+    padding: 14px 22px;
+    border-radius: 28px;
+    font-weight: 600;
+  }
+  .index summary::marker {
+    color: #ff772e;
+  }
+}
+@media print {
+  .index {
+    display: none;
+  }
+  .index + .article {
+    grid-column: 1/-1;
+  }
+  .article :is(h2, h3) {
+    break-after: avoid;
+  }
+}
