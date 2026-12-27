@@ -5,6 +5,7 @@ import TrackingBase from '@/components/analytics/TrackingBase';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import '../globals.css';
+import '@/components/layout/mobile-nav.css';
 import { getDictionary, Locale, locales } from '@/i18n';
 import {
   isArabicLocale,

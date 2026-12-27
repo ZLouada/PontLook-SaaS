@@ -7,7 +7,6 @@ import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { trackPontLookEvent } from '@/lib/analytics';
 import {
-  Menu,
   ArrowRight,
   ArrowUpRight,
   Globe,
@@ -191,9 +190,13 @@ export default function Navbar({ lang, resourcesCard, nav }: Readonly<NavbarProp
   // Lock body scroll when mobile drawer is open
   useEffect(() => {
     if (open) {
-      const originalStyle = window.getComputedStyle(document.body).overflow;
+      const originalStyle = document.body.style.overflow;
+      const desktop = window.matchMedia('(min-width: 1024px)');
+      const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+      desktop.addEventListener('change', closeOnDesktop);
       document.body.style.overflow = 'hidden';
       return () => {
+        desktop.removeEventListener('change', closeOnDesktop);
         document.body.style.overflow = originalStyle;
       };
     }
@@ -212,6 +215,7 @@ export default function Navbar({ lang, resourcesCard, nav }: Readonly<NavbarProp
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setOpen(false);
         setCommandOpen((prev) => !prev);
       }
     };
@@ -255,7 +259,7 @@ export default function Navbar({ lang, resourcesCard, nav }: Readonly<NavbarProp
       {!isBlogArticle && <ScrollProgress />}
       <header
         ref={headerRef}
-        className={`fixed inset-x-0 mx-auto z-50 liquid-glass-morph-header transition-all duration-300 ${
+        className={`pl-header fixed inset-x-0 mx-auto z-50 liquid-glass-morph-header transition-all duration-300 ${
           scrolled
             ? `top-[max(0.5rem,env(safe-area-inset-top))] xs:top-[max(0.75rem,env(safe-area-inset-top))] w-[94%] sm:w-[92%] max-w-5xl rounded-full py-2 sm:py-2.5 px-3.5 xs:px-4 sm:px-6 ${
                 isLightSection ? 'liquid-glass-capsule-light' : 'liquid-glass-capsule-dark'
@@ -938,40 +942,19 @@ export default function Navbar({ lang, resourcesCard, nav }: Readonly<NavbarProp
               </Link>
             </Magnetic>
 
-            {/* Mobile Controls */}
-            <div className="flex items-center gap-1.5 xs:gap-2 lg:hidden">
-              <Link
-                href={switchHref}
-                prefetch={false}
-                className={`tap-target inline-flex items-center gap-1 xs:gap-1.5 px-2.5 xs:px-3 py-2 min-h-[44px] rounded-full text-xs font-medium active:scale-95 transition-all duration-200 touch-manipulation whitespace-nowrap shrink-0 ${
-                  isLightSection
-                    ? 'border border-neutral-300/80 bg-white/70 text-neutral-800 hover:text-neutral-950 hover:bg-white hover:border-neutral-400 shadow-xs'
-                    : 'border border-[#26282D] bg-[#16171B] text-neutral-300 hover:text-white hover:border-white/30'
-                }`}
-                aria-label={isRtl ? 'Switch to English' : 'التحويل إلى العربية'}
-              >
-                <Globe size={13} className={`shrink-0 ${isLightSection ? 'text-neutral-700' : 'text-neutral-400'}`} />
-                <span
-                  className="font-semibold text-[11px] xs:text-xs whitespace-nowrap shrink-0 font-arabic leading-none"
-                  style={{ letterSpacing: '0px', fontFeatureSettings: 'normal' }}
-                  dir={isRtl ? 'ltr' : 'rtl'}
-                >
-                  {isRtl ? 'EN' : 'عربي'}
-                </span>
+            <div className="pl-controls lg:hidden">
+              <Link href={switchHref} prefetch={false} className="pl-language"
+                lang={isRtl ? 'en' : 'ar'} aria-label={isRtl ? 'Switch to English' : 'التحويل إلى العربية'}>
+                <Globe size={16} />
+                {isRtl ? 'EN' : 'عربي'}
               </Link>
-
-              <button
-                type="button"
-                className={`tap-target flex h-10 w-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-full transition-all active:scale-90 touch-manipulation ${
-                  isLightSection
-                    ? 'text-neutral-800 bg-white/80 border border-neutral-300/80 hover:bg-white hover:text-black shadow-xs'
-                    : 'text-white bg-white/[0.08] border border-white/20 hover:bg-white/[0.15] hover:text-white shadow-xs'
-                }`}
-                onClick={() => setOpen(true)}
-                aria-expanded={open}
-                aria-label="Open navigation menu"
-              >
-                <Menu size={18} />
+              <button type="button" className="pl-menu-toggle" onClick={() => setOpen(true)}
+                aria-expanded={open} aria-haspopup="dialog"
+                aria-label={isRtl ? 'فتح القائمة' : 'Open navigation menu'}>
+                {isRtl ? 'القائمة' : 'Menu'}
+                <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
+                  <path d="M1 4H17M1 10H17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
               </button>
             </div>
           </div>
@@ -981,10 +964,10 @@ export default function Navbar({ lang, resourcesCard, nav }: Readonly<NavbarProp
       {/* Dynamically Loaded Mobile Drawer (Lazy Loaded Only When User Taps Hamburger) */}
       {open && (
         <NavbarMobileDrawer
-          open={open}
           setOpen={setOpen}
+          pathname={pathname}
           lang={lang}
-          dict={dict}
+          nav={nav}
           isForProviders={isForProviders}
           switchHref={switchHref}
           resourcesCard={resourcesCard}
