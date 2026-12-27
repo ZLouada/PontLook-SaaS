@@ -6,6 +6,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import '../globals.css';
 import '@/components/layout/mobile-nav.css';
+import '@/components/layout/desktop-nav.css';
 import { getDictionary, Locale, locales } from '@/i18n';
 import {
   isArabicLocale,
