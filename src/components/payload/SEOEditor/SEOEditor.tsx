@@ -22,8 +22,10 @@ const SEOEditorInner: React.FC = () => {
   const currentLocale = typeof localeContext === 'string' ? localeContext : localeContext?.code || 'en'
   const isArabic = currentLocale === 'ar'
 
-  // Subscribe in real-time to relevant form fields with defensive fallbacks for uninitialized forms
-  const formState = useFormFields(([fields]) => {
+  // Payload compares selector results by reference. Building a new object inside
+  // the selector would trigger another render even when the form is unchanged.
+  const fields = useFormFields(([state]) => state)
+  const formState = useMemo(() => {
     const f = fields || {}
     return {
       title: (f.title?.value as string | undefined) || '',
@@ -43,7 +45,7 @@ const SEOEditorInner: React.FC = () => {
       ogDescription: (f['meta.ogDescription']?.value as string | undefined) || '',
       ogImage: f['meta.ogImage']?.value,
     }
-  })
+  }, [fields])
 
   // Resolve featured image details if only an ID was provided
   const rawFeaturedImage = formState?.featuredImage
