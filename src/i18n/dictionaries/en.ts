@@ -500,10 +500,11 @@ export const en = {
   },
   final_cta: {
     badge: "Corporate training matchmaking",
-    card_title: "Ready to discuss your training objectives?",
+    card_title: "Let’s talk",
+    card_accent: "training.",
     card_subtitle:
-      "Speak with the PontLook team to explore provider matching for your organisation or discuss joining the provider network.",
-    btn_call: "Book a conversation",
+      "Looking for a training partner or ready to join our provider network? Tell us what you have in mind.",
+    btn_call: "Start a conversation",
     title: "A structured way to connect training needs with suitable providers.",
     subtitle:
       "Whether you are a company seeking training or a provider looking for relevant opportunities, start with a short conversation.",
@@ -594,7 +595,7 @@ export const en = {
   },
   footer: {
     about:
-      "PontLook is a corporate training matchmaking agency. We diagnose training requirements, search for suitable providers, evaluate fit, and facilitate introductions. Matching is free for companies; providers pay only after a deal closes.",
+      "We match companies with training providers across the Gulf. Matching is free for companies. Providers pay only when a deal closes.",
     location: "31 Continental Dr, Newark, Delaware 19713, US",
     platform: "Company",
     get_in_touch: "Get in touch",

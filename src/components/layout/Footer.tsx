@@ -1,177 +1,157 @@
-import HomeIsland from '@/components/home/HomeIsland';
+import Image from 'next/image';
 import Link from 'next/link';
-import { Linkedin, Mail, MapPin, ShieldCheck } from '@/components/icons';
-import IconFrame from '@/components/shared/IconFrame';
+import HomeIsland from '@/components/home/HomeIsland';
 import FooterCtaCard from './FooterCtaCard';
+import s from './Footer.module.css';
 import { getDictionary, Locale } from '@/i18n';
 import { isArabicLocale } from '@/i18n/config';
 import { getMarketContent } from '@/i18n/markets';
 
-interface FooterProps {
-  lang?: Locale;
+function Profiles() {
+  return (
+    <svg className={s.profiles} viewBox="0 0 391 557" preserveAspectRatio="none" aria-hidden="true">
+      {Array.from({ length: 36 }, (_, i) => (
+        <path
+          key={i}
+          transform={`translate(${-11.25 * i} ${1.55 * i})`}
+          d="M-220 -34 H28 C223 -34 311 17 329 141 C334 175 312 182 327 205 L383 279 Q402 303 369 308 L348 312 Q322 316 342 336 Q356 353 331 359 L302 365 Q353 366 332 390 Q307 411 318 435 Q328 471 292 469 L235 469 Q150 463 171 566"
+        />
+      ))}
+    </svg>
+  );
 }
 
-export default async function Footer({ lang = 'en' }: FooterProps) {
-  const dict = await getDictionary(lang);
-  const market = getMarketContent(lang);
+export default async function Footer({ lang = 'en' }: { lang?: Locale }) {
+  const { nav, footer, final_cta: cta } = await getDictionary(lang);
+  const { contact, footerLocation } = getMarketContent(lang);
   const isAr = isArabicLocale(lang);
   const year = new Date().getFullYear();
-  const platformLabel = dict.footer?.platform || (isAr ? 'الشركة' : 'Company');
-  const legalLabel = isAr ? 'القانون والامتثال' : 'Legal & compliance';
-  const contactLabel = dict.footer?.get_in_touch || (isAr ? 'تواصل معنا' : 'Get in touch');
-  const copyright = isAr
-    ? `© ${year} PontLook، تعمل تحت Firstnestcare, LLC. جميع الحقوق محفوظة.`
-    : `© ${year} PontLook, operating under Firstnestcare, LLC. All rights reserved.`;
+  const groups = [
+    {
+      title: nav.solutions,
+      links: [
+        ['find-training', nav.find_training],
+        ['for-providers', nav.for_providers],
+      ],
+    },
+    {
+      title: footer.platform,
+      links: [
+        ['who-we-are', nav.who_we_are],
+        ['resources', nav.resources],
+        ['faq', nav.faq],
+        ['contact', nav.contact],
+      ],
+    },
+    {
+      title: isAr ? 'الشؤون القانونية' : 'Legal',
+      links: [
+        ['privacy-policy', footer.privacy_policy],
+        ['terms-of-service', footer.terms_of_service],
+      ],
+    },
+  ];
 
   return (
-    <footer data-nav-dark="true" className="relative bg-black text-neutral-400 overflow-hidden">
-      {/* 1. HORIZON BRAND LOCKUP (PRE-FOOTER ELEMENT) */}
-      <div className="relative pt-0 pb-16 sm:pb-20 lg:pb-24 overflow-hidden bg-black">
-        {/* Ambient glowing radial backlight */}
-        <div className="absolute top-0 start-1/2 -translate-x-1/2 w-[850px] h-[360px] bg-gradient-to-b from-orange-500/[0.04] to-transparent blur-[140px] pointer-events-none rounded-full transform-gpu" />
+    <footer data-nav-dark="true" className={s.footer}>
+      <section id="conversation" className={s.hero} aria-labelledby="conversation-title">
+        <Profiles />
+        <Profiles />
+        <div className={s.intro}>
+          <svg className={s.bubble} viewBox="0 0 48 44" aria-hidden="true">
+            <path fill="currentColor" d="M24 2C-2 2 -8 26 12 34L9 42L21 36C56 36 57 2 24 2Z" />
+            {[15, 24, 33].map(x => <circle key={x} cx={x} cy="19" r="2.6" fill="#ff772e" />)}
+          </svg>
+          <h2 id="conversation-title">
+            {cta.card_title} <em>{cta.card_accent}</em>
+          </h2>
+          <p className={s.hook}>{cta.card_subtitle}</p>
 
-        {/* Top shadow gradient overlay blending into the horizon line */}
-        <div className="absolute top-0 inset-x-0 h-6 sm:h-10 bg-gradient-to-b from-black via-black/60 to-transparent pointer-events-none z-10" />
-
-        {/* Horizon Wordmark Lockup */}
-        <div className="relative -mt-2 sm:-mt-3 md:-mt-4 lg:-mt-5 overflow-hidden select-none pointer-events-none transform-gpu flex items-center justify-center">
-          <div className="flex items-center justify-center px-4">
-            <span className="text-[3rem] 2xs:text-[3.5rem] xs:text-[4.25rem] sm:text-8xl md:text-9xl lg:text-[10.5rem] font-heading font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white/90 via-white/30 to-white/0 leading-none">
-              PontLook
-            </span>
-          </div>
-        </div>
-
-        {/* Centered Floating Consultation Card Over Horizon */}
-        <div className="container-site relative z-20 px-3.5 xs:px-4 sm:px-8 lg:px-12 mx-auto">
           <HomeIsland name="FooterCtaCard">
-            <FooterCtaCard
-              lang={lang}
-              cardTitle={dict.final_cta?.card_title || 'Ready to discuss your training objectives?'}
-              cardSubtitle={
-                dict.final_cta?.card_subtitle ||
-                'Speak with the PontLook team to explore provider matching for your organisation or discuss joining the provider network.'
-              }
-              btnCall={dict.final_cta?.btn_call || (lang === 'ar' ? 'احجز استشارة' : 'Book a consultation')}
-            />
+            <FooterCtaCard lang={lang} btnCall={cta.btn_call} />
           </HomeIsland>
         </div>
-      </div>
+      </section>
 
-      {/* 2. UNIVERSAL 4-COLUMN FOOTER LAYOUT */}
-      <div className="bg-black text-neutral-400 pt-12 sm:pt-16 pb-12 px-4 sm:px-6 lg:px-12">
-        <div className="container-site relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 mx-auto">
-          {/* Column 1: Mission & Registered Entity */}
-          <div className="space-y-4">
-            <p className="text-[0.8125rem] sm:text-sm leading-relaxed text-neutral-400 font-sans font-normal">
-              {dict.footer?.about ||
-                'PontLook is a corporate training matchmaking agency. We diagnose training requirements, search for suitable providers, evaluate fit, and facilitate introductions. Matching is free for companies; providers pay only after a deal closes.'}
-            </p>
-            <div className="pt-2 flex items-start gap-2.5 text-[0.8125rem] text-neutral-300 font-sans font-medium leading-snug">
-              <IconFrame variant="blue" size="xs">
-                <MapPin size={13} />
-              </IconFrame>
-              <span className="pt-1">31 Continental Dr, Newark, Delaware 19713, US</span>
+      <div className={s.wrap}>
+        <div className={s.directory}>
+          <div className={s.details}>
+            <h3>{footer.get_in_touch}</h3>
+            <p>{footer.about}</p>
+            <div className={s.social}>
+              {contact.email && (
+                <a dir="ltr" href={`mailto:${contact.email}`}>
+                  {contact.email}
+                </a>
+              )}
+              {contact.linkedin && (
+                <a dir="ltr" href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </div>
           </div>
-
-          {/* Column 2: Company */}
-          <nav aria-label="Footer: company" className="space-y-3 sm:space-y-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-200">{platformLabel}</p>
-            <ul className="space-y-1 font-sans text-sm font-medium text-neutral-400">
-              <li>
-                <Link href={`/${lang}/who-we-are`} className="inline-flex min-h-[44px] items-center hover:text-white transition-colors sm:min-h-0 sm:py-1.5">
-                  {dict.nav?.who_we_are || 'Who we are'}
+          {groups.map(({ title, links }) => (
+            <nav key={title} aria-label={title}>
+              <h3>{title}</h3>
+              {links.map(([path, label]) => (
+                <Link key={path} href={`/${lang}/${path}`}>
+                  {label}
                 </Link>
-              </li>
-              <li>
-                <Link href={`/${lang}/for-providers`} className="inline-flex min-h-[44px] items-center hover:text-white transition-colors sm:min-h-0 sm:py-1.5">
-                  {dict.nav?.for_providers || "I'm a training provider"}
-                </Link>
-              </li>
-              <li>
-                <Link href={`/${lang}/find-training`} className="inline-flex min-h-[44px] items-center hover:text-white transition-colors sm:min-h-0 sm:py-1.5">
-                  {dict.nav?.find_training || "I'm looking for training"}
-                </Link>
-              </li>
-              <li>
-                <Link href={`/${lang}/faq`} className="inline-flex min-h-[44px] items-center hover:text-white transition-colors sm:min-h-0 sm:py-1.5">
-                  {dict.nav?.faq || 'FAQ'}
-                </Link>
-              </li>
-              <li>
-                <Link href={`/${lang}/resources`} className="inline-flex min-h-[44px] items-center gap-1 hover:text-white transition-colors sm:min-h-0 sm:py-1.5">
-                  {dict.nav?.resources || 'Resources'}
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          {/* Column 3: Legal & Compliance */}
-          <div className="space-y-3 sm:space-y-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-200">
-              {legalLabel}
-            </p>
-            <ul className="space-y-1 font-sans text-sm font-medium text-neutral-400">
-              <li>
-                <Link href={`/${lang}/privacy-policy`} className="inline-flex min-h-[44px] items-center hover:text-white transition-colors sm:min-h-0 sm:py-1.5">
-                  {dict.footer?.privacy_policy || 'Privacy Policy'}
-                </Link>
-              </li>
-              <li>
-                <Link href={`/${lang}/terms-of-service`} className="inline-flex min-h-[44px] items-center hover:text-white transition-colors sm:min-h-0 sm:py-1.5">
-                  {dict.footer?.terms_of_service || 'Terms of Service'}
-                </Link>
-              </li>
-              <li>
-                <Link href={`/${lang}/faq`} className="inline-flex min-h-[44px] items-center hover:text-white transition-colors sm:min-h-0 sm:py-1.5">
-                  {dict.footer?.returns_faq || 'FAQ'}
-                </Link>
-              </li>
-              <li className="pt-2 font-mono text-xs text-neutral-400 font-medium">
-                Firstnestcare, LLC · Delaware DE
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Get In Touch */}
-          <div className="space-y-3 sm:space-y-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-200">{contactLabel}</p>
-            <ul className="space-y-2 font-sans text-sm font-medium text-neutral-400">
-              {market.contact.email ? (
-                <li>
-                  <a href={`mailto:${market.contact.email}`} className="group inline-flex min-h-[44px] items-center gap-2.5 hover:text-white transition-colors sm:min-h-0 sm:py-1">
-                    <IconFrame variant="brand" size="xs">
-                      <Mail size={13} />
-                    </IconFrame>
-                    <span>{market.contact.email}</span>
-                  </a>
-                </li>
-              ) : null}
-              {market.contact.linkedin ? (
-                <li>
-                  <a href={market.contact.linkedin} className="group inline-flex min-h-[44px] items-center gap-2.5 hover:text-white transition-colors sm:min-h-0 sm:py-1" target="_blank" rel="noopener noreferrer">
-                    <IconFrame variant="brand" size="xs">
-                      <Linkedin size={13} />
-                    </IconFrame>
-                    <span>LinkedIn</span>
-                  </a>
-                </li>
-              ) : null}
-              <li className="pt-2 text-[0.8125rem] text-neutral-400">
-                {market.footerLocation}
-              </li>
-            </ul>
-          </div>
+              ))}
+            </nav>
+          ))}
         </div>
 
-        {/* Bottom Copyright Line */}
-        <div className="container-site border-t border-[#26282D] mt-12 pt-8 pb-safe mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[0.8125rem] font-medium text-neutral-400 text-center sm:text-start">
-          <p>{copyright}</p>
-          <div className="flex items-center justify-center gap-2 text-neutral-400">
-            <ShieldCheck size={14} className="text-[#FF5C00]" />
-            <span>{dict.footer?.badge || 'Corporate Training Matchmaking'}</span>
-          </div>
+        <div className={s.meta}>
+          <span>{footerLocation}</span>
+          <a href="#top">
+            {isAr ? 'العودة للأعلى' : 'Back to top'}
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20V4m-7 7 7-7 7 7" />
+            </svg>
+          </a>
+        </div>
+        <Link href={`/${lang}`} className={s.brand} aria-label={nav.home} dir="ltr">
+          <Image
+            src="/images/brand/pontlook-icon-orange.png"
+            alt=""
+            width={108}
+            height={104}
+            unoptimized
+          />
+          <svg data-brand-wordmark viewBox="0 0 1000 176" aria-hidden="true">
+            <defs>
+              <linearGradient id="wordmark-metal" x2="0" y2="1">
+                <stop stopColor="#fffaf2" />
+                <stop offset=".48" stopColor="#c1bbb2" />
+                <stop offset="1" stopColor="#554e4b" />
+              </linearGradient>
+              <radialGradient
+                id="wordmark-light"
+                gradientUnits="userSpaceOnUse"
+                cx="0"
+                cy="0"
+                r="220"
+              >
+                <stop stopColor="#fffbed" />
+                <stop offset=".34" stopColor="#ff8a3b" />
+                <stop offset="1" stopColor="#fa5000" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <text id="pontlook-word" x="0" y="159" textLength="992" lengthAdjust="spacingAndGlyphs">
+              PontLook
+            </text>
+            <use href="#pontlook-word" className={s.shine} />
+          </svg>
+        </Link>
+        <div className={s.bottom}>
+          <p>
+            {isAr
+              ? `© ${year} PontLook، تعمل تحت Firstnestcare, LLC. جميع الحقوق محفوظة.`
+              : `© ${year} PontLook, operating under Firstnestcare, LLC. All rights reserved.`}
+          </p>
+          <address dir="ltr">{footer.location}</address>
         </div>
       </div>
     </footer>
