@@ -565,7 +565,6 @@ export const en = {
     title: "Let’s",
     accent: "talk.",
     subtitle: "Looking for training, offering it, or exploring a partnership? Tell us what you have in mind.",
-    emailLabel: "contact@pontlook.com",
     location: "Supporting companies and training providers",
     hours: "Contact by email",
     form: {
@@ -1176,7 +1175,7 @@ export const en = {
           items: [
             {
               q: "How can I contact PontLook?",
-              a: "Email contact@pontlook.com or use the contact page to reach our team."
+              a: "Use the form on our Contact page to reach our team."
             },
             {
               q: "How can I request a training match?",

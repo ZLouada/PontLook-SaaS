@@ -170,11 +170,10 @@ export default async function RootLayout({
           "height": 100
         },
         "description": "Corporate Training Matchmaking Agency connecting companies seeking training with suitable training providers.",
-        "email": "contact@pontlook.com",
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "customer service",
-          "email": "contact@pontlook.com",
+          "url": `https://pontlook.com/${lang}/contact`,
           "availableLanguage": ["English", "Arabic"]
         },
         "address": {
@@ -188,7 +187,7 @@ export default async function RootLayout({
         "areaServed": market.areaServed,
         "sameAs": [
           "https://www.linkedin.com/company/pontlook",
-          "https://x.com/pontlook"
+          market.contact.x
         ]
       },
       {

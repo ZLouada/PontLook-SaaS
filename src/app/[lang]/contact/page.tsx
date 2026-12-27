@@ -68,12 +68,6 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
             {contact.title} <em>{contact.accent}</em>
           </h1>
           <p>{contact.subtitle}</p>
-          <a href={`mailto:${contact.emailLabel}`} dir="ltr">
-            {contact.emailLabel}
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 19 19 5M6 5h13v13" />
-            </svg>
-          </a>
           <svg className={s.flight} viewBox="0 0 530 195" fill="none" aria-hidden="true">
             {Array.from({ length: 32 }, (_, i) => (
               <path

@@ -79,11 +79,9 @@ export default async function Footer({ lang = 'en' }: { lang?: Locale }) {
             <h3>{footer.get_in_touch}</h3>
             <p>{footer.about}</p>
             <div className={s.social}>
-              {contact.email && (
-                <a dir="ltr" href={`mailto:${contact.email}`}>
-                  {contact.email}
-                </a>
-              )}
+              <a dir="ltr" href={contact.x} target="_blank" rel="noopener noreferrer">
+                X <span aria-hidden="true">↗</span>
+              </a>
               {contact.linkedin && (
                 <a dir="ltr" href={contact.linkedin} target="_blank" rel="noopener noreferrer">
                   LinkedIn <span aria-hidden="true">↗</span>

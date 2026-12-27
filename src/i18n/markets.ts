@@ -43,13 +43,13 @@ export type MarketContent = {
   footerLocation: string;
   areaServed: string[];
   contact: {
-    email: string | null;
+    x: string;
     linkedin: string | null;
   };
 };
 
 const CONTACT = {
-  email: 'contact@pontlook.com',
+  x: 'https://x.com/PontLook',
   linkedin: 'https://www.linkedin.com/company/pontlook',
 };
 
