@@ -42,27 +42,50 @@ export default function RedesignHero({
   const playLabel = arabic ? 'استئناف الحركة' : 'Resume animations';
   const globeRef = useRef<HTMLDivElement>(null);
 
+  const labelsRef = useRef<HTMLDivElement>(null);
+  const resetRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     const host = globeRef.current;
     if (!host) return;
 
-    const section = host.closest('section');
-    if (!section) return;
-    const constrained = (navigator.hardwareConcurrency || 8) <= 4 ||
+    const labels = labelsRef.current;
+    const resetButton = resetRef.current;
+    if (!labels || !resetButton) return;
+    const place = (points?: number[]) => {
+      labels.hidden = !points?.length;
+      if (!points?.length) return;
+      Array.from(labels.children).forEach((label, i) => {
+        (label as HTMLElement).style.transform =
+          `translate(${points[2 * i]}px,${points[2 * i + 1]}px) translate(${i === 1 ? '-100%' : '0'},-50%)`;
+      });
+    };
+    const constrained =
+      (navigator.hardwareConcurrency || 8) <= 4 ||
       ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
     let visible = false;
     let worker: Worker | undefined;
-    let fallback: Awaited<ReturnType<typeof import('./globe').createGlobe>>;
+    let fallback: Awaited<ReturnType<typeof import('./globe').createGlobe>> | undefined;
     let requestedFallback = false;
 
+    let rotation = 0;
+    let drag: { x: number; start: number; id: number } | null = null;
+    let pending = 0;
     const update = () => {
       const width = host.clientWidth;
       if (!width) return;
       const dpr = Math.min(window.devicePixelRatio || 1, constrained ? 1.5 : 2, 1600 / width);
       const playing = visible && !document.hidden && !motionPaused();
-      worker?.postMessage({ width, dpr, playing, fps: constrained ? 20 : 30 });
+      worker?.postMessage({
+        width,
+        dpr,
+        playing: playing && !drag,
+        fps: constrained ? 18 : 30,
+        rotation,
+        arabic,
+      });
       fallback?.size(width, dpr);
-      fallback?.draw(0);
+      if (fallback) place(fallback.draw(0, rotation, arabic));
     };
 
     // A transferred canvas needs replacing if worker startup fails.
@@ -79,13 +102,17 @@ export default function RedesignHero({
       const canvas = surface();
       const { createGlobe } = await import('./globe');
       if (!canvas.isConnected) return;
-      fallback = await createGlobe(canvas);
+      fallback = await createGlobe(canvas).catch(() => undefined);
       if (canvas.isConnected) update();
     };
     const canvas = surface();
     if (canvas.transferControlToOffscreen && typeof Worker !== 'undefined') {
       try {
         worker = new Worker(new URL('./globe.worker.ts', import.meta.url));
+        worker.onmessage = ({ data }) => {
+          if (data === 'unavailable') void still();
+          else place(data);
+        };
         worker.onerror = () => {
           void still();
         };
@@ -98,6 +125,44 @@ export default function RedesignHero({
       void still();
     }
 
+    const start = (event: PointerEvent) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      drag = { x: event.clientX, start: rotation, id: event.pointerId };
+      host.setPointerCapture(event.pointerId);
+    };
+    const move = (event: PointerEvent) => {
+      if (!drag || drag.id !== event.pointerId) return;
+      rotation = drag.start - ((event.clientX - drag.x) * 135) / host.clientWidth;
+      if (!pending)
+        pending = requestAnimationFrame(() => {
+          pending = 0;
+          update();
+        });
+    };
+    const stop = () => {
+      drag = null;
+      update();
+    };
+    const keys = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowLeft') rotation += 10;
+      else if (event.key === 'ArrowRight') rotation -= 10;
+      else if (event.key === 'Home') rotation = 0;
+      else return;
+      event.preventDefault();
+      update();
+    };
+    const reset = () => {
+      rotation = 0;
+      update();
+    };
+    const handlers = new AbortController();
+    const options = { signal: handlers.signal };
+    host.addEventListener('pointerdown', start, options);
+    host.addEventListener('pointermove', move, options);
+    host.addEventListener('lostpointercapture', stop, options);
+    host.addEventListener('keydown', keys, options);
+    host.addEventListener('dblclick', reset, options);
+    resetButton.addEventListener('click', reset, options);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       update();
@@ -108,6 +173,8 @@ export default function RedesignHero({
     document.addEventListener('visibilitychange', update);
     const unsubscribe = subscribeMotion(update);
     return () => {
+      handlers.abort();
+      cancelAnimationFrame(pending);
       observer.disconnect();
       resize.disconnect();
       document.removeEventListener('visibilitychange', update);
@@ -115,7 +182,7 @@ export default function RedesignHero({
       worker?.terminate();
       host.replaceChildren();
     };
-  }, []);
+  }, [arabic]);
 
   const buyerHref = `/${lang}/find-training#request-form`;
   const providerHref = `/${lang}/for-providers#provider-application-form`;
@@ -138,8 +205,24 @@ export default function RedesignHero({
               ) : null}
             </h1>
           </div>
-          <div className={s.orbit} aria-hidden="true">
-            <div className={s.globe} ref={globeRef} />
+          <div className={s.orbit}>
+            <div
+              className={s.globe}
+              ref={globeRef}
+              tabIndex={0}
+              role="group"
+              aria-label={
+                arabic
+                  ? 'مجسم الأرض. اسحب أو استخدم الأسهم للتدوير، ومفتاح Home للعودة إلى الخليج'
+                  : 'Earth at night. Drag or use left and right arrows to rotate. Press Home to return to the Gulf.'
+              }
+            />
+            <div ref={labelsRef} className={s.cities} hidden aria-hidden="true">
+              {(arabic ? ['الرياض', 'جدة', 'دبي'] : ['Riyadh', 'Jeddah', 'Dubai']).map((city) => (
+                <span key={city}>{city}</span>
+              ))}
+            </div>
+            <span className={s.sun} aria-hidden="true" />
           </div>
         </div>
         <div className={s.heroFoot}>
@@ -180,6 +263,27 @@ export default function RedesignHero({
           </div>
         </div>
 
+        <button
+          ref={resetRef}
+          type="button"
+          className={s.recenter}
+          aria-label={arabic ? 'إعادة التركيز على الخليج' : 'Recenter on the Gulf'}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            stroke="currentColor"
+            fill="none"
+            strokeWidth="1.7"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="8" />
+            <circle cx="12" cy="12" r="2" />
+            <path d="M12 1v5m0 12v5M1 12h5m12 0h5" />
+          </svg>
+          {arabic ? 'منطقة الخليج' : 'Gulf region'}
+        </button>
         <button
           className={s.motionButton}
           type="button"

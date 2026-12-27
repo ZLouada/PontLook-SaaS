@@ -124,6 +124,13 @@ const nextConfig = {
     optimizePackageImports: ['framer-motion'],
   },
   async headers() {
+    // Development bundles keep the same URL across edits and server restarts.
+    if (process.env.NODE_ENV === 'development') {
+      return [{
+        source: '/:path*',
+        headers: [...securityHeaders, { key: 'Cache-Control', value: 'no-store' }],
+      }];
+    }
     return [
       {
         source: '/:path*',

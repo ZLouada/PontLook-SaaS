@@ -1,256 +1,236 @@
-import { EARTH_LAND_DATA } from '../earthLandData';
-
+// NASA Earth Observatory, Black Marble 2016 (Suomi NPP / VIIRS).
+// https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/
+const MAP = '/images/home/black-marble-2016.webp';
 const DEG = Math.PI / 180;
-const LAND_WIDTH = 720;
-const LAND_HEIGHT = 360;
+const VIEW_LAT = 16 * DEG;
+const SIN = Math.sin(VIEW_LAT);
+const COS = Math.cos(VIEW_LAT);
+const CAMERA = 2.8;
+const FOCAL = Math.sqrt(CAMERA * CAMERA - 1);
+const RADIUS = 0.44;
+type Surface = HTMLCanvasElement | OffscreenCanvas;
 
-const CITIES: ReadonlyArray<readonly [string, number, number, number]> = [
-  ['Riyadh', 24.7, 46.7, 1],
-  ['Jeddah', 21.5, 39.2, 1],
-  ['Dubai', 25.2, 55.3, 1],
-  ['Doha', 25.3, 51.5, 0],
-  ['Kuwait City', 29.4, 48, 0],
-  ['Muscat', 23.6, 58.4, 0],
+function context2D(canvas: Surface) {
+  const context = canvas.getContext('2d');
+  if (!context || !('setTransform' in context)) throw new Error('Canvas 2D unavailable');
+  return context;
+}
+
+function layer(side: number) {
+  const canvas =
+    typeof OffscreenCanvas !== 'undefined'
+      ? new OffscreenCanvas(side, side)
+      : document.createElement('canvas');
+  canvas.width = canvas.height = side;
+  return canvas;
+}
+
+async function loadMap() {
+  const blob = await (await fetch(MAP)).blob();
+  const image = await createImageBitmap(blob);
+  const surface = layer(1);
+  surface.width = image.width;
+  surface.height = image.height;
+  const ctx = context2D(surface);
+  ctx.drawImage(image, 0, 0);
+  image.close();
+  const pixels = ctx.getImageData(0, 0, surface.width, surface.height).data;
+  const width = surface.width;
+  // Reuse the decoded texture buffer for the graphite terrain and warm lights.
+  const colors = new Uint32Array(pixels.buffer);
+  surface.width = surface.height = 1;
+  for (let i = 0; i < pixels.length; i += 4) {
+    const red = pixels[i];
+    const blue = pixels[i + 2];
+    const terrain = Math.max(0, blue - 12);
+    const light = Math.max(0, red - blue * 0.65 + 1);
+    const r = Math.min(255, 4 + terrain * 0.78 + light * 5);
+    const g = Math.min(255, 7 + terrain * 0.86 + light * 2.05);
+    const b = Math.min(255, 12 + terrain * 1.05 + light * 0.68);
+    colors[i / 4] = 0xff000000 | (b << 16) | (g << 8) | r;
+  }
+  return { colors, width };
+}
+
+// Ray-sphere intersection at a fixed camera latitude. Cache the inverse
+// projection at resize time. Spinning the Earth then only shifts longitude.
+function project(map: Awaited<ReturnType<typeof loadMap>>, side: number) {
+  const surface = layer(side);
+  const ctx = context2D(surface);
+  const image = ctx.createImageData(side, side);
+  const buffer = new Uint32Array(image.data.buffer);
+  const uv = new Uint32Array(buffer.length);
+  const fractions = new Uint8Array(buffer.length);
+  const spans = new Int32Array(side * 2);
+  for (let row = 0; row < side; row++) {
+    const y = 1 - ((row + 0.5) * 2) / side;
+    const half = (Math.sqrt(1 - y * y) * side) / 2;
+    const left = Math.ceil(side / 2 - half - 0.5);
+    spans[row * 2] = row * side + left;
+    spans[row * 2 + 1] = (row + 1) * side - left;
+    for (let col = left; col < side - left; col++) {
+      const x = ((col + 0.5) * 2) / side - 1;
+      const d = x * x + y * y;
+      const z = (CAMERA * d + FOCAL * FOCAL * Math.sqrt(Math.max(0, 1 - d))) / (d + FOCAL * FOCAL);
+      const k = (CAMERA - z) / FOCAL;
+      const lat = Math.asin(y * k * COS + z * SIN);
+      const lon = Math.atan2(x * k, z * COS - y * k * SIN);
+      const u = (0.5 + lon / (2 * Math.PI)) * map.width;
+      const v = Math.floor((0.25 - lat / (2 * Math.PI)) * map.width);
+      uv[row * side + col] = v * map.width + Math.floor(u);
+      fractions[row * side + col] = (u % 1) * 256;
+    }
+  }
+  // The 4096-wide texture wraps east/west, including across the date line.
+  const mask = map.width - 1;
+  let previous = -1;
+  return (longitude: number) => {
+    const shift = Math.floor(((((longitude / 360) % 1) + 1) % 1) * map.width * 256);
+    if (shift !== previous) {
+      for (let row = 0; row < side; row++) {
+        const end = spans[row * 2 + 1];
+        // Interpolate adjacent texels to avoid stepping during slow rotation.
+        for (let i = spans[row * 2]; i < end; i++) {
+          const sub = shift + fractions[i];
+          const rowOffset = uv[i] & ~mask;
+          const x = uv[i] + (sub >> 8);
+          const a = map.colors[rowOffset + (x & mask)];
+          const b = map.colors[rowOffset + ((x + 1) & mask)];
+          const t = sub & 255;
+          const rb = ((a & 0xff00ff) * (256 - t) + (b & 0xff00ff) * t) >>> 8;
+          const g = ((a & 0xff00) * (256 - t) + (b & 0xff00) * t) >>> 8;
+          buffer[i] = 0xff000000 | (rb & 0xff00ff) | (g & 0xff00);
+        }
+      }
+      ctx.putImageData(image, 0, 0);
+      previous = shift;
+    }
+    return surface;
+  };
+}
+
+// Riyadh, Jeddah and Dubai are also labelled in the DOM.
+const hubs = [
+  [24.71, 46.68],
+  [21.49, 39.19],
+  [25.2, 55.27],
+  [25.29, 51.53],
+  [29.38, 47.98],
+  [23.59, 58.41],
+];
+const sources = [
+  [51.5, -0.12],
+  [19.08, 72.88],
+  [1.35, 103.8],
+  [30.04, 31.24],
+  [-1.29, 36.82],
+  [41, 28.97],
 ];
 
-export async function createGlobe(canvas: OffscreenCanvas | HTMLCanvasElement) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx || !('setTransform' in ctx)) return;
-
+export async function createGlobe(canvas: Surface) {
+  const ctx = context2D(canvas);
+  const map = await loadMap();
   let width = 0;
-  let height = 0;
-  let radius = 0;
-  let centerX = 0;
-  let centerY = 0;
-
-  let xPoints = new Float32Array(0);
-  let yPoints = new Float32Array(0);
-  let zPoints = new Float32Array(0);
-  let pointCount = 0;
-
-  const projectCity = (lat: number, lon: number, l0: number): [number, number, number] => {
-    const k = Math.cos(lat);
-    const x = k * Math.sin(lon - l0);
-    const y = Math.sin(lat);
-    const z = k * Math.cos(lon - l0);
-    return [x, y * 0.96 - z * 0.28, 0.28 * y + z * 0.96];
-  };
-
-  const buildPoints = (mask: Uint8Array) => {
-    const xs: number[] = [];
-    const ys: number[] = [];
-    const zs: number[] = [];
-    const step = 1.38;
-
-    for (let lat = -86; lat <= 86; lat += step) {
-      const n = Math.round((360 * Math.cos(lat * DEG)) / step);
-      for (let j = 0; j < n; j++) {
-        const lon = -180 + ((j + 0.5) * 360) / n;
-        const col = Math.min(LAND_WIDTH - 1, Math.floor((lon + 180) * 2));
-        const row = Math.min(LAND_HEIGHT - 1, Math.floor((90 - lat) * 2));
-        const k = row * LAND_WIDTH + col;
-
-        if ((mask[k >> 3] >> (7 - (k & 7))) & 1) {
-          const a = lat * DEG;
-          const o = lon * DEG;
-          xs.push(Math.cos(a) * Math.sin(o));
-          ys.push(Math.sin(a));
-          zs.push(Math.cos(a) * Math.cos(o));
-        }
-      }
-    }
-
-    xPoints = Float32Array.from(xs);
-    yPoints = Float32Array.from(ys);
-    zPoints = Float32Array.from(zs);
-    pointCount = xs.length;
-  };
-
-  const size = (nextWidth: number, dpr: number) => {
-    // Resizing clears the backing store, even when the dimensions are unchanged.
-    if (width === nextWidth && canvas.width === Math.floor(nextWidth * dpr)) return;
-    width = nextWidth;
-    radius = width * 0.375;
-    height = width;
-    centerX = width / 2;
-    centerY = height / 2;
-
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
+  let surface: ReturnType<typeof project>;
+  const size = (next: number, dpr: number) => {
+    const pixels = Math.round(next * dpr);
+    if (!next || (width === next && canvas.width === pixels)) return;
+    width = next;
+    canvas.width = canvas.height = pixels;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    surface = project(map, Math.min(1050, Math.round(pixels * RADIUS * 2)));
   };
 
-  const draw = (t: number) => {
-    if (!width || !height) return;
+  const draw = (time: number, rotation = 0, arabic = false) => {
+    if (!width) return;
+    const longitude = (arabic ? 43 : 52) + rotation + 8 * Math.sin(time / 12000);
+    const r = width * RADIUS;
+    const center = width / 2;
+    ctx.clearRect(0, 0, width, width);
+    ctx.save();
+    ctx.translate(center, center);
+    ctx.drawImage(surface(longitude), -r, -r, 2 * r, 2 * r);
 
-    const l0 = (50 + 11 * Math.sin(t / 6000)) * DEG;
-    const cosL = Math.cos(l0);
-    const sinL = Math.sin(l0);
-
-    ctx.clearRect(0, 0, width, height);
-
-    // Draw the far half first so the planet occludes the orbital path.
-    const orbit = (start: number) => {
-      ctx.beginPath();
-      ctx.ellipse(centerX, centerY, width * 0.506, width * 0.135, -0.47, start, start + Math.PI);
-      ctx.strokeStyle = start ? 'rgba(255,106,26,.45)' : 'rgba(255,132,64,.86)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      const phase = (t / 4200 + 0.62) % (2 * Math.PI);
-      if (phase >= start && phase < start + Math.PI) {
-        const x = width * 0.506 * Math.cos(phase);
-        const y = width * 0.135 * Math.sin(phase);
-        ctx.beginPath();
-        ctx.arc(
-          centerX + x * Math.cos(0.47) + y * Math.sin(0.47),
-          centerY - x * Math.sin(0.47) + y * Math.cos(0.47),
-          3,
-          0,
-          Math.PI * 2
-        );
-        ctx.fillStyle = '#ff8c44';
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = '#ff6a1a';
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      }
-    };
-    orbit(Math.PI);
-    const glow = ctx.createRadialGradient(
-      centerX,
-      centerY - radius * 0.9,
-      radius * 0.05,
-      centerX,
-      centerY,
-      radius
-    );
-    glow.addColorStop(0, '#393735');
-    glow.addColorStop(0.45, '#181818');
-    glow.addColorStop(1, '#000');
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Project the graticule with the same tilt and rotation as the land.
-    ctx.beginPath();
-    const trace = (fixed: number, meridian: boolean) => {
-      let visible = false;
-      const limit = meridian ? 90 : 180;
-      for (let angle = -limit; angle <= limit; angle += 3) {
-        const [x, y, depth] = projectCity(
-          (meridian ? angle : fixed) * DEG,
-          (meridian ? fixed : angle) * DEG,
-          l0
-        );
-        if (depth > 0) {
-          if (visible) ctx.lineTo(centerX + x * radius, centerY - y * radius);
-          else ctx.moveTo(centerX + x * radius, centerY - y * radius);
-        }
-        visible = depth > 0;
-      }
-    };
-    for (let lon = -180; lon < 180; lon += 20) trace(lon, true);
-    for (let lat = -80; lat <= 80; lat += 20) trace(lat, false);
-    ctx.lineWidth = 0.7;
-    ctx.strokeStyle = 'rgba(255,255,255,.105)';
-    ctx.stroke();
-
-    const dot = Math.max(1.1, radius * 0.008);
-    ctx.fillStyle = '#fff';
-    for (let i = 0; i < pointCount; i++) {
-      const x = xPoints[i] * cosL - zPoints[i] * sinL;
-      const z = zPoints[i] * cosL + xPoints[i] * sinL;
-      const y = yPoints[i] * 0.96 - z * 0.28;
-      const depth = 0.28 * yPoints[i] + z * 0.96;
-
-      if (depth > 0) {
-        ctx.globalAlpha = 0.1 + 0.84 * Math.pow(depth, 0.68) * (0.72 + 0.28 * y);
-        ctx.fillRect(centerX + x * radius, centerY - y * radius, dot, dot);
-      }
-    }
-    ctx.globalAlpha = 1;
-
-    const rim = ctx.createLinearGradient(0, centerY - radius, 0, centerY + radius);
-    rim.addColorStop(0, 'rgba(255,255,255,.95)');
-    rim.addColorStop(0.48, 'rgba(255,255,255,.14)');
-    rim.addColorStop(1, '#ff6a1a');
-    ctx.lineWidth = 1.25;
-    ctx.strokeStyle = rim;
-    ctx.shadowColor = 'rgba(255,140,60,.65)';
-    ctx.shadowBlur = 46;
-    ctx.beginPath();
-    ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.shadowBlur = 0;
-
-    orbit(0);
-
-    const cityPoints = CITIES.map((city) => {
-      const p = projectCity(city[1] * DEG, city[2] * DEG, l0);
+    // Project geographic anchors through the same perspective camera.
+    function point(lat: number, lon: number) {
+      const a = lat * DEG,
+        b = (lon - longitude) * DEG;
+      const z = Math.cos(a) * Math.cos(b);
+      const depth = Math.sin(a) * SIN + z * COS;
+      const scale = (r * FOCAL) / (CAMERA - depth);
       return {
-        x: centerX + p[0] * radius,
-        y: centerY - p[1] * radius,
-        depth: p[2],
-        label: city[0],
-        showLabel: city[3],
+        x: scale * Math.cos(a) * Math.sin(b),
+        y: scale * (z * SIN - Math.sin(a) * COS),
+        depth,
       };
-    });
+    }
 
-    ctx.strokeStyle = 'rgba(255,106,26,.55)';
-    ctx.lineWidth = 1;
-    [
-      [0, 1],
-      [0, 2],
-      [0, 3],
-      [0, 4],
-      [0, 5],
-    ].forEach(([a, b]) => {
-      const from = cityPoints[a];
-      const to = cityPoints[b];
-      if (from.depth > 0 && to.depth > 0) {
-        ctx.beginPath();
-        ctx.moveTo(from.x, from.y);
-        const lift = Math.hypot(to.x - from.x, to.y - from.y) * 0.6;
-        ctx.quadraticCurveTo((from.x + to.x) / 2, (from.y + to.y) / 2 - lift, to.x, to.y);
-        ctx.stroke();
-      }
-    });
-
-    cityPoints.forEach((city, index) => {
-      if (city.depth <= 0) return;
-
-      const pulse = (t / 1400 + index * 0.3) % 1;
-
-      ctx.fillStyle = '#FF6A1A';
+    const cities = hubs.map(([lat, lon]) => point(lat, lon));
+    const glow = (x: number, y: number, radius: number) => {
+      const color = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      color.addColorStop(0, '#fff6de');
+      color.addColorStop(0.12, '#ffbb60');
+      color.addColorStop(0.32, '#ff651cb0');
+      color.addColorStop(1, '#ff580000');
+      ctx.fillStyle = color;
+      ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    };
+    // Quadratic arcs toward the Gulf. The endpoints stay fixed on
+    // the surface, with a short travelling highlight on each path.
+    function arc(from: ReturnType<typeof point>, to: ReturnType<typeof point>, index: number) {
+      if (Math.min(from.depth, to.depth) < 1 / CAMERA) return;
+      const dx = to.x - from.x,
+        dy = to.y - from.y;
+      const bend = index % 2 ? 0.32 : -0.32;
+      const cx = from.x + dx * 0.5 + dy * bend,
+        cy = from.y + dy * 0.5 - dx * bend;
       ctx.beginPath();
-      ctx.arc(city.x, city.y, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = `rgba(255,106,26,${0.75 * (1 - pulse)})`;
-      ctx.beginPath();
-      ctx.arc(city.x, city.y, 3 + pulse * 10, 0, Math.PI * 2);
+      ctx.moveTo(from.x, from.y);
+      ctx.quadraticCurveTo(cx, cy, to.x, to.y);
+      ctx.strokeStyle = '#ff9c5390';
+      ctx.lineWidth = 0.9;
       ctx.stroke();
+      const t = (time / (3800 + index * 213) + index * 0.374) % 1;
+      const s = 1 - t;
+      glow(
+        s * s * from.x + 2 * s * t * cx + t * t * to.x,
+        s * s * from.y + 2 * s * t * cy + t * t * to.y,
+        6,
+      );
+    }
 
-      if (city.showLabel) {
-        ctx.fillStyle = 'rgba(255,255,255,.85)';
-        ctx.font = '500 12px Inter, system-ui, sans-serif';
-        ctx.textAlign = index === 1 ? 'right' : 'left';
-        const dx = index === 1 ? -10 : 10;
-        const dy = index === 0 ? 28 : -13;
-        ctx.strokeStyle = '#101010';
-        ctx.lineWidth = 3;
-        ctx.strokeText(city.label, city.x + dx, city.y + dy);
-        ctx.fillText(city.label, city.x + dx, city.y + dy);
-      }
+    sources.forEach(([lat, lon], i) => arc(point(lat, lon), cities[i % 3], i));
+    cities.forEach((city, i) => {
+      if (city.depth < 1 / CAMERA) return;
+      const { x, y } = city;
+      const pulse = (time / 2300 + i * 0.16) % 1;
+      glow(x, y, i < 3 ? 17 : 9);
+      ctx.strokeStyle = 'rgba(255,150,60,' + (1 - pulse) + ')';
+      ctx.beginPath();
+      ctx.arc(x, y, 4 + 15 * pulse, 0, 2 * Math.PI);
+      ctx.stroke();
     });
+    const labels: number[] = [];
+    if (cities.every((c) => c.depth > 0.73)) {
+      const offsets = [
+        [0.06, 0.24],
+        [-0.16, 0.09],
+        [0.15, -0.15],
+      ];
+      offsets.forEach(([dx, dy], i) => {
+        const { x, y } = cities[i];
+        const lx = x + dx * r,
+          ly = y + dy * r;
+        ctx.strokeStyle = '#ffad73aa';
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(lx, ly);
+        ctx.stroke();
+        labels.push(center + lx, center + ly);
+      });
+    }
+    ctx.restore();
+    return labels;
   };
-
-  if (typeof DecompressionStream !== 'undefined') {
-    const bytes = Uint8Array.from(atob(EARTH_LAND_DATA), (ch) => ch.charCodeAt(0));
-    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
-    buildPoints(new Uint8Array(await new Response(stream).arrayBuffer()));
-  }
-
   return { size, draw };
 }

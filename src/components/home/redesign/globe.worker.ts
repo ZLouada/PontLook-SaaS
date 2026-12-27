@@ -1,30 +1,33 @@
 import { createGlobe } from './globe';
 
-type Globe = Awaited<ReturnType<typeof createGlobe>>;
-let globe: Globe;
-let width = 0;
-let dpr = 1;
-let playing = false;
-let fps = 30;
+let globe: Awaited<ReturnType<typeof createGlobe>> | undefined;
+let state = { width: 0, dpr: 1, playing: false, fps: 30, rotation: 0, arabic: false };
 let timer: ReturnType<typeof setTimeout> | undefined;
+let elapsed = 0;
+let last = 0;
 
 function render() {
   clearTimeout(timer);
-  if (!globe || !width) return;
-  globe.draw(playing ? performance.now() : 0);
-  if (playing) timer = setTimeout(render, 1000 / fps);
+  if (!globe || !state.width) return;
+  const now = performance.now();
+  if (last && state.playing) elapsed += Math.min(100, now - last);
+  last = state.playing ? now : 0;
+  self.postMessage(globe.draw(elapsed, state.rotation, state.arabic));
+  if (state.playing)
+    timer = setTimeout(render, Math.max(0, 1000 / state.fps - (performance.now() - now)));
 }
 
 self.onmessage = async ({ data }) => {
   if (data.canvas) {
-    globe = await createGlobe(data.canvas);
+    try {
+      globe = await createGlobe(data.canvas);
+    } catch {
+      self.postMessage('unavailable');
+      return;
+    }
   } else {
-    if (width === data.width && dpr === data.dpr && playing === data.playing) return;
-    fps = data.fps;
-    width = data.width;
-    dpr = data.dpr;
-    playing = data.playing;
+    state = data;
   }
-  globe?.size(width, dpr);
+  globe?.size(state.width, state.dpr);
   render();
 };
