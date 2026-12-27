@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
-import Reveal from '@/components/shared/Reveal';
-import TextReveal from '@/components/shared/TextReveal';
 import ContactForm from '@/components/contact/ContactForm';
-import Signal from '@/components/shared/Signal';
-import { Mail, MapPin } from '@/components/icons';
+import s from '@/components/contact/Contact.module.css';
 import { getDictionary } from '@/i18n';
 import { Locale, i18n, isArabicLocale } from '@/i18n/config';
 
@@ -57,69 +54,44 @@ export async function generateStaticParams() {
   return i18n.locales.map((lang) => ({ lang }));
 }
 
-export default async function ContactPage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
+export default async function ContactPage({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang as Locale) || 'en';
-  let dict: any = {};
-
-  try {
-    dict = await getDictionary(lang);
-  } catch (err) {
-    console.error('Error loading dictionary:', err);
-  }
-
-  const contactData = dict?.contact || {
-    chip: 'Contact',
-    title: 'Let’s talk',
-    subtitle: 'Whether you deliver training or need it, tell us what you are trying to achieve and we will point you in the right direction.',
-    emailLabel: 'contact@pontlook.com',
-    location: 'Supporting companies and training providers',
-    hours: '',
-  };
+  const { contact } = await getDictionary(lang);
 
   return (
-    <div className="bg-black">
-      <section className="container-site grid gap-8 sm:gap-14 pt-24 sm:pt-36 pb-16 sm:pb-24 lg:grid-cols-5">
-        <Reveal className="lg:col-span-2">
-          <span className="chip gap-2">
-            <Signal size={14} />
-            {contactData.chip}
-          </span>
-          <TextReveal
-            as="h1"
-            onScroll={false}
-            text={contactData.title}
-            className="mt-4 sm:mt-5 text-3xl sm:text-4xl lg:text-5xl font-heading font-bold tracking-tight leading-[1.1] text-white"
-          />
-          <p className="mt-4 font-sans text-base sm:text-lg font-normal leading-relaxed text-slate-400">
-            {contactData.subtitle}
-          </p>
-          <ul className="mt-8 space-y-4 font-sans text-sm text-neutral-300">
-            <li className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#16171B] border border-[#26282D] text-white">
-                <Mail size={18} />
-              </span>
-              <a href="mailto:contact@pontlook.com" className="font-sans font-medium text-neutral-300 hover:text-white transition-colors">
-                {contactData.emailLabel}
-              </a>
-            </li>
-            <li className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#16171B] border border-[#26282D] text-white">
-                <MapPin size={18} />
-              </span>
-              <span>{contactData.location}</span>
-            </li>
-
-          </ul>
-        </Reveal>
-        <Reveal className="lg:col-span-3" delay={0.1}>
-          <ContactForm />
-        </Reveal>
-      </section>
-    </div>
+    <section className={s.contact} aria-labelledby="contact-title">
+      <div className={s.layout}>
+        <div className={s.intro}>
+          <div className={s.eyebrow}>{contact.chip}</div>
+          <h1 id="contact-title">
+            {contact.title} <em>{contact.accent}</em>
+          </h1>
+          <p>{contact.subtitle}</p>
+          <a href={`mailto:${contact.emailLabel}`} dir="ltr">
+            {contact.emailLabel}
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" />
+            </svg>
+          </a>
+          <svg className={s.flight} viewBox="0 0 530 195" fill="none" aria-hidden="true">
+            {Array.from({ length: 32 }, (_, i) => (
+              <path
+                key={i}
+                stroke="#ff7429"
+                strokeWidth=".9"
+                d={`M-350 ${175 - i * 6} C-40 ${-190 + i * 8} 148 ${345 - i * 6} 385 ${68 + i * 0.42}`}
+              />
+            ))}
+            <g className={s.plane}>
+              <path fill="#fff9eb" d="M346 56 487 7 423 118 398 78Z" />
+              <path fill="#ff7225" d="M398 78 487 7 382 71 382 102Z" />
+              <path fill="#c84500" d="M382 102 398 78 405 89Z" />
+            </g>
+          </svg>
+        </div>
+        <ContactForm isAr={isArabicLocale(lang)} />
+      </div>
+    </section>
   );
 }

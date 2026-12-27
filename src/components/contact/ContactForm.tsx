@@ -6,30 +6,51 @@ import { zodResolver } from '@/lib/zodResolver';
 import { z } from 'zod';
 import { Send } from '@/components/icons';
 import { useDictionary } from '@/components/providers/DictionaryProvider';
-import Signal, { Seal } from '@/components/shared/Signal';
+import s from './Contact.module.css';
 import { inferMarket, markLeadCaptured, trackLeadSuccess } from '@/lib/analytics';
 import { submitWeb3Form } from '@/lib/web3forms';
 
-const schema = z.object({
-  name: z.string().trim().min(2, 'Your name is required').max(100, 'Name is too long'),
-  email: z.string().trim().max(254, 'Email is too long').email('Enter a valid email'),
-  company: z.string().trim().min(2, 'Company is required').max(150, 'Company name is too long'),
-  topic: z.enum(['provider', 'company', 'partnership', 'media', 'other'], {
-    message: 'Select a topic',
-  }),
-  message: z.string().trim().min(5, 'Please enter at least 5 characters').max(5000, 'Message is too long'),
-  _gotcha: z.string().optional(),
-});
+const contactSchema = (isAr: boolean) =>
+  z.object({
+    name: z
+      .string()
+      .trim()
+      .min(2, isAr ? 'أدخل اسمك بحرفين على الأقل' : 'Your name is required')
+      .max(100, isAr ? 'الاسم طويل جداً' : 'Name is too long'),
+    email: z
+      .string()
+      .trim()
+      .max(254, isAr ? 'البريد الإلكتروني طويل جداً' : 'Email is too long')
+      .email(isAr ? 'أدخل بريداً إلكترونياً صالحاً' : 'Enter a valid email'),
+    company: z
+      .string()
+      .trim()
+      .min(2, isAr ? 'أدخل اسم الشركة بحرفين على الأقل' : 'Company is required')
+      .max(150, isAr ? 'اسم الشركة طويل جداً' : 'Company name is too long'),
+    topic: z.enum(['provider', 'company', 'partnership', 'media', 'other'], {
+      message: isAr ? 'اختر موضوعاً' : 'Select a topic',
+    }),
+    message: z
+      .string()
+      .trim()
+      .min(5, isAr ? 'أدخل خمسة أحرف على الأقل' : 'Please enter at least 5 characters')
+      .max(5000, isAr ? 'الرسالة طويلة جداً' : 'Message is too long'),
+    _gotcha: z.string().optional(),
+  });
 
-type FormValues = z.infer<typeof schema>;
+type FormValues = z.infer<ReturnType<typeof contactSchema>>;
 
-export default function ContactForm() {
-  const dict = useDictionary();
+export default function ContactForm({ isAr }: { isAr: boolean }) {
+  const copy = useDictionary().contact.form;
   const [submitted, setSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const { register, handleSubmit, formState: { errors } } = useForm<FormValues>({
-    resolver: zodResolver(schema),
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormValues>({
+    resolver: zodResolver(contactSchema(isAr)),
   });
 
   const onSubmit = async (data: FormValues) => {
@@ -83,14 +104,19 @@ export default function ContactForm() {
         });
         setSubmitted(true);
       } else {
-        const msg =
-          result.message || 'Message submission failed. Please check your details and try again.';
-        console.error('Contact submission error:', msg);
-        setErrorMsg('Message submission failed. Please check your details and try again.');
+        const message = isAr
+          ? 'تعذّر إرسال الرسالة. راجع بياناتك وحاول مرة أخرى.'
+          : 'Message submission failed. Please check your details and try again.';
+        console.error('Contact submission error:', result.message || message);
+        setErrorMsg(message);
       }
     } catch (err) {
       console.error('Contact submission error:', err);
-      setErrorMsg('Network error sending your message. Please check your connection and try again.');
+      setErrorMsg(
+        isAr
+          ? 'تعذّر الاتصال. تحقق من اتصالك وحاول مرة أخرى.'
+          : 'Network error sending your message. Please check your connection and try again.',
+      );
     } finally {
       setIsLoading(false);
     }
@@ -98,78 +124,129 @@ export default function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="card text-center !p-6 sm:!p-12 relative overflow-hidden">
-        <div className="flex justify-center mb-6">
-          <Seal size={56} />
-        </div>
-        <h3 className="mt-2 font-heading text-xl sm:text-2xl font-semibold tracking-tight text-white">{dict.contact.form.successTitle}</h3>
-        <p className="mx-auto mt-3 max-w-md font-sans text-sm leading-relaxed text-neutral-400">
-          {dict.contact.form.successMessage}
-        </p>
+      <div className={`${s.paper} ${s.success}`} role="status">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="24" fill="#ff7429" />
+          <path d="m13 24 7 7 15-15" fill="none" stroke="currentColor" strokeWidth="3" />
+        </svg>
+        <h2>{copy.successTitle}</h2>
+        <p>{copy.successMessage}</p>
       </div>
     );
   }
 
-  return (
-    <form id="contact-us-form" onSubmit={handleSubmit(onSubmit)} className="card !p-4 xs:!p-5 sm:!p-10" noValidate>
-      {/* Invisible spam honeypot */}
-      <input type="text" {...register('_gotcha')} style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+  const fields = [
+    { name: 'name', autoComplete: 'name', placeholder: copy.namePlaceholder },
+    { name: 'email', autoComplete: 'email', placeholder: copy.emailPlaceholder },
+    { name: 'company', autoComplete: 'organization', placeholder: copy.companyPlaceholder },
+  ] as const;
 
-      <div className="grid gap-5 sm:grid-cols-2">
+  return (
+    <form
+      id="contact-us-form"
+      onSubmit={handleSubmit(onSubmit)}
+      className={s.paper}
+      noValidate
+      aria-labelledby="message-heading"
+    >
+      <input type="text" {...register('_gotcha')} hidden tabIndex={-1} autoComplete="off" />
+      <header>
+        <h2 id="message-heading">{copy.heading}</h2>
+        <svg className={s.stamp} viewBox="0 0 136 88" fill="none" aria-hidden="true">
+          <g transform="rotate(10 92 44)">
+            <rect
+              x="61"
+              y="8"
+              width="62"
+              height="72"
+              fill="#ff792f"
+              stroke="#f9f6ee"
+              strokeWidth="6"
+              strokeDasharray="3 5"
+              strokeLinecap="round"
+            />
+            <g stroke="currentColor" strokeWidth="1.4">
+              <rect x="67" y="14" width="50" height="60" />
+              <circle cx="92" cy="44" r="20" />
+              <ellipse cx="92" cy="44" rx="10" ry="20" />
+              <path d="M72 44h40M92 24v40M75 34q17 6 34 0M75 54q17-6 34 0" />
+            </g>
+          </g>
+          {[34, 41, 48, 55].map((y) => (
+            <path
+              key={y}
+              d={`M3 ${y}q11 -8 24 0t24 0t24 0`}
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+          ))}
+        </svg>
+      </header>
+      <div className={s.fields}>
+        {fields.map(({ name, autoComplete, placeholder }) => (
+          <div key={name}>
+            <label htmlFor={name}>{copy[name]}</label>
+            <input
+              id={name}
+              type={name === 'email' ? 'email' : 'text'}
+              autoComplete={autoComplete}
+              placeholder={placeholder}
+              {...register(name)}
+              required
+              aria-invalid={!!errors[name]}
+              aria-describedby={errors[name] ? name + '-error' : undefined}
+            />
+            {errors[name] && (
+              <p id={name + '-error'} role="alert">
+                {errors[name]?.message}
+              </p>
+            )}
+          </div>
+        ))}
         <div>
-          <label htmlFor="name" className="field-label">{dict.contact.form.name}</label>
-          <input id="name" type="text" placeholder={dict.contact.form.namePlaceholder} className="field-input" {...register('name')} />
-          {errors.name && <p className="field-error" role="alert">{errors.name.message}</p>}
-        </div>
-        <div>
-          <label htmlFor="email" className="field-label">{dict.contact.form.email}</label>
-          <input id="email" type="email" placeholder={dict.contact.form.emailPlaceholder} className="field-input" {...register('email')} />
-          {errors.email && <p className="field-error" role="alert">{errors.email.message}</p>}
-        </div>
-        <div>
-          <label htmlFor="company" className="field-label">{dict.contact.form.company}</label>
-          <input id="company" type="text" placeholder={dict.contact.form.companyPlaceholder} className="field-input" {...register('company')} />
-          {errors.company && <p className="field-error" role="alert">{errors.company.message}</p>}
-        </div>
-        <div>
-          <label htmlFor="topic" className="field-label">{dict.contact.form.topic}</label>
-          <select id="topic" className="field-input" {...register('topic')}>
-            <option value="" className="bg-[#16171B] text-white">{dict.contact.form.topicPlaceholder}</option>
-            <option value="provider" className="bg-[#16171B] text-white">{dict.contact.form.topics.provider}</option>
-            <option value="company" className="bg-[#16171B] text-white">{dict.contact.form.topics.company}</option>
-            <option value="partnership" className="bg-[#16171B] text-white">{dict.contact.form.topics.partnership}</option>
-            <option value="media" className="bg-[#16171B] text-white">{dict.contact.form.topics.media}</option>
-            <option value="other" className="bg-[#16171B] text-white">{dict.contact.form.topics.other}</option>
+          <label htmlFor="topic">{copy.topic}</label>
+          <select
+            id="topic"
+            {...register('topic')}
+            required
+            aria-invalid={!!errors.topic}
+            aria-describedby={errors.topic ? 'topic-error' : undefined}
+          >
+            <option value="">{copy.topicPlaceholder}</option>
+            {Object.entries(copy.topics).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
           </select>
-          {errors.topic && <p className="field-error" role="alert">{errors.topic.message}</p>}
+          {errors.topic && (
+            <p id="topic-error" role="alert">
+              {errors.topic.message}
+            </p>
+          )}
+        </div>
+        <div className={s.message}>
+          <label htmlFor="message">{copy.message}</label>
+          <textarea
+            id="message"
+            rows={3}
+            placeholder={copy.messagePlaceholder}
+            {...register('message')}
+            required
+            aria-invalid={!!errors.message}
+            aria-describedby={errors.message ? 'message-error' : undefined}
+          />
+          {errors.message && (
+            <p id="message-error" role="alert">
+              {errors.message.message}
+            </p>
+          )}
         </div>
       </div>
-      <div className="mt-5">
-        <label htmlFor="message" className="field-label">{dict.contact.form.message}</label>
-        <textarea id="message" rows={5} placeholder={dict.contact.form.messagePlaceholder} className="field-input" {...register('message')} />
-        {errors.message && <p className="field-error" role="alert">{errors.message.message}</p>}
-      </div>
-      {errorMsg && (
-        <p role="alert" className="mt-4 rounded-xl border border-red-500/40 bg-red-950/30 p-4 text-sm text-red-400">
-          {errorMsg}
-        </p>
-      )}
-      <button
-        type="submit"
-        disabled={isLoading}
-        className="btn-primary mt-7 inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 py-3.5 font-sans text-sm font-semibold tracking-tight touch-manipulation active:scale-[0.98] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-[#FF5C00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F1013] sm:w-auto sm:py-3"
-      >
-        {isLoading ? (
-          <>
-            <Signal />
-            <span className="text-shimmer" data-text={dict.contact.form.submitting}>{dict.contact.form.submitting}</span>
-          </>
-        ) : (
-          <>
-            <span>{dict.contact.form.submit}</span>
-            <Send size={16} className="rtl:-scale-x-100" />
-          </>
-        )}
+      {errorMsg && <p role="alert">{errorMsg}</p>}
+      <button type="submit" disabled={isLoading}>
+        {isLoading ? copy.submitting : copy.submit}
+        <Send size={19} className="rtl:-scale-x-100" />
       </button>
     </form>
   );

@@ -561,13 +561,14 @@ export const en = {
   },
   contact: {
     chip: "Contact",
-    title: "Let's talk",
-    subtitle:
-      "Whether you deliver training or need it, tell us what you are trying to achieve and we will point you in the right direction.",
+    title: "Let’s",
+    accent: "talk.",
+    subtitle: "Looking for training, offering it, or exploring a partnership? Tell us what you have in mind.",
     emailLabel: "contact@pontlook.com",
     location: "Supporting companies and training providers",
     hours: "Contact by email",
     form: {
+      heading: "New message",
       name: "Name",
       namePlaceholder: "Your full name",
       email: "Email",
