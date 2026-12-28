@@ -228,21 +228,26 @@
   scroll-margin-top: 64px;
 }
 .resourceHeading {
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
-.resourceHeading h2,
+.resourceHeading h2 {
+  font-size: 18px;
+}
+.resourceHeading p {
+  font-size: 13px;
+  line-height: 1.45;
+}
 .newsletter h2 {
   font-size: 21px;
   letter-spacing: -0.035em;
 }
-.resourceHeading p,
 .newsletter h2 + p {
   font-size: 14px;
   line-height: 1.5;
 }
 .cards {
   display: grid;
-  gap: 12px;
+  gap: 9px;
 }
 .newsletter {
   padding: 20px;
@@ -308,9 +313,6 @@
   }
   .newsletter form {
     margin-top: 10px;
-  }
-  .cards {
-    gap: 9px;
   }
 }
 @media (min-width: 550px) and (max-width: 979px) {

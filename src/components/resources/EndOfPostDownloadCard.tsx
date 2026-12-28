@@ -161,17 +161,45 @@ export function EndOfPostDownloadCard({
   ) : title;
 
   if (variant === 'rail') {
+    const cover = download?.image;
+    const local = cover?.startsWith('/payload-media/');
+    const action = defaultActionLabel + ' ' + title;
+
     return (
-      <div className="relative rounded-2xl border border-neutral-200 bg-white p-4 transition-colors hover:border-orange-400">
-        <h3 className="font-heading text-base font-semibold leading-snug tracking-tight text-neutral-950">{preview}</h3>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <span dir="auto" className="text-xs font-medium text-neutral-600">{fileBadge}</span>
-          <button type="button" onClick={handleDownload} aria-label={defaultActionLabel + ' ' + title}
-            className="relative inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full bg-[#ff762c] px-4 text-[13px] font-semibold text-black transition-colors hover:bg-[#ff8e50]">
-            {defaultActionLabel}<Download size={15} aria-hidden />
-          </button>
+      <div className="relative flex items-center gap-2.5 rounded-2xl border border-neutral-200 bg-white p-2.5 transition-colors hover:border-orange-400">
+        {cover && (
+          <div className="relative aspect-[16/10] w-[30%] max-w-24 shrink-0 overflow-hidden rounded-lg bg-[#F8F7F4] ring-1 ring-black/5">
+            <ResourceImage
+              src={local ? `${cover}${cover.includes('?') ? '&' : '?'}cover=3` : cover}
+              alt=""
+              fill
+              unoptimized={local}
+              sizes="96px"
+              className="object-contain"
+            />
+          </div>
+        )}
+        <div className="min-w-0 flex-1">
+          <h3 dir="auto" className="font-heading text-sm font-semibold leading-tight tracking-tight text-neutral-950 [overflow-wrap:anywhere]">
+            {preview}
+          </h3>
+          <span dir="auto" className="mt-1 block text-xs font-medium text-neutral-600">{fileBadge}</span>
         </div>
-        <DownloadGateModal open={Boolean(gateResource)} onClose={() => setGateResource(null)} lang={lang} resource={gateResource} />
+        <button
+          type="button"
+          onClick={handleDownload}
+          aria-label={action}
+          title={action}
+          className="relative grid size-10 shrink-0 cursor-pointer place-items-center rounded-full bg-[#ff762c] text-black transition-colors hover:bg-[#ff8e50]"
+        >
+          <Download size={18} aria-hidden />
+        </button>
+        <DownloadGateModal
+          open={Boolean(gateResource)}
+          onClose={() => setGateResource(null)}
+          lang={lang}
+          resource={gateResource}
+        />
       </div>
     );
   }
