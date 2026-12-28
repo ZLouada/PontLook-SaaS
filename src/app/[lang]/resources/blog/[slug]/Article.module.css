@@ -91,7 +91,7 @@
   padding-inline-start: 17px;
 }
 .main {
-  width: min(92%, 1160px);
+  width: min(93%, 1210px);
   margin: auto;
 }
 .reading,
@@ -216,31 +216,113 @@
 .prose a {
   text-underline-offset: 4px;
 }
+
+.column {
+  min-width: 0;
+}
 .extras {
   display: grid;
-  gap: 36px;
-  margin-top: 60px;
+  gap: 22px;
+  margin: 42px auto 0;
+  align-content: start;
+  scroll-margin-top: 64px;
+}
+.resourceHeading {
+  margin-bottom: 16px;
+}
+.resourceHeading h2,
+.newsletter h2 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+.resourceHeading p,
+.newsletter h2 + p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cards {
+  display: grid;
+  gap: 12px;
 }
 .newsletter {
-  border-radius: 24px;
+  padding: 20px;
+  border-radius: 22px;
   background: #f6f5f2;
-  padding: clamp(22px, 4vw, 48px);
-  text-align: center;
 }
-.newsletter svg,
+.newsletter > svg {
+  float: inline-end;
+  color: #cc4800;
+  margin-inline-start: 6px;
+}
 .newsletter form {
-  margin-inline: auto;
+  gap: 8px;
 }
-.newsletter form {
-  max-width: 460px;
+.newsletter form input,
+.newsletter form button {
+  height: 44px;
+  font-size: 14px;
 }
-.newsletter h2,
-.extras > section > div > h2 {
-  font-size: clamp(22px, 2.2vw, 32px);
-  letter-spacing: -0.04em;
+.jump {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  margin: 0 auto 26px;
+  color: #aa3805;
+  font-weight: 600;
+  font-size: 14px;
 }
-.newsletter h2 + p {
-  font-size: 17px;
+@media (min-width: 980px) {
+  .main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(292px, 26vw, 340px);
+    gap: clamp(30px, 4vw, 68px);
+    align-items: start;
+  }
+  .jump {
+    display: none;
+  }
+  .extras {
+    position: sticky;
+    top: 90px;
+    margin: 0;
+    max-height: calc(100dvh - 108px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 3px 5px 4px;
+  }
+}
+@media (min-width: 980px) and (max-height: 760px) {
+  .extras {
+    gap: 14px;
+  }
+  .resourceHeading {
+    margin-bottom: 10px;
+  }
+  .newsletter {
+    padding: 14px;
+  }
+  .newsletter h2 + p,
+  .newsletter form + p {
+    display: none;
+  }
+  .newsletter form {
+    margin-top: 10px;
+  }
+  .cards {
+    gap: 9px;
+  }
+}
+@media (min-width: 550px) and (max-width: 979px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .newsletter {
+    text-align: center;
+  }
+  .newsletter > svg {
+    display: none;
+  }
 }
 @media (max-width: 650px) {
   .cover {

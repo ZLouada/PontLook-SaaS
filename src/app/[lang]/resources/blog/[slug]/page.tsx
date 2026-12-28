@@ -10,7 +10,7 @@ import {
 } from '@/lib/seo';
 import Reveal from '@/components/shared/Reveal';
 import NewsletterSubscribeForm from '@/components/resources/NewsletterSubscribeForm';
-import { ArrowLeft, Clock, Mail } from '@/components/icons';
+import { ArrowLeft, Clock, Mail, Download } from '@/components/icons';
 import styles from './Article.module.css';
 import { getArticleBySlug, getArticles, getDownloads } from '@/lib/payload/resources';
 import { RichText, extractHeadingsFromContent } from '@/components/resources/RichText';
@@ -269,76 +269,126 @@ export default async function BlogPostDetailPage({
         </div>
       </header>
       <main className={styles.main} id="article-content">
-        <div className={styles.reader}>
-          {content && <BlogTableOfContents headings={headings} isAr={isAr} />}
+        <a href="#article-resources" className={styles.jump}>
+          {hasDownload ? <Download size={16} aria-hidden /> : <Mail size={16} aria-hidden />}
+          {hasDownload
+            ? isAr
+              ? 'التحميلات والنشرة البريدية'
+              : 'Downloads & newsletter'
+            : isAr
+              ? 'النشرة البريدية'
+              : 'Newsletter'}
+        </a>
+        <div className={styles.column}>
+          <div className={styles.reader}>
+            {content && <BlogTableOfContents headings={headings} isAr={isAr} />}
+            <div className={styles.reading}>
+              {/* Executive Audio Briefing (if podcast audio attached) */}
+              {article.mediaAttachments?.podcastAudio && (
+                <Reveal delay={0.1}>
+                  <div className="mb-10">
+                    <BlogMediaActionCard
+                      mediaAttachments={article.mediaAttachments}
+                      postTitle={title}
+                      lang={lang}
+                      slug={article.slug || slug}
+                      category={article.category}
+                    />
+                  </div>
+                </Reveal>
+              )}
+
+              {/* RichText Article Body */}
+              {content ? (
+                <article className={styles.prose} id="article-text">
+                  <BlogPdfGate articleSlug={article.slug || slug} lang={lang}>
+                    <RichText data={content} isAr={isAr} />
+                  </BlogPdfGate>
+                </article>
+              ) : (
+                <p className="font-sans text-[#3B3B44] text-base leading-relaxed">
+                  {isAr
+                    ? 'محتوى المقال قيد التحديث والتوثيق من قبل فريق أبحاث PontLook.'
+                    : 'Article content is being documented by the PontLook research team.'}
+                </p>
+              )}
+            </div>
+          </div>
           <div className={styles.reading}>
-            {/* Executive Audio Briefing (if podcast audio attached) */}
-            {article.mediaAttachments?.podcastAudio && (
-              <Reveal delay={0.1}>
-                <div className="mb-10">
-                  <BlogMediaActionCard
-                    mediaAttachments={article.mediaAttachments}
+            <BlogShareButtons title={title} isAr={isAr} />
+            <BlogArticleFaq items={faqItems} isAr={isAr} />
+
+            {/* Author Bio Box */}
+            <Reveal delay={0.2}>
+              <BlogAuthorBioCard author={{ ...article.author, image: null }} isAr={isAr} />
+            </Reveal>
+
+            {/* End Nav (.endnav) */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8 pt-6 border-t border-[#ECE7E2] text-sm">
+              <Link
+                href={`/${lang}/resources`}
+                className="text-[#585865] hover:text-[#0B0B10] font-medium transition-colors inline-flex items-center gap-1.5"
+              >
+                <span>‹</span>
+                <span>
+                  {isAr ? 'العودة لمركز المعرفة والموارد' : 'Back to Resources & Knowledge Hub'}
+                </span>
+              </Link>
+
+              <Link
+                href={`/${lang}/find-training/request`}
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0B0B10] hover:bg-black text-white text-xs sm:text-[13px] font-semibold transition-transform duration-150 hover:-translate-y-0.5 shadow-sm"
+              >
+                <span>{isAr ? 'اطلب مطابقة تدريبية' : 'Request a training match'}</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+        <aside className={styles.extras} id="article-resources">
+          {hasDownload && (
+            <section>
+              <div className={styles.resourceHeading}>
+                <h2 className="font-heading text-sm font-bold tracking-tight text-[#0B0B10]">
+                  {isAr ? 'موارد قابلة للتحميل' : 'Downloadable Resources'}
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-[#585865]">
+                  {isAr
+                    ? 'أدخل بريدك المهني لفتح التحميل الفوري.'
+                    : 'Enter your work email to unlock instant downloads.'}
+                </p>
+              </div>
+              <div className={styles.cards}>
+                {sidebarDownloadsToShow.map((downloadItem) => (
+                  <EndOfPostDownloadCard
+                    key={downloadItem.id}
+                    download={downloadItem}
                     postTitle={title}
+                    isAr={isAr}
                     lang={lang}
-                    slug={article.slug || slug}
-                    category={article.category}
+                    articleSlug={article.slug || slug}
+                    variant="rail"
                   />
-                </div>
-              </Reveal>
-            )}
-
-            {/* RichText Article Body */}
-            {content ? (
-              <article className={styles.prose} id="article-text">
-                <BlogPdfGate articleSlug={article.slug || slug} lang={lang}>
-                  <RichText data={content} isAr={isAr} />
-                </BlogPdfGate>
-              </article>
-            ) : (
-              <p className="font-sans text-[#3B3B44] text-base leading-relaxed">
-                {isAr
-                  ? 'محتوى المقال قيد التحديث والتوثيق من قبل فريق أبحاث PontLook.'
-                  : 'Article content is being documented by the PontLook research team.'}
-              </p>
-            )}
-          </div>
-        </div>
-        <div className={styles.reading}>
-          <BlogShareButtons title={title} isAr={isAr} />
-          <BlogArticleFaq items={faqItems} isAr={isAr} />
-
-          {/* Author Bio Box */}
-          <Reveal delay={0.2}>
-            <BlogAuthorBioCard author={{ ...article.author, image: null }} isAr={isAr} />
-          </Reveal>
-
-          {/* End Nav (.endnav) */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8 pt-6 border-t border-[#ECE7E2] text-sm">
-            <Link
-              href={`/${lang}/resources`}
-              className="text-[#585865] hover:text-[#0B0B10] font-medium transition-colors inline-flex items-center gap-1.5"
-            >
-              <span>‹</span>
-              <span>
-                {isAr ? 'العودة لمركز المعرفة والموارد' : 'Back to Resources & Knowledge Hub'}
-              </span>
-            </Link>
-
-            <Link
-              href={`/${lang}/find-training/request`}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0B0B10] hover:bg-black text-white text-xs sm:text-[13px] font-semibold transition-transform duration-150 hover:-translate-y-0.5 shadow-sm"
-            >
-              <span>{isAr ? 'اطلب مطابقة تدريبية' : 'Request a training match'}</span>
-            </Link>
-          </div>
-        </div>
-        <aside className={styles.extras}>
+                ))}
+                {article.mediaAttachments?.downloadableAttachment && (
+                  <EndOfPostDownloadCard
+                    attachment={article.mediaAttachments.downloadableAttachment}
+                    buttonLabel={article.mediaAttachments.downloadButtonLabel}
+                    postTitle={title}
+                    isAr={isAr}
+                    lang={lang}
+                    articleSlug={article.slug || slug}
+                    variant="rail"
+                  />
+                )}
+              </div>
+            </section>
+          )}
           <section className={styles.newsletter}>
-            <Mail size={20} className="mb-3 text-[#E94D0B]" aria-hidden="true" />
+            <Mail size={20} aria-hidden="true" />
             <h2 className="font-heading text-base font-bold leading-tight text-[#0B0B10]">
               {isAr ? 'نشرة بونت لوك' : 'PontLook newsletter'}
             </h2>
-            <p className="mb-4 mt-2 text-sm leading-relaxed text-[#585865]">
+            <p className="mb-3 mt-1 text-sm leading-relaxed text-[#585865]">
               {isAr
                 ? 'تلقَّ أحدث المقالات وأدلة التدريب في بريدك الإلكتروني.'
                 : 'Get new articles and practical training guides in your inbox.'}
@@ -353,45 +403,6 @@ export default async function BlogPostDetailPage({
               {isAr ? 'يمكنك إلغاء الاشتراك في أي وقت.' : 'Unsubscribe anytime.'}
             </p>
           </section>
-
-          {hasDownload && (
-            <section>
-              <div className="mb-4">
-                <h2 className="font-heading text-sm font-bold tracking-tight text-[#0B0B10]">
-                  {isAr ? 'موارد قابلة للتحميل' : 'Downloadable Resources'}
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#585865]">
-                  {isAr
-                    ? 'أدخل بريدك المهني لفتح التحميل الفوري.'
-                    : 'Enter your work email to unlock instant downloads.'}
-                </p>
-              </div>
-              <div className="space-y-5">
-                {sidebarDownloadsToShow.map((downloadItem) => (
-                  <EndOfPostDownloadCard
-                    key={downloadItem.id}
-                    download={downloadItem}
-                    postTitle={title}
-                    isAr={isAr}
-                    lang={lang}
-                    articleSlug={article.slug || slug}
-                    variant="banner"
-                  />
-                ))}
-                {article.mediaAttachments?.downloadableAttachment && (
-                  <EndOfPostDownloadCard
-                    attachment={article.mediaAttachments.downloadableAttachment}
-                    buttonLabel={article.mediaAttachments.downloadButtonLabel}
-                    postTitle={title}
-                    isAr={isAr}
-                    lang={lang}
-                    articleSlug={article.slug || slug}
-                    variant="banner"
-                  />
-                )}
-              </div>
-            </section>
-          )}
         </aside>
       </main>
 

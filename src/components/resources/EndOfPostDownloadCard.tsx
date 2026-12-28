@@ -8,6 +8,7 @@ import type { AdaptedDownload, AdaptedMediaAttachment } from '@/lib/payload/reso
 import type { GateResource } from './DownloadGateModal';
 import { formatFileBadge } from '@/utils/formatBytes';
 import { trackFileDownload } from '@/lib/analytics';
+import { Download } from '@/components/icons';
 import { ResourceImage } from './ResourceImage';
 
 const DownloadGateModal = dynamic(() => import('./DownloadGateModal'), { ssr: false });
@@ -20,7 +21,7 @@ export interface EndOfPostDownloadCardProps {
   isAr?: boolean;
   lang?: string;
   articleSlug?: string;
-  variant?: 'sidebar' | 'banner';
+  variant?: 'sidebar' | 'banner' | 'rail';
 }
 
 type DownloadState = 'idle' | 'downloading' | 'completed';
@@ -91,6 +92,7 @@ export function EndOfPostDownloadCard({
           slug: download.slug,
           title: download.title,
           requireProEmail: download.requireProEmail,
+          format: download.format || undefined,
           downloadButtonLabel: download.downloadButtonLabel,
           articleSlug,
         });
@@ -157,6 +159,22 @@ export function EndOfPostDownloadCard({
       {title}
     </Link>
   ) : title;
+
+  if (variant === 'rail') {
+    return (
+      <div className="relative rounded-2xl border border-neutral-200 bg-white p-4 transition-colors hover:border-orange-400">
+        <h3 className="font-heading text-base font-semibold leading-snug tracking-tight text-neutral-950">{preview}</h3>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <span dir="auto" className="text-xs font-medium text-neutral-600">{fileBadge}</span>
+          <button type="button" onClick={handleDownload} aria-label={defaultActionLabel + ' ' + title}
+            className="relative inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full bg-[#ff762c] px-4 text-[13px] font-semibold text-black transition-colors hover:bg-[#ff8e50]">
+            {defaultActionLabel}<Download size={15} aria-hidden />
+          </button>
+        </div>
+        <DownloadGateModal open={Boolean(gateResource)} onClose={() => setGateResource(null)} lang={lang} resource={gateResource} />
+      </div>
+    );
+  }
 
   // Horizontal banner variant
   if (variant === 'banner') {
