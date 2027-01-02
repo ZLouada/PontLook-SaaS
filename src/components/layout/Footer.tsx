@@ -25,7 +25,6 @@ export default async function Footer({ lang = 'en' }: { lang?: Locale }) {
   const { nav, footer, final_cta: cta } = await getDictionary(lang);
   const { contact, footerLocation } = getMarketContent(lang);
   const isAr = isArabicLocale(lang);
-  const year = new Date().getFullYear();
   const groups = [
     {
       title: nav.solutions,
@@ -144,11 +143,7 @@ export default async function Footer({ lang = 'en' }: { lang?: Locale }) {
           </svg>
         </Link>
         <div className={s.bottom}>
-          <p>
-            {isAr
-              ? `© ${year} PontLook، تعمل تحت Firstnestcare, LLC. جميع الحقوق محفوظة.`
-              : `© ${year} PontLook, operating under Firstnestcare, LLC. All rights reserved.`}
-          </p>
+          <p>{footer.rights}</p>
           <address dir="ltr">{footer.location}</address>
         </div>
       </div>

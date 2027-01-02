@@ -452,6 +452,7 @@ export function MultiStepFunnel({ initialLang = 'en', className = '' }: MultiSte
                 <Step4Contact
                   data={{ ...formData, ...drafts[currentStep] }}
                   lang={lang}
+                  submissionLocale={initialLang}
                   dict={dict}
                   onNext={handleAdvance}
                   onBack={handleBack}

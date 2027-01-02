@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { isArabicLocale } from '@/i18n/config';
 import type { FieldError, UseFormRegisterReturn } from 'react-hook-form';
 import { ChevronRight, ArrowLeft, ArrowRight, Loader2, ShieldCheck } from '@/components/icons';
 import { GCC_COUNTRIES } from './schemas';
@@ -183,6 +185,7 @@ export function StepNavigation({
   backLabel = 'Back',
   submittingLabel = 'Verifying & Submitting...',
   trustMessage,
+  submissionLocale,
 }: {
   onBack?: (e?: React.MouseEvent) => void;
   isSubmitting?: boolean;
@@ -190,9 +193,13 @@ export function StepNavigation({
   backLabel?: string;
   submittingLabel?: string;
   trustMessage?: string;
+  submissionLocale?: string;
 }) {
+  const noticeId = React.useId();
+  const isAr = submissionLocale ? isArabicLocale(submissionLocale) : false;
+  const legalLinkClass = 'font-medium text-neutral-800 underline underline-offset-2 hover:text-[#B43F00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B0B0C]';
   return (
-    <footer className="sticky bottom-0 z-20 flex items-center gap-3 border-t border-neutral-200 bg-white/95 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:py-5">
+    <footer className={`sticky bottom-0 z-20 flex items-center gap-3 border-t border-neutral-200 bg-white/95 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:py-5 ${submissionLocale ? 'flex-wrap' : ''}`}>
       {onBack && (
         <button
           type="button"
@@ -212,8 +219,9 @@ export function StepNavigation({
       )}
       <button
         type="submit"
+        aria-describedby={submissionLocale ? noticeId : undefined}
         disabled={isSubmitting}
-        className={`${primaryButton} ms-auto w-full sm:w-auto sm:min-w-44 max-sm:px-3`}
+        className={`${primaryButton} ms-auto sm:w-auto sm:min-w-44 max-sm:px-3 ${submissionLocale ? 'min-w-0 flex-1 sm:flex-none' : 'w-full'}`}
       >
         {isSubmitting ? (
           <>
@@ -227,6 +235,19 @@ export function StepNavigation({
           </>
         )}
       </button>
+      {submissionLocale && (
+        <p id={noticeId} className="basis-full text-center text-xs leading-relaxed text-neutral-600 sm:text-end">
+          {isAr ? 'بإرسال هذا الطلب، فإنك توافق على ' : 'By submitting this request, you agree to our '}
+          <Link href={`/${submissionLocale}/terms-of-service`} target="_blank" rel="noopener noreferrer" className={legalLinkClass}>
+            {isAr ? 'شروط الخدمة' : 'Terms of Service'}
+          </Link>
+          {isAr ? ' و' : ' and '}
+          <Link href={`/${submissionLocale}/privacy-policy`} target="_blank" rel="noopener noreferrer" className={legalLinkClass}>
+            {isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}
+          </Link>
+          .
+        </p>
+      )}
     </footer>
   );
 }

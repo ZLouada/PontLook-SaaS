@@ -25,6 +25,7 @@ const COUNTRY_NAMES_AR: Record<string, string> = {
 type Step4Props = {
   data: WizardData;
   lang: FunnelLocale;
+  submissionLocale: string;
   dict: FunnelDictionary;
   onNext: (values: Step4Data, e?: React.BaseSyntheticEvent | React.MouseEvent | React.FormEvent) => void;
   onBack: (e?: React.MouseEvent, draft?: WizardData) => void;
@@ -35,6 +36,7 @@ type Step4Props = {
 export default function Step4Contact({
   data,
   lang,
+  submissionLocale,
   dict,
   onNext,
   onBack,
@@ -202,6 +204,7 @@ export default function Step4Contact({
         backLabel={dict.step4.ctaBack}
         submittingLabel={dict.step4.submitting}
         isSubmitting={isSubmitting}
+        submissionLocale={submissionLocale}
       />
     </form>
   );

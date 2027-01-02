@@ -570,7 +570,7 @@ export const ar = {
     terms_of_service: "شروط الخدمة",
     returns_faq: "الأسئلة الشائعة",
     badge: "مطابقة التدريب المؤسسي",
-    rights: "© 2025-2026 PontLook، تعمل تحت Firstnestcare, LLC. جميع الحقوق محفوظة."
+    rights: `© ${new Date().getFullYear()} PontLook، تعمل تحت Firstnestcare, LLC. جميع الحقوق محفوظة.`
   },
   trainingCategories: {
     softSkills: "المهارات الشخصية",

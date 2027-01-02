@@ -195,7 +195,7 @@ export default function LegalPage({ lang, page, sections }: LegalProps) {
               </p>
             </div>
             <p className={s.rights} lang="en" dir="ltr">
-              © 2026 Firstnestcare, LLC. All rights reserved.
+              © {new Date().getFullYear()} Firstnestcare, LLC. All rights reserved.
             </p>
           </article>
         </div>

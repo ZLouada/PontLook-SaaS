@@ -749,6 +749,7 @@ export default function ProviderApplicationWizard({ lang, isAr }: ProviderApplic
           nextLabel={step === 4 ? t('Submit application', 'إرسال الطلب') : t('Continue', 'متابعة')}
           submittingLabel={t('Submitting…', 'جارٍ الإرسال…')}
           isSubmitting={isSubmitting}
+          submissionLocale={step === 4 ? lang : undefined}
         />
       </form>
     </div>

@@ -603,7 +603,7 @@ export const en = {
     terms_of_service: "Terms of Service",
     returns_faq: "FAQ",
     badge: "Corporate Training Matchmaking",
-    rights: "© 2025-2026 PontLook, operating under Firstnestcare, LLC. All rights reserved."
+    rights: `© ${new Date().getFullYear()} PontLook, operating under Firstnestcare, LLC. All rights reserved.`
   },
   trainingCategories: {
     softSkills: "Soft Skills",
